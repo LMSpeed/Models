@@ -6,6 +6,6 @@
   "dependencies": {
     "@lmspeed/models-core": "workspace:*",
     "@lobehub/icons-static-svg": "1.106.0",
-    "fast-xml-parser": "5.9.3"
+    "fast-xml-parser": "5.12.1"
   }
 }
