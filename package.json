@@ -21,7 +21,7 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.8",
+    "@biomejs/biome": "2.6.9",
     "@effect/platform-node": "4.0.0-rc.115",
     "@iarna/toml": "2.2.5",
     "@playwright/test": "1.62.1",
