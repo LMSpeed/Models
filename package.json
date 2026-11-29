@@ -28,7 +28,7 @@
     "@types/node": "25.6.0",
     "@vitest/coverage-v8": "4.1.10",
     "alchemy": "2.0.0-beta.79",
-    "effect": "4.0.0-rc.115",
+    "effect": "4.1.6",
     "quicktype-core": "26.0.0",
     "tsup": "9.0.0",
     "tsx": "4.23.12",
