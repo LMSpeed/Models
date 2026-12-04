@@ -1,5 +1,5 @@
 {
-  "changed": 957,
+  "changed": 1036,
   "mappings": {
     "liquid/d1": "d1",
     "openai/o1": "o1",
@@ -30,6 +30,7 @@
     "zhipuai/glm-5": "glm-5",
     "alibaba/wan2.6": "wan2-6",
     "alibaba/wan2.7": "wan2-7",
+    "baseten/joey-1": "joey-1",
     "google/chirp-3": "chirp-3",
     "google/genie-4": "genie-4",
     "openai/gpt-4.1": "gpt-4-1",
@@ -43,18 +44,22 @@
     "respan/span-02": "span-02",
     "runway/aleph-2": "aleph-2",
     "runway/gen-4.5": "gen-4-5",
+    "stepfun/step-5": "step-5",
     "ai21/jamba-mini": "jamba-mini",
     "alibaba/qwq-32b": "qwq-32b",
+    "amazon/ergo-1.0": "amazon-ergo",
     "amazon/nova-pro": "nova-pro",
     "baai/bge-en-icl": "bge-en-icl",
+    "baseten/bison-1": "bison-1",
     "cloudflare/clef": "clef",
     "deepgram/aura-2": "aura-2",
     "deepgram/nova-3": "nova-3",
     "meta/muse-video": "muse-video",
+    "microsoft/phi-4": "phi-4",
+    "minimax/asr-1.0": "asr-1-0",
     "openai/tts-1-hd": "tts-1-hd",
     "recursive/flint": "recursive-flint",
     "sakana/fugu-max": "fugu-max",
-    "sarvam/sarvam-m": "sarvam-m",
     "unbiased/pareto": "pareto",
     "vllm-sr/d3-mini": "d3-mini",
     "zhipuai/glm-4.5": "glm-4-5",
@@ -74,6 +79,7 @@
     "heygen/avatar-iv": "avatar-iv",
     "k2-fsa/omnivoice": "omnivoice",
     "minimax/image-01": "image-01",
+    "nace-ai/drex-max": "drex-max",
     "openai/gpt-5-pro": "gpt-5-pro",
     "openai/gpt-6-sol": "gpt-6-sol",
     "openai/gpt-audio": "gpt-audio",
@@ -88,6 +94,7 @@
     "zhipuai/glm-4.5v": "glm-4-5v",
     "zhipuai/glm-4.6v": "glm-4-6v",
     "alibaba/qwen-plus": "qwen-plus",
+    "alibaba/qwen3-14b": "qwen3-14b",
     "alibaba/qwen3-32b": "qwen3-32b",
     "alibaba/qwen3-max": "qwen3-max",
     "alibaba/qwen4-max": "qwen4-max",
@@ -108,8 +115,8 @@
     "openai/gpt-6-luna": "gpt-6-luna",
     "openai/gpt-live-1": "gpt-live-1",
     "sakana/fugu-ultra": "fugu-ultra",
-    "sarvam/sarvam-30b": "sarvam-30b",
     "tencent/hy-mt2-7b": "hy-mt2-7b",
+    "tencent/hy-mt3-7b": "hy-mt3-7b",
     "tencent/hy4-flash": "hy4-flash",
     "thenlper/gte-base": "gte-base",
     "voyageai/rerank-3": "voyageai-rerank-3",
@@ -158,6 +165,7 @@
     "openai/gpt-image-1": "gpt-image-1",
     "openai/gpt-image-2": "gpt-image-2",
     "openai/gpt-oss-20b": "gpt-oss-20b",
+    "pruna/p-image-edit": "p-image-edit",
     "recraft/recraft-v3": "recraft-v3",
     "recraft/recraft-v4": "recraft-v4",
     "sarvam/sarvam-105b": "sarvam-105b",
@@ -177,8 +185,11 @@
     "alibaba/qwen3.8-27b": "qwen3-8-27b",
     "alibaba/qwen3.8-max": "qwen3-8-max",
     "allenai/olmocr-2-7b": "olmocr-2-7b",
+    "amazon/nova-2-sonic": "nova-2-sonic",
     "amazon/nova-lite-v1": "nova-lite-v1",
     "amazon/nova-premier": "nova-premier",
+    "baseten/groundhog-1": "groundhog-1",
+    "fastino/gliner2-pii": "gliner2-pii",
     "fish-audio/s2.1-pro": "s2-1-pro",
     "inception/mercury-2": "mercury-2",
     "inception/mercury-3": "mercury-3",
@@ -206,11 +217,13 @@
     "openai/whisper-tiny": "whisper-tiny",
     "openbmb/minicpm5-1b": "minicpm5-1b",
     "openbmb/minicpm5-2b": "minicpm5-2b",
+    "ovh/olala-mini-7a1b": "olala-mini-7a1b",
     "poolside/laguna-m.1": "laguna-m-1",
     "rekaai/reka-flash-3": "reka-flash-3",
     "sarvam/sarvam-prism": "sarvam-prism",
     "swiss-ai/apertus-8b": "apertus-8b",
     "tencent/hy-mt2-1.8b": "hy-mt2-1-8b",
+    "tencent/hy-mt3-1.8b": "hy-mt3-1-8b",
     "tencent/hy3-preview": "hy3-preview",
     "tencent/hy4-preview": "hy4-preview",
     "typesafe/jev-1.13.0": "jev-1-13-0",
@@ -226,6 +239,7 @@
     "zhipuai/glm-5-turbo": "glm-5-turbo",
     "alibaba/qwen-mt-plus": "qwen-mt-plus",
     "alibaba/qwen-vl-plus": "qwen-vl-plus",
+    "alibaba/qwen3-rerank": "qwen3-rerank",
     "alibaba/qwen3.5-0.8b": "qwen3-5-0-8b",
     "alibaba/qwen3.5-plus": "qwen3-5-plus",
     "alibaba/qwen3.6-plus": "qwen3-6-plus",
@@ -238,6 +252,7 @@
     "elevenlabs/eleven_v3": "eleven-v3",
     "elevenlabs/eleven_v4": "eleven-v4",
     "elevenlabs/scribe_v2": "scribe-v2",
+    "elevenlabs/scribe_v3": "scribe-v3",
     "google/gemini-4-neon": "gemini-4-neon",
     "google/gemma-2-2b-it": "gemma-2-2b-it",
     "google/gemma-3-4b-it": "gemma-3-4b-it",
@@ -291,6 +306,7 @@
     "alibaba/qwen3.6-flash": "qwen3-6-flash",
     "alibaba/qwen3.7-flash": "qwen3-7-flash",
     "alibaba/qwen3.8-flash": "qwen3-8-flash",
+    "amazon/nova-2-5-sonic": "nova-2-5-sonic",
     "amazon/nova-2-lite-v1": "nova-2-lite-v1",
     "arcee-ai/trinity-mini": "trinity-mini",
     "baai/bge-base-en-v1.5": "bge-base-en-v1-5",
@@ -314,6 +330,7 @@
     "inception/mercury-2.5": "mercury-2-5",
     "inworld/inworld-tts-2": "inworld-tts-2",
     "leonardo/lucid-origin": "lucid-origin",
+    "liquid/lfm2.5-24b-a2b": "lfm2-5-24b-a2b",
     "meta/llama-guard-3-8b": "llama-guard-3",
     "meta/muse-glimmer-30b": "muse-glimmer-30b",
     "meta/muse-wonder-full": "muse-wonder-full",
@@ -331,6 +348,7 @@
     "relace/relace-apply-3": "relace-apply-3",
     "surogate/rune-26b-a4b": "rune-26b-a4b",
     "turion/turion-jev-31b": "turion-jev-31b",
+    "twelvelabs/marengo3.0": "marengo3-0",
     "unbiased/pareto-26.10": "pareto-26-10",
     "vispark/vision-medium": "vision-medium",
     "zhipuai/glm-4.5-flash": "glm-4-5-flash",
@@ -360,6 +378,7 @@
     "google/gemma-3n-e4b-it": "gemma-3n-e4b-it",
     "gryphe/mythomax-l2-13b": "mythomax-l2-13b",
     "levanto/levanto-sage-2": "levanto-sage-2",
+    "lightricks/ltx-2.3-pro": "ltx-2-3-pro",
     "meta/llama-guard-4-12b": "llama-guard-4-12b",
     "minimax/MiniMax-H3-Max": "minimax-h3-max",
     "minimax/MiniMax-M2-Her": "minimax-m2-her",
@@ -371,11 +390,13 @@
     "particle-ai/particle-1": "particle-1",
     "poolside/laguna-xs-2.1": "laguna-xs-2-1",
     "quiverai/arrow-2-telos": "arrow-2-telos",
+    "radixark/daisyrose-27b": "daisyrose-27b",
     "recraft/recraft-v4-pro": "recraft-v4-pro",
     "stepfun/step-3.5-flash": "step-3-5-flash",
     "stepfun/step-3.7-flash": "step-3-7-flash",
     "stepfun/step-5-preview": "step-5-preview",
     "tencent/hy-mt2-30b-a3b": "hy-mt2-30b-a3b",
+    "tencent/hy-mt3-30b-a3b": "hy-mt3-30b-a3b",
     "voyageai/rerank-3-lite": "voyageai-rerank-3-lite",
     "voyageai/voyage-4-lite": "voyageai-voyage-4-lite",
     "voyageai/voyage-code-4": "voyageai-voyage-code-4",
@@ -385,6 +406,7 @@
     "xiaomi/mimo-v2.6-flash": "mimo-v2-6-flash",
     "zhipuai/glm-4.6v-flash": "glm-4-6v-flash",
     "zhipuai/glm-4.7-flashx": "glm-4-7-flash",
+    "zhipuai/glm-5.3-flashx": "glm-5-3-flash",
     "aion-labs/aion-3.0-mini": "aion-3-0-mini",
     "alibaba/qwen-omni-turbo": "qwen-omni-turbo",
     "alibaba/qwen3-235b-a22b": "qwen3-235b-a22b",
@@ -431,6 +453,7 @@
     "openai/gpt-realtime-2.1": "gpt-realtime-2-1",
     "openai/o3-deep-research": "o3-deep-research",
     "openai/whisper-large-v3": "whisper-large-v3",
+    "pruna/p-image-edit-lora": "p-image-edit-lora",
     "sao10k/l3.1-euryale-70b": "l3-1-euryale-70b",
     "sao10k/l3.3-euryale-70b": "l3-3-euryale-70b",
     "voyageai/voyage-4-large": "voyageai-voyage-4-large",
@@ -442,6 +465,7 @@
     "cohere/command-a-03-2025": "command-a-03-2025",
     "cohere/command-r-08-2024": "command-r-08-2024",
     "deepseek/deepseek-v4-pro": "deepseek-v4-pro",
+    "elorian-labs/glimpse-1.0": "glimpse-1-0",
     "google/gemini-4-hydrogen": "gemini-4-hydrogen",
     "google/gemini-decision-1": "gemini-decision-1",
     "huawei/openpangu-2.0-pro": "openpangu-2-0-pro",
@@ -457,6 +481,8 @@
     "mistral/mistral-medium-3": "mistral-medium-3",
     "mistral/mistral-ocr-2512": "mistral-ocr-2512",
     "moonshotai/kimi-k3.1-pro": "kimi-k3-1-pro",
+    "nace-ai/drex-max-finance": "drex-max-finance",
+    "nvidia/cosmos-reason2-8b": "cosmos-reason2-8b",
     "openai/gpt-4o-2024-05-13": "gpt-4o-2024-05-13",
     "openai/gpt-4o-2024-08-06": "gpt-4o-2024-08-06",
     "openai/gpt-4o-2024-11-20": "gpt-4o-2024-11-20",
@@ -506,11 +532,13 @@
     "inclusionai/ling-3.0-tiny": "ling-3-0-tiny",
     "kuaishou/kling-image-v2.1": "kling-image-v2-1",
     "kuaishou/kling-image-v3.0": "kling-image-v3-0",
+    "kuaishou/kling-image-v4.0": "kling-image-v4-0",
     "kuaishou/kling-v2.5-turbo": "kling-v2-5-turbo",
     "kuaishou/kling-v3.0-turbo": "kling-v3-0-turbo",
     "kuaishou/kling-v4.0-flash": "kling-v4-0-flash",
     "levanto/levanto-sage-v1.4": "levanto-sage-v1-4",
     "lightonai/lightonocr-2-1b": "lightonocr-2-1b",
+    "microsoft/phi-4-reasoning": "phi-4-reasoning",
     "minimax/MiniMax-Hailuo-02": "minimax-hailuo-02",
     "mistral/ministral-3b-2512": "ministral-3b-2512",
     "mistral/ministral-8b-2512": "ministral-8b-2512",
@@ -520,6 +548,7 @@
     "openai/gpt-5.1-codex-mini": "gpt-5-1-codex-mini",
     "paddlepaddle/paddleocr-vl": "paddleocr-vl",
     "perceptron/perceptron-mk1": "perceptron-mk1",
+    "recraft/recraft-v3-vector": "recraft-v3-vector",
     "recraft/recraft-v4-styles": "recraft-v4-styles",
     "recraft/recraft-v4-vector": "recraft-v4-vector",
     "swiss-ai/apertus-v1.5-70b": "apertus-v1-5-70b",
@@ -534,6 +563,8 @@
     "alibaba/qwen3.8-flash-next": "qwen3-8-flash",
     "alibaba/qwen3.8-omni-flash": "qwen3-8-omni-flash",
     "alibaba/wan3.0-video-prime": "wan3-0-video-prime",
+    "amazon/titan-embed-text-v1": "titan-embed-text-v1",
+    "amazon/titan-embed-text-v2": "titan-embed-text-v2",
     "anthropic/claude-fable-5-1": "claude-fable-5-1",
     "anthropic/claude-fable-5-2": "claude-fable-5-2",
     "anthropic/claude-haiku-4-5": "claude-haiku-4-5",
@@ -545,6 +576,7 @@
     "cohere/north-mini-code-1-0": "north-mini-code",
     "cohere/rerank-english-v3.0": "rerank-english-v3-0",
     "deepseek/deepseek-reasoner": "deepseek-v3-2",
+    "deepseek/deepseek-v3.2-exp": "deepseek-v3-2-exp",
     "deepseek/deepseek-v4-flash": "deepseek-v4-flash",
     "elevenlabs/eleven_flash_v2": "eleven-flash-v2",
     "elevenlabs/eleven_turbo_v2": "eleven-turbo-v2",
@@ -564,6 +596,7 @@
     "microsoft/mai-code-2-flash": "mai-code-2-flash",
     "microsoft/mai-transcribe-2": "mai-transcribe-2",
     "microsoft/wizardlm-2-8x22b": "wizardlm-2-8x22b",
+    "mindlab/macaron-v1.1-venti": "macaron-v1-1-venti",
     "minimax/MiniMax-Hailuo-2.3": "minimax-hailuo-2-3",
     "minimax/MiniMax-M3.1-Flash": "minimax-m3-1-flash",
     "mistral/codestral-22b-v0.1": "codestral-22b-v0-1",
@@ -590,12 +623,14 @@
     "openai/gpt-live-transcribe": "gpt-live-transcribe",
     "recraft/recraft-v4.1-flash": "recraft-v4-1-flash",
     "sourceful/riverflow-v2-pro": "riverflow-v2-pro",
+    "stepfun/stepaudio-2.5-chat": "stepaudio-2-5-chat",
     "xai/grok-imagine-image-2.0": "grok-imagine-image-2-0",
     "xai/grok-imagine-video-1.5": "xai-grok-imagine-video-1-5",
     "alibaba/qwen2.5-7b-instruct": "qwen-2-5-7b-instruct",
     "alibaba/qwen3-reranker-0.6b": "qwen3-reranker-0-6b",
     "alibaba/qwen3.6-max-preview": "qwen3-6-max-preview",
     "alibaba/qwen3.8-max-preview": "qwen3-8-max-preview",
+    "amazon/titan-embed-image-v1": "titan-embed-image-v1",
     "anthropic/claude-mythos-5-1": "claude-mythos-5-1",
     "anthropic/claude-sonnet-4-0": "claude-sonnet-4-0",
     "anthropic/claude-sonnet-4-5": "claude-sonnet-4-5",
@@ -606,6 +641,7 @@
     "bytedance-seed/seedance-2.0": "seedance-2-0",
     "bytedance-seed/seedance-2.5": "seedance-2-5",
     "bytedance-seed/seedream-4.5": "seedream-4-5",
+    "bytedance-seed/seedream-5.5": "seedream-5-5",
     "cohere/c4ai-aya-expanse-32b": "c4ai-aya-expanse-32b",
     "deepreinforce/ornith-1.0-9b": "ornith-1-0-9b",
     "deepseek/deepseek-chat-v3.1": "deepseek-chat-v3-1",
@@ -633,6 +669,7 @@
     "openai/gpt-realtime-whisper": "gpt-realtime-whisper",
     "perceptron/perceptron-mk1.5": "perceptron-mk1-5",
     "perplexity/pplx-embed-v1-4b": "pplx-embed-v1-4b",
+    "prism-ml/ternary-bonsai-27b": "ternary-bonsai-27b",
     "recraft/recraft-v4.1-vector": "recraft-v4-1-vector",
     "resemble-ai/chatterbox-nano": "chatterbox-nano",
     "sourceful/riverflow-v2-fast": "riverflow-v2-fast",
@@ -640,8 +677,12 @@
     "thedrummer/cydonia-24b-v4.1": "cydonia-24b-v4-1",
     "turion/turion-extract-alpha": "turion-extract-alpha",
     "xai/grok-4.1-fast-reasoning": "grok-4-1-fast-reasoning",
+    "xiaomi/mimo-v2.6-flash-mopd": "mimo-v2-6-flash-mopd",
+    "zhipuai/glm-4-32b-0414-128k": "glm-4-32b-0414-128k",
     "alibaba/qwen-image-2.1-turbo": "qwen-image-2-1-turbo",
+    "alibaba/qwen2.5-72b-instruct": "qwen-2-5-72b-instruct",
     "alibaba/qwen3-embedding-0.6b": "qwen3-embedding-0-6b",
+    "alibaba/qwen3-vl-8b-instruct": "qwen3-vl-8b-instruct",
     "alibaba/qwen3.5-35b-a3b-base": "qwen3-5-35b-a3b-base",
     "anthracite-org/magnum-v4-72b": "magnum-v4-72b",
     "assemblyai/universal-3-5-pro": "universal-3-5-pro",
@@ -684,9 +725,11 @@
     "mistral/mistral-small-latest": "mistral-small-2603",
     "mistral/pixtral-large-latest": "pixtral-large-latest",
     "mistral/voxtral-mini-3b-2507": "voxtral-mini-3b-2507",
+    "mistral/voxtral-mini-tts-3-0": "voxtral-mini-tts-3-0",
     "mistral/voxtral-small-latest": "voxtral-small-24b-2507",
     "moonshotai/kimi-k2.8-preview": "kimi-k2-8-preview",
     "nomic-ai/nomic-embed-text-v1": "nomic-embed-text-v1",
+    "nvidia/nemotron-3.5-bolt-e4b": "nemotron-3-5-bolt-e4b",
     "nvidia/nemotron-3.5-embed-1b": "nemotron-3-5-embed-1b",
     "nvidia/nemotron-3.5-embed-8b": "nemotron-3-5-embed-8b",
     "openai/gpt-oss-safeguard-20b": "gpt-oss-safeguard-20b",
@@ -697,6 +740,7 @@
     "recraft/recraft-v4.1-utility": "recraft-v4-1-utility",
     "sourceful/riverflow-v2.5-pro": "riverflow-v2-5-pro",
     "xai/grok-4.20-0309-reasoning": "grok-4-20-0309-reasoning",
+    "zhipuai/glm-5.3-flashx-legal": "glm-5-3-flashx-legal",
     "arcee-ai/trinity-nano-preview": "trinity-nano-preview",
     "black-forest-labs/flux-2-flex": "flux-2-flex",
     "bytedance-seed/seed-1-6-flash": "seed-1-6-flash",
@@ -724,8 +768,13 @@
     "microsoft/mai-voice-2.1-flash": "mai-voice-2-1-flash",
     "mistral/mistral-medium-latest": "mistral-medium-3-5",
     "mistral/voxtral-mini-tts-2603": "voxtral-mini-tts-2603",
+    "moondream/moondream3.1-9b-a2b": "moondream3-1-9b-a2b",
     "nvidia/nemotron-3.5-lightning": "nemotron-3-5-lightning",
+    "nvidia/nemotron-3.5-rerank-8b": "nemotron-3-5-rerank-8b",
     "openai/gpt-4o-mini-transcribe": "gpt-4o-mini-transcribe",
+    "openai/gpt-6-astra-healthcare": "gpt-6-astra-healthcare",
+    "openai/gpt-6.1-sol-healthcare": "gpt-6-1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare": "gpt-6-2-sol-healthcare",
     "openai/gpt-image-2.5-sunburst": "gpt-image-2-5-sunburst",
     "openai/gpt-image-2.6-sunburst": "gpt-image-2-6-sunburst",
     "openai/gpt-oss-safeguard-120b": "gpt-oss-safeguard-120b",
@@ -737,6 +786,7 @@
     "openai/whisper-large-v3-turbo": "whisper-large-v3-turbo",
     "openbmb/minicpm-v-4.7-35b-a3b": "minicpm-v-4-7",
     "perplexity/pplx-embed-v1-0.6b": "pplx-embed-v1-0-6b",
+    "recraft/recraft-crisp-upscale": "recraft-crisp-upscale",
     "recraft/recraft-v4-pro-vector": "recraft-v4-pro-vector",
     "recraft/recraft-v4-styles-pro": "recraft-v4-styles-pro",
     "reflection/beam-1.0-501b-a23b": "beam-1-0-501b-a23b",
@@ -757,6 +807,7 @@
     "kuaishou/kling-image-v3.0-omni": "kling-image-v3-0-omni",
     "meta/muse-voice-transcribe-1.0": "muse-voice-transcribe-1-0",
     "microsoft/microsoft-decision-1": "microsoft-decision-1",
+    "microsoft/phi-4-mini-reasoning": "phi-4-mini-reasoning",
     "minimax/MiniMax-M2.5-highspeed": "minimax-m2-5",
     "minimax/MiniMax-M2.7-highspeed": "minimax-m2-7",
     "mistral/devstral-medium-latest": "devstral-2512",
@@ -767,6 +818,7 @@
     "nvidia/nemotron-nano-12b-v2-vl": "nemotron-nano-12b-v2-vl",
     "perplexity/sonar-deep-research": "sonar-deep-research",
     "perplexity/sonar-reasoning-pro": "sonar-reasoning-pro",
+    "ricursiveai/ripple-65b-preview": "ripple-65b-preview",
     "thinkingmachines/inkling-small": "inkling-small",
     "voyageai/voyage-multimodal-3.5": "voyageai-voyage-multimodal-3-5",
     "xai/grok-4.20-multi-agent-0309": "grok-4-20-multi-agent-0309",
@@ -774,6 +826,7 @@
     "alibaba/qwen-audio-3.0-tts-plus": "qwen-audio-3-0-tts-plus",
     "alibaba/qwen2-5-vl-72b-instruct": "qwen2-5-vl-72b-instruct",
     "arcee-ai/trinity-large-thinking": "trinity-large-thinking",
+    "bytedance-seed/seed-translation": "seed-translation",
     "bytedance-seed/seedance-1.0-pro": "seedance-1-0-pro",
     "bytedance-seed/seedance-1.5-pro": "seedance-1-5-pro",
     "bytedance-seed/seedream-5.0-pro": "seedream-5-0-pro",
@@ -781,17 +834,21 @@
     "cohere/command-a-vision-07-2025": "command-a-vision-07-2025",
     "cohere/embed-english-light-v3.0": "embed-english-light-v3-0",
     "cohere/rerank-multilingual-v3.0": "rerank-multilingual-v3-0",
+    "deepseek/deepseek-v3.1-terminus": "deepseek-v3-1-terminus",
     "deepseek/deepseek-v4-flash-0423": "deepseek-v4-flash",
     "deepseek/deepseek-v4-flash-0731": "deepseek-v4-flash-0731",
     "google/gemini-flash-lite-latest": "gemini-flash-lite-latest",
     "google/veo-3.1-generate-preview": "veo-3-1-generate-preview",
+    "inclusionai/ling-3.1-flash-1019": "ling-3-1-flash-1019",
     "meta/llama-4-scout-17b-instruct": "llama-4-scout",
     "minimax/MiniMax-Hailuo-2.3-Fast": "minimax-hailuo-2-3-fast",
     "mistral/magistral-medium-latest": "magistral-medium-latest",
     "mistral/mistral-moderation-2603": "mistral-moderation-2603",
     "mixedbread/mxbai-embed-large-v1": "mxbai-embed-large-v1",
+    "openai/gpt-6.2-astra-healthcare": "gpt-6-2-astra-healthcare",
     "opendatalab/mineru2.5-2509-1.2b": "mineru2-5-2509-1-2b",
     "recraft/recraft-v4.1-pro-vector": "recraft-v4-1-pro-vector",
+    "thinkingmachines/inkling-2-mini": "inkling-2-mini",
     "xai/grok-imagine-video-1.5-lite": "xai-grok-imagine-video-1-5-lite",
     "xiaomi/mimo-v2.5-pro-ultraspeed": "mimo-v2-5-pro-ultraspeed",
     "xiaomi/mimo-v2.5-tts-voiceclone": "mimo-v2-5-tts-voiceclone",
@@ -812,12 +869,16 @@
     "google/veo-3.1-fast-generate-001": "veo-3-1-fast-generate-001",
     "google/veo-3.1-lite-generate-001": "veo-3-1-lite-generate-001",
     "inclusionai/ling-3.0-flash-sante": "ling-3-0-flash-sante",
+    "inclusionai/lingsante-3.1-air-vl": "lingsante-3-1-air-vl",
     "microsoft/microsoft-decision-1.1": "microsoft-decision-1-1",
     "mistral/mistral-7b-instruct-v0.3": "mistral-7b-instruct-v0-3",
+    "nvidia/ising-calibration-1.5-31b": "ising-calibration-1-5-31b",
     "nvidia/nemotron-3-content-safety": "nemotron-3-content-safety",
     "nvidia/nemotron-mini-4b-instruct": "nemotron-mini-4b-instruct",
     "openai/gpt-4o-transcribe-diarize": "gpt-4o-transcribe-diarize",
     "phocinae/phocinae-largha-150m-v1": "phocinae-largha-150m-v1",
+    "pipecat-ai/phonellm-mini-alpha-2": "phonellm-mini-alpha-2",
+    "recraft/recraft-creative-upscale": "recraft-creative-upscale",
     "recraft/recraft-v4-styles-vector": "recraft-v4-styles-vector",
     "recraft/recraft-v4.1-utility-pro": "recraft-v4-1-utility-pro",
     "shibing624/text2vec-base-chinese": "text2vec-base-chinese",
@@ -830,6 +891,7 @@
     "black-forest-labs/flux-2-klein-4b": "flux-2-klein-4b",
     "black-forest-labs/flux-2-klein-9b": "flux-2-klein-9b",
     "black-forest-labs/flux-video-edit": "flux-video-edit",
+    "bytedance-seed/seedance-2.5-flash": "seedance-2-5-flash",
     "bytedance-seed/seedream-5.0-flash": "seedream-5-0-flash",
     "cohere/command-r7b-arabic-02-2025": "command-r7b-arabic-02-2025",
     "deepseek/deepseek-v4.1-flash-1017": "deepseek-v4-1-flash-1017",
@@ -845,6 +907,7 @@
     "nvidia/nemotron-3-super-120b-a12b": "nemotron-3-super-120b-a12b",
     "nvidia/nemotron-3-ultra-550b-a55b": "nemotron-3-ultra-550b-a55b",
     "nvidia/nemotron-cascade-2-30b-a3b": "nemotron-cascade-2-30b-a3b",
+    "tngtech/deepseek-tng-r1t2-chimera": "deepseek-r1t2-chimera",
     "upstage/solar-10.7b-instruct-v1.0": "solar-10-7b-instruct-v1-0",
     "alibaba/qwen2.5-coder-32b-instruct": "qwen-2-5-coder-32b-instruct",
     "anthropic/claude-opus-4-1-20250805": "claude-opus-4-1-20250805",
@@ -863,6 +926,7 @@
     "minimax/MiniMax-M3.1-Flash-Preview": "minimax-m3-1-flash-preview",
     "mistral/ministral-8b-instruct-2410": "ministral-8b-instruct-2410",
     "mistral/mixtral-8x7b-instruct-v0.1": "mixtral-8x7b-instruct-v0-1",
+    "moonshotai/kimi-k3.1-pro-highspeed": "kimi-k3-1-pro",
     "nvidia/nemotron-3.5-content-safety": "nemotron-3-5-content-safety",
     "perplexity/pplx-decider-flash-v1.2": "pplx-decider-flash-v1-2",
     "tencent/kinfra-text-embedding-0.6b": "kinfra-text-embedding-0-6b",
@@ -872,12 +936,14 @@
     "alibaba/qwen3-omni-30b-a3b-thinking": "qwen3-omni-30b-a3b-thinking",
     "alibaba/qwen3-vl-235b-a22b-instruct": "qwen3-vl-235b-a22b-instruct",
     "alibaba/qwen3-vl-235b-a22b-thinking": "qwen3-vl-235b-a22b-thinking",
+    "amazon/nova-2-multimodal-embeddings": "nova-2-multimodal-embeddings",
     "anthropic/claude-3-5-haiku-20241022": "claude-3-5-haiku-20241022",
     "anthropic/claude-haiku-4-5-20251001": "claude-haiku-4-5-20251001",
     "elevenlabs/eleven_v3_conversational": "eleven-v3-conversational",
     "google/gemini-3.1-flash-tts-preview": "gemini-3-1-flash-tts-preview",
     "google/gemini-robotics-er-2-preview": "gemini-robotics-er-2-preview",
     "microsoft/phi-4-multimodal-instruct": "phi-4-multimodal-instruct",
+    "mistral/voxtral-mini-transcribe-3-0": "voxtral-mini-transcribe-3-0",
     "moonshotai/kimi-k2.7-code-highspeed": "kimi-k2-7-code",
     "nousresearch/hermes-3-llama-3.1-70b": "hermes-3-llama-3-1-70b",
     "nvidia/nemotron-3.5-super-120b-a12b": "nemotron-3-5-super-120b-a12b",
@@ -887,6 +953,7 @@
     "aisingapore/gemma-sea-lion-v4-27b-it": "gemma-sea-lion-v4-27b-it",
     "alibaba/qwen3-coder-30b-a3b-instruct": "qwen3-coder-30b-a3b-instruct",
     "alibaba/qwen3.7-text-embedding-flash": "qwen3-7-text-embedding-flash",
+    "alibaba/tongyi-embedding-vision-plus": "tongyi-embedding-vision-plus",
     "anthropic/claude-3-5-sonnet-20241022": "claude-3-5-sonnet-20241022",
     "anthropic/claude-3-7-sonnet-20250219": "claude-3-7-sonnet-20250219",
     "anthropic/claude-sonnet-4-5-20250929": "claude-sonnet-4-5-20250929",
@@ -903,14 +970,17 @@
     "google/veo-3.1-lite-generate-preview": "veo-3-1-lite-generate-preview",
     "mistral/ministral-3-3b-instruct-2512": "ministral-3b-2512",
     "mistral/ministral-3-8b-instruct-2512": "ministral-8b-2512",
+    "mistral/voxtral-small-transcribe-3-0": "voxtral-small-transcribe-3-0",
     "nousresearch/hermes-2-pro-llama-3-8b": "hermes-2-pro-llama-3-8b",
     "nousresearch/hermes-3-llama-3.1-405b": "hermes-3-llama-3-1-405b",
     "nvidia/llama-3.1-nemotron-ultra-253b": "llama-3-1-nemotron-ultra-253b",
     "nvidia/llama-nemotron-embed-vl-1b-v2": "llama-nemotron-embed-vl-1b-v2",
+    "nvidia/riva-translate-4b-instruct-v2": "riva-translate-4b-instruct-v2",
     "paperinstruments/ultramarine-1-flash": "ultramarine-1-flash",
     "recraft/recraft-v4-styles-pro-vector": "recraft-v4-styles-pro-vector",
     "alibaba/qwen3-235b-a22b-instruct-2507": "qwen3-235b-a22b-2507",
     "alibaba/qwen3-235b-a22b-thinking-2507": "qwen3-235b-a22b-thinking-2507",
+    "alibaba/tongyi-embedding-vision-flash": "tongyi-embedding-vision-flash",
     "deepseek/deepseek-r1-distill-qwen-32b": "deepseek-r1-distill-qwen",
     "deepseek/deepseek-v4-flash-vision-exp": "deepseek-v4-flash-vision-exp",
     "google/gemini-2.5-flash-preview-05-20": "gemini-2-5-flash-preview-05-20",
@@ -927,6 +997,7 @@
     "nvidia/llama-3.1-nemotron-70b-instruct": "llama-3-1-nemotron-70b-instruct",
     "nvidia/llama-3.3-nemotron-super-49b-v1": "llama-3-3-nemotron-super-49b-v1",
     "nvidia/nemotron-3.5-super-vl-120b-a12b": "nemotron-3-5-super-vl",
+    "nvidia/nemotron-3.5-transcribe-30b-a4b": "nemotron-3-5-transcribe",
     "sentence-transformers/all-minilm-l6-v2": "all-minilm-l6-v2",
     "cohere/cohere-transcribe-arabic-07-2026": "cohere-transcribe-arabic-07-2026",
     "inclusionai/ming-image-0.1-design-layer": "ming-image-0-1-design-layer",
@@ -947,6 +1018,7 @@
     "nvidia/nemotron-content-safety-reasoning-4b": "nemotron-content-safety-reasoning-4b",
     "bytedance-seed/stable-diffusion-xl-lightning": "stable-diffusion-xl-lightning",
     "google/gemini-2.5-flash-lite-preview-09-2025": "gemini-2-5-flash-lite-preview-09-2025",
+    "mistral/voxtral-mini-transcribe-realtime-3-0": "voxtral-mini-transcribe-realtime-3-0",
     "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": "llama-3-1-nemotron-safety-guard-8b-v3",
     "google/gemini-robotics-er-2-streaming-preview": "gemini-robotics-er-2-streaming-preview",
     "mistral/voxtral-mini-transcribe-realtime-2602": "voxtral-mini-transcribe-realtime-2602",
@@ -971,9 +1043,85 @@
       ]
     },
     {
+      "id": "qwen4-max-preview",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "qwen4-max",
+      "fields": [
+        "/modalities/input",
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "amazon-ergo",
+      "fields": [
+        "/name"
+      ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "bison-1",
+      "fields": [
+        "/tasks",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "elephant-1",
+      "fields": [
+        "/releaseDate",
+        "/modalities/input",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "groundhog-1",
+      "fields": [
+        "/tasks",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "joey-1",
+      "fields": [
+        "/tasks",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "mammoth-1",
+      "fields": [
+        "/releaseDate",
+        "/modalities/input",
+        "/modelLicense"
+      ]
+    },
+    {
       "id": "flux-2-klein-4b",
       "fields": [
         "/tasks"
+      ]
+    },
+    {
+      "id": "seedance-2-5-flash",
+      "fields": [
+        "/modalities/output"
+      ]
+    },
+    {
+      "id": "clef-flash",
+      "fields": [
+        "/fileFormats/input",
+        "/modelLicense",
+        "/specs/text/contextWindowTokens"
       ]
     },
     {
@@ -1031,10 +1179,102 @@
       ]
     },
     {
+      "id": "gemini-4-hydrogen",
+      "fields": [
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "fields": [
+        "/specs/text/contextWindowTokens"
+      ]
+    },
+    {
+      "id": "openpangu-2-0-flash",
+      "fields": [
+        "/specs/text/contextWindowTokens",
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "openpangu-2-0-pro",
+      "fields": [
+        "/specs/text/contextWindowTokens",
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "mercury-3",
+      "fields": [
+        "/releaseDate"
+      ]
+    },
+    {
+      "id": "ling-3-0-flash-sante",
+      "fields": [
+        "/openWeights"
+      ]
+    },
+    {
+      "id": "ling-3-1-flash-1019",
+      "fields": [
+        "/name"
+      ]
+    },
+    {
+      "id": "lingsante-3-1-air-vl",
+      "fields": [
+        "/name"
+      ]
+    },
+    {
+      "id": "longcat-2-5",
+      "fields": [
+        "/releaseDate",
+        "/modalities/input",
+        "/specs/text/contextWindowTokens"
+      ]
+    },
+    {
+      "id": "minimax-h3-highspeed",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "minimax-h3-image",
+      "fields": [
+        "/releaseDate",
+        "/modelLicense"
+      ]
+    },
+    {
       "id": "minimax-h3-image",
       "fields": [
         "/name",
-        "/description"
+        "/description",
+        "/releaseDate",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "minimax-h3-lite",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "minimax-h3-max",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "fields": [
+        "/modalities/input",
+        "/modalities/output"
       ]
     },
     {
@@ -1096,29 +1336,35 @@
       ]
     },
     {
+      "id": "mistral-large-4",
+      "fields": [
+        "/releaseDate",
+        "/modelLicense"
+      ]
+    },
+    {
       "id": "mistral-large-2512",
       "fields": [
         "/name",
         "/description",
-        "/releaseDate"
+        "/releaseDate",
+        "/knowledgeCutoff"
       ]
     },
     {
       "id": "mistral-medium-3-5",
       "fields": [
         "/description",
-        "/releaseDate",
         "/modalities/input",
-        "/fileFormats/input",
-        "/openWeights",
-        "/specs/text/maxOutputTokens",
-        "/capabilities/topK"
+        "/fileFormats/input"
       ]
     },
     {
       "id": "mistral-medium-3-5",
       "fields": [
-        "/name"
+        "/name",
+        "/modalities/input",
+        "/fileFormats/input"
       ]
     },
     {
@@ -1178,6 +1424,111 @@
       ]
     },
     {
+      "id": "kimi-k3-1-pro",
+      "fields": [
+        "/name",
+        "/description",
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "drex-max",
+      "fields": [
+        "/tasks",
+        "/openWeights",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "fields": [
+        "/modalities/input"
+      ]
+    },
+    {
+      "id": "gpt-image-2-6-flare",
+      "fields": [
+        "/releaseDate"
+      ]
+    },
+    {
+      "id": "gpt-image-2-6-sunburst",
+      "fields": [
+        "/releaseDate"
+      ]
+    },
+    {
+      "id": "gpt-live-1-1",
+      "fields": [
+        "/modalities/input",
+        "/modalities/output"
+      ]
+    },
+    {
+      "id": "gpt-live-1",
+      "fields": [
+        "/modalities/input",
+        "/modalities/output"
+      ]
+    },
+    {
+      "id": "minicpm5-2b",
+      "fields": [
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "olala-mini-7a1b",
+      "fields": [
+        "/releaseDate",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "daisyrose-27b",
+      "fields": [
+        "/name",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "recursive-flint",
+      "fields": [
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "ripple-65b-preview",
+      "fields": [
+        "/name",
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "sarvam-prism",
+      "fields": [
+        "/fileFormats/input"
+      ]
+    },
+    {
       "id": "step-3-5-flash",
       "fields": [
         "/name",
@@ -1186,15 +1537,214 @@
       ]
     },
     {
+      "id": "hy4-preview",
+      "fields": [
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "hy4",
+      "fields": [
+        "/specs/text/contextWindowTokens",
+        "/specs/text/maxOutputTokens"
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "fields": [
+        "/modelLicense"
+      ]
+    },
+    {
+      "id": "inkling-2-small",
+      "fields": [
+        "/specs/text/contextWindowTokens"
+      ]
+    },
+    {
       "id": "glm-4-7-flash",
       "fields": [
         "/name",
         "/description"
       ]
+    },
+    {
+      "id": "glm-5-3-flash",
+      "fields": [
+        "/name",
+        "/description",
+        "/releaseDate"
+      ]
+    },
+    {
+      "id": "glm-5-4",
+      "fields": [
+        "/specs/text/maxOutputTokens"
+      ]
     }
   ],
-  "observedAt": "2026-11-23T07:47:06.768Z",
+  "observedAt": "2026-12-03T07:36:40.902Z",
   "extraFields": [
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "jeveration"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "nemotron-labs-image-30b-a3b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "nemotron-labs-image-30b-a3b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wemm-ecom-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "unlimited-svg"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "unlimited-svg"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "plamo-3-translate-2b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "plamo-3-translate-2b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "olmicro"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "voxcpm2"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sensenova-u1-6"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "clipstral"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "molmoweb2-4b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "qwen-audio-3-1-realtime-flash"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "qwen-audio-3-1-realtime-flash"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "qwen-audio-3-1-realtime-plus"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "qwen-audio-3-1-realtime-plus"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "timestral-28m"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ternary-bonsai-2-5-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "motubrain-2"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "timestral-123m"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "strands-decider-e4b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "strands-decider-12b-gemma4-v2-2611"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "strands-decider-12b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "strands-decider-26b-a4b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "strands-decider-26b-a4b-gemma4-v2-2611"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "strands-decider-26b-a4b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "namazu-small"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sensenova-roborsi-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ming-image-0-2-design"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "strands-decider-e2b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "patram-1-5"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "patram-1-5"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "strands-decider-31b-gemma4-v2-2611"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "strands-decider-31b-gemma4-v2-2611"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wemm-ecom-0-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "spark-x2-6"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "spark-x2-6"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "spark-x2-6"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "molmoweb2-9b"
+    },
     {
       "field": "/parameters/totalBillions",
       "modelId": "nanbeige4-3-33b"
@@ -1202,6 +1752,342 @@
     {
       "field": "/specs/text/contextWindowTokens",
       "modelId": "nanbeige4-3-33b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wemm-ecom-35b-a3b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "wemm-ecom-35b-a3b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ling-3-1-flash-base"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ling-3-1-flash-base"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "molmoweb2-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lfm3-1-7b-base"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lfm3-1-7b-base"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "gemini-4-live"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "gemini-4-live"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lfm3-1-7b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lfm3-1-7b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lfm3-omni-2b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lfm3-omni-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "minicpm-ocr-jev"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "clover-35b-a3b-preview"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "clover-35b-a3b-preview"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "clover-35b-a3b-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zwz2-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zwz2-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zwz2-9b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "samaya-sterling"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "samaya-sterling"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hydrogen-1-0"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hydrogen-1-0"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "hydrogen-1-0"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "hydrogen-1-0"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wevisone-vl-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wevisone-vl-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "plamo-3-translate-0-8b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "plamo-3-translate-0-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "plamo-3-translate-31b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "plamo-3-translate-31b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "plamo-3-translate-8b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "plamo-3-translate-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "twil-8b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "twil-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ernie-5-5-flash-base"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ernie-5-5-flash-base"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "mnn-pocket-0-3b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "mnn-pocket-0-3b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "arete-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "glide"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "plamo-3-8b-fin-instruct"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy4-preview"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy4-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zonos3-mini"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "zonos3-mini"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "p-h3-image"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zoomgain-4b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "zoomgain-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "zoomgain-9b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "zoomgain-9b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "singvl-s1-4b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "singvl-s1-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "dots-tts-edit"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "ernie-light-dt-1-0"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "ernie-light-dt-1-0"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "granite-4-1-3b-llmon-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "granite-4-1-8b-llmon-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "edge0-145b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "edge0-145b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "edge0-145b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ltx-2-5"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "xiaomi-ocr-0"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sensenova-loop-9b-preview"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "sensenova-loop-9b-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "naive-n0-5-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "naive-n0-5-flash"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "naive-n0-5-flash"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "openpangu-2-1-pro"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "openpangu-2-1-pro"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ernie-5-5-flash-preview"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ernie-5-5-flash-preview"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "ernie-5-5-flash-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sensenova-loop-9b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "mai-cyber-2-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "karpo-decision-31b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "groundhog-1"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "groundhog-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "mammoth-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "joey-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "edge0-120b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "edge0-120b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "edge0-120b"
     },
     {
       "field": "/parameters/totalBillions",
@@ -1233,6 +2119,374 @@
     },
     {
       "field": "/parameters/totalBillions",
+      "modelId": "agentaus-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy4-flash-base"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy4-flash-base"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy4-base"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy4-base"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "hy4-base"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sov-transcribe-1"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "sov-transcribe-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ocria-nano-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "clef-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "nemotron-3-5-decision"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "raon-1-mini-preview"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "raon-1-mini-preview"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "raon-1-mini-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy-simulmt-30b-a3b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy-simulmt-30b-a3b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "d3-ultra"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "botpsy-0-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "openpangu-2-0-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "openpangu-2-0-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "openpangu-2-0-pro"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "openpangu-2-0-pro"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ling-3-0-flash-sante"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ling-3-0-flash-sante"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "elephant-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "longcat-2-5"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "longcat-2-5"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lingsante-3-1-air-vl"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "lingsante-3-1-air-vl"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "timestral-209m"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "qwen4-max"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "qwen4-max"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ling-3-2-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ling-3-2-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "bison-1"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "bison-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "clef-omni"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "clef-omni"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "mai-code-2-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "microsoft-decision-1-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "minimax-m3-1-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "minimax-m3-1-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "mistral-large-4"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "mistral-large-4"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "minicpm-ocr-1-0"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "olala-mini-7a1b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "olala-mini-7a1b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "unlimited-ocr-2"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "unlimited-ocr-2"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "spark-x2-6-4b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "spark-x2-6-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lfm3-vl-2b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lfm3-vl-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lfm3-audio-2b"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lfm3-audio-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "minicpm5-2b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ocria-1"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "daisyrose-27b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ripple-65b-preview"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ripple-65b-preview"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "timestral-5m"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy-mt3-1-8b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy-mt3-7b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sarvam-prism"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "sarvam-prism"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy-mt3-30b-a3b"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy-mt3-30b-a3b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wemm-ecom-4b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy4"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy4"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "wemm-ecom-9b"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "amazon-ergo"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "amazon-ergo"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "ling-3-2-air"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "ling-3-2-air"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "ling-3-2-air"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "muse-ember"
+    },
+    {
+      "field": "/specs/text/maxOutputTokens",
+      "modelId": "muse-ember"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "inkling-2-small"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "inkling-2-small"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "hy4-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "hy4-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "kimi-k3-1-pro"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "kimi-k3-1-pro"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "sarvam-105b-1711"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "sarvam-105b-1711"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "sarvam-105b-1711"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "lingsante-3-1-flash"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "lingsante-3-1-flash"
+    },
+    {
+      "field": "/specs/text/contextWindowTokens",
+      "modelId": "lingsante-3-1-flash"
+    },
+    {
+      "field": "/parameters/totalBillions",
+      "modelId": "inkling-2-mini"
+    },
+    {
+      "field": "/parameters/activeBillions",
+      "modelId": "inkling-2-mini"
+    },
+    {
+      "field": "/parameters/totalBillions",
       "modelId": "recursive-flint"
     },
     {
@@ -1245,26 +2499,1363 @@
     }
   ],
   "extraModels": [
-    "nanbeige4-3-33b"
+    "agentaus-1",
+    "arete-27b",
+    "botpsy-0-8b",
+    "celeris-1-1-decision",
+    "clairic",
+    "claude-mythos-5-2",
+    "clef-omni",
+    "clipstral",
+    "clover-35b-a3b-preview",
+    "crouton-alpha",
+    "d1-2",
+    "d1-2-ultra",
+    "d1-3-ultra",
+    "d3-ultra",
+    "decisions-fast",
+    "dots-tts-edit",
+    "drex-max-v1-1",
+    "edge0-120b",
+    "edge0-145b",
+    "ernie-5-5-flash-base",
+    "ernie-5-5-flash-preview",
+    "ernie-light-dt-1-0",
+    "ernie-wizshot-me",
+    "gemini-4-live",
+    "gemini-4-live-translate",
+    "glide",
+    "glm-legal",
+    "granite-4-1-3b-llmon-preview",
+    "granite-4-1-8b-llmon-preview",
+    "granite-docling-v2",
+    "hy-simulmt-30b-a3b",
+    "hy4-base",
+    "hy4-flash-base",
+    "hydrogen-1-0",
+    "hyperflow-h3-flash",
+    "jeveration",
+    "karpo-decision-31b",
+    "kling-image-4-0",
+    "lfm3-1-7b",
+    "lfm3-1-7b-base",
+    "lfm3-audio-2b",
+    "lfm3-omni-2b",
+    "lfm3-vl-2b",
+    "ling-3-1-flash-base",
+    "ling-3-2-air",
+    "lingdt-decision-1-0",
+    "lingsante-3-1-flash",
+    "lingx-live-1",
+    "longcat-video-avatar-1-5",
+    "longcat-video-avatar-1-6",
+    "ltx-2-5",
+    "magi-2",
+    "mai-cyber-2-flash",
+    "mai-image-2-7-preview",
+    "mai-realtime-1",
+    "ming-image-0-2-design",
+    "minicpm-ocr-1-0",
+    "minicpm-ocr-jev",
+    "mnn-pocket-0-3b",
+    "molmoweb2-27b",
+    "molmoweb2-4b",
+    "molmoweb2-9b",
+    "moss-live",
+    "motubrain-2",
+    "muse-ember",
+    "naive-n0-5-flash",
+    "namazu-small",
+    "nanbeige4-3-33b",
+    "nemotron-3-5-decision",
+    "nemotron-3-5-parse",
+    "nemotron-labs-image-30b-a3b",
+    "niji-8",
+    "ocria-1",
+    "ocria-nano-1",
+    "olmicro",
+    "openpangu-2-1-pro",
+    "oxr-1-0",
+    "p-h3-image",
+    "patram-1-5",
+    "plamo-3-8b-fin-instruct",
+    "plamo-3-translate-0-8b",
+    "plamo-3-translate-2b",
+    "plamo-3-translate-31b",
+    "plamo-3-translate-8b",
+    "pplx-decider-flash-v1-3",
+    "pplx-decider-v1-3",
+    "qwen-audio-3-1-asr-flash",
+    "qwen-audio-3-1-asr-flash-streaming",
+    "qwen-audio-3-1-live",
+    "qwen-audio-3-1-realtime-flash",
+    "qwen-audio-3-1-realtime-plus",
+    "qwen-audio-3-1-tts-flash",
+    "qwen-audio-3-1-tts-next",
+    "qwen-audio-3-1-tts-plus",
+    "qwen-audio-jev",
+    "qwen-audio-jev-base",
+    "qwen-audio-jev-tiny",
+    "raon-1-mini-preview",
+    "samaya-sterling",
+    "sarvam-105b-1711",
+    "sarvam-30b",
+    "sarvam-m",
+    "seed-audio-1-5",
+    "seed-tts-3-0",
+    "sensenova-6-8-flash",
+    "sensenova-6-8-flash-lite",
+    "sensenova-loop-9b",
+    "sensenova-loop-9b-preview",
+    "sensenova-roborsi-27b",
+    "sensenova-u1-6",
+    "simba-3-5",
+    "singvl-s1-27b",
+    "singvl-s1-4b",
+    "sov-transcribe-1",
+    "spark-x2-6",
+    "spark-x2-6-4b",
+    "strands-decider-12b-gemma4-v2-2611",
+    "strands-decider-26b-a4b-gemma4-v2-2611",
+    "strands-decider-31b-gemma4-v2-2611",
+    "strands-decider-e2b-gemma4-v2-2611",
+    "strands-decider-e4b-gemma4-v2-2611",
+    "subq-snap-1-1",
+    "ternary-bonsai-2-5-27b",
+    "timestral-123m",
+    "timestral-209m",
+    "timestral-28m",
+    "timestral-5m",
+    "tofu-1",
+    "twil-8b",
+    "unlimited-ocr-2",
+    "unlimited-svg",
+    "voxcpm2",
+    "wemm-ecom-0-8b",
+    "wemm-ecom-2b",
+    "wemm-ecom-35b-a3b",
+    "wemm-ecom-4b",
+    "wemm-ecom-9b",
+    "wevisone-vl-2b",
+    "wevisone-vl-4b",
+    "xiaomi-ocr-0",
+    "zonos3-mini",
+    "zoomgain-4b",
+    "zoomgain-9b",
+    "zwz2-27b",
+    "zwz2-4b",
+    "zwz2-9b"
   ],
   "behindLatest": false,
-  "fieldCoverage": 1,
-  "missingModels": [],
-  "modelCoverage": 1,
+  "fieldCoverage": 0.9867298133733471,
+  "missingModels": [
+    "alibaba/qwen3.5-omni-flash",
+    "alibaba/qwen3.5-omni-plus",
+    "alibaba/z-image-turbo",
+    "bytedance-seed/doubao-embedding-vision",
+    "bytedance-seed/ui-tars-1.5-7b",
+    "deepseek/deepseek-r1-distill-llama-70b",
+    "luma/ray-2",
+    "minimax/speech-02-hd",
+    "minimax/speech-02-turbo",
+    "minimax/speech-2.6-hd",
+    "minimax/speech-2.6-turbo",
+    "stepfun/step-1o-turbo-vision",
+    "zhipuai/cogview-4"
+  ],
+  "modelCoverage": 0.9875239923224568,
   "schemaVersion": 1,
-  "baselineCommit": "b53eb09d1ef8296252deba01e78bfd81c85d36d7",
-  "totalFactCount": 19527,
+  "baselineCommit": "cc51c03d402a0c1eede92e45ac743328b2f0993f",
+  "totalFactCount": 21326,
   "unmappedFields": [],
-  "coveredFactCount": 19527,
-  "mappedModelCount": 957,
+  "lmspeedCoverage": {
+    "pendingModels": [
+      "minimax-m2-7-highspeed",
+      "minimax-m2-5-highspeed",
+      "d1-ultra",
+      "gpt-6-rosalind",
+      "gpt-rosalind-research",
+      "gpt-rosalind-discovery",
+      "hy3d-3-6",
+      "hy-mt3-pro",
+      "hy-mt3-plus",
+      "hy-mt3-lite",
+      "gpt-6-2-cyber"
+    ],
+    "deferredFields": [
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "minimax-m2-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "gemini-2-5-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "gemini-2-5-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "minimax-m2-7"
+      },
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "mimo-v2-5-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "mimo-v2-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "minimax-m3"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mimo-v2-6-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mimo-v2-6-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities"
+        ],
+        "modelId": "mercury-decide"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities"
+        ],
+        "modelId": "clef-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "clef-omni"
+      },
+      {
+        "fields": [
+          "/officialProfile/contextWindow",
+          "/officialProfile/maxOutput",
+          "/officialProfile/reasoning",
+          "/officialProfile/lifecycle"
+        ],
+        "modelId": "minimax-m3-1-flash-preview"
+      },
+      {
+        "fields": [
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "glm-legal"
+      },
+      {
+        "fields": [
+          "/officialProfile/timeSeries/contextSteps",
+          "/officialProfile/timeSeries/patchSteps",
+          "/officialProfile/timeSeries/maxForecastStepsPerPass",
+          "/officialProfile/timeSeries/quantiles"
+        ],
+        "modelId": "timestral-5m"
+      },
+      {
+        "fields": [
+          "/officialProfile/timeSeries/contextSteps",
+          "/officialProfile/timeSeries/patchSteps",
+          "/officialProfile/timeSeries/maxForecastStepsPerPass",
+          "/officialProfile/timeSeries/quantiles"
+        ],
+        "modelId": "timestral-28m"
+      },
+      {
+        "fields": [
+          "/officialProfile/timeSeries/contextSteps",
+          "/officialProfile/timeSeries/patchSteps",
+          "/officialProfile/timeSeries/maxForecastStepsPerPass",
+          "/officialProfile/timeSeries/quantiles"
+        ],
+        "modelId": "timestral-123m"
+      },
+      {
+        "fields": [
+          "/officialProfile/timeSeries/contextSteps",
+          "/officialProfile/timeSeries/patchSteps",
+          "/officialProfile/timeSeries/maxForecastStepsPerPass",
+          "/officialProfile/timeSeries/quantiles"
+        ],
+        "modelId": "timestral-209m"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "minimax-m3-1-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mercury-3"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "drex-max"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "clairic"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities"
+        ],
+        "modelId": "oxr-1-0"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "mammoth-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "elephant-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities"
+        ],
+        "modelId": "ocria-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor",
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "ling-3-1-flash-1019"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "spark-x2-6-4b"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "subq-snap-1-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "kimi-k3-1-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "nanbeige4-3-33b"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-6-1-terra"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "ling-3-1-flash-base"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "d3-ultra"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities"
+        ],
+        "modelId": "minicpm-ocr-jev"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "particle-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "joey-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gemini-4-carbon"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor",
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "longcat-2-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "hydrogen-1-0"
+      },
+      {
+        "fields": [
+          "/officialProfile/contextWindow",
+          "/officialProfile/maxOutput",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "sensenova-6-8-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/maxOutput",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "sensenova-6-8-flash-lite"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "sarvam-prism"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/maxOutput",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "crouton-alpha"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "wevisone-vl-2b"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "hy4"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "wevisone-vl-4b"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-image-2-6-sunburst"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-image-2-6-flare"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "twil-8b"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "ernie-5-5-flash-base"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gemini-omni-1-2-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "ling-3-2-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "inkling-2-small"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mnn-pocket-0-3b"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "decisions-fast"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "arete-27b"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "drex-max-v1-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "glide"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "celeris-1-1-decision"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "plamo-3-8b-fin-instruct"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "seedream-5-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "claude-fable-5-2"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "claude-mythos-5-2"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor",
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "ernie-5-5-flash-preview"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "naive-n0-5-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "botpsy-0-8b"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "zoomgain-9b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "gemini-decision-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities"
+        ],
+        "modelId": "simba-3-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "ernie-light-dt-1-0"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gemini-4-hydrogen"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "pplx-decider-flash-v1-3"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "pplx-decider-v1-3"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "longcat-video-avatar-1-6"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "openpangu-2-1-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "openpangu-2-0-pro"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "openpangu-2-0-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "qwen4-max"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "hy4-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "d1-2-ultra"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "d1-2"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-6-2-astra"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-6-2-sol"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mai-image-2-7-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "mai-image-2-7"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "microsoft-decision-1-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "sensenova-loop-9b"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "mai-code-2"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "mai-code-2-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "karpo-decision-31b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "hy4-flash-base"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gpt-live-1-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "hy4-base"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "groundhog-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/contextWindow"
+        ],
+        "modelId": "bison-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "daisyrose-27b"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "sarvam-105b-1711"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "lingsante-3-1-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "lingsante-3-1-air-vl"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/predecessor",
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "glm-5-4"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "ling-3-2-air"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "ocria-nano-1"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "jeveration"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "sensenova-u1-6"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "ternary-bonsai-2-5-27b"
+      },
+      {
+        "fields": [
+          "/officialProfile/weightsRelease"
+        ],
+        "modelId": "motubrain-2"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "sensenova-roborsi-27b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "wemm-ecom-0-8b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "wemm-ecom-2b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "wemm-ecom-4b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "wemm-ecom-9b"
+      },
+      {
+        "fields": [
+          "/officialProfile/inputModalities",
+          "/officialProfile/contextWindow",
+          "/officialProfile/reasoning"
+        ],
+        "modelId": "wemm-ecom-35b-a3b"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "d1-3-ultra"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "qwen-audio-3-1-tts-flash"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "seed-audio-1-5"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities"
+        ],
+        "modelId": "clipstral"
+      },
+      {
+        "fields": [
+          "/officialProfile/outputModalities",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "granite-docling-v2"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "molmoweb2-4b"
+      },
+      {
+        "fields": [
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "molmoweb2-9b"
+      },
+      {
+        "fields": [
+          "/officialProfile/reasoning",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gemini-4-live"
+      },
+      {
+        "fields": [
+          "/officialProfile/contextWindow",
+          "/officialProfile/maxOutput",
+          "/officialProfile/predecessor"
+        ],
+        "modelId": "gemini-4-live-translate"
+      }
+    ],
+    "pendingIdentities": [],
+    "projectedModelIds": [
+      "minimax-m2-5",
+      "gemini-2-5-pro",
+      "gemini-2-5-flash",
+      "minimax-m2-7",
+      "mimo-v2-5-pro",
+      "mimo-v2-5",
+      "minimax-m3",
+      "hy4-preview",
+      "ling-3-0-flash-sante",
+      "mimo-v2-6-flash",
+      "mimo-v2-6-pro",
+      "mercury-decide",
+      "clef-flash",
+      "mistral-large-4",
+      "clef-omni",
+      "minimax-m3-1-flash-preview",
+      "glm-legal",
+      "clef",
+      "timestral-5m",
+      "timestral-28m",
+      "timestral-123m",
+      "timestral-209m",
+      "minimax-m3-1-flash",
+      "mercury-3",
+      "drex-max",
+      "clairic",
+      "oxr-1-0",
+      "nemotron-3-5-parse",
+      "recursive-flint",
+      "mammoth-1",
+      "elephant-1",
+      "ocria-1",
+      "ling-3-1-flash-1019",
+      "spark-x2-6",
+      "spark-x2-6-4b",
+      "lingdt-decision-1-0",
+      "subq-snap-1-1",
+      "kimi-k3-1-pro",
+      "nanbeige4-3-33b",
+      "raon-1-mini-preview",
+      "hy-simulmt-30b-a3b",
+      "gpt-6-1-terra",
+      "unlimited-ocr-2",
+      "ling-3-1-flash-base",
+      "d3-ultra",
+      "lfm3-1-7b-base",
+      "lfm3-1-7b",
+      "lfm3-audio-2b",
+      "lfm3-omni-2b",
+      "lfm3-vl-2b",
+      "mai-image-2-7-preview",
+      "minicpm-ocr-1-0",
+      "minicpm-ocr-jev",
+      "particle-1",
+      "joey-1",
+      "gemini-4-carbon",
+      "clover-35b-a3b-preview",
+      "zwz2-27b",
+      "zwz2-4b",
+      "zwz2-9b",
+      "samaya-sterling",
+      "sensenova-loop-9b-preview",
+      "xiaomi-ocr-0",
+      "longcat-2-5",
+      "hydrogen-1-0",
+      "sensenova-6-8-flash",
+      "sensenova-6-8-flash-lite",
+      "sarvam-prism",
+      "crouton-alpha",
+      "wevisone-vl-2b",
+      "hy4",
+      "wevisone-vl-4b",
+      "ripple-65b-preview",
+      "gpt-image-2-6-sunburst",
+      "gpt-image-2-6-flare",
+      "plamo-3-translate-0-8b",
+      "plamo-3-translate-2b",
+      "plamo-3-translate-31b",
+      "plamo-3-translate-8b",
+      "twil-8b",
+      "ernie-5-5-flash-base",
+      "gemini-omni-1-2-flash",
+      "gpt-6-cyber",
+      "ling-3-2-flash",
+      "inkling-2-small",
+      "mnn-pocket-0-3b",
+      "decisions-fast",
+      "arete-27b",
+      "drex-max-v1-1",
+      "glide",
+      "celeris-1-1-decision",
+      "plamo-3-8b-fin-instruct",
+      "seedream-5-5",
+      "muse-ember",
+      "claude-fable-5-2",
+      "claude-mythos-5-2",
+      "zonos3-mini",
+      "p-h3-image",
+      "minimax-h3-image",
+      "ernie-5-5-flash-preview",
+      "naive-n0-5-flash",
+      "qwen4-max-preview",
+      "botpsy-0-8b",
+      "zoomgain-4b",
+      "zoomgain-9b",
+      "singvl-s1-4b",
+      "dots-tts-edit",
+      "gemini-decision-1",
+      "simba-3-5",
+      "seedance-2-5-flash",
+      "ernie-light-dt-1-0",
+      "ernie-wizshot-me",
+      "gemini-4-hydrogen",
+      "sov-transcribe-1",
+      "pplx-decider-flash-v1-3",
+      "pplx-decider-v1-3",
+      "granite-4-1-3b-llmon-preview",
+      "granite-4-1-8b-llmon-preview",
+      "edge0-145b",
+      "edge0-120b",
+      "minicpm5-2b",
+      "moss-live",
+      "ltx-2-5",
+      "longcat-video-avatar-1-5",
+      "longcat-video-avatar-1-6",
+      "gpt-live-1",
+      "hyperflow-h3-flash",
+      "tofu-1",
+      "openpangu-2-1-pro",
+      "openpangu-2-0-pro",
+      "openpangu-2-0-flash",
+      "qwen4-max",
+      "hy4-flash",
+      "d1-2-ultra",
+      "d1-2",
+      "olala-mini-7a1b",
+      "gpt-6-2-astra",
+      "gpt-6-2-sol",
+      "mai-image-2-7-flash",
+      "mai-image-2-7",
+      "microsoft-decision-1-1",
+      "sensenova-loop-9b",
+      "kling-image-4-0",
+      "mai-code-2",
+      "mai-code-2-flash",
+      "mai-realtime-1",
+      "mai-cyber-2-flash",
+      "karpo-decision-31b",
+      "agentaus-1",
+      "hy4-flash-base",
+      "gemini-4-neon",
+      "gpt-live-1-1",
+      "hy4-base",
+      "groundhog-1",
+      "bison-1",
+      "daisyrose-27b",
+      "inkling-2-mini",
+      "minimax-h3-highspeed",
+      "minimax-h3-lite",
+      "minimax-h3-max",
+      "minimax-h3",
+      "sarvam-105b-1711",
+      "lingsante-3-1-flash",
+      "lingsante-3-1-air-vl",
+      "glm-5-4",
+      "ling-3-2-air",
+      "ocria-nano-1",
+      "jeveration",
+      "sensenova-u1-6",
+      "nemotron-labs-image-30b-a3b",
+      "magi-2",
+      "namazu-small",
+      "ternary-bonsai-2-5-27b",
+      "motubrain-2",
+      "strands-decider-e2b-gemma4-v2-2611",
+      "strands-decider-e4b-gemma4-v2-2611",
+      "strands-decider-12b-gemma4-v2-2611",
+      "strands-decider-26b-a4b-gemma4-v2-2611",
+      "strands-decider-31b-gemma4-v2-2611",
+      "niji-8",
+      "sensenova-roborsi-27b",
+      "seed-tts-3-0",
+      "hy-mt3-1-8b",
+      "hy-mt3-30b-a3b",
+      "hy-mt3-7b",
+      "ming-image-0-2-design",
+      "patram-1-5",
+      "voxcpm2",
+      "wemm-ecom-0-8b",
+      "wemm-ecom-2b",
+      "wemm-ecom-4b",
+      "wemm-ecom-9b",
+      "wemm-ecom-35b-a3b",
+      "d1-3-ultra",
+      "qwen-audio-3-1-asr-flash",
+      "qwen-audio-3-1-asr-flash-streaming",
+      "qwen-audio-3-1-tts-flash",
+      "qwen-audio-3-1-tts-next",
+      "qwen-audio-3-1-realtime-flash",
+      "qwen-audio-3-1-realtime-plus",
+      "qwen-audio-3-1-live",
+      "qwen-audio-jev",
+      "qwen-audio-jev-base",
+      "qwen-audio-jev-tiny",
+      "seed-audio-1-5",
+      "olmicro",
+      "clipstral",
+      "granite-docling-v2",
+      "amazon-ergo",
+      "qwen-audio-3-1-tts-plus",
+      "nemotron-3-5-decision",
+      "unlimited-svg",
+      "singvl-s1-27b",
+      "lingx-live-1",
+      "molmoweb2-4b",
+      "molmoweb2-9b",
+      "molmoweb2-27b",
+      "gemini-4-live",
+      "gemini-4-live-translate"
+    ],
+    "reviewedProfileCount": 230
+  },
+  "coveredFactCount": 21043,
+  "mappedModelCount": 1029,
   "supersetAchieved": false,
-  "pendingWithdrawals": [],
-  "upstreamModelCount": 957,
-  "latestCheckedCommit": "b53eb09d1ef8296252deba01e78bfd81c85d36d7",
-  "pendingFieldWithdrawals": [],
-  "revision": 4,
-  "lastCheckedAt": "2026-11-23T07:47:38.843Z",
-  "lastSuccessfulCheckAt": "2026-11-23T07:47:38.843Z",
+  "pendingWithdrawals": [
+    "sarvam/sarvam-30b",
+    "sarvam/sarvam-m"
+  ],
+  "upstreamModelCount": 1042,
+  "latestCheckedCommit": "cc51c03d402a0c1eede92e45ac743328b2f0993f",
+  "pendingExternalAliases": [],
+  "pendingFieldWithdrawals": [
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-235b-a22b"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-32b"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-coder-30b-a3b-instruct"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-coder"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-coder-flash"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-coder-next"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-coder-plus"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-max-preview"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-max"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-next-80b-a3b-instruct"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-next-80b-a3b-thinking"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-vl-235b-a22b-instruct"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-vl-235b-a22b-thinking"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-vl-plus"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-5-plus"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-6-max-preview"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-6-plus"
+    },
+    {
+      "fields": [
+        "/knowledge"
+      ],
+      "modelId": "qwen3-7-plus"
+    },
+    {
+      "fields": [
+        "/license"
+      ],
+      "modelId": "ornith-1-0-31b"
+    }
+  ],
+  "lmspeedProfileFingerprint": "159a175b639ffdf945a27b6e2f063040c774fc76a995983b3fc3aa2f14ee1212",
+  "revision": 16,
+  "lastCheckedAt": "2026-12-03T07:37:15.237Z",
+  "lastSuccessfulCheckAt": "2026-12-03T07:37:15.237Z",
   "lastCheckStatus": "valid",
   "unsupportedFields": [],
   "baselineSupersetAchieved": false
