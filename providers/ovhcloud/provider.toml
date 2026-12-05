@@ -4,4 +4,5 @@ env = [ "OVHCLOUD_API_KEY" ]
 name = "OVHcloud AI Endpoints"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ovhcloud"
 schema = 2

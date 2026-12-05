@@ -4,4 +4,5 @@ env = [ "JALAPENO_API_KEY" ]
 name = "Jalapeno Cloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "jalapeno"
 schema = 2

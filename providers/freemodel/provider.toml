@@ -4,4 +4,5 @@ env = [ "FREEMODEL_API_KEY" ]
 name = "FreeModel"
 npm = "@ai-sdk/anthropic"
 opencodeai = "@opencode/ai/providers/anthropic-compatible"
+icon = "freemodel"
 schema = 2

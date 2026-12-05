@@ -4,4 +4,5 @@ env = [ "ENGY_API_KEY" ]
 name = "engy"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "engy"
 schema = 2

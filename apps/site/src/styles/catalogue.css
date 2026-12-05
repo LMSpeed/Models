@@ -591,7 +591,7 @@ a:hover .entity-name {
   gap: 6px;
 }
 .developer-link {
-  max-width: 155px;
+  max-width: min(100%, 155px);
 }
 .developer-link > span:last-child,
 .truncate {
@@ -605,6 +605,9 @@ a:hover .entity-name {
 .truncate {
   max-width: 0;
 }
+.providers th.numeric {
+  min-width: 72px;
+}
 .providers td.truncate {
   width: 18%;
 }
@@ -612,6 +615,7 @@ a:hover .entity-name {
   width: 46%;
 }
 .logo {
+  --logo-size: 16px;
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -619,6 +623,17 @@ a:hover .entity-name {
   border: 1px solid #e0e4eb;
   border-radius: 5px;
   padding: 2px;
+}
+.logo-monogram {
+  box-sizing: content-box;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+  font-size: calc(var(--logo-size) * 0.52);
+  font-weight: 700;
+  line-height: 1;
 }
 .logo img {
   display: block;
@@ -1084,6 +1099,66 @@ thead button:focus-visible {
   list-style: none;
   padding: 0;
 }
+#detail-logos {
+  margin-bottom: 19px;
+}
+.logo-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.logo-variant {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.logo-variant code,
+.logo-variant small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.logo-preview {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 4px 8px;
+  border: 1px solid #e0e4eb;
+  border-radius: 4px;
+  background: #fff;
+}
+.logo-preview img {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.logo-preview-square img {
+  width: 34px;
+  height: 34px;
+}
+.logo-variant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.logo-variant-actions .button {
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.logo-variant .logo-variant-actions a {
+  color: var(--accent);
+  font-size: 11px;
+}
+
 .drawer-links a:hover,
 .resource-list a:hover,
 .listing-name:hover {

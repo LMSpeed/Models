@@ -4,4 +4,5 @@ env = [ "ENTRIM_API_KEY" ]
 name = "Entrim"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "entrim"
 schema = 2

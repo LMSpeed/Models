@@ -8,4 +8,5 @@ env = [ "AMD_TOKENLAB_API_KEY" ]
 name = "AMD Token Lab (Global)"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "amdradeoncloud"
 schema = 2

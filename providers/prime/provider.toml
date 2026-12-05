@@ -4,4 +4,5 @@ env = [ "PRIME_API_KEY" ]
 name = "Prime Inference"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "prime"
 schema = 2

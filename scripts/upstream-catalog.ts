@@ -1,6 +1,7 @@
 import { execFile, execFileSync } from 'node:child_process';
 import {
   existsSync,
+  lstatSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -12,10 +13,12 @@ import { z } from 'zod';
 import {
   aliasesSchema,
   canonicalJson,
+  createIconSchema,
   developerSchema,
   hashText,
   isEndpointTemplate,
   isRecord,
+  isUpstreamIconSlug,
   leadingTomlComments,
   loadLobeHubIconSlugs,
   modelSchema,
@@ -27,6 +30,7 @@ import {
   strictAsciiUrl,
   toSafeModelRelPath,
 } from '../packages/core/src/index';
+import { normalizeUpstreamSvg } from '../packages/publish/src/logos';
 import type { UpstreamState } from './catalog-coverage';
 
 export const repository = 'https://github.com/anomalyco/models.dev';
@@ -38,30 +42,103 @@ const developerAliases: Record<string, string> = {
   kling: 'kuaishou',
   'alibaba-mnn-team': 'alibaba',
 };
+// Use product marks for catalog families and company/service marks for entities.
 const iconAliases: Record<string, string> = {
-  alibaba: 'qwen',
-  'alibaba-cn': 'qwen',
-  'black-forest-labs': 'flux',
-  'bytedance-seed': 'bytedance',
-  'google-vertex': 'vertexai',
-  'google-vertex-anthropic': 'vertexai',
+  '302ai': 'ai302',
+  agnes: 'agnesai',
+  'aion-labs': 'aionlabs',
+  'aleph-alpha': 'alephalpha',
+  allenai: 'ai2',
+  amazon: 'aws',
   'amazon-bedrock': 'bedrock',
   'amazon-bedrock-mantle': 'bedrock',
+  amd: 'amdradeoncloud',
+  'amd-tokenlab': 'amdradeoncloud',
+  'arcee-ai': 'arcee',
   'azure-cognitive-services': 'azure',
+  bailing: 'ling',
+  'black-forest-labs': 'flux',
+  bria: 'briaai',
+  byteplus: 'volcengine',
+  'bytedance-seed': 'bytedance',
+  'cline-pass': 'cline',
   'cloudflare-workers-ai': 'cloudflare',
   'cloudflare-ai-gateway': 'cloudflare',
-  kuaishou: 'kling',
-  moonshotai: 'moonshot',
-  'moonshotai-cn': 'moonshot',
-  'pruna-ai': 'prunaai',
-  stabilityai: 'stability',
-  zhipuai: 'zai',
-  'hugging-face': 'huggingface',
-  'together-ai': 'together',
+  databricks: 'dbrx',
+  'dots-studio': 'dotsstudio',
+  'fireworks-ai': 'fireworks',
+  'fish-audio': 'fishaudio',
   'github-copilot': 'copilot',
   'github-models': 'github',
+  'google-vertex': 'vertexai',
+  'google-vertex-anthropic': 'vertexai',
+  'google-ai-plan': 'google',
+  'hugging-face': 'huggingface',
+  'huawei-maas': 'huaweicloud',
+  iflytek: 'spark',
+  inclusionai: 'antgroup',
+  'inference-coop': 'inference',
+  'inference-net': 'inference',
+  'io-net': 'ionet',
+  kilo: 'kilocode',
+  klingai: 'kling',
+  kuaishou: 'kling',
+  'llmgateway-providers': 'llmgateway',
+  meituan: 'longcat',
   'mistral-ai': 'mistral',
+  moonshotai: 'moonshot',
+  'moonshotai-cn': 'moonshot',
+  'novita-ai': 'novita',
+  'ollama-cloud': 'ollama',
+  'openai-chatgpt': 'openai',
+  'openai-codex': 'openai',
+  'opencode-go': 'opencode',
+  'perplexity-agent': 'perplexity',
+  'pruna-ai': 'prunaai',
+  'qiniu-ai': 'qiniu',
+  paddlepaddle: 'baidu',
+  rekaai: 'reka',
+  'sakana-ai': 'sakana',
+  sensetime: 'sensenova',
+  siliconflow: 'siliconcloud',
+  'siliconflow-cn': 'siliconcloud',
+  'snowflake-cortex': 'snowflake',
+  stabilityai: 'stability',
+  'stepfun-ai': 'stepfun',
+  'stepfun-ai-step-plan': 'stepfun',
+  'stepfun-step-plan': 'stepfun',
+  'together-ai': 'together',
+  togetherai: 'together',
+  typesafe: 'typesafeai',
   'vercel-ai-gateway': 'vercel',
+  'vllm-sr': 'vllm',
+  'volcengine-coding-plan': 'volcengine',
+  voyageai: 'voyage',
+  'wafer.ai': 'wafer',
+  watsonx: 'ibm',
+  xiaomi: 'xiaomimimo',
+  'zai-coding-plan': 'zai',
+  zhipuai: 'zai',
+  'zhipuai-coding-plan': 'zai',
+};
+const providerIconAliases: Record<string, string> = {
+  alibaba: 'alibabacloud',
+  'alibaba-cn': 'alibabacloud',
+};
+const providerPlanIcons: [RegExp, string][] = [
+  [/^alibaba-(?:coding|token)-plan(?:-|$)/, 'alibabacloud'],
+  [/^kimi-code-plan(?:-|$)/, 'kimi'],
+  [/^minimax-(?:cn|coding-plan)(?:-|$)/, 'minimax'],
+  [/^tencent-(?:coding-plan|token-plan|tokenhub)(?:-|$)/, 'tencentcloud'],
+  [/^xiaomi-token-plan(?:-|$)/, 'xiaomimimo'],
+];
+const upstreamIconAliases: Record<string, string> = {
+  abacusai: 'abacus',
+  'munito-eu': 'munito',
+  ovh: 'ovhcloud',
+  'sarvam-ai': 'sarvam',
+  subquadratic: 'subq',
+  'umans-ai-coding-plan': 'umans-ai',
 };
 const availableIcons = loadLobeHubIconSlugs();
 const annotations = new Map<string, number>();
@@ -70,12 +147,69 @@ function counted(reason: string): void {
   annotations.set(reason, (annotations.get(reason) ?? 0) + 1);
 }
 
-function iconFor(id: string, name?: string): string | undefined {
-  return [
-    iconAliases[id],
-    id,
-    name?.toLowerCase().replace(/[^a-z0-9]/g, ''),
-  ].find((slug) => slug !== undefined && availableIcons.has(slug));
+type LogoDirectory = 'labs' | 'providers';
+
+export function createUpstreamLogoImporter(upstream: string) {
+  const assets = new Map<string, string>();
+  const byContent = new Map<string, string>();
+  const unsafe = new Set<string>();
+
+  function iconFor(
+    directory: LogoDirectory,
+    id: string,
+    name: string,
+    original = id,
+  ) {
+    const lobeHub = [
+      directory === 'providers' ? providerIconAliases[id] : undefined,
+      directory === 'providers'
+        ? providerPlanIcons.find(([pattern]) => pattern.test(id))?.[1]
+        : undefined,
+      iconAliases[id],
+      id,
+      name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+    ].find((slug) => slug !== undefined && availableIcons.has(slug));
+    if (lobeHub) return lobeHub;
+
+    const slug = Object.hasOwn(upstreamIconAliases, id)
+      ? upstreamIconAliases[id]
+      : id;
+    if (!isUpstreamIconSlug(slug) || availableIcons.has(slug)) return;
+    if (assets.has(slug)) return slug;
+    const alternate = directory === 'labs' ? 'providers' : 'labs';
+    for (const [kind, key] of [
+      [directory, slug],
+      [directory, original],
+      [alternate, slug],
+    ] as const) {
+      if (!isUpstreamIconSlug(key) || availableIcons.has(key)) continue;
+      const file = join(upstream, kind, key, 'logo.svg');
+      if (
+        unsafe.has(file) ||
+        !lstatSync(file, { throwIfNoEntry: false })?.isFile()
+      )
+        continue;
+      const raw = readFileSync(file, 'utf8');
+      let svg: string;
+      try {
+        svg = normalizeUpstreamSvg(raw);
+      } catch {
+        unsafe.add(file);
+        continue;
+      }
+      const duplicate = byContent.get(svg);
+      if (duplicate) return duplicate;
+      assets.set(slug, svg);
+      byContent.set(svg, slug);
+      return slug;
+    }
+  }
+
+  return { assets, iconFor, unsafe };
+}
+
+function importedIconSchema(slug?: string) {
+  return (slug ? z.literal(slug) : createIconSchema(availableIcons)).optional();
 }
 
 function developerId(id: string): string {
@@ -576,6 +710,7 @@ function buildCatalog(
   lmspeed: z.infer<typeof specsResponse>,
 ) {
   annotations.clear();
+  const logos = createUpstreamLogoImporter(upstream);
   const drafts = new Map<string, Draft>();
   const canonical = new Map<string, string>();
   const aliases = new Map<string, string>();
@@ -613,12 +748,12 @@ function buildCatalog(
     const info =
       lmspeed.data.developers[id] ?? lmspeed.data.developers[original];
     const name = info?.name ?? original;
-    const icon = iconFor(id, name);
+    const icon = logos.iconFor('labs', id, name, original);
     add(
       path,
       checked(
         path,
-        developerSchema,
+        developerSchema.extend({ icon: importedIconSchema(icon) }),
         cleaned({
           schema: SCHEMA_VERSION,
           name,
@@ -640,15 +775,21 @@ function buildCatalog(
     const info =
       lmspeed.data.developers[id] ?? lmspeed.data.developers[original];
     const name = value.name ?? info?.name ?? original;
-    const icon = iconFor(id, String(name));
+    const icon = logos.iconFor('labs', id, String(name), original);
     add(
       path,
-      checked(path, developerSchema, {
-        ...value,
-        name,
-        ...(icon ? { icon } : {}),
-        ...(info?.website ? { website: normalizeAsciiUrl(info.website) } : {}),
-      }),
+      checked(
+        path,
+        developerSchema.extend({ icon: importedIconSchema(icon) }),
+        {
+          ...value,
+          name,
+          ...(icon ? { icon } : {}),
+          ...(info?.website
+            ? { website: normalizeAsciiUrl(info.website) }
+            : {}),
+        },
+      ),
       comments,
     );
   }
@@ -748,13 +889,18 @@ function buildCatalog(
     );
     const { v1_alias, ...metadata } = value;
     if (v1_alias !== undefined) counted('V1 provider aliases removed');
-    const icon = iconFor(id, String(metadata.name));
+    const icon = logos.iconFor(
+      'providers',
+      id,
+      String(metadata.name),
+      providerId,
+    );
     const defaultUrl =
       typeof metadata.npm === 'string' ? defaults[metadata.npm] : undefined;
     const path = `${outputRoot}/provider.toml`;
     const provider = checked(
       path,
-      providerSchema,
+      providerSchema.extend({ icon: importedIconSchema(icon) }),
       normalizeUpstreamUrls({
         schema: SCHEMA_VERSION,
         ...(defaultUrl ? { api: defaultUrl } : {}),
@@ -801,7 +947,12 @@ function buildCatalog(
     undefined,
     false,
   );
-  return { drafts, ambiguousAliases: ambiguous.size };
+  if (logos.unsafe.size)
+    annotations.set(
+      'Unsafe or invalid upstream SVGs skipped',
+      logos.unsafe.size,
+    );
+  return { drafts, logos: logos.assets, ambiguousAliases: ambiguous.size };
 }
 
 function snapshotFiles(drafts: Map<string, Draft>): UpstreamState['files'] {
@@ -878,9 +1029,10 @@ export async function importUpstreamCatalog(
       cwd: upstream,
       encoding: 'utf8',
     }).trim();
-    const { drafts, ambiguousAliases } = buildCatalog(upstream, lmspeed);
+    const { drafts, logos, ambiguousAliases } = buildCatalog(upstream, lmspeed);
     return {
       drafts,
+      logos,
       ambiguousAliases,
       normalization: Object.fromEntries(
         [...annotations].sort(([a], [b]) => (a < b ? -1 : Number(a > b))),
@@ -891,6 +1043,9 @@ export async function importUpstreamCatalog(
         modelsDevCommit,
         lmspeedSpecHash: lmspeed.sha256,
         files: snapshotFiles(drafts),
+        logos: Object.fromEntries(
+          [...logos].sort().map(([slug, svg]) => [slug, hashText(svg)]),
+        ),
       } satisfies UpstreamState,
     };
   } finally {

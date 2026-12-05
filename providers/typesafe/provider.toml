@@ -4,4 +4,5 @@ env = [ "TYPESAFE_API_KEY", "TYPESAFE_AI_API_KEY" ]
 name = "TypeSafe"
 npm = "@ai-sdk/typesafe-ai"
 opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+icon = "typesafeai"
 schema = 2

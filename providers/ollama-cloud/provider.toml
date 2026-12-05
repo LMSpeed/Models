@@ -4,4 +4,5 @@ env = [ "OLLAMA_API_KEY" ]
 name = "Ollama Cloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ollama"
 schema = 2

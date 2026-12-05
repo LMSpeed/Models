@@ -4,4 +4,5 @@ env = [ "THEROUTER_API_KEY" ]
 name = "TheRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "therouter"
 schema = 2

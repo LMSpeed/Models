@@ -4,4 +4,5 @@ env = [ "MERAGPT_API_KEY" ]
 name = "meraGPT"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "meragpt"
 schema = 2

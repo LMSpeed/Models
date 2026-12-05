@@ -35,4 +35,5 @@ env = [ "MERGE_GATEWAY_API_KEY" ]
 name = "Merge Gateway"
 npm = "merge-gateway-ai-sdk-provider"
 opencodeai = "none"
+icon = "merge-gateway"
 schema = 2

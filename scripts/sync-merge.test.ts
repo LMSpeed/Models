@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { mergeCatalogFile, planSync } from './sync-lib';
+import { hashText } from '../packages/core/src/index';
+import { mergeCatalogFile, planLogoSync, planSync } from './sync-lib';
 
 it('user gets an upstream-only update and keeps their comment header', () => {
   // Given a checked-in file with reordered fields and a human comment.
@@ -186,4 +187,70 @@ it('user gets no patch when an upstream source only refreshes its check date', (
   };
   // Then sync emits no update for either the TOML or its baseline.
   expect(planSync(base, current, incoming)).toEqual([]);
+});
+
+it('user receives new and updated upstream logos while edited and unreferenced assets are handled safely', () => {
+  // Given a previous import, a maintainer's edited SVG, and current upstream assets.
+  const svg = (color: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><rect width="4" height="4" fill="${color}"/></svg>\n`;
+  const original = svg('#123456');
+  const revised = svg('#246810');
+  const edited = svg('#abcdef');
+  const current = new Map([
+    ['existing', original],
+    ['maintained', edited],
+    ['obsolete', original],
+  ]);
+  const base = Object.fromEntries(
+    [...current.keys()].map((slug) => [slug, hashText(original)]),
+  );
+  const incoming = new Map([
+    ['new-lab', revised],
+    ['existing', revised],
+    ['maintained', revised],
+    ['orphan', revised],
+    ['openai', revised],
+  ]);
+  // When the sync bot prepares assets for the projected catalog.
+  const patch = planLogoSync(
+    base,
+    current,
+    incoming,
+    new Set(['new-lab', 'existing', 'maintained', 'openai']),
+  );
+  // Then it applies upstream changes and reports the conflicting human edit.
+  expect(Object.fromEntries(patch.files)).toEqual({
+    'logos/upstream/existing.svg': revised,
+    'logos/upstream/new-lab.svg': revised,
+    'logos/upstream/obsolete.svg': undefined,
+  });
+  expect(patch.baseline).toEqual({
+    existing: hashText(revised),
+    maintained: hashText(original),
+    'new-lab': hashText(revised),
+  });
+  expect(patch.review).toEqual([
+    'logos/upstream/maintained.svg has local edits that differ from the incoming logo.',
+  ]);
+});
+
+it('user retains a curated catalog icon when the upstream icon also changes', () => {
+  // Given the catalog references a human-selected logo for an upstream entity.
+  const base = { name: 'Example', icon: 'legacy' };
+  const current = 'name = "Example"\nicon = "openai"\n';
+  // When sync sees a replacement asset upstream.
+  const result = mergeCatalogFile(base, current, {
+    ...base,
+    icon: 'replacement',
+  });
+  // Then the curated icon remains selected and the proposal records the disagreement.
+  expect(result.text).toBe(current);
+  expect(result.conflicts).toEqual([
+    {
+      field: ['icon'],
+      base: 'legacy',
+      current: 'openai',
+      incoming: 'replacement',
+    },
+  ]);
 });

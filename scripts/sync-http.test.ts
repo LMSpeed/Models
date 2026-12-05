@@ -123,6 +123,11 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     await runSync(unchanged);
     expect(await readdir(unchanged)).toEqual([]);
     await write(upstream, provider, 'schema = 2\nname = "After"\n');
+    await write(
+      upstream,
+      'providers/example/logo.svg',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><path fill="#fff" d="M0 0h8v8z"/></svg>',
+    );
     commit(upstream);
     const changed = join(sandbox, 'changed');
     await runSync(changed);
@@ -136,9 +141,18 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     git(catalog, 'apply', '--index', join(dir, 'changes.patch'));
     const after = await readFile(join(catalog, provider), 'utf8');
     expect(after).toMatch(/^# Maintainer notes\n\n/);
-    expect(parseToml(after).name).toBe('After');
+    expect(parseToml(after)).toMatchObject({ name: 'After', icon: 'example' });
+    expect(
+      await readFile(join(catalog, 'logos/upstream/example.svg'), 'utf8'),
+    ).toContain('fill="#111827"');
     expect(git(catalog, 'diff', '--cached', '--name-only').split('\n')).toEqual(
-      ['.sync/upstream-state.json', 'coverage/models-dev.json', provider],
+      [
+        '.sync/upstream-state.json',
+        'coverage/models-dev.json',
+        'developers/example.toml',
+        'logos/upstream/example.svg',
+        provider,
+      ],
     );
     commit(catalog);
     const human = after.replace('"After"', '"Human correction"');

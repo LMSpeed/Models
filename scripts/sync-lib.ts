@@ -3,6 +3,7 @@ import {
   hashText,
   isRecord,
   leadingTomlComments,
+  loadLobeHubIconSlugs,
   parseToml,
   serializeToml,
 } from '../packages/core/src/index';
@@ -54,7 +55,7 @@ function propose(
     );
   }
   conflicts.push({ field, base, current, incoming });
-  return incoming;
+  return field.length === 1 && field[0] === 'icon' ? current : incoming;
 }
 
 export function mergeCatalogFile(
@@ -383,4 +384,50 @@ export function planSync(
   return routine.length
     ? [makePatch('catalog', routine, changes.size), ...review]
     : review;
+}
+
+export function planLogoSync(
+  base: NonNullable<UpstreamState['logos']>,
+  current: ReadonlyMap<string, string>,
+  incoming: ReadonlyMap<string, string>,
+  referenced: ReadonlySet<string>,
+) {
+  const files = new Map<string, string | undefined>();
+  const baseline = { ...base };
+  const review: string[] = [];
+  const lobeHub = loadLobeHubIconSlugs();
+  for (const slug of new Set([
+    ...current.keys(),
+    ...incoming.keys(),
+    ...Object.keys(base),
+  ])) {
+    const before = current.get(slug);
+    const previousHash = Object.hasOwn(base, slug) ? base[slug] : undefined;
+    const unchanged =
+      (before === undefined ? undefined : hashText(before)) === previousHash;
+    const path = `logos/upstream/${slug}.svg`;
+
+    if (!referenced.has(slug) || lobeHub.has(slug)) {
+      if (unchanged) {
+        if (before !== undefined) files.set(path, undefined);
+        delete baseline[slug];
+      } else if (before !== undefined) {
+        review.push(
+          `${path} has local edits and needs manual resolution because the catalog no longer uses it.`,
+        );
+      }
+      continue;
+    }
+    const after = incoming.get(slug);
+    if (after === undefined) continue;
+    if (before === after || unchanged) {
+      if (before !== after) files.set(path, after);
+      baseline[slug] = hashText(after);
+    } else if (before === undefined || hashText(after) !== previousHash) {
+      review.push(
+        `${path} has local edits that differ from the incoming logo.`,
+      );
+    }
+  }
+  return { files, baseline, review };
 }

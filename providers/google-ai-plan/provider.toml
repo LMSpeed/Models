@@ -15,4 +15,5 @@ env = [ "GOOGLE_AI_PLAN_ACCESS_TOKEN" ]
 name = "Google AI Ultra plan"
 npm = "@ai-sdk/google"
 opencodeai = "@opencode/ai/providers/google/interactions"
+icon = "google"
 schema = 2

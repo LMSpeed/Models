@@ -1,10 +1,15 @@
 ---
-import { logoUrl } from '../lib/catalogue';
+import { entityMonogram, squareLogoUrl } from '../lib/catalogue';
+import { colorIcons } from '../lib/directory-data';
 
 interface Props {
   icon?: string;
+  name: string;
   size: number;
 }
-const { icon, size } = Astro.props;
+const { icon, name, size } = Astro.props;
+const src = squareLogoUrl(icon, colorIcons);
 ---
-<span class="logo"><img src={logoUrl(icon)} width={size} height={size} alt="" loading="lazy" decoding="async" /></span>
+<span class:list={['logo', { 'logo-monogram': !src }]} style={`--logo-size: ${size}px`} aria-hidden="true">
+  {src ? <img src={src} width={size} height={size} alt="" loading="lazy" decoding="async" /> : entityMonogram(name)}
+</span>

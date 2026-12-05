@@ -11,4 +11,5 @@ env = [ "TOKENHARBOR_API_KEY" ]
 name = "Token Harbor"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tokenharbor"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "AURIKO_API_KEY" ]
 name = "Auriko"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "auriko"
 schema = 2

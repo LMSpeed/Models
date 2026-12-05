@@ -4,4 +4,5 @@ env = [ "STEADYROUTER_API_KEY" ]
 name = "SteadyRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "steadyrouter"
 schema = 2

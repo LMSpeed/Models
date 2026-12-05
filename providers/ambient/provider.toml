@@ -13,4 +13,5 @@ env = [ "AMBIENT_API_KEY" ]
 name = "Ambient"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ambient"
 schema = 2

@@ -7,4 +7,5 @@ env = [ "UNBIASED_API_KEY" ]
 name = "Pareto by Unbiased"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "unbiased"
 schema = 2

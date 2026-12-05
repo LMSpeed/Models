@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { z } from 'zod';
@@ -6,11 +6,14 @@ import {
   canonicalJson,
   compileCatalogV2,
   exportV2JsonSchema,
+  isUpstreamIconSlug,
   loadCatalogFromDisk,
+  loadLobeHubIconSlugs,
   normalizedCatalogSchema,
   resolveProviderModel,
   SCHEMA_VERSION,
 } from '../packages/core/src/index';
+import { sanitizeSvg } from '../packages/publish/src/logos';
 import {
   measureModelsDevCoverage,
   readUpstreamState,
@@ -45,6 +48,7 @@ const report = z
     missingFiles: z.array(z.never()).max(0),
     missingFields: z.array(z.never()).max(0),
     supersetAchieved: z.literal(true),
+    upstreamLogoAssets: z.literal(Object.keys(state.logos ?? {}).length),
   })
   .parse(
     JSON.parse(readFileSync(join(root, 'coverage/models-dev.json'), 'utf8')),
@@ -71,18 +75,6 @@ for (const key of Object.keys(counts) as (keyof typeof counts)[]) {
 }
 if (Object.keys(catalog.models).length <= counts.models.upstream) {
   throw new Error('A strict superset must include extra canonical models');
-}
-
-const logoDir = join(root, 'logos');
-if (
-  readdirSync(logoDir, { recursive: true, withFileTypes: true }).some(
-    (entry) =>
-      entry.isSymbolicLink() || entry.name.toLowerCase().endsWith('.svg'),
-  )
-) {
-  throw new Error(
-    'Extract SVG files from the LobeHub dependency at build time',
-  );
 }
 
 const compiled = compileCatalogV2(catalog);
@@ -113,13 +105,39 @@ if (apiBytes >= 5_000_000) {
   );
 }
 const icons = new Set(
-  [
-    ...Object.values(compiled.api.developers).map(({ icon }) => icon),
-    ...Object.values(compiled.api.models).map(({ icon }) => icon),
-    ...Object.values(compiled.api.providers).map(({ icon }) => icon),
-    ...Object.values(catalog.logoMapping?.families ?? {}),
-  ].filter((icon) => icon !== undefined),
+  [compiled.api.developers, compiled.api.models, compiled.api.providers]
+    .flatMap((records) => Object.values(records).map(({ icon }) => icon))
+    .filter((icon) => icon !== undefined),
 );
+const logoDir = join(root, 'logos');
+const upstreamDir = join(logoDir, 'upstream');
+const lobeHub = loadLobeHubIconSlugs();
+const upstream = new Set<string>();
+if (!lstatSync(logoDir).isDirectory())
+  throw new Error('Expected a regular logos directory');
+for (const entry of readdirSync(logoDir, {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  const path = join(entry.parentPath, entry.name);
+  if (entry.isSymbolicLink())
+    throw new Error(`Unexpected logo symlink: ${path}`);
+  if (!entry.name.toLowerCase().endsWith('.svg')) continue;
+  const slug = entry.name.slice(0, -4);
+  if (
+    entry.parentPath !== upstreamDir ||
+    !entry.isFile() ||
+    !entry.name.endsWith('.svg') ||
+    !isUpstreamIconSlug(slug)
+  ) {
+    throw new Error(`Expected a safe upstream SVG at ${path}`);
+  }
+  if (lobeHub.has(slug))
+    throw new Error(`Upstream SVG shadows a LobeHub icon: ${slug}`);
+  if (!icons.has(slug)) throw new Error(`Unused upstream SVG: ${slug}`);
+  sanitizeSvg(readFileSync(path, 'utf8'));
+  upstream.add(slug);
+}
 
 console.log(
   JSON.stringify(
@@ -132,7 +150,8 @@ console.log(
       modelsBytes: Buffer.byteLength(models),
       modelsGzipBytes: gzipSync(models).length,
       indexBytes: Buffer.byteLength(index),
-      uniqueLobeHubIcons: icons.size,
+      uniqueLobeHubIcons: [...icons].filter((icon) => lobeHub.has(icon)).length,
+      uniqueUpstreamIcons: upstream.size,
       modelsDevCoverage: counts,
     },
     null,

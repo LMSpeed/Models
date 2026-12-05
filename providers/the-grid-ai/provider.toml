@@ -4,4 +4,5 @@ env = [ "THEGRID_API_KEY" ]
 name = "The Grid AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "the-grid-ai"
 schema = 2

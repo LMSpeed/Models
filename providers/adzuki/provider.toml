@@ -18,4 +18,5 @@ env = [ "ADZUKI_API_KEY" ]
 name = "Adzuki AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "adzuki"
 schema = 2

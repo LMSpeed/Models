@@ -4,4 +4,5 @@ env = [ "NOKEEP_API_KEY" ]
 name = "nokeep"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "nokeep"
 schema = 2

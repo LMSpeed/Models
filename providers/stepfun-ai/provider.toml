@@ -4,4 +4,5 @@ env = [ "STEPFUN_API_KEY" ]
 name = "StepFun (Global)"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "stepfun"
 schema = 2

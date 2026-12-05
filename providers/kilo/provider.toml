@@ -4,4 +4,5 @@ env = [ "KILO_API_KEY" ]
 name = "Kilo Gateway"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "kilocode"
 schema = 2

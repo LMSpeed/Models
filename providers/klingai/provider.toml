@@ -17,4 +17,5 @@ env = [ "KLINGAI_API_KEY" ]
 name = "Kling AI"
 npm = "@ai-sdk/klingai"
 opencodeai = "none"
+icon = "kling"
 schema = 2

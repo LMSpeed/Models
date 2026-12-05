@@ -4,4 +4,5 @@ env = [ "DRUN_API_KEY" ]
 name = "D.Run (China)"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "drun"
 schema = 2

@@ -23,4 +23,5 @@ env = [ "ALIBABA_TOKEN_PLAN_API_KEY" ]
 name = "Alibaba Token Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/alibaba/chat"
+icon = "alibabacloud"
 schema = 2

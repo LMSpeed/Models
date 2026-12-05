@@ -4,4 +4,5 @@ env = [ "NEARAI_API_KEY" ]
 name = "NEAR AI Cloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "nearai"
 schema = 2

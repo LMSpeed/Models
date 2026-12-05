@@ -20,7 +20,8 @@
       "!.sync",
       "!developers",
       "!models",
-      "!providers"
+      "!providers",
+      "!logos/upstream"
     ]
   },
   "formatter": {

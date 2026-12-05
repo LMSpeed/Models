@@ -4,4 +4,5 @@ env = [ "ZRO_API_KEY" ]
 name = "Zro"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "zro"
 schema = 2

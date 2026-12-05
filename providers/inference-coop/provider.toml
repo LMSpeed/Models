@@ -4,4 +4,5 @@ env = [ "INFERENCE_COOP_API_KEY" ]
 name = "Inference Cooperative"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "inference"
 schema = 2

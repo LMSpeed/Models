@@ -22,4 +22,5 @@ env = [ "NOVITA_API_KEY" ]
 name = "Novita AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "novita"
 schema = 2

@@ -15,4 +15,5 @@ env = [ "AIGROW_API_KEY" ]
 name = "AIGROW"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "aigrow"
 schema = 2

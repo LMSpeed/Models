@@ -4,4 +4,5 @@ env = [ "CORAL_API_KEY" ]
 name = "CoralBricks"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "coralbricks"
 schema = 2

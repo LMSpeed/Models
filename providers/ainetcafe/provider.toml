@@ -10,4 +10,5 @@ env = [ "AINETCAFE_API_KEY" ]
 name = "ainetcafe"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ainetcafe"
 schema = 2

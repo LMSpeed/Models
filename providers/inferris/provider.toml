@@ -8,4 +8,5 @@ env = [ "INFERRIS_API_KEY" ]
 name = "Inferris"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "inferris"
 schema = 2

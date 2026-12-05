@@ -4,4 +4,5 @@ env = [ "OPENREASON_API_KEY" ]
 name = "OpenReason"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "openreason"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "SUBQ_API_KEY" ]
 name = "SubQ"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "subq"
 schema = 2

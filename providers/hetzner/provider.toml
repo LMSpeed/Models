@@ -4,4 +4,5 @@ env = [ "HETZNER_API_KEY" ]
 name = "Hetzner"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "hetzner"
 schema = 2

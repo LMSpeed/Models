@@ -427,3 +427,39 @@ test('user records itemized pricing and distinguishes endpoint templates from li
     }).success,
   ).toBe(false);
 });
+
+test('user gets the most specific family logo when a model uses a suffixed family', () => {
+  // Given an installed catalog with both product and developer logos.
+  const catalog = core.loadCatalogFromDisk(process.cwd());
+  const families = [
+    'claude-sonnet',
+    'gemini-flash',
+    'nova-lite',
+    'mimo-pro',
+    'ling-flash',
+  ];
+  for (const family of families) {
+    catalog.models[`openai/example-${family}`] = { ...model, family };
+  }
+  catalog.logoMapping = {
+    families: {
+      claude: 'claude',
+      'claude-sonnet-premium': 'anthropic',
+      gemini: 'gemini',
+      nova: 'nova',
+      mimo: 'xiaomimimo',
+      ling: 'ling',
+    },
+  };
+  catalog.models['openai/example-premium'] = {
+    ...model,
+    family: 'claude-sonnet-premium-2',
+  };
+  // When the consumer reads the compiled model catalog.
+  const { api } = core.compileCatalogV2(catalog);
+  // Then family prefixes outrank the developer logo and the longest prefix wins.
+  expect(
+    families.map((family) => api.models[`openai/example-${family}`].icon),
+  ).toEqual(['claude', 'gemini', 'nova', 'xiaomimimo', 'ling']);
+  expect(api.models['openai/example-premium'].icon).toBe('anthropic');
+});

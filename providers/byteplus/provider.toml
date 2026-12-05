@@ -4,4 +4,5 @@ env = [ "BYTEPLUS_API_KEY" ]
 name = "BytePlus ModelArk"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "volcengine"
 schema = 2

@@ -6,4 +6,5 @@ env = [ "SAGG_API_KEY" ]
 name = "SAGG"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "sagg"
 schema = 2

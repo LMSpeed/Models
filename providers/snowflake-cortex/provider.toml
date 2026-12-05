@@ -4,4 +4,5 @@ env = [ "SNOWFLAKE_ACCOUNT", "SNOWFLAKE_CORTEX_PAT" ]
 name = "Snowflake Cortex"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "snowflake"
 schema = 2

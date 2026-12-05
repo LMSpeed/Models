@@ -23,7 +23,7 @@ const sorted = [...developers].sort((a, b) => a.name.localeCompare(b.name, local
         <tr data-entry data-search={[name, id, description].join(' ')}>
           <th scope="row" data-value={name}>
             <a class="entity-link entity-with-logo" href={href} aria-label={name} data-detail="developer" data-id={id}>
-              <Logo icon={icon} size={20} />
+              <Logo icon={icon} name={name} size={20} />
               <span><span class="entity-name" title={name}>{name}</span><code class="entity-id">{id}</code></span>
             </a>
           </th>

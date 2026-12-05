@@ -10,4 +10,5 @@ env = [ "KIMCHI_API_KEY" ]
 name = "Kimchi Inference"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "kimchi"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "TRUSTEDROUTER_API_KEY" ]
 name = "TrustedRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "trustedrouter"
 schema = 2

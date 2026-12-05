@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
@@ -93,4 +93,41 @@ export function loadLobeHubIconSlugs(): ReadonlySet<string> {
       .map((entry) => entry.name.slice(0, -4))
       .sort(),
   );
+}
+
+export function findCatalogRoot(start = process.cwd()): string | undefined {
+  let directory = start;
+  while (!existsSync(join(directory, 'aliases.toml'))) {
+    const parent = dirname(directory);
+    if (parent === directory) return undefined;
+    directory = parent;
+  }
+  return directory;
+}
+
+export function isUpstreamIconSlug(slug: string): boolean {
+  return slug !== 'default' && slug.length <= 251 && isSafePathSegment(slug);
+}
+
+export function loadUpstreamIconSlugs(
+  root = findCatalogRoot(),
+): ReadonlySet<string> {
+  if (!root) return new Set();
+  const directory = join(root, 'logos', 'upstream');
+  if (
+    !lstatSync(join(root, 'logos'), { throwIfNoEntry: false })?.isDirectory() ||
+    !lstatSync(directory, { throwIfNoEntry: false })?.isDirectory()
+  )
+    return new Set();
+  return new Set(
+    readdirSync(directory, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.svg'))
+      .map((entry) => entry.name.slice(0, -4))
+      .filter(isUpstreamIconSlug)
+      .sort(),
+  );
+}
+
+export function loadAvailableIconSlugs(root?: string): ReadonlySet<string> {
+  return new Set([...loadLobeHubIconSlugs(), ...loadUpstreamIconSlugs(root)]);
 }

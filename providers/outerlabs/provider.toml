@@ -4,4 +4,5 @@ env = [ "OUTERLABS_API_KEY" ]
 name = "Outer Labs"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "outerlabs"
 schema = 2

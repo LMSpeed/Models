@@ -14,4 +14,5 @@ env = [ "JOINGONKA_API_KEY" ]
 name = "JoinGonka"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "joingonka"
 schema = 2

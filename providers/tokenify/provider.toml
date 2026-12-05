@@ -11,4 +11,5 @@ env = [ "TOKENIFY_API_KEY" ]
 name = "Tokenify"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tokenify"
 schema = 2

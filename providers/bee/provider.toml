@@ -4,4 +4,5 @@ env = [ "BEE_API_KEY" ]
 name = "Bee by HEOSSI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "bee"
 schema = 2

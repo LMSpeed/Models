@@ -4,4 +4,5 @@ env = [ "TRUSTEDTOKENS_API_KEY" ]
 name = "TrustedTokens"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "trustedtokens"
 schema = 2

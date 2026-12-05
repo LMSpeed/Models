@@ -11,4 +11,5 @@ env = [ "FORTYTWO_API_KEY" ]
 name = "Fortytwo"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "fortytwo"
 schema = 2

@@ -6,4 +6,5 @@ env = [ "UNCENSURED_API_KEY" ]
 name = "UncensuredAI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "uncensuredai"
 schema = 2

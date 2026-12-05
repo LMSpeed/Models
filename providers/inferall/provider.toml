@@ -3,4 +3,5 @@ doc = "https://inferall.ai/docs"
 env = [ "INFERALL_API_KEY" ]
 name = "InferAll"
 npm = "@ai-sdk/openai-compatible"
+icon = "inferall"
 schema = 2

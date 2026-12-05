@@ -10,4 +10,5 @@ env = [ "TOAPIS_API_KEY" ]
 name = "ToAPIs"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "toapis"
 schema = 2

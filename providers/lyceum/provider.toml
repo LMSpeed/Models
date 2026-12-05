@@ -18,4 +18,5 @@ env = [ "LYCEUM_API_KEY" ]
 name = "Lyceum"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "lyceum"
 schema = 2

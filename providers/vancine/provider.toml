@@ -4,4 +4,5 @@ env = [ "VANCINE_API_KEY" ]
 name = "Vancine"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "vancine"
 schema = 2

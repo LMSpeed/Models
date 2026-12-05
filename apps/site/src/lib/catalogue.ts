@@ -21,8 +21,34 @@ export const siteUrl = 'https://models.lmspeed.net';
 export const modelPath = (id: string) => `/v2/models/${id}.json`;
 export const providerPath = (id: string) => `/v2/providers/${id}.json`;
 export const developerId = (id: string) => id.split('/')[0];
-export const logoUrl = (icon = 'default') =>
-  `/v2/logos/${encodeURIComponent(icon)}.svg`;
+export function squareLogoUrl(
+  icon: string | undefined,
+  colorIcons: ReadonlySet<string>,
+) {
+  if (!icon || icon === 'default') return;
+  const slug = colorIcons.has(icon) ? `${icon}-color` : icon;
+  return `/v2/logos/${encodeURIComponent(slug)}.svg`;
+}
+
+export function entityMonogram(name: string): string {
+  const tokens =
+    name
+      .normalize('NFKC')
+      .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
+      .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+      .match(/[\p{L}\p{N}]+/gu) ?? [];
+  const initials = tokens
+    .slice(0, 2)
+    .map((token) => [...token][0])
+    .join('');
+  const eastAsian =
+    /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  const letters =
+    tokens.length === 1 && eastAsian.test(tokens[0])
+      ? [...tokens[0]].slice(0, 2).join('')
+      : initials;
+  return [...letters.toUpperCase()].slice(0, 2).join('') || '?';
+}
 export const missing = '–';
 
 export function detailPath(locale: Locale, kind: DetailKind, id: string) {

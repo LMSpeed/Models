@@ -4,4 +4,5 @@ env = [ "ABOVE_API_KEY" ]
 name = "above.dev"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "above"
 schema = 2

@@ -5,4 +5,5 @@ env = [ "OATHBREAKER_API_KEY" ]
 name = "Oathbreaker AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "oathbreaker"
 schema = 2

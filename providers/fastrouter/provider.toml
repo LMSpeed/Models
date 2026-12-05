@@ -4,4 +4,5 @@ env = [ "FASTROUTER_API_KEY" ]
 name = "FastRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "fastrouter"
 schema = 2

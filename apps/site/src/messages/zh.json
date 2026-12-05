@@ -1,4 +1,15 @@
 {
+  "logos": "Logo 资产",
+  "logoVariants": {
+    "mono": "单色标志",
+    "color": "彩色标志",
+    "text": "文字标志",
+    "text-cn": "中文文字标志",
+    "brand": "品牌组合",
+    "brand-color": "彩色品牌组合"
+  },
+  "copyUrl": "复制链接",
+  "openSvg": "打开 SVG",
   "title": "开放模型数据库",
   "models": "模型",
   "docs": "接入指南",

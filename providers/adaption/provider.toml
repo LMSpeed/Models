@@ -4,4 +4,5 @@ env = [ "ADAPTION_API_KEY" ]
 name = "Adaption"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "adaption"
 schema = 2

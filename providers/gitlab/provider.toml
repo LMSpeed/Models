@@ -19,4 +19,5 @@ env = [ "GITLAB_TOKEN" ]
 name = "GitLab Duo"
 npm = "gitlab-ai-provider"
 opencodeai = "none"
+icon = "gitlab"
 schema = 2

@@ -11,4 +11,5 @@ doc = "https://router.sokkan.ch/docs"
 env = [ "SOKKAN_API_KEY" ]
 name = "SOKKAN Router"
 npm = "@ai-sdk/openai-compatible"
+icon = "sokkan"
 schema = 2

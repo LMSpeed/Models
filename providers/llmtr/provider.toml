@@ -13,4 +13,5 @@ env = [ "LLMTR_API_KEY" ]
 name = "LLMTR"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "llmtr"
 schema = 2

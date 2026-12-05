@@ -13,4 +13,5 @@ env = [ "KUNAVO_API_KEY" ]
 name = "Kunavo"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "kunavo"
 schema = 2

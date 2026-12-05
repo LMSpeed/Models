@@ -4,4 +4,5 @@ env = [ "AKI_IO_API_KEY" ]
 name = "AKI.IO"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "aki-io"
 schema = 2

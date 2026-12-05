@@ -11,4 +11,5 @@ env = [ "PENDRA_API_KEY" ]
 name = "Pendra"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "pendra"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "HOPPER_API_KEY" ]
 name = "Hopper"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "hopper"
 schema = 2

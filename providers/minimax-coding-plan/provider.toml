@@ -4,4 +4,5 @@ env = [ "MINIMAX_API_KEY" ]
 name = "MiniMax Token Plan (minimax.io)"
 npm = "@ai-sdk/anthropic"
 opencodeai = "@opencode/ai/providers/minimax/messages"
+icon = "minimax"
 schema = 2

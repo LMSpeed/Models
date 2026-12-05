@@ -7,4 +7,5 @@ env = [ "KUAE_API_KEY" ]
 name = "KUAE Cloud Coding Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "kuae-cloud-coding-plan"
 schema = 2

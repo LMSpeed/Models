@@ -4,4 +4,5 @@ env = [ "ANONROUTER_API_KEY" ]
 name = "AnonRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "anonrouter"
 schema = 2

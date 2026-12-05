@@ -5,4 +5,5 @@ env = [ "EBCLOUD_API_KEY" ]
 name = "EBCloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ebcloud"
 schema = 2

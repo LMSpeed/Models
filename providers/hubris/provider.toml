@@ -4,4 +4,5 @@ env = [ "HUBRIS_API_KEY" ]
 name = "Hubris"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "hubris"
 schema = 2

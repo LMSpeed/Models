@@ -76,14 +76,17 @@ const orderedDevelopers = [...developers].sort((a, b) => a.name.localeCompare(b.
       return (
         <tr data-entry data-search={[model.name, model.id, developer.name, ...(aliasesByModel.get(model.id) ?? [])].join(' ')} data-type={model.type} data-modality={modalities.join(' ')} data-by={id} data-weights={weights}>
           <th scope="row" data-value={model.name}>
-            <a class="entity-link" href={href} aria-label={model.name} data-detail="model" data-id={model.id}>
-              <span class="entity-name" title={model.name}>{model.name}</span>
-              <code class="entity-id" title={model.id}>{model.id}</code>
+            <a class="entity-link entity-with-logo" href={href} aria-label={model.name} data-detail="model" data-id={model.id}>
+              <Logo icon={model.icon} name={model.name} size={20} />
+              <span>
+                <span class="entity-name" title={model.name}>{model.name}</span>
+                <code class="entity-id" title={model.id}>{model.id}</code>
+              </span>
             </a>
           </th>
           <td data-value={developer.name}>
             <a class="developer-link" href={detailPath(locale, 'developer', id)} data-detail="developer" data-id={id}>
-              <Logo icon={developer.icon} size={16} />
+              <Logo icon={developer.icon} name={developer.name} size={16} />
               <span title={developer.name}>{developer.name}</span>
             </a>
           </td>

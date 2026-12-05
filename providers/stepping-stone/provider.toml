@@ -7,4 +7,5 @@ env = [ "STONEY_API_KEY" ]
 name = "stepping stone AG"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "stepping-stone"
 schema = 2

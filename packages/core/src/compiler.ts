@@ -297,6 +297,17 @@ function shareProviderOverrides(
 }
 
 export function compileCatalogV2(catalog: RepoCatalog) {
+  const families = catalog.logoMapping?.families ?? {};
+  const familyPrefixes = Object.keys(families).sort(
+    (a, b) => b.length - a.length,
+  );
+  function familyIcon(family: string) {
+    const exact = own(families, family);
+    const prefix = exact
+      ? undefined
+      : familyPrefixes.find((key) => family.startsWith(`${key}-`));
+    return exact ?? (prefix === undefined ? undefined : families[prefix]);
+  }
   const developers = Object.fromEntries(
     sortedEntries(catalog.developers).map(([id, { schema: _, ...value }]) => {
       const icon = value.icon ?? own(catalog.logoMapping?.developers ?? {}, id);
@@ -308,7 +319,7 @@ export function compileCatalogV2(catalog: RepoCatalog) {
       const icon =
         value.icon ??
         own(catalog.logoMapping?.models ?? {}, id) ??
-        own(catalog.logoMapping?.families ?? {}, value.family ?? '') ??
+        familyIcon(value.family ?? '') ??
         own(developers, id.split('/')[0])?.icon;
       return [id, { ...value, ...(icon ? { icon } : {}) }];
     }),

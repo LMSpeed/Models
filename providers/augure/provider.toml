@@ -14,4 +14,5 @@ env = [ "AUGURE_API_KEY" ]
 name = "Augure"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "augure"
 schema = 2

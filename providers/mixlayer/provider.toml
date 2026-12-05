@@ -8,4 +8,5 @@ env = [ "MIXLAYER_API_KEY" ]
 name = "Mixlayer"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "mixlayer"
 schema = 2

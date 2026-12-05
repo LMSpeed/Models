@@ -4,4 +4,5 @@ env = [ "VULTR_API_KEY" ]
 name = "Vultr"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "vultr"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "TENSORX_API_KEY" ]
 name = "TensorX"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tensorx"
 schema = 2

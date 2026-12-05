@@ -8,4 +8,5 @@ env = [ "MODAL_PROXY_TOKEN" ]
 name = "Modal"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "modal"
 schema = 2

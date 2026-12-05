@@ -9,4 +9,5 @@ env = [ "PHASE_API_KEY" ]
 name = "Phase Router"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "phase"
 schema = 2

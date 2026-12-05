@@ -4,4 +4,5 @@ env = [ "XIAOMI_API_KEY" ]
 name = "Xiaomi Token Plan (China)"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "xiaomimimo"
 schema = 2

@@ -40,4 +40,5 @@ env = [ "STANDARDCOMPUTE_API_KEY" ]
 name = "Standard Compute"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "standardcompute"
 schema = 2

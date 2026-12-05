@@ -11,4 +11,5 @@ env = [ "ISOQUANT_API_KEY" ]
 name = "Isoquant"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "isoquant"
 schema = 2

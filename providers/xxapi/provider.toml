@@ -10,4 +10,5 @@ env = [ "XXAPI_API_KEY" ]
 name = "xxapi"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "xxapi"
 schema = 2

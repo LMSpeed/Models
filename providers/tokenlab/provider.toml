@@ -6,4 +6,5 @@ env = [ "TOKENLAB_API_KEY" ]
 name = "TokenLab"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tokenlab"
 schema = 2

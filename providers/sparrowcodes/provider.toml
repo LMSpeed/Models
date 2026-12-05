@@ -4,4 +4,5 @@ env = [ "SPARROWCODES_API_KEY" ]
 name = "SparrowCodes"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "sparrowcodes"
 schema = 2

@@ -8,4 +8,5 @@ env = [ "CLOUDCODE_API_KEY" ]
 name = "CloudCode.ONE"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "cloudcode"
 schema = 2

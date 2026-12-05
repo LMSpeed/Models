@@ -1,4 +1,15 @@
 {
+  "logos": "Logos",
+  "logoVariants": {
+    "mono": "Mono",
+    "color": "Color",
+    "text": "Text",
+    "text-cn": "Text (ZH)",
+    "brand": "Brand",
+    "brand-color": "Brand Color"
+  },
+  "copyUrl": "Copy URL",
+  "openSvg": "Open SVG",
   "title": "Open model database",
   "models": "Models",
   "docs": "How to use",

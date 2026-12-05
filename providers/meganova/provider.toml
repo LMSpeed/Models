@@ -7,4 +7,5 @@ env = [ "MEGANOVA_API_KEY" ]
 name = "Meganova"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "meganova"
 schema = 2

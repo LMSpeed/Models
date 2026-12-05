@@ -1,6 +1,11 @@
-import { catalog } from '@lmspeed/models-publish';
+import { catalog, logoIndex } from '@lmspeed/models-publish';
 import { catalogueRows, developerId, type SearchItem } from './catalogue';
 
+export const colorIcons = new Set(
+  Object.entries(logoIndex.variants).flatMap(([icon, forms]) =>
+    forms.color ? [icon] : [],
+  ),
+);
 export const models = catalogueRows(catalog.modelCards);
 export const providers = Object.values(catalog.index.providers);
 export const aliasesByModel = new Map<string, string[]>();

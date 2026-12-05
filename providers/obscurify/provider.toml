@@ -4,4 +4,5 @@ env = [ "OBSCURIFY_API_KEY" ]
 name = "Obscurify.ai"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "obscurify"
 schema = 2
