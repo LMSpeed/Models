@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Arete-27B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 27
+
+[[sources]]
+checked_at = "2026-11-07"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/NousResearch/Arete-27B"

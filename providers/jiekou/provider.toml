@@ -1,0 +1,7 @@
+api = "https://api.jiekou.ai/openai"
+doc = "https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev"
+env = [ "JIEKOU_API_KEY" ]
+name = "Jiekou.AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

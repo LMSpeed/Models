@@ -1,0 +1,20 @@
+# Toggle: enable_thinking; budget: thinking_budget
+model = "alibaba/qwen3.6-35b-a3b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.248
+
+[cost.text.output]
+price = 1.485

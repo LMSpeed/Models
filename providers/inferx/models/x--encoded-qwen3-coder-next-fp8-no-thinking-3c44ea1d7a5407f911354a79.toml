@@ -1,0 +1,20 @@
+description = "Qwen coding model for software agents, repository edits, and code reasoning"
+model = "alibaba/qwen3-coder-next"
+name = "Qwen3-Coder-Next-FP8-no-thinking"
+provider_model_id = "Qwen3-Coder-Next-FP8-no-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 260_000

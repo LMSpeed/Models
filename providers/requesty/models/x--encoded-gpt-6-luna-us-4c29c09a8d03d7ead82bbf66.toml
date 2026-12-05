@@ -1,0 +1,41 @@
+model = "openai/gpt-6-luna"
+name = "GPT-6 Luna (US)"
+provider_model_id = "gpt-6-luna@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.02
+    write = 0.25
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 0.75
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

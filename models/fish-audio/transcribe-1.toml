@@ -1,0 +1,35 @@
+# Model ID and use: https://docs.fish.audio/developer-guide/models-pricing/models-overview (transcribe-1: general transcription
+#   of short recordings; served when the model header is missing)
+# Fish Audio publishes no launch date. transcribe-1 first appears in its API pricing docs on 2025-09-13
+#   (https://github.com/fishaudio/docs/commit/dcfa3378fa7876a518ea3e187401562bb7c99cd7, $0.36 per audio hour).
+# Input formats (WAV, MP3, AAC incl. M4A/MP4, FLAC, Ogg): https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text
+description = "Speech-to-text model for short recordings with language detection and optional timestamps"
+family = "fish-transcribe"
+limit = { }
+name = "Transcribe 1"
+open_weights = false
+release_date = "2025-09"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/aac",
+  "audio/mp4",
+  "audio/flac",
+  "audio/ogg"
+]
+output = [ "text" ]

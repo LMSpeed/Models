@@ -1,0 +1,25 @@
+model = "openai/gpt-6-luna"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.5
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

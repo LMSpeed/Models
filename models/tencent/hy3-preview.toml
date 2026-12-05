@@ -1,0 +1,38 @@
+# Sampling: open weights; generation_config.json sets temperature 0.9, top_p 1, top_k -1 and the model card
+#   recommends temperature=0.9, top_p=1.0 (https://huggingface.co/tencent/Hy3-preview).
+description = "Tencent Hy reasoning model for coding, instruction following, and agent tasks"
+family = "hy"
+name = "Hy3 preview"
+open_weights = true
+release_date = "2026-04-20"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 74.4
+source = "https://huggingface.co/tencent/Hy3-preview"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 64_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/tencent/Hy3-preview"

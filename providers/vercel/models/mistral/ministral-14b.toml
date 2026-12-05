@@ -1,0 +1,52 @@
+# Mid-conversation (@ai-sdk/gateway): no per-turn effort or tool-change mechanism reaches this model on this API. system_updates left unset: live cache results on the default route were inconclusive.
+description = "Compact Mistral model for edge, latency-sensitive, and cost-efficient workloads"
+model = "mistral/ministral-14b"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+output = 256_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

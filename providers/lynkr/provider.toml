@@ -1,0 +1,7 @@
+api = "http://127.0.0.1:8081/v1"
+doc = "https://github.com/Fast-Editor/Lynkr"
+env = [ "LYNKR_API_KEY" ]
+name = "Lynkr"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

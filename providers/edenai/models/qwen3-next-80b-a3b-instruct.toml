@@ -1,0 +1,14 @@
+model = "alibaba/qwen3-next-80b-a3b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.09
+
+[cost.text.output]
+price = 1.1

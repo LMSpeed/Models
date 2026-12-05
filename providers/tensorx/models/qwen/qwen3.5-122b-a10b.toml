@@ -1,0 +1,28 @@
+# Retired 2026-10-04 (rerouted to its replacement): https://docs.tensorx.ai/api-reference/model-deprecation (accessed 2026-10-21).
+# Effort: reasoning_effort = <value>; "none" disables reasoning (from the v1 file's inline comment; the model is retired, so the current docs no longer cover it).
+model = "alibaba/qwen3.5-122b-a10b"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.125
+  write = 0.625
+
+[cost.text.output]
+price = 3.5
+
+[limit]
+output = 262_144

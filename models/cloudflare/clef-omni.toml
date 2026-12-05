@@ -1,0 +1,31 @@
+capabilities = { }
+license = "apache-2.0"
+name = "Clef Omni"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image", "audio", "video", "application/json" ]
+output = [ ]
+
+[parameters]
+active_billions = 3
+total_billions = 30
+
+[[sources]]
+checked_at = "2026-10-28"
+fields = [
+  "/file_formats/input",
+  "/modalities/input",
+  "/name",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://developers.cloudflare.com/workers-ai/models/clef-omni/"
+
+[[sources]]
+checked_at = "2026-10-17"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/Cloudflare/clef-omni"

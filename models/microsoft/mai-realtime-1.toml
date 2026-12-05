@@ -1,0 +1,24 @@
+capabilities = { }
+license = "Microsoft preview terms"
+name = "MAI Realtime 1"
+open_weights = false
+release_date = "2026-11-17"
+schema = 2
+type = "audio"
+
+[modalities]
+input = [ "audio" ]
+output = [ "audio" ]
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/release_date",
+  "/type"
+]
+url = "https://microsoft.ai/news/introducing-mai-realtime-1/"

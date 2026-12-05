@@ -1,0 +1,7 @@
+api = "https://${SNOWFLAKE_ACCOUNT}.snowflakecomputing.com/api/v2/cortex/v1"
+doc = "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api"
+env = [ "SNOWFLAKE_ACCOUNT", "SNOWFLAKE_CORTEX_PAT" ]
+name = "Snowflake Cortex"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

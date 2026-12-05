@@ -1,0 +1,21 @@
+model = "meta/llama-3.1-8b-instruct"
+name = "Llama 3.1 8B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.22
+
+[cost.text.output]
+price = 0.22
+
+[limit]
+output = 2_048

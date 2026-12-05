@@ -1,0 +1,24 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-4o-mini-transcribe
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+model = "openai/gpt-4o-mini-transcribe"
+recommended_api = "transcriptions"
+schema = 2
+status = "deprecated"
+
+[api.realtime.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[api.transcriptions.sdk]
+opencodeai = "@opencode/ai/protocols/openai-transcription"
+
+[cost.audio.input]
+price = 1.25
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 5

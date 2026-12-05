@@ -1,0 +1,25 @@
+# Toggle: thinking.type = enabled|disabled
+# Effort: output_config.effort = low|medium|high
+# Budget: thinking.budget_tokens (lab-mapped, not probed on 302.AI)
+knowledge = "2025-03-31"
+model = "anthropic/claude-opus-4-5-20251101"
+name = "claude-opus-4-5-20251101"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  max = 63_999
+  min = 1_024
+
+[cost.text.input]
+price = 5
+
+[cost.text.output]
+price = 25

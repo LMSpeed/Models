@@ -1,0 +1,22 @@
+model = "mistral/pixtral-large-2502"
+name = "Pixtral Large 25.02 (AWS Bedrock)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 131_072
+output = 131_072

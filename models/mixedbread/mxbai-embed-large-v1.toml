@@ -1,0 +1,35 @@
+# https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1 (Apache-2.0; 512-token input, 1024 dimensions with Matryoshka truncation)
+# Repository created 2024-03-07 (Hugging Face API createdAt).
+description = "English text embedding model for retrieval with Matryoshka and binary quantization support"
+family = "mxbai-embed"
+license = "Apache-2.0"
+name = "mxbai-embed-large-v1"
+open_weights = true
+release_date = "2024-03-07"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1"

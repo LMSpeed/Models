@@ -1,0 +1,24 @@
+description = "DeepSeek-R1 provides customers a state-of-the-art reasoning model, optimized for general reasoning tasks, math, science, and code generation."
+model = "deepseek/deepseek-r1"
+name = "DeepSeek: DeepSeek-R1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.35
+
+[cost.text.output]
+price = 5.4
+reasoning = 0
+
+[limit]
+output = 8_192

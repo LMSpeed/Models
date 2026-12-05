@@ -1,0 +1,32 @@
+# Sources: https://www.siliconflow.com/models (2026-09-08)
+# Limits below are this host's real deltas vs the lab entry (256K/128K):
+# SiliconFlow advertises 262K total context and 262K max output
+# (https://www.siliconflow.com/models/hy3).
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+model = "tencent/hy3"
+provider_model_id = "tencent/Hy3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 0.132
+
+  [cost.text.input.cache]
+  read = 0.033
+
+[cost.text.output]
+price = 0.528
+
+[limit]
+context = 262_144
+output = 262_144

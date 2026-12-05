@@ -1,0 +1,29 @@
+# Merge Gateway public catalog (https://docs.merge.dev/merge-gateway/models/details/openai-gpt-live-1): pricing.unit = "per_second",
+# input_per_second = 0.00083333; the per-token fields are 0.
+# Live voice: Gateway relays the OpenAI Live protocol at wss://api-gateway.merge.dev/v1/live/sessions.
+# Price: session duration billed per second at input_per_second, recorded as audio input per second.
+# https://docs.merge.dev/merge-gateway/capabilities/multimodal/live-voice
+# AI SDK: @ai-sdk/openai experimental_realtime('gpt-live-1') connects to `${baseURL}/live/sessions` (https://ai-sdk.dev/providers/ai-sdk-providers/openai#realtime-models)
+model = "openai/gpt-live-1"
+schema = 2
+
+[api.live]
+base_url = "wss://api-gateway.merge.dev/v1"
+
+  [api.live.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0.00083333
+unit = "second"
+
+[limit]
+context = 128_000
+output = 4_096

@@ -1,0 +1,74 @@
+# Listed as retired; still answers for existing keys (checked 2026-10-19)
+#   (https://platform.minimax.io/docs/faq/models). Prices are from before the model left the pricing page.
+# Thinking is always on; thinking.type = disabled is accepted and ignored.
+# Caching: cache_control (explicit) and, from M2.1, an automatic prefix cache from 512 input
+#   tokens; M2 caches only with cache_control (checked live 2026-10-19).
+# tools.updates: adding or removing a tool busts the cache (prefix order is tools, system, messages; live on api.minimax.io 2026-10-22).
+# Tools: tool_choice supports only auto (ToolChoice schema); no strict tool mode documented
+#   (https://platform.minimax.io/docs/api-reference/text-chat-anthropic).
+description = "Earlier MiniMax agent model for practical coding and productivity tasks"
+family = "minimax-m"
+name = "MiniMax-M2.1"
+open_weights = true
+provider_model_id = "MiniMax-M2.1"
+recommended_api = "messages"
+release_date = "2025-12-23"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+messages = { }
+
+  [api.chat-completions]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.chat-completions.compatibility]
+    reasoning_field = "reasoning_content"
+
+    [api.chat-completions.sdk]
+    aisdk = "@ai-sdk/openai-compatible"
+    opencodeai = "@opencode/ai/providers/minimax/chat"
+
+  [api.responses]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/minimax/responses"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.cache]
+  explicit = true
+
+    [capabilities.cache.implicit]
+    min_tokens = 512
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 0.375
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

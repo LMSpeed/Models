@@ -1,0 +1,49 @@
+description = "GLM vision model for visual reasoning, documents, and multimodal agents"
+family = "glm-flash"
+name = "GLM Flash Latest (TEE)"
+open_weights = false
+provider_model_id = "~z-ai/glm-flash-latest:tee"
+recommended_api = "chat-completions"
+release_date = "2026-08-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.012
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

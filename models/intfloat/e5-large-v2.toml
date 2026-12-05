@@ -1,0 +1,35 @@
+# Published May 2023 (MIT, 512-token input): https://huggingface.co/intfloat/e5-large-v2
+# Paper: https://arxiv.org/abs/2212.03533
+description = "English text embedding model for retrieval and semantic similarity"
+family = "e5-large"
+license = "MIT"
+name = "E5 Large v2"
+open_weights = true
+release_date = "2023-05"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/intfloat/e5-large-v2"

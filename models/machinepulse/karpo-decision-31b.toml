@@ -1,0 +1,27 @@
+capabilities = { }
+license = "Apache-2.0; Gemma 4 base remains under the Gemma license"
+name = "Karpo Decision 31B"
+open_weights = true
+release_date = "2026-11-13"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ ]
+
+[parameters]
+total_billions = 31.3
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://huggingface.co/MachinePulseAI/karpo-decision-31B"

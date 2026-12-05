@@ -1,0 +1,174 @@
+description = "Open flagship GLM for long-horizon coding agents and million-token context work"
+family = "glm"
+name = "GLM-5.2"
+open_weights = true
+release_date = "2026-06-13"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 62.1
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+harness = "Claude Code"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 82.7
+source = "https://z.ai/blog/glm-5.2"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "dominance"
+name = "FrontierSWE"
+score = 74.4
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+dataset = "text-only subset"
+date = "2026-06-16"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 40.5
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+dataset = "text-only subset"
+date = "2026-06-16"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 54.7
+source = "https://z.ai/blog/glm-5.2"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "CritPt"
+score = 20.9
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "AIME"
+score = 99.2
+source = "https://z.ai/blog/glm-5.2"
+version = "2026"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "HMMT"
+score = 94.4
+source = "https://z.ai/blog/glm-5.2"
+version = "November 2025"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "HMMT"
+score = 92.5
+source = "https://z.ai/blog/glm-5.2"
+version = "February 2026"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "IMOAnswerBench"
+score = 91
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 91.2
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "resolve rate"
+name = "NL2Repo"
+score = 48.9
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 46.2
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "score"
+name = "Program Bench"
+score = 63.7
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+harness = "Terminus 2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 81
+source = "https://z.ai/blog/glm-5.2"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "score"
+name = "PostTrainBench"
+score = 34.3
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "resolve rate"
+name = "SWE Marathon"
+score = 13
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+dataset = "public subset"
+date = "2026-06-16"
+metric = "score"
+name = "MCP Atlas"
+score = 76.8
+source = "https://z.ai/blog/glm-5.2"
+
+[[benchmarks]]
+date = "2026-06-16"
+metric = "score"
+name = "Tool-Decathlon"
+score = 48.2
+source = "https://z.ai/blog/glm-5.2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-5.2"

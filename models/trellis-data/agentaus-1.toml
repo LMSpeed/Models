@@ -1,0 +1,22 @@
+capabilities = { }
+name = "Agentaus 1"
+release_date = "2026-11-10"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ ]
+
+[parameters]
+total_billions = 220
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/name",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://trellisdata.com/newsroom/trellis-data-launches-agentaus-1/"

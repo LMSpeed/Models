@@ -1,0 +1,22 @@
+capabilities = { }
+license = "Not published"
+name = "MAI-Image-2.7-Preview"
+release_date = "2026-10-27"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[[sources]]
+checked_at = "2026-10-28"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/release_date",
+  "/type"
+]
+url = "https://microsoft.ai/news/mai-image-2-7-debut/"

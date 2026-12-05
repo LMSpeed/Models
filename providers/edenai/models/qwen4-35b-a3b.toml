@@ -1,0 +1,22 @@
+model = "alibaba/qwen4-35b-a3b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.003
+  write = 0.075
+
+[cost.text.output]
+price = 0.36

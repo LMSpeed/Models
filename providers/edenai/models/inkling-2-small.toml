@@ -1,0 +1,21 @@
+model = "thinkingmachines/inkling-2-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.285
+
+  [cost.text.input.cache]
+  read = 0.0285
+
+[cost.text.output]
+price = 0.95

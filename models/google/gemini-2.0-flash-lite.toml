@@ -1,0 +1,58 @@
+# Release date: 2025-02-25, the GA release of gemini-2.0-flash-lite (https://ai.google.dev/gemini-api/docs/deprecations, Release date column).
+description = "Low-latency Gemini model for high-volume multimodal and agent workloads"
+family = "gemini-flash-lite"
+knowledge = "2024-06"
+name = "Gemini 2.0 Flash-Lite"
+open_weights = false
+release_date = "2025-02-25"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 8_192
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "application/pdf"
+]
+output = [ "text" ]

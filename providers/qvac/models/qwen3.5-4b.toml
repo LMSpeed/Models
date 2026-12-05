@@ -1,0 +1,25 @@
+# Identity: @qvac/ai-sdk-provider 0.10.0 (dist/models/catalog.js, checked 2026-10-21) maps qwen3.5-4b to a Q4_K_M GGUF of
+# Qwen/Qwen3.5-4B, so the file links to that lab. Context, output and reasoning stay the host's values.
+description = "Qwen instruction model for multilingual chat and tool use"
+model = "alibaba/qwen3.5-4b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

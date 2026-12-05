@@ -1,0 +1,35 @@
+# Published 2023-12-06 under CreativeML Open RAIL-M: https://huggingface.co/Lykon/dreamshaper-8-lcm
+# DreamShaper 8 (a Stable Diffusion 1.5 fine-tune for photorealism) distilled with a latent consistency model for few-step
+# generation. Output stays generic `image`: the open weights produce pixels and the format is chosen by the host.
+# Prompts are not chat tokens, so context and output are 0.
+description = "Latent-consistency distilled DreamShaper 8 Stable Diffusion fine-tune for fast photorealistic images"
+family = "dreamshaper"
+license = "CreativeML Open RAIL-M"
+limit = { }
+name = "DreamShaper 8 LCM"
+open_weights = true
+release_date = "2023-12-06"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Lykon/dreamshaper-8-lcm"

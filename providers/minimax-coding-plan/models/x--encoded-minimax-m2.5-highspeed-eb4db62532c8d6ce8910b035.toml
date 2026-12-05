@@ -1,0 +1,69 @@
+# Plan requests for M2.5/M2.7 are routed to MiniMax-M3.1-Flash from 2026-10-19
+#   (https://platform.minimax.io/docs/faq/models, https://platform.minimax.io/docs/m-plan/intro).
+# Caching: requests are served by MiniMax-M3.1-Flash, so they get its automatic prefix cache
+#   (≥512 tokens, no cache_control; https://platform.minimax.io/docs/api-reference/text-prompt-caching).
+# Tools: tool_choice supports only auto (ToolChoice schema); no strict tool mode documented
+#   (https://platform.minimax.io/docs/api-reference/text-chat-anthropic).
+description = "High-speed MiniMax model for low-latency coding and agent workflows"
+family = "minimax-m"
+name = "MiniMax-M2.5-highspeed"
+open_weights = true
+provider_model_id = "MiniMax-M2.5-highspeed"
+recommended_api = "messages"
+release_date = "2026-02-13"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+messages = { }
+
+  [api.chat-completions]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.chat-completions.compatibility]
+    reasoning_field = "reasoning_content"
+
+    [api.chat-completions.sdk]
+    aisdk = "@ai-sdk/openai-compatible"
+    opencodeai = "@opencode/ai/providers/minimax/chat"
+
+  [api.responses]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/minimax/responses"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+[capabilities.cache.implicit]
+min_tokens = 512
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+  write = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

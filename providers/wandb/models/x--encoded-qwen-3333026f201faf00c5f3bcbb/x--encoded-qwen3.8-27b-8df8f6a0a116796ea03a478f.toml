@@ -1,0 +1,31 @@
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+# Input MIME types: the lab's image list; CoreWeave's catalog reports image input without formats (https://trace.wandb.ai/inference/modelsdev/models).
+description = "Qwen3.8-27B is a dense multimodal model suited for coding, research, vision, and long-running agent tasks."
+model = "alibaba/qwen3.8-27b"
+provider_model_id = "Qwen/Qwen3.8-27B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 3
+
+[limit]
+output = 262_144

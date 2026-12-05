@@ -1,0 +1,88 @@
+# tools.choice: forced tool use (any/tool) returns a 400 on every host: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use
+# Specs: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+# Evaluations: https://www.anthropic.com/claude-sonnet-5-5
+description = "Fast Claude model for everyday coding, agents, and knowledge work"
+family = "claude-sonnet"
+knowledge = "2026-06"
+name = "Claude Sonnet 5.5"
+open_weights = false
+release_date = "2026-09-28"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-28"
+metric = "score"
+name = "Terminal-Bench"
+score = 70.6
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+version = "4.0"
+
+[[benchmarks]]
+dataset = "Main"
+date = "2026-09-28"
+metric = "score"
+name = "FrontierCode"
+score = 46.2
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+variant = "max effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-28"
+metric = "score"
+name = "CursorBench"
+score = 55.5
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-28"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_844
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-09-28"
+metric = "score"
+name = "Humanity's Last Exam"
+score = 64.5
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-09-28"
+metric = "partial score"
+name = "OSWorld"
+score = 80.1
+source = "https://www.anthropic.com/claude-sonnet-5-5"
+version = "2.1"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none" ]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

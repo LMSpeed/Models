@@ -1,0 +1,20 @@
+model = "moonshotai/kimi-k2.7-code"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.68
+
+  [cost.text.input.cache]
+  read = 0.136
+
+[cost.text.output]
+price = 3.4

@@ -1,0 +1,29 @@
+# Lab identity: https://deepinfra.com/openai/gpt-oss-120b (Hugging Face repo openai/gpt-oss-120b)
+# Output cap: max_output_tokens = 131072 on https://api.deepinfra.com/models/openai/gpt-oss-120b (checked 2026-11-24),
+#   the lab's 131,072, so it's inherited.
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.037
+
+  [cost.text.input.cache]
+  read = 0.0185
+
+[cost.text.output]
+price = 0.17

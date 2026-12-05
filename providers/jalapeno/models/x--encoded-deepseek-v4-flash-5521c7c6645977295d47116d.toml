@@ -1,0 +1,29 @@
+# Toggle: chat_template_kwargs.thinking true|false
+# Pricing: Jalapeno Cloud USD per million tokens (marketplace / plugin catalog)
+# Limits: GET https://api.jalapeno-cloud.ai/v1/models id=DeepSeek-V4-Flash (2026-08-17)
+# Prices: GET https://www.jalapeno-cloud.ai/token-api/v1/models/<modelId> priceRows (USD per 1M, 2026-10-21)
+model = "deepseek/deepseek-v4-flash"
+provider_model_id = "DeepSeek-V4-Flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.028
+
+[cost.text.output]
+price = 0.28
+
+[limit]
+context = 1_048_576

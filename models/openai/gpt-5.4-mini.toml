@@ -1,0 +1,160 @@
+description = "Strong small GPT for coding subagents, quick tool use, and high-volume work"
+family = "gpt-mini"
+knowledge = "2025-08-31"
+name = "GPT-5.4 mini"
+open_weights = false
+release_date = "2026-03-17"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 54.4
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 60
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+version = "2.0"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "score"
+name = "MCP Atlas"
+score = 57.7
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "score"
+name = "Toolathlon"
+score = 42.9
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "τ²-Bench Telecom"
+score = 93.4
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 88
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 41.5
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 28.2
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "without tools"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 72.1
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort xhigh"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "MMMU Pro"
+score = 78
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "with Python"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "MMMU Pro"
+score = 76.6
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "without tools"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "overall edit distance"
+name = "OmniDocBench"
+score = 0.1263
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "reasoning effort none"
+version = "1.5"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "OpenAI MRCR"
+score = 47.7
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "8-needle, 64K-128K"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "OpenAI MRCR"
+score = 33.6
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "8-needle, 128K-256K"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "Graphwalks"
+score = 76.3
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "BFS, 0-128K"
+
+[[benchmarks]]
+date = "2026-03-17"
+metric = "accuracy"
+name = "Graphwalks"
+score = 71.5
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+variant = "parents, 0-128K"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

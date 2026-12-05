@@ -1,0 +1,28 @@
+model = "google/gemini-3-flash-preview"
+name = "Gemini 3 Flash (Preview) (Google AI Studio)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.audio.input]
+price = 1
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3
+
+[limit]
+output = 65_535

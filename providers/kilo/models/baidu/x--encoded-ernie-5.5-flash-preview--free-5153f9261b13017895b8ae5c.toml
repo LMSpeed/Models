@@ -1,0 +1,36 @@
+description = "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total..."
+family = "ernie-free"
+name = "Baidu: ERNIE-5.5-Flash-Preview (free)"
+open_weights = false
+provider_model_id = "baidu/ernie-5.5-flash-preview:free"
+release_date = "2026-11-10"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_024_000
+output = 921_600
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

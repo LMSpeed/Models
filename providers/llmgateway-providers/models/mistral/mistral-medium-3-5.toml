@@ -1,0 +1,18 @@
+model = "mistral/mistral-medium-3-5"
+name = "Mistral Medium 3.5 (Mistral AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 7.5

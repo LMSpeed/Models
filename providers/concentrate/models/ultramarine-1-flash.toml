@@ -1,0 +1,39 @@
+# Limit: max_input_tokens 1048573, max_tokens 131072 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "paperinstruments/ultramarine-1-flash"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_573
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

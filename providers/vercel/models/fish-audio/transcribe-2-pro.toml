@@ -1,0 +1,34 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type transcription)
+# https://vercel.com/docs/ai-gateway/modalities/speech-to-text
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+limit = { }
+name = "Transcribe 2 Pro"
+open_weights = false
+release_date = "2026-12-02"
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0
+unit = "second"
+
+[modalities]
+input = [ "audio" ]
+output = [ "text" ]

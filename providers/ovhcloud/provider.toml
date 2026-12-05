@@ -1,0 +1,7 @@
+api = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
+doc = "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//"
+env = [ "OVHCLOUD_API_KEY" ]
+name = "OVHcloud AI Endpoints"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

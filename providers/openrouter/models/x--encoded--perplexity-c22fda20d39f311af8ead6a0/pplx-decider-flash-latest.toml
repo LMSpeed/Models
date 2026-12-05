@@ -1,0 +1,39 @@
+# Modalities (OpenRouter's documented formats, narrowed to the lab's list where it has one): image: https://openrouter.ai/docs/guides/overview/multimodal/image-understanding
+description = "Decision model for typed evaluation of shared state"
+family = "pplx-decider-flash"
+name = "Decider Flash Latest"
+open_weights = false
+provider_model_id = "~perplexity/pplx-decider-flash-latest"
+release_date = "2026-10-16"
+schema = 2
+type = "decision"
+
+[api.systemone.compatibility]
+media_input = "state"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.01
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]

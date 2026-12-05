@@ -1,0 +1,38 @@
+# Model card: https://ai.google.dev/gemma/docs/gemma-3n/model_card (mirrored at https://build.nvidia.com/google/gemma-3n-e4b-it):
+# text, image and audio in, text out; "Total input context of 32K tokens"; output "up to 32K tokens, subtracting the
+# request input tokens"; knowledge cutoff June 2024. Image and audio stay generic: the card gives sizes, not formats.
+# No function calling is documented. Released 2025-06-26
+# (https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/).
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Efficient on-device Gemma 3n model for text, image, and audio understanding"
+family = "gemma"
+knowledge = "2024-06"
+license = "Gemma Terms of Use"
+name = "Gemma 3n E4B IT"
+open_weights = true
+release_date = "2025-06-26"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+output = 32_768
+
+[modalities]
+input = [ "text", "image", "audio" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/google/gemma-3n-E4B-it"

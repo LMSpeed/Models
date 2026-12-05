@@ -1,0 +1,17 @@
+# Cost: converted from GreenPT's EUR list price at 1.14 USD/EUR (rate captured 2026-07-24).
+# Sources: https://docs.greenpt.ai/pricing and https://docs.greenpt.ai/model-cards
+model = "mistral/mistral-small-2506"
+name = "Green L"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.285
+
+[cost.text.output]
+price = 0.912
+
+[limit]
+output = 32_768

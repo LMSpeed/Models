@@ -1,0 +1,26 @@
+# Route: REST POST /ai/run with { model, input }; input per GET /ai/catalog/models/{id}/schema. https://developers.cloudflare.com/ai-gateway/usage/rest-api/
+# Input: the formats the schema's file field documents, else the lab's. Prices: catalog provider_details, USD, passed through with no markup (https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+model = "openai/gpt-4o-transcribe"
+schema = 2
+
+[api.workers-ai-run]
+base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai"
+
+  [api.workers-ai-run.sdk]
+  opencodeai = "none"
+
+[cost.audio.input]
+price = 0.006
+unit = "minute"
+
+[modalities]
+input = [
+  "text",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/wav",
+  "audio/webm"
+]
+output = [ "text" ]

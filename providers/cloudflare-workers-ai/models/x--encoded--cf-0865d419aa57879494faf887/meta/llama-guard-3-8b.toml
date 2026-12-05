@@ -1,0 +1,25 @@
+# Cache: none. The model page lists no cached-input price (prefix caching is enabled per model:
+# https://developers.cloudflare.com/workers-ai/features/prompt-caching/), and live repeats read 0 cached tokens.
+# Mid-conversation: the input schema only allows user and assistant roles (live: 400 on any system message).
+description = "Safety model for policy screening, moderation, and risk-aware routing workflows"
+model = "meta/llama-guard-3-8b"
+name = "Llama Guard 3 8B"
+provider_model_id = "@cf/meta/llama-guard-3-8b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+cache = false
+structured_output = false
+
+[cost.text.input]
+price = 0.484
+
+[cost.text.output]
+price = 0.03
+
+[limit]
+context = 131_072
+output = 131_072

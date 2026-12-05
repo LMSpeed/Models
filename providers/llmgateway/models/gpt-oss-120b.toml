@@ -1,0 +1,29 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.0291
+
+  [cost.text.input.cache]
+  read = 0.004365
+
+[cost.text.output]
+price = 0.1455
+
+[limit]
+output = 32_766

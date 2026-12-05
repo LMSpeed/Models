@@ -1,0 +1,38 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "ERNIE 5.5 Flash Preview"
+open_weights = true
+release_date = "2026-11-11"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 14
+total_billions = 280
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://ernie.baidu.com/zh/release/ernie-5-5-flash-preview/"
+
+[[sources]]
+checked_at = "2026-11-25"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"

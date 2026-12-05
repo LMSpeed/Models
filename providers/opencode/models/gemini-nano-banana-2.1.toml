@@ -1,0 +1,47 @@
+# Model: https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1
+# Standard pricing: https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-2.1
+#   $1.50 per 1M input tokens (text/image/video), $7.50 per 1M text and thinking output tokens,
+#   and $30.00 per 1M image output tokens.
+# Effort: generationConfig.thinkingConfig.thinkingLevel = minimal|medium|high, default medium.
+# APIs: Google generateContent and streamGenerateContent through OpenCode's public inference endpoint.
+model = "google/gemini-nano-banana-2.1"
+recommended_api = "images"
+schema = 2
+
+[api.generate-content]
+base_url = "https://opencode.ai/inference/google/v1beta"
+
+  [api.generate-content.sdk]
+  aisdk = "@ai-sdk/google"
+  opencodeai = "@opencode/ai/providers/google"
+
+[api.images]
+base_url = "https://opencode.ai/inference/google/v1beta"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/google"
+  opencodeai = "@opencode/ai/providers/google/images"
+
+[capabilities]
+cache = false
+structured_output = false
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "medium", "high" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "medium"
+
+[cost.image.output]
+price = 30
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 7.5

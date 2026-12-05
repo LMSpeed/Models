@@ -1,0 +1,36 @@
+# Priced per query on https://regolo.ai/pricing (EUR 0.01, accessed 2026-10-21), which v2 can't express; the per-token cost below is stale.
+# API: POST https://api.regolo.ai/v1/rerank (https://docs.regolo.ai/models/families/rerank/)
+description = "Reranking model for improving retrieval quality in search and recommendation systems"
+family = "qwen-reranker"
+name = "Qwen3-Reranker-4B"
+open_weights = true
+release_date = "2026-02-01"
+schema = 2
+type = "reranking"
+
+[api.rerank.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.12
+
+[cost.text.output]
+price = 0.12
+
+[limit]
+context = 32_768
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

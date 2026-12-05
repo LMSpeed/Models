@@ -1,0 +1,66 @@
+description = "Frontier GPT model for professional reasoning, coding, and multimodal work"
+family = "gpt-pro"
+last_updated = "2026-11-18"
+name = "GPT-6.2 Sol Pro"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-11-17"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.2
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 272_000
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 1_050_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

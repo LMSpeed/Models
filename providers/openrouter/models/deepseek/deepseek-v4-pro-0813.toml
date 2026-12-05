@@ -1,0 +1,43 @@
+# Toggle: reasoning.enabled = true|false
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+# Mid-conversation: system_updates unset. OpenRouter doesn't document mid-conversation system messages for this model, and it routes to about 20 upstreams; DeepSeek's own API moves them to the leading prompt on V4 Pro (providers/deepseek). The earlier true came from one live run (cache kept on Sail Research, 2026-10-19), which isn't enough on its own.
+# effort_updates = false: configuration_update is rejected with a 400 for this model (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#mid-conversation-effort)
+# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
+model = "deepseek/deepseek-v4-pro-0813"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1307
+
+  [cost.text.input.cache]
+  read = 0.13
+
+[cost.text.output]
+price = 4.4
+
+[limit]
+context = 1_048_576
+output = 393_216

@@ -1,0 +1,22 @@
+description = "Advanced Gemini model for complex reasoning, coding, and multimodal analysis"
+model = "google/gemini-2.5-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.31
+
+[cost.text.output]
+price = 10

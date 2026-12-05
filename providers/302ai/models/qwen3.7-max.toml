@@ -1,0 +1,18 @@
+# Toggle: enable_thinking true|false
+# Budget: thinking_budget (integer reasoning tokens)
+model = "alibaba/qwen3.7-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 1.8
+
+[cost.text.output]
+price = 5.3

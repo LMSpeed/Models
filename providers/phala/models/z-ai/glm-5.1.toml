@@ -1,0 +1,31 @@
+# Source (accessed 2026-10-25): https://inference.phala.com/v1/models
+# Off ignored on this host: reasoning.enabled=false and reasoning_effort=none returned non-empty reasoning_content and 256 reasoning tokens on 3/3 prompts (2026-10-25).
+# Limits: catalog context_length 202752, max_output_length 128000
+# Cache: catalog pricing.input_cache_read
+model = "zhipuai/glm-5.1"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1.21
+
+  [cost.text.input.cache]
+  read = 0.6
+
+[cost.text.output]
+price = 4.2
+
+[limit]
+context = 202_752
+output = 128_000

@@ -1,0 +1,52 @@
+# Sources:
+# - Ofox model page: https://ofox.ai/models/openai/gpt-6-astra
+# - Ofox catalog API: https://api.ofox.ai/v2/models/catalog?include=provider_price&search=gpt-6-astra
+# - OpenAI model docs (reasoning effort): https://developers.openai.com/api/docs/models/gpt-6-astra
+# Ofox publishes flat $10/$50 (+ cache) with no >=272k context tier in the catalog, so no [[cost.tiers]].
+# Mid-conversation (Ofox Responses, https://ofox.ai/docs/api/openai/responses): system_updates, effort_updates, tools.updates unset: OpenAI supports them, but Ofox's reference doesn't document passing them through.
+# Cache: automatic prefix caching (https://ofox.ai/docs/develop/models/gpt#caching).
+model = "openai/gpt-6-astra"
+schema = 2
+
+[api.responses]
+base_url = "https://api.ofox.ai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 8.5
+
+  [cost.text.input.cache]
+  read = 0.85
+  write = 10.625
+
+  [[cost.text.input.overrides]]
+  price = 17
+
+    [cost.text.input.overrides.cache]
+    read = 1.7
+    write = 21.25
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 42.5
+
+  [[cost.text.output.overrides]]
+  price = 63.75
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

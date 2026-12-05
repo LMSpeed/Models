@@ -1,0 +1,42 @@
+# Source: https://routellm.abacus.ai/v1/models
+# RouteLLM input_modalities: ['text', 'image', 'audio', 'video']
+# RouteLLM output_modalities: ['text']
+# RouteLLM context_length: 1048576
+# RouteLLM max_completion_tokens: 131072
+# RouteLLM input_token_rate: 0.00000125
+# RouteLLM output_token_rate: 0.00000425
+# RouteLLM cached_input_token_rate: 0.00000015
+# RouteLLM thinking: True
+model = "meta/muse-spark-1.2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 4.25
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "audio/mpeg",
+  "audio/wav",
+  "video/mp4"
+]
+output = [ "text" ]

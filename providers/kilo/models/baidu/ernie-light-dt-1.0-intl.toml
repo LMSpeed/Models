@@ -1,0 +1,38 @@
+description = "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique sparse attention mechanism developed by..."
+family = "ernie"
+name = "Baidu: ERNIE-Light-DT-1.0"
+open_weights = false
+release_date = "2026-11-10"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.13
+
+  [cost.text.input.cache]
+  read = 0.113
+
+[cost.text.output]
+price = 3.94
+
+[limit]
+context = 1_024_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

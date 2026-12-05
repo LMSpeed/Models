@@ -1,0 +1,26 @@
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+name = "MiniMax M2.7 (SCX.ai (Turbo))"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.48
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 1.79
+
+[limit]
+context = 196_608
+output = 131_100

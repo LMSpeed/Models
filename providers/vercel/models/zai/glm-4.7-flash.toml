@@ -1,0 +1,43 @@
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-19): routed to Amazon Bedrock Converse, which rejects system-role messages for this model (https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Message.html), so the gateway cannot keep them in place. No per-turn effort or tool-change mechanism reaches this model on this API.
+model = "zhipuai/glm-4.7-flash"
+name = "GLM 4.7 Flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "high" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.07
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 200_000
+output = 131_000

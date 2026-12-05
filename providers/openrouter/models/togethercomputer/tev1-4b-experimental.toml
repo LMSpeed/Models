@@ -1,0 +1,33 @@
+description = "Decision model for typed evaluation of shared state"
+name = "Tev1 4B Experimental"
+open_weights = true
+release_date = "2026-09-30"
+schema = 2
+type = "decision"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.042
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

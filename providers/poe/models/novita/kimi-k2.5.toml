@@ -1,0 +1,30 @@
+# Output limit: capped at the 128,000 context; no host cap is documented and the 262,144 from the base model or host listing is larger.
+# Toggle: extra_body.enable_thinking true|false (Poe's parameter for Novita-hosted bots in https://api.poe.com/v1/models, e.g. deepseek-v3.2, glm-4.6; this bot isn't in the public listing)
+# Status: https://poe.com/Kimi-K2.5 is titled "Kimi-K2.5_DEPRECATED" (2026-10-21).
+model = "moonshotai/kimi-k2.5"
+name = "Kimi-K2.5"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 128_000
+output = 128_000

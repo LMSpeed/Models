@@ -1,0 +1,7 @@
+api = "https://api.cline.bot/api/v1"
+doc = "https://docs.cline.bot/getting-started/clinepass"
+env = [ "CLINE_API_KEY" ]
+name = "ClinePass"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

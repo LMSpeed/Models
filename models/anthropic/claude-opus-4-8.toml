@@ -1,0 +1,88 @@
+description = "Top Claude Opus tier for the hardest reasoning, coding, and long-horizon agents"
+family = "claude-opus"
+knowledge = "2026-01"
+name = "Claude Opus 4.8"
+open_weights = false
+release_date = "2026-05-28"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-28"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 69.2
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+
+[[benchmarks]]
+date = "2026-05-28"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 74.6
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+version = "2.1"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 88.6
+source = "https://benchlm.ai/benchmarks/sweVerified"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 49.8
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 57.9
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 83.4
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+
+[[benchmarks]]
+dataset = "Diamond"
+date = "2026-06-09"
+metric = "pass rate"
+name = "FrontierCode"
+score = 13.4
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "high effort"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

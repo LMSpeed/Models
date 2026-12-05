@@ -1,0 +1,46 @@
+# OpenAI Standard API prices in USD per million tokens; checked 2026-10-13.
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/models/gpt-6.1-sol
+# Long-context rates apply to the full request above 272K input tokens.
+model = "openai/gpt-6.1-sol"
+schema = 2
+
+[api.responses]
+base_url = "https://api.aixy-gateway.com/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.2
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

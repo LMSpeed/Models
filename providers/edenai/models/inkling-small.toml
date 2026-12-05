@@ -1,0 +1,26 @@
+# Output limit: capped at the 524,288 context; no host cap is documented and the 1,048,576 from the base model or host listing is larger.
+model = "thinkingmachines/inkling-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 524_288
+output = 524_288

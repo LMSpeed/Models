@@ -1,0 +1,90 @@
+# Mid-conversation (Chat Completions, live 2026-10-23 pinned to Minimax): system_updates = true: late system message kept in place (cache read 5,283 -> 5,285 and 5,949 -> 5,951 tokens, control 5,949 -> 5,949) and followed, same as MiniMax's own API
+# Per API: system_updates on [api.chat-completions] only, where it was tested. Responses and Messages are untested for this model.
+description = "MiniMax multimodal coding model for long-context reasoning and agent tasks"
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+  [cost.text.input.cache]
+  read = 0.0075
+
+  [[cost.text.input.overrides]]
+  price = 0.075
+
+    [cost.text.input.overrides.cache]
+    read = 0.0075
+
+[[cost.text.input.overrides.when.any]]
+[cost.text.input.overrides.when.any.utc_hours]
+gte = "15:00"
+
+[[cost.text.input.overrides.when.any]]
+[cost.text.input.overrides.when.any.utc_hours]
+lt = "01:00"
+
+  [[cost.text.input.overrides]]
+  price = 0.15
+
+    [cost.text.input.overrides.cache]
+    read = 0.015
+
+[[cost.text.input.overrides.when.all]]
+[cost.text.input.overrides.when.all.utc_hours]
+gte = "01:00"
+
+[[cost.text.input.overrides.when.all]]
+[cost.text.input.overrides.when.all.utc_hours]
+lt = "15:00"
+
+[cost.text.output]
+price = 0.3
+
+  [[cost.text.output.overrides]]
+  price = 0.3
+
+[[cost.text.output.overrides.when.any]]
+[cost.text.output.overrides.when.any.utc_hours]
+gte = "15:00"
+
+[[cost.text.output.overrides.when.any]]
+[cost.text.output.overrides.when.any.utc_hours]
+lt = "01:00"
+
+  [[cost.text.output.overrides]]
+  price = 0.6
+
+[[cost.text.output.overrides.when.all]]
+[cost.text.output.overrides.when.all.utc_hours]
+gte = "01:00"
+
+[[cost.text.output.overrides.when.all]]
+[cost.text.output.overrides.when.all.utc_hours]
+lt = "15:00"
+
+[limit]
+context = 1_048_576

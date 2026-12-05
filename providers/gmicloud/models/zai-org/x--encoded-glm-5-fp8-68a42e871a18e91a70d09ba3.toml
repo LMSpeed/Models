@@ -1,0 +1,21 @@
+model = "zhipuai/glm-5"
+provider_model_id = "zai-org/GLM-5-FP8"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.12
+
+[cost.text.output]
+price = 1.92
+
+[limit]
+context = 202_752

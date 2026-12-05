@@ -1,0 +1,4 @@
+description = "Google's Gemini and Gemma work pairs frontier multimodal reasoning with long-context infrastructure and open-weight options for developers."
+icon = "google"
+name = "Google"
+schema = 2

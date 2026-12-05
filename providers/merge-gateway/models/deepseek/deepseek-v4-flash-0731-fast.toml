@@ -1,0 +1,23 @@
+model = "deepseek/deepseek-v4-flash-0731"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.28
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 0.56

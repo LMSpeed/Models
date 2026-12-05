@@ -1,0 +1,19 @@
+# Deprecated: its model page on https://unorouter.com/en/models tags it "Deprecated" (accessed 2026-10-21).
+model = "zhipuai/glm-5.2"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1.6001
+
+[cost.text.output]
+price = 5.0288

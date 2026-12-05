@@ -1,0 +1,17 @@
+model = "nousresearch/hermes-3-llama-3.1-70b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.7
+
+[cost.text.output]
+price = 0.7

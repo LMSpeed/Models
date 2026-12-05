@@ -1,0 +1,46 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type realtime)
+# https://vercel.com/docs/ai-gateway/modalities/realtime
+# Price: session duration billed as audio input per second
+description = "Realtime voice model for low-latency spoken conversations"
+family = "elevenlabs"
+limit = { }
+name = "Eleven Realtime v1 Mini"
+open_weights = false
+release_date = "2026-10-27"
+schema = 2
+type = "realtime"
+
+[api.realtime]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.realtime.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 0.0013334
+unit = "second"
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 6
+
+[modalities]
+input = [ "text", "audio/pcm" ]
+output = [ "text", "audio/pcm" ]

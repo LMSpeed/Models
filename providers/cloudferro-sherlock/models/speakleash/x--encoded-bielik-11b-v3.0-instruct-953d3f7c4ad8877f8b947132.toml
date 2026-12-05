@@ -1,0 +1,35 @@
+description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
+knowledge = "2025-03"
+name = "Bielik 11B v3.0 Instruct"
+open_weights = true
+provider_model_id = "speakleash/Bielik-11B-v3.0-Instruct"
+release_date = "2025-03-13"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.67
+
+[cost.text.output]
+price = 0.67
+
+[limit]
+context = 32_000
+output = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

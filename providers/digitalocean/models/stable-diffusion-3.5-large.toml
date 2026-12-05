@@ -1,0 +1,36 @@
+# Endpoints: https://docs.digitalocean.com/products/inference/how-to/si-endpoints/ (POST /v1/images/generations)
+# Prices: https://docs.digitalocean.com/products/inference/details/pricing/ ($0.08 per image)
+# Output: /v1/images/generations output_format "Supported values: png, webp, jpeg"
+#   (https://docs.digitalocean.com/reference/api/reference/serverless-inference/).
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "stable-diffusion"
+last_updated = "2026-04-30"
+name = "Stable Diffusion 3.5 Large"
+open_weights = true
+release_date = "2024-10-22"
+schema = 2
+type = "image"
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/digitalocean/images"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.image.output]
+price = 0.08
+unit = "image"
+
+[limit]
+context = 256
+output = 1
+
+[modalities]
+input = [ "text" ]
+output = [ "image/png", "image/webp", "image/jpeg" ]

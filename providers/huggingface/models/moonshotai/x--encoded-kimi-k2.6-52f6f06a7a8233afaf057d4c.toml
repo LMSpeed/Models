@@ -1,0 +1,49 @@
+# Lab identity: https://huggingface.co/moonshotai/Kimi-K2.6
+# max_tokens_field: the router's Chat Completion API documents max_tokens and not max_completion_tokens (https://huggingface.co/docs/inference-providers/tasks/chat-completion, accessed 2026-10-24)
+# Modalities: the router lists ["text","image"] input (https://router.huggingface.co/v1/models, 2026-11-24), so video is left out; image types are the lab's.
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+model = "moonshotai/kimi-k2.6"
+name = "Kimi-K2.6"
+provider_model_id = "moonshotai/Kimi-K2.6"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.57
+
+  [cost.text.input.cache]
+  read = 0.114
+
+[cost.text.output]
+price = 2.4
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

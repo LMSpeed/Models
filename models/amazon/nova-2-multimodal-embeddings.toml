@@ -1,0 +1,50 @@
+# Sources:
+# - Model card (launch Oct 28, 2025; audio, image, text and video in, embedding out): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html
+# - Context up to 8K tokens or 30 s of video/audio per synchronous request; 3072, 1024, 384 or 256 dimensions;
+#   image PNG, JPEG, WEBP, GIF; audio MP3, WAV, OGG; video MP4, MOV, MKV, WEBM, FLV, MPEG, MPG, WMV, 3GP:
+#   https://docs.aws.amazon.com/nova/latest/nova2-userguide/embeddings.html
+description = "Amazon embedding model that maps text, documents, images, video and audio into one vector space"
+name = "Nova Multimodal Embeddings"
+open_weights = false
+release_date = "2025-10-28"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 3_072
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/ogg",
+  "video/mp4",
+  "video/quicktime",
+  "video/x-matroska",
+  "video/webm",
+  "video/x-flv",
+  "video/mpeg",
+  "video/x-ms-wmv",
+  "video/3gpp"
+]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

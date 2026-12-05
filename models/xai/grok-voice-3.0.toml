@@ -1,0 +1,41 @@
+# Sources:
+# - https://docs.x.ai/developers/models/grok-voice-3.0
+# - https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech (session.update: tools, reasoning.effort high|none)
+# - https://docs.x.ai/developers/release-notes (2026-10-14: grok-voice-3.0 available; grok-voice-latest points to it)
+# xAI publishes no token context or output window for Speech to Speech; zero denotes not published.
+# Audio MIME types: https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech#configuring-audio-format (audio/pcm, audio/pcmu, audio/pcma, audio/opus)
+description = "Speech-to-speech model for real-time voice agents with tool use and optional reasoning"
+family = "grok-voice"
+limit = { }
+name = "Grok Voice 3.0"
+open_weights = false
+release_date = "2026-10-14"
+schema = 2
+type = "realtime"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[modalities]
+input = [
+  "text",
+  "audio/pcm",
+  "audio/pcmu",
+  "audio/pcma",
+  "audio/opus"
+]
+output = [
+  "text",
+  "audio/pcm",
+  "audio/pcmu",
+  "audio/pcma",
+  "audio/opus"
+]

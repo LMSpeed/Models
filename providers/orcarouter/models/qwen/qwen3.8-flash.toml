@@ -1,0 +1,29 @@
+# Toggle: enable_thinking; effort: reasoning_effort; budget: thinking_budget
+# Controls follow Alibaba's API for this model and the host's qwen3.8-max entry.
+# Prices: https://api.orcarouter.ai/api/pricing and https://api.orcarouter.ai/api/v1/models (accessed 2026-11-30).
+model = "alibaba/qwen3.8-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.0184
+  write = 0.23
+
+[cost.text.output]
+price = 0.47

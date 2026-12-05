@@ -1,0 +1,38 @@
+model = "alibaba/qwen3-vl-235b-a22b-instruct"
+provider_model_id = "Qwen/Qwen3-VL-235B-A22B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 0.88
+
+[limit]
+context = 262_144

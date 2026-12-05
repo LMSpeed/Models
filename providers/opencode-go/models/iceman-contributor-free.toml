@@ -1,0 +1,32 @@
+description = "Stealth model, free for a limited time"
+name = "Iceman Contributor Free"
+open_weights = false
+release_date = "2026-10-24"
+schema = 2
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,20 @@
+# Synced from https://openrouter.ai/api/v1/models?output_modalities=embeddings (prices per token)
+# https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request
+family = "nemotron-embed-free"
+model = "nvidia/nemotron-3-embed-1b"
+name = "Nemotron 3 Embed 1B (free)"
+provider_model_id = "nvidia/nemotron-3-embed-1b:free"
+schema = 2
+
+[api.embeddings]
+base_url = "https://openrouter.ai/api/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@openrouter/ai-sdk-provider"
+  opencodeai = "@opencode/ai/providers/openrouter/embeddings"
+
+[cost.text.input]
+price = 0
+
+[limit]
+context = 4_096

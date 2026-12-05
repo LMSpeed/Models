@@ -1,0 +1,7 @@
+api = "https://api.ai-router.dev/v1"
+doc = "https://ai-router.dev/openai-compatible-api-gateway/"
+env = [ "AI_ROUTER_API_KEY" ]
+name = "AI-ROUTER"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

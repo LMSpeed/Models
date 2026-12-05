@@ -1,0 +1,52 @@
+# Modalities: image formats from models/bytedance-seed/seed-2.0-lite.toml (same model)
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+family = "seed"
+name = "Seed 2.0 Lite (260428) (ByteDance)"
+open_weights = false
+release_date = "2026-04-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 2
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/x-icon",
+  "image/x-icns",
+  "image/sgi",
+  "image/jp2",
+  "image/heic"
+]
+output = [ "text" ]

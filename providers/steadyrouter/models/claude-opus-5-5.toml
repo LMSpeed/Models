@@ -1,0 +1,10 @@
+# Live probe through https://api.steadyrouter.com/v1/chat/completions, 2026-11-05.
+model = "anthropic/claude-opus-5-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true

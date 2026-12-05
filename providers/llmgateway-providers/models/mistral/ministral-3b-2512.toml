@@ -1,0 +1,21 @@
+model = "mistral/ministral-3b-2512"
+name = "Ministral 3B (Mistral AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+output = 131_072

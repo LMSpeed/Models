@@ -1,0 +1,23 @@
+model = "deepseek/deepseek-r1-0528"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.35
+
+[cost.text.output]
+price = 2.15
+
+[limit]
+context = 164_000

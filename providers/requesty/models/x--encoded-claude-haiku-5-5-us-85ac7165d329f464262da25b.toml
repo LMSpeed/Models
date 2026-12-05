@@ -1,0 +1,41 @@
+model = "anthropic/claude-haiku-5-5"
+name = "Claude Haiku 5.5 (US)"
+provider_model_id = "claude-haiku-5-5@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.11
+
+  [cost.text.input.cache]
+  read = 0.011
+  write = 0.1375
+
+  [[cost.text.input.overrides]]
+  price = 0.55
+
+    [cost.text.input.overrides.cache]
+    read = 0.055
+    write = 0.6875
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.55
+
+  [[cost.text.output.overrides]]
+  price = 2.75
+
+[cost.text.output.overrides.when.context]
+gt = 100_000

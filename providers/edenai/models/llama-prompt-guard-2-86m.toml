@@ -1,0 +1,17 @@
+model = "meta/llama-prompt-guard-2-86m"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.04
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.04

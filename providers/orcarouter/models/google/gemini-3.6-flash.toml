@@ -1,0 +1,24 @@
+# Prices (accessed 2026-10-21): 0.75/3.75, cache read 0.075, in both
+# https://api.orcarouter.ai/api/pricing and https://api.orcarouter.ai/v1/models
+# (the host no longer bills 2x Google's rate).
+model = "google/gemini-3.6-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 3.75

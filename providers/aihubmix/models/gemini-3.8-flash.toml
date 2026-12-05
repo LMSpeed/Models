@@ -1,0 +1,38 @@
+# Effort: low|medium|high
+# $.reasoning_effort on /v1/chat/completions (alias $.reasoning.effort, which is also the Responses field);
+# $.output_config.effort on /v1/messages, subject to model support.
+# https://docs.aihubmix.com/cn/api/unified-inference
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+model = "google/gemini-3.8-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.audio.input]
+price = 0.75
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.075
+  storage = 0.5
+
+[cost.text.output]
+price = 3.75
+
+[cost.video.input]
+price = 0.75

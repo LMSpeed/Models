@@ -1,0 +1,79 @@
+# Release date: 2025-07-22, the GA release of gemini-2.5-flash-lite (https://ai.google.dev/gemini-api/docs/deprecations, Release date column).
+description = "Lean Gemini 2.5 lane for cheap multimodal traffic and quick agents"
+family = "gemini-flash-lite"
+knowledge = "2025-01"
+name = "Gemini 2.5 Flash-Lite"
+open_weights = false
+release_date = "2025-07-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 9.5
+source = "https://openrouter.ai/google/gemini-2.5-flash-lite/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 19.3
+source = "https://openrouter.ai/google/gemini-2.5-flash-lite/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 4.5
+source = "https://openrouter.ai/google/gemini-2.5-flash-lite/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "application/pdf"
+]
+output = [ "text" ]

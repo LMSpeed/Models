@@ -1,0 +1,19 @@
+model = "meta/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B Instruct Turbo"
+provider_model_id = "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.76176
+
+[cost.text.output]
+price = 2.383674
+
+[limit]
+output = 127_000

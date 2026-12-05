@@ -1,0 +1,27 @@
+# Image output MIME types: https://developers.openai.com/api/docs/guides/image-generation#output-format (output_format: png, jpeg, webp)
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "gpt-image"
+limit = { }
+name = "GPT Image 2.5 Sunburst"
+open_weights = false
+release_date = "2026-09-08"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/png", "image/jpeg", "image/webp" ]
+
+[specs.image]
+generation = true

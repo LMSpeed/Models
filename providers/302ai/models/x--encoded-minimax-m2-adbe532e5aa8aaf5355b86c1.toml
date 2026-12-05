@@ -1,0 +1,19 @@
+model = "minimax/x--encoded-minimax-m2-adbe532e5aa8aaf5355b86c1"
+provider_model_id = "MiniMax-M2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0.33
+
+[cost.text.output]
+price = 1.32
+
+[limit]
+context = 1_000_000
+output = 128_000

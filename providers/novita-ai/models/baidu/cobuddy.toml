@@ -1,0 +1,26 @@
+# https://novita.ai/models/model-detail/baidu-cobuddy
+# Toggle: thinking.type = enabled|disabled (Novita/relay baseline; live checks returned server_overload).
+model = "baidu/cobuddy"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.28
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 1.13

@@ -1,0 +1,28 @@
+# knowledge: the host's value, unsourced (no official cutoff found). Kept so v1 doesn't lose it.
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/minimax/models/MiniMax-M2.5.toml (Zen passes requests through).
+description = "Legacy model retained for compatibility with older integrations"
+family = "minimax-m-free"
+knowledge = "2025-01"
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+name = "MiniMax-M2.5 Free"
+schema = 2
+status = "deprecated"
+
+[api.messages]
+base_url = "https://opencode.ai/inference/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

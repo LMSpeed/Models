@@ -1,0 +1,26 @@
+# Retired 2026-10-04 (rerouted to its replacement): https://docs.tensorx.ai/api-reference/model-deprecation (accessed 2026-10-21).
+# Effort: reasoning_effort = <value>; reasoning is mandatory and "none" is rejected (from the v1 file's inline comment; the model is retired, so the current docs no longer cover it).
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.075
+  write = 0.375
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 196_608
+output = 65_536

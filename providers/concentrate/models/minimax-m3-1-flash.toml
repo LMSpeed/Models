@@ -1,0 +1,35 @@
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 512
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.6
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

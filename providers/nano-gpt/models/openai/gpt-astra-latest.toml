@@ -1,0 +1,51 @@
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+# Cache: implicit (automatic) for OpenAI models (https://docs.nano-gpt.com/api-reference/miscellaneous/prompt-caching)
+# Modalities (image: NanoGPT Chat Completions accepts png, jpeg, webp): https://docs.nano-gpt.com/api-reference/endpoint/chat-completion#image-input
+description = "Compatibility alias that routes to GPT 6 Astra, the latest supported GPT Astra model."
+family = "gpt-astra"
+name = "GPT Astra Latest"
+open_weights = false
+release_date = "2026-09-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 1
+  write = 12.5
+
+[cost.text.output]
+price = 50
+
+[limit]
+context = 1_050_000
+input = 1_050_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

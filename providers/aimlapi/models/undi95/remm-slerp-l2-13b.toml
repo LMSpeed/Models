@@ -1,0 +1,17 @@
+model = "undi95/remm-slerp-l2-13b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.529
+
+[cost.text.output]
+price = 0.7935
+
+[limit]
+output = 4_096

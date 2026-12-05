@@ -1,0 +1,134 @@
+description = "Fast Gemini model balancing multimodal reasoning, tool use, and cost"
+family = "gemini-flash"
+knowledge = "2025-01"
+name = "Gemini 3.5 Flash"
+open_weights = false
+release_date = "2026-05-19"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-19"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 76.2
+source = "https://deepmind.google/models/gemini/flash/"
+version = "2.1"
+
+[[benchmarks]]
+dataset = "public"
+date = "2026-05-19"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 55.1
+source = "https://deepmind.google/models/gemini/flash/"
+variant = "single attempt"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "MCP Atlas"
+score = 83.6
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "Toolathlon"
+score = 56.5
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 78.4
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "MMMU Pro"
+score = 83.6
+source = "https://deepmind.google/models/gemini/flash/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 84.2
+source = "https://deepmind.google/models/gemini/flash/"
+variant = "no tools"
+
+[[benchmarks]]
+dataset = "full set, text + MM"
+date = "2026-05-19"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 40.2
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "ARC-AGI-2"
+score = 72.1
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_656
+source = "https://deepmind.google/models/gemini/flash/"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

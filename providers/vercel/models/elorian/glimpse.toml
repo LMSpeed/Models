@@ -1,0 +1,51 @@
+# Modalities: generic image kept, Elorian publishes no image format list for Glimpse
+# Mid-conversation (@ai-sdk/gateway): no per-turn effort or tool-change mechanism reaches this model on this API. system_updates left unset: live cache results on the default route were inconclusive.
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+model = "elorian-labs/glimpse-1.0"
+name = "Glimpse"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "xhigh" ]
+supported = true
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 220_000
+output = 4_096
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,27 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# Output ceiling: capped at the host context window (prompt plus completion).
+# Live /chat/completions (2026-10-14): reasoning_effort = minimal|none -> HTTP 400 invalid option.
+model = "thinkingmachines/inkling-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_000_000
+output = 1_000_000

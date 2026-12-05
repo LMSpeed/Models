@@ -1,0 +1,16 @@
+description = "Decision model for typed evaluation of shared state"
+model = "microsoft/microsoft-decision-1"
+schema = 2
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.042
+
+[cost.text.output]
+price = 0

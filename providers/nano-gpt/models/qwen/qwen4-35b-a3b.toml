@@ -1,0 +1,31 @@
+model = "alibaba/qwen4-35b-a3b"
+name = "Qwen4 35B A3B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.0225
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.15
+
+[limit]
+context = 262_144
+input = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

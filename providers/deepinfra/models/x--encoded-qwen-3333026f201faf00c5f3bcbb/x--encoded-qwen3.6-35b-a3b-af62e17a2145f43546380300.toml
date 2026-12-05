@@ -1,0 +1,44 @@
+# Lab identity: https://deepinfra.com/Qwen/Qwen3.6-35B-A3B (Hugging Face repo Qwen/Qwen3.6-35B-A3B)
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen3.6-35b-a3b"
+name = "Qwen3.6 35B A3B"
+provider_model_id = "Qwen/Qwen3.6-35B-A3B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 0.95
+
+[limit]
+output = 81_920

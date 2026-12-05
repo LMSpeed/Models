@@ -1,0 +1,31 @@
+# Release date: 2025-07-14, the GA release of gemini-embedding-001 (https://ai.google.dev/gemini-api/docs/deprecations, Release date column).
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "gemini-embedding"
+knowledge = "2025-05"
+name = "Gemini Embedding 001"
+open_weights = false
+release_date = "2025-07-14"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 2_048
+output = 1
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 2_048

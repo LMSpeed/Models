@@ -1,0 +1,7 @@
+api = "https://inference.hetzner.com/v1"
+doc = "https://experiments.hetzner.com/docs/inference"
+env = [ "HETZNER_API_KEY" ]
+name = "Hetzner"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

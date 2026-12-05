@@ -1,0 +1,26 @@
+# Released 2025-12-01 (Kling Omni Launch Week, day 1): https://x.com/Kling_ai/status/1995506929461002590
+# Image inputs JPG/JPEG or PNG: https://app.klingai.com/global/dev/document-api/apiReference/model/imageToVideo
+# Output: MP4.
+description = "Unified multimodal Kling model for video generation and editing"
+family = "kling-omni"
+limit = { }
+name = "Kling VIDEO O1"
+open_weights = false
+release_date = "2025-12-01"
+schema = 2
+type = "video"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "video/mp4" ]

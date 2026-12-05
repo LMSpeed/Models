@@ -1,0 +1,28 @@
+description = "Codex GPT for repository edits, code review, and practical software agents"
+family = "gpt-codex"
+knowledge = "2024-09-30"
+name = "GPT-5.1 Codex"
+open_weights = false
+release_date = "2025-11-13"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

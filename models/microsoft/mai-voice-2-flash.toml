@@ -1,0 +1,26 @@
+# Released 2026-07-23: https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/
+# Output formats: mp3 and pcm, as documented for OpenRouter's speech API (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/tts
+description = "Low-latency MAI-Voice-2 text-to-speech model for voice agents"
+family = "mai-voice-flash"
+limit = { }
+name = "MAI-Voice-2-Flash"
+open_weights = false
+release_date = "2026-07-23"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/pcm" ]

@@ -1,0 +1,34 @@
+# Created by the Hugging Face sync.
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+model = "meta/llama-4-maverick-17b-instruct"
+provider_model_id = "meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.35
+
+  [cost.text.input.cache]
+  read = 0.17
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 524_288

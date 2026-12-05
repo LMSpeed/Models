@@ -1,0 +1,31 @@
+# Image input: POST https://ai-gateway.vercel.sh/v1/images/edits uses the input image (verified live 2026-10-28)
+# Modalities: Topaz Image API output_format jpeg, png, tiff, https://developer.topazlabs.com/reference/image/enhance
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+limit = { }
+name = "Wonder 3.5"
+open_weights = false
+release_date = "2026-10-06"
+schema = 2
+type = "image"
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image/jpeg", "image/png", "image/tiff" ]

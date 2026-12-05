@@ -1,0 +1,170 @@
+# Benchmarks sourced from MiMo-V2.6-Flash-RL use its "MiMo-V2.5 Pro" comparison column.
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host. The checkpoint's
+#   generation_config.json sets temperature 1.0 and top_p 0.95; the MiMo API pins both in thinking mode
+#   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
+description = "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution"
+family = "mimo-pro"
+knowledge = "2024-12"
+name = "MiMo-V2.5-Pro"
+open_weights = true
+release_date = "2026-04-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 78.9
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+
+[[benchmarks]]
+date = "2026-04-22"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 57.2
+source = "https://mimo.xiaomi.com/mimo-v2-5-pro/"
+
+[[benchmarks]]
+date = "2026-04-22"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 86.6
+source = "https://mimo.xiaomi.com/mimo-v2-5-pro/"
+
+[[benchmarks]]
+metric = "score"
+name = "DeepSWE"
+score = 19
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+version = "1.1"
+
+[[benchmarks]]
+metric = "score"
+name = "ProgramBench"
+score = 12.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo Code Bench"
+score = 40.4
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "AutomationBench"
+score = 16
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+version = "1.0.6"
+
+[[benchmarks]]
+metric = "score"
+name = "Toolathlon-Verified"
+score = 49.1
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_107
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+version = "2.1"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 13.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "Terminal-Bench"
+score = 1.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+version = "4.0"
+
+[[benchmarks]]
+metric = "score"
+name = "Terminal-Bench"
+score = 65.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+version = "2.1"
+
+[[benchmarks]]
+metric = "score"
+name = "JobBench"
+score = 25
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "CyberGym"
+score = 40
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo Cyber Bench"
+score = 0
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "ExploitGym"
+score = 0.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "ExploitBench"
+score = 16.6
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[[benchmarks]]
+metric = "score"
+name = "SEC-Bench Pro"
+score = 17.7
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+variant = "MiMo-V2.5 Pro comparison column"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-17"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"

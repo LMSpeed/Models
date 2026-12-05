@@ -1,0 +1,57 @@
+# https://intl.cloud.tencent.com/document/product/1300/78934 (Hy4 flash: 1M context, 960K max input, 64K max output;
+#   deep reasoning, function calling, caching, image understanding; accessed 2026-11-16)
+# Released 2026-11-16 (Tencent Hy announcement). Image formats follow tencent/hy4.
+# Open weights under the Tencent Hy License (public, not gated, published 2026-11-17):
+#   https://huggingface.co/tencent/Hy4-flash
+description = "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window."
+family = "hy-flash"
+name = "Hy4 flash"
+open_weights = true
+release_date = "2026-11-16"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+input = 983_040
+output = 65_536
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 12
+total_billions = 220
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/output",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions"
+]
+url = "https://github.com/Tencent-Hunyuan/Hy4-flash"
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [ "/release_date" ]
+url = "https://hunyuan.tencent.com/research/100145?langVersion=zh"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/tencent/Hy4-flash"

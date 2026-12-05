@@ -1,0 +1,43 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=sakana%2Ffugu-ultra (accessed 2026-07-21)
+model = "sakana/fugu-ultra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+
+  [[cost.text.input.overrides]]
+  price = 10
+
+    [cost.text.input.overrides.cache]
+    read = 1
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 30
+
+  [[cost.text.output.overrides]]
+  price = 45
+
+[cost.text.output.overrides.when.context]
+gt = 272_000
+
+[limit]
+output = 128_000

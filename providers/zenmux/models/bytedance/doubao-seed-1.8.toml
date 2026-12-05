@@ -1,0 +1,83 @@
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+# Effort: Chat reasoning_effort = minimal|low|medium|high (https://docs.zenmux.ai/guide/advanced/reasoning.html).
+# Modalities: video formats from the Volcengine Ark video understanding, 视频格式说明 table (https://www.volcengine.com/docs/82379/1895586).
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+model = "bytedance-seed/seed-1-8"
+name = "Doubao-Seed-1.8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "minimal", "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.11
+
+  [cost.text.input.cache]
+  read = 0.023
+  storage = 0.0024
+
+  [[cost.text.input.overrides]]
+  price = 0.17
+
+    [cost.text.input.overrides.cache]
+    read = 0.023
+    storage = 0.0024
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 0.34
+
+    [cost.text.input.overrides.cache]
+    read = 0.023
+    storage = 0.0024
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+[cost.text.output]
+price = 0.28
+
+  [[cost.text.output.overrides]]
+  price = 2.27
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 3.41
+
+[cost.text.output.overrides.when.context]
+gt = 128_000
+
+[limit]
+output = 32_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/x-icon",
+  "image/x-icns",
+  "image/sgi",
+  "image/jp2",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/quicktime"
+]
+output = [ "text" ]

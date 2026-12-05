@@ -1,0 +1,28 @@
+# Deprecated: the model page shows "State: Deprecated" (https://www.siliconflow.com/models/qwen3-5-397b-a17b, 2026-10-21); SiliconFlow China
+# retired the same model on 2026-09-11 (https://docs.siliconflow.cn/docs/release-notes/overview).
+model = "alibaba/qwen3.5-397b-a17b"
+provider_model_id = "Qwen/Qwen3.5-397B-A17B"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.39
+
+[cost.text.output]
+price = 2.34
+
+[limit]
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

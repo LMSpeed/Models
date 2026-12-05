@@ -1,0 +1,22 @@
+model = "meta/muse-ember-1.0"
+name = "Muse Ember 1.0 (Meta)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.004
+
+[cost.text.output]
+price = 0.5

@@ -1,0 +1,30 @@
+# Toggle: $.reasoning_effort = "none" disables thinking; any other accepted
+# value (or omitting the field) leaves it on. The gateway maps it to the
+# deployment's thinking switch.
+# https://docs.llmgateway.io/features/reasoning
+model = "zhipuai/glm-4.5v"
+name = "GLM-4.5V (Z AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+context = 128_000
+output = 16_000

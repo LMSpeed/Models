@@ -1,0 +1,32 @@
+# https://huggingface.co/BAAI/bge-reranker-v2-m3
+# Reranker: no sampling, output is relevance scores.
+description = "Lightweight multilingual cross-encoder that scores query-document relevance"
+family = "bge-reranker"
+license = "Apache-2.0"
+name = "BGE Reranker V2 M3"
+open_weights = true
+release_date = "2024-03-15"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/BAAI/bge-reranker-v2-m3"

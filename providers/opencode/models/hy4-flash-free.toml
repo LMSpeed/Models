@@ -1,0 +1,23 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/.
+# Effort: reasoning_effort = none|high, as on Tencent TokenHub (https://cloud.tencent.com/document/product/1823/131208), which this host proxies.
+# Mid-conversation flags left out: tencent has no provider file for tencent/hy4-flash to follow.
+family = "hy-flash-free"
+model = "tencent/hy4-flash"
+name = "Hy4 flash Free"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities.reasoning]
+effort = [ "none", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

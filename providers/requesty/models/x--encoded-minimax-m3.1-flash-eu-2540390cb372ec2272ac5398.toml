@@ -1,0 +1,28 @@
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+name = "MiniMax-M3.1-Flash (EU)"
+provider_model_id = "minimax-m3.1-flash@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_048_576
+output = 1_048_576

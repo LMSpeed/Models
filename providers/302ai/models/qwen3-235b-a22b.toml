@@ -1,0 +1,18 @@
+model = "alibaba/qwen3-235b-a22b"
+name = "Qwen3-235B-A22B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0.29
+
+[cost.text.output]
+price = 2.86
+
+[limit]
+context = 128_000

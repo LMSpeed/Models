@@ -1,0 +1,74 @@
+# Sampling: live POST /v1/chat/completions 2026-11-13: temperature (0.3) and top_p (0.5) return 200 with
+# reasoning_effort = "none"; /v1/responses with reasoning.effort = "none" also returns 200 (checked on 5.5, 5.6 Luna, 6 Sol, 6.1 Terra).
+description = "OpenAI model for complex coding and agentic workflows"
+family = "gpt-sol"
+knowledge = "2026-04-20"
+name = "GPT-6 Sol"
+open_weights = false
+release_date = "2026-09-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-22"
+metric = "score"
+name = "DeepSWE"
+score = 68.8
+source = "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+variant = "max effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-22"
+metric = "score"
+name = "AutomationBench"
+score = 33.2
+source = "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+variant = "xhigh effort"
+version = "1.0.6"
+
+[[benchmarks]]
+date = "2026-09-22"
+metric = "score"
+name = "Agents' Last Exam"
+score = 56.4
+source = "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+variant = "max effort"
+version = "1"
+
+[[benchmarks]]
+dataset = "offline v2026.08.08"
+date = "2026-09-22"
+metric = "partial reward"
+name = "OSWorld"
+score = 60.5
+source = "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+variant = "xhigh effort"
+version = "2.0"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

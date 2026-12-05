@@ -1,0 +1,12 @@
+model = "elevenlabs/eleven_turbo_v2_5"
+name = "ElevenLabs-v2.5-Turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[limit]
+context = 128_000

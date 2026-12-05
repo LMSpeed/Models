@@ -1,0 +1,43 @@
+description = "MiniMax multimodal coding model for long-context reasoning and agent tasks"
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3.1
+
+[limit]
+output = 524_288
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

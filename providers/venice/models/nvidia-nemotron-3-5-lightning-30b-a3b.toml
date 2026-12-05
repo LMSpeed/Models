@@ -1,0 +1,45 @@
+description = "Nemotron model for efficient reasoning, coding, and specialized AI agents"
+family = "nemotron"
+name = "NVIDIA Nemotron 3.5 Lightning 30B"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-11-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.3
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

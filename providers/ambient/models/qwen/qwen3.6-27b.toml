@@ -1,0 +1,37 @@
+# Toggle: reasoning.enabled = true|false
+# Ambient request schema: https://api.ambient.xyz/openapi.json
+# Model controls: https://openrouter.ai/api/v1/models (qwen/qwen3.6-27b)
+# Mid-conversation: Ambient serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://api.ambient.xyz/openapi.json
+model = "alibaba/qwen3.6-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.32
+
+  [cost.text.input.cache]
+  read = 0.16
+  write = 0
+
+[cost.text.output]
+price = 3.2
+
+[limit]
+context = 32_768
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

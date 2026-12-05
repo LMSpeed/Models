@@ -1,0 +1,19 @@
+# Responses: POST /v1/responses on the same local server (https://lmstudio.ai/docs/developer/openai-compat/responses, accessed 2026-12-01).
+description = "Qwen instruction model for multilingual chat, reasoning, and tool use"
+model = "alibaba/qwen3-30b-a3b-instruct-2507"
+name = "Qwen3 30B A3B 2507"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

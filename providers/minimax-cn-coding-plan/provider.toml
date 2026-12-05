@@ -1,0 +1,12 @@
+# China API host migrated from api.minimaxi.com → api.minimax.cn
+# Sources:
+# - https://platform.minimaxi.com/docs/guides/quickstart-preparation
+# - https://platform.minimaxi.com/docs/token-plan/other-tools
+# Anthropic-compatible base: https://api.minimax.cn/anthropic
+api = "https://api.minimax.cn/anthropic/v1"
+doc = "https://platform.minimaxi.com/docs/token-plan/intro"
+env = [ "MINIMAX_API_KEY" ]
+name = "MiniMax Token Plan (minimax.cn)"
+npm = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/minimax/messages"
+schema = 2

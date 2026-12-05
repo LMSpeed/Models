@@ -1,0 +1,34 @@
+# Pricing: https://jzstoken.com/model-pricing/gpt-5.6-terra (2026-10-30).
+# Effort: reasoning_effort = none|low|medium|high|xhigh|max
+# Freeform custom tools: live probe on 2026-10-30 America/Tijuana against
+# https://jzstoken.com/api/v1/chat/completions using a Standard customer key.
+# type=function tools returned HTTP 200 with tool_calls (supported).
+# type=custom freeform text / lark / regex returned HTTP 400,
+# code=request_feature_unsupported ("native Responses bridge cannot preserve custom").
+# This host explicitly does not support freeform; base_model_omit removes it.
+model = "openai/gpt-5.6-terra"
+omit = [ "capabilities.tools.freeform" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2335
+
+  [cost.text.input.cache]
+  read = 0.0234
+  write = 0.3503
+
+[cost.text.output]
+price = 1.4

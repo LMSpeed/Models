@@ -1,0 +1,7 @@
+api = "https://api.routing.run/v1"
+doc = "https://app.routing.run/docs"
+env = [ "ROUTING_RUN_API_KEY" ]
+name = "routing.run"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

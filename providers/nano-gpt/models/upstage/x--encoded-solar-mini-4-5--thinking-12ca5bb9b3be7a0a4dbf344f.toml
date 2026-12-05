@@ -1,0 +1,39 @@
+description = "Solar Mini 4.5 Preview with reasoning enabled, for agentic tasks and harder analysis across a 524K-token context window."
+family = "solar-mini"
+name = "Solar Mini 4.5 Preview Thinking"
+open_weights = false
+provider_model_id = "upstage/solar-mini-4-5:thinking"
+release_date = "2026-11-25"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.01
+
+  [cost.text.input.cache]
+  read = 0.001
+
+[cost.text.output]
+price = 0.04
+
+[limit]
+context = 524_288
+input = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

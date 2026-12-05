@@ -1,0 +1,7 @@
+api = "https://api.trustedtokens.eu/v1"
+doc = "https://trustedtokens.eu/docs"
+env = [ "TRUSTEDTOKENS_API_KEY" ]
+name = "TrustedTokens"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

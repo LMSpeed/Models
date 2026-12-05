@@ -1,0 +1,15 @@
+model = "mistral/devstral-medium-latest"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 2

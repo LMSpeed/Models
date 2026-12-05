@@ -1,0 +1,37 @@
+description = "Qwen3.8 27B Uncensored, a lower-refusal finetune of Qwen's Qwen3.8 27B served in FP8, for chat, coding, image understanding, tool use and optional reasoning with a 262,144-token context. Runs inside a TEE (Trusted Execution Environment): each request is encrypted to an enclave instance whose attestation and measurements are verified first, and the model is unavailable while no measurement review covers its instances."
+name = "Qwen3.8 27B Uncensored FP8 TEE"
+open_weights = true
+provider_model_id = "TEE/qwen3.8-27b-uncensored-fp8"
+release_date = "2026-12-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.039
+
+  [cost.text.input.cache]
+  read = 0.0039
+
+[cost.text.output]
+price = 1.25
+
+[limit]
+context = 262_144
+input = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

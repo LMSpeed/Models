@@ -1,0 +1,35 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst
+# https://developers.openai.com/api/docs/pricing
+# Batch: the Batch API (v1/batch, Supported on the model page) bills every text and image token price at 50%: Batch pricing on https://developers.openai.com/api/docs/pricing (accessed 2026-11-30). The factor names text and image, so both are halved.
+model = "openai/gpt-image-2.5-sunburst"
+schema = 2
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/openai/images"
+
+[capabilities]
+batch = true
+
+[cost.image.input]
+price = 8
+
+  [cost.image.input.cache]
+  read = 2
+
+[cost.image.output]
+price = 30
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+image = 0.5
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 1.25

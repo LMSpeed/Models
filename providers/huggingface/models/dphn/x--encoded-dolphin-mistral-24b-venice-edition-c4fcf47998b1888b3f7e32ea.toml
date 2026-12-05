@@ -1,0 +1,19 @@
+# Created by the Hugging Face sync.
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+model = "cognitivecomputations/dolphin-mistral-24b-venice-edition"
+provider_model_id = "dphn/Dolphin-Mistral-24B-Venice-Edition"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.9

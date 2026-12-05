@@ -1,0 +1,19 @@
+model = "google/gemini-decision-1"
+schema = 2
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "decision" ]

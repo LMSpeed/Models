@@ -1,0 +1,20 @@
+# The Neon gateway serves more than the upstream entry claims: this is the
+# largest accepted `max_tokens`. Measured at the boundary 2026-08-08.
+# Catalog: https://neon.com/models.json and https://neon.com/docs/ai-gateway/overview (accessed 2026-10-21).
+model = "meta/llama-3.3-70b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+output = 8_192

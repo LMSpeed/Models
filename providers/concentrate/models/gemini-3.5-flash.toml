@@ -1,0 +1,37 @@
+model = "google/gemini-3.5-flash"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 9
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

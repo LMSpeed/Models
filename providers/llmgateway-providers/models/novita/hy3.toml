@@ -1,0 +1,26 @@
+model = "tencent/hy3"
+name = "Hy3 (NovitaAI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.035
+
+[cost.text.output]
+price = 0.58
+
+[limit]
+context = 262_144
+output = 262_144

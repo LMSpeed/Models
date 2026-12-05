@@ -1,0 +1,24 @@
+model = "deepseek/deepseek-v4-pro-0813"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.04
+
+  [cost.text.input.cache]
+  read = 0.0352
+
+[cost.text.output]
+price = 2.08
+
+[limit]
+context = 1_048_576

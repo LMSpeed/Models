@@ -1,0 +1,30 @@
+# Sync: https://api.cast.ai/ai-optimizer/v1beta/model-prices; prices are USD per million tokens.
+# Feed owns roster, cap bounds, tool/reasoning support and image input kinds.
+# Effort: top-level reasoning_effort=low|medium|high|xhigh; side channel: reasoning_content.
+# Model-specific controls verified 2026-11-25.
+model = "meta/muse-spark-open"
+name = "Muse-Spark-Open-816B-A42B-NVFP4"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 4.25
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

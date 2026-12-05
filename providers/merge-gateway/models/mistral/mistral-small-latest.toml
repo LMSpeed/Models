@@ -1,0 +1,17 @@
+model = "mistral/mistral-small-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.6

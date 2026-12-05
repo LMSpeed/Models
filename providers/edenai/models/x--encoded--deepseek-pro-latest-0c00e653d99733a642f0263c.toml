@@ -1,0 +1,30 @@
+# Capabilities the catalog doesn't state (capabilities.cache) come from deepseek-v4-pro, this host's previous model in the family.
+model = "deepseek/deepseek-v4-pro-0813"
+name = "DeepSeek Pro Latest (DeepSeek V4 Pro 0813)"
+provider_model_id = "~deepseek-pro-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.66
+
+  [cost.text.input.cache]
+  read = 0.022
+
+[cost.text.output]
+price = 1.98
+
+[limit]
+context = 1_048_576

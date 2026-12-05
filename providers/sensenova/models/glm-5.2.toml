@@ -1,0 +1,27 @@
+# Sources (accessed 2026-08-28):
+# https://platform.sensenova.cn/docs
+# Reasoning: host documents reasoning_effort none|low|medium|high (default
+# medium), but live calls show no grading: none disables reasoning and
+# low|medium|high produce indistinguishable reasoning volume. Aligned to the
+# lab-effective level (Z.AI GLM-5.2: high/max; max absent on this host).
+model = "zhipuai/glm-5.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

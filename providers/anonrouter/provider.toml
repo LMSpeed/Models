@@ -1,0 +1,7 @@
+api = "https://api.anonrouter.ai/v1"
+doc = "https://docs.anonrouter.ai/models"
+env = [ "ANONROUTER_API_KEY" ]
+name = "AnonRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

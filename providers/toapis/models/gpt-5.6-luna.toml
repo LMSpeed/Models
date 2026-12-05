@@ -1,0 +1,16 @@
+# Catalog: https://docs.toapis.com/docs/cn/api-reference/models.md
+# Reasoning: reasoning_effort = none|low|medium|high|xhigh|max
+# https://docs.toapis.com/docs/cn/api-reference/chat/gpt-5.6/chat.md
+# Cost omitted: ToAPIs prices by channel/plan rather than a single USD / 1M-token list.
+model = "openai/gpt-5.6-luna"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true

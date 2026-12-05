@@ -1,0 +1,38 @@
+# Effort: reasoning_effort is forwarded to OpenAI as sent.
+# Price: https://synthorai.io/api/pricing (read 2026-10-26), USD per million tokens.
+model = "openai/gpt-6-luna"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+  [[cost.text.input.overrides]]
+  price = 0.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.02
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 0.75
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

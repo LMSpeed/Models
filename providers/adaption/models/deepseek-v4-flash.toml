@@ -1,0 +1,31 @@
+model = "deepseek/deepseek-v4-flash-0731"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+[cost.text.input]
+price = 0.04444
+
+  [cost.text.input.cache]
+  read = 0.001414
+
+[cost.text.output]
+price = 0.13332
+
+[limit]
+context = 1_048_576

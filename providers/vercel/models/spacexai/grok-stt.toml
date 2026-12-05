@@ -1,0 +1,43 @@
+# Input formats: xAI container formats WAV, MP3, OGG, FLAC, AAC, MP4, and raw PCM for streaming (encoding pcm),
+#   https://docs.x.ai/developers/model-capabilities/audio/speech-to-text
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+family = "grok-transcribe"
+limit = { }
+name = "Grok STT"
+open_weights = false
+release_date = "2026-03-16"
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0.000028
+unit = "second"
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/ogg",
+  "audio/flac",
+  "audio/aac",
+  "audio/mp4",
+  "audio/pcm"
+]
+output = [ "text" ]

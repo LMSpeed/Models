@@ -1,0 +1,33 @@
+# Sources (accessed 2026-11-08):
+# - Release 2026-10-27 (changelog v2.0.5): https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/
+# - Layer decomposition only, on /v1/images/edits with exactly one input image, always PNG
+#   output: https://developer.ant-ling.com/zh-CN/docs/api-reference/image/edits/
+# - Pricing (CNY 0.10 per output image): https://developer.ant-ling.com/zh-CN/docs/models/price/
+# Not open-weights as of 2026-11-08. No token limits documented; billed per output image.
+# Input stays generic: the edits API takes image[] files but documents no accepted formats.
+description = "Image model that decomposes a design into separate transparent layers for editing workflows"
+family = "ming-image"
+limit = { }
+name = "Ming Image 0.1 Design Layer"
+open_weights = false
+release_date = "2026-10-27"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true

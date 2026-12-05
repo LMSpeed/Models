@@ -1,0 +1,56 @@
+# Open weights: https://huggingface.co/meituan-longcat/LongCat-2.5 (MIT, public and ungated since 2026-11-04)
+# https://longcat.ai/platform/docs/change-log (2026-11-02: LongCat-2.5, native multimodality with visual understanding)
+# https://longcat.ai/platform/docs/ (1M context window, 256K max output)
+# Sampling: https://longcat.ai/platform/docs/api/model-params fixes temperature and accepts top_p and top_k, as for LongCat-2.5-Preview.
+# Temperature stays false although the weights are open (unlike longcat-2.0): switching it would also change the hosts that
+# inherit this file, and only LongCat's own temperature behavior is documented.
+# Modalities: https://longcat.chat/platform/docs/image-video-understanding lists PNG, JPG/JPEG, WebP and GIF images (SVG,
+# HEIC/HEIF not supported). Video URLs are also accepted, but no video formats are documented, so video stays out.
+description = "Meituan's multimodal reasoning model for long-horizon coding and agent tasks, with visual understanding and a 1M-token context window"
+family = "longcat"
+license = "MIT"
+name = "LongCat-2.5"
+open_weights = true
+release_date = "2026-11-02"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 48
+total_billions = 1_600
+
+[[sources]]
+checked_at = "2026-11-02"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date"
+]
+url = "https://longcat.ai/blog/longcat-2.5"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meituan-longcat/LongCat-2.5"

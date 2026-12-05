@@ -1,0 +1,30 @@
+# Lab metadata carried over from providers/openrouter/models/morph/morph-v3-large.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# Sampling: Morph's docs take temperature ("Always set temperature: 0 for Apply") and document no top_p or top_k
+# (https://docs.morphllm.com/llms-full.txt).
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+family = "morph-large"
+name = "Morph V3 Large"
+open_weights = false
+release_date = "2025-07-07"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,15 @@
+# knowledge: unsourced host value kept from the v1 file so v1 doesn't change.
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+knowledge = "2024-07"
+model = "deepseek/deepseek-v3"
+name = "DeepSeek V3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.28
+
+[cost.text.output]
+price = 1.1

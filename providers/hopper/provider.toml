@@ -1,0 +1,7 @@
+api = "https://api.withhopper.com/v1"
+doc = "https://withhopper.com/agents/deepseek-v4.1-flash-1017"
+env = [ "HOPPER_API_KEY" ]
+name = "Hopper"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

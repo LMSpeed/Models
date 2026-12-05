@@ -1,0 +1,33 @@
+# Lab metadata carried over from providers/openrouter/models/mistralai/mixtral-8x22b-instruct.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+description = "Mistral model for multilingual chat, reasoning, and tool-assisted workflows"
+family = "mixtral"
+knowledge = "2024-01-31"
+name = "Mixtral 8x22B Instruct"
+open_weights = true
+release_date = "2024-04-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 65_536
+output = 52_428
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1"

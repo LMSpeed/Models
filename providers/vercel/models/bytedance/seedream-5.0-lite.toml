@@ -1,0 +1,37 @@
+# Image input: POST https://ai-gateway.vercel.sh/v1/images/edits uses the input image (verified live 2026-10-28)
+# Modalities: Seedream 5.0 output_format png | jpeg, https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "seedream-lite"
+last_updated = "2026-01-28"
+limit = { }
+name = "Seedream 5.0 Lite"
+open_weights = false
+release_date = "2026-02-13"
+schema = 2
+type = "image"
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.image.output]
+price = 0.035
+unit = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image/png", "image/jpeg" ]

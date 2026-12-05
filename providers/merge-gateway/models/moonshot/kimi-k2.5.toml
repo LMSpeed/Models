@@ -1,0 +1,39 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=moonshot%2Fkimi-k2.5 (accessed 2026-07-21)
+model = "moonshotai/kimi-k2.5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+    min = 1
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,26 @@
+# Hand-authored from LLMTR's public catalog https://llmtr.com/api/models (accessed 2026-08-16).
+# reasoning_options measured against POST https://llmtr.com/v1/chat/completions (2026-08-16).
+# Effort: $.reasoning.effort = none|minimal|low|medium|high|xhigh
+# Cache read price: GET https://llmtr.com/v1/models pricing.input_cache_read (accessed 2026-10-21).
+model = "thinkingmachines/inkling"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "minimal", "low", "medium", "high", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 1.87
+
+  [cost.text.input.cache]
+  read = 0.374
+
+[cost.text.output]
+price = 4.68
+
+[limit]
+context = 262_144
+output = 262_144

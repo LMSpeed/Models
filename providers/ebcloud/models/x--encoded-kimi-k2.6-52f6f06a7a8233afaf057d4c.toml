@@ -1,0 +1,22 @@
+model = "moonshotai/kimi-k2.6"
+provider_model_id = "Kimi-K2.6"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.9286
+
+[cost.text.output]
+price = 3.8571
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

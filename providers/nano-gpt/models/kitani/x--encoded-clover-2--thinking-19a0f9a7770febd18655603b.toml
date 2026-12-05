@@ -1,0 +1,37 @@
+description = "Clover 2 is Kitani's MoLE (Mixture of LoRA Experts) model: a base model with seven LoRA experts and trained per-token routing between them. This variant thinks before answering. It supports function calling and a 200,000-token context window shared by input and output, with up to 8,192 output tokens."
+name = "Clover 2 Thinking"
+open_weights = false
+provider_model_id = "kitani/clover-2:thinking"
+release_date = "2026-11-17"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 200_000
+input = 200_000
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

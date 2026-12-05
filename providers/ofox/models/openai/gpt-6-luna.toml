@@ -1,0 +1,53 @@
+# Sources:
+# - Ofox model page: https://ofox.ai/models/openai/gpt-6-luna
+# - Ofox catalog API: https://api.ofox.ai/v2/models/catalog?include=provider_price&search=gpt-6-luna
+# - OpenAI model docs (pricing/reasoning): https://developers.openai.com/api/docs/models/gpt-6-luna
+# Ofox provider_price override is flat $0.08/$0.40 (+ cache) with no context tier in the catalog, so no [[cost.tiers]].
+# Mid-conversation (Ofox Responses, https://ofox.ai/docs/api/openai/responses): system_updates, effort_updates, tools.updates unset: OpenAI supports them, but Ofox's reference doesn't document passing them through.
+# Cache: automatic prefix caching (https://ofox.ai/docs/develop/models/gpt#caching).
+# Effort: reasoning.effort = none|low|medium|high|xhigh|max (https://ofox.ai/docs/develop/models/gpt/reasoning)
+model = "openai/gpt-6-luna"
+schema = 2
+
+[api.responses]
+base_url = "https://api.ofox.ai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.085
+
+  [cost.text.input.cache]
+  read = 0.0085
+  write = 0.1063
+
+  [[cost.text.input.overrides]]
+  price = 0.17
+
+    [cost.text.input.overrides.cache]
+    read = 0.017
+    write = 0.2125
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 0.425
+
+  [[cost.text.output.overrides]]
+  price = 0.6375
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

@@ -1,0 +1,26 @@
+model = "stepfun/step-5"
+name = "Step 5 (Together AI)"
+omit = [ "limit.input" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.7
+
+[limit]
+context = 1_048_576
+output = 943_718

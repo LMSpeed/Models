@@ -1,0 +1,21 @@
+model = "perplexity/sonar"
+name = "Sonar (Perplexity)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  write = 0.25
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 130_000

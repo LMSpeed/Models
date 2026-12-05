@@ -1,0 +1,28 @@
+# knowledge: FrogBot's value, unsourced and different from the lab's. Kept so v1 doesn't change.
+description = "Advanced Gemini model for complex reasoning, coding, and multimodal analysis"
+knowledge = "2026-01"
+model = "google/gemini-3.1-pro-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 12
+
+[limit]
+context = 1_000_000
+output = 64_000

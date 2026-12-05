@@ -1,0 +1,18 @@
+model = "tencent/hy3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "low", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.18
+
+  [cost.text.input.cache]
+  read = 0.059
+
+[cost.text.output]
+price = 0.59

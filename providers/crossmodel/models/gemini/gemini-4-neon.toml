@@ -1,0 +1,29 @@
+model = "google/gemini-4-neon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.15
+  write = 3
+
+[cost.text.output]
+price = 15
+
+[modalities]
+input = [ "text", "image", "audio", "video" ]
+output = [ "text" ]

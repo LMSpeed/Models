@@ -1,0 +1,8 @@
+api = "https://api.inference.wandb.ai/v1"
+doc = "https://docs.coreweave.com/products/inference/serverless"
+env = [ "WANDB_API_KEY" ]
+icon = "wandb"
+name = "CoreWeave"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

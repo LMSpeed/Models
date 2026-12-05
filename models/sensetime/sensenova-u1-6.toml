@@ -1,0 +1,31 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "SenseNova U1.6"
+open_weights = true
+release_date = "2026-11-24"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[parameters]
+total_billions = 8
+
+[[sources]]
+checked_at = "2026-11-25"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT"
+
+[[sources]]
+checked_at = "2026-11-25"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152"

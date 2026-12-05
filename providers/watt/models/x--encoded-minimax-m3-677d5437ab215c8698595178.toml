@@ -1,0 +1,27 @@
+# Toggle: chat_template_kwargs.thinking true|false
+# (MiniMax first-party authors the toggle too:
+# thinking.type = adaptive|disabled)
+# Pricing & limits: Watt catalog (2026-10-23), MiniMax-M3 row:
+# 0.6/2.4 USD per MTok, context 524_288 (output 512_000 lab, inherited)
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+provider_model_id = "MiniMax-M3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+context = 524_288

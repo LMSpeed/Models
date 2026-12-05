@@ -1,0 +1,18 @@
+# Source: https://www.ibm.com/products/watsonx-ai/pricing (accessed 2026-08-08)
+# Model details: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models (accessed 2026-08-08)
+model = "meta/llama-4-maverick-17b-instruct"
+name = "Llama 4 Maverick 17B 128E Instruct FP8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.371
+
+[cost.text.output]
+price = 1.484
+
+[limit]
+context = 131_072
+output = 8_192

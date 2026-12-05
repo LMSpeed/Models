@@ -1,0 +1,26 @@
+model = "zhipuai/glm-5.2"
+name = "GLM-5.2 (Runware)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.16
+
+[cost.text.output]
+price = 2.55
+
+[limit]
+context = 1_024_000
+output = 128_000

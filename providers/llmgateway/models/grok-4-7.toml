@@ -1,0 +1,29 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Grok model for agentic tool use, reasoning, coding, and live assistance"
+model = "xai/grok-4.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 524_288

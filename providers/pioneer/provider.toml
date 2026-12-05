@@ -1,0 +1,7 @@
+api = "https://api.fastino.ai/v1"
+doc = "https://agent.fastino.ai/llms.txt"
+env = [ "PIONEER_API_KEY" ]
+name = "Pioneer"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

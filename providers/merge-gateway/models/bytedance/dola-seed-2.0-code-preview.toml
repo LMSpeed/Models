@@ -1,0 +1,35 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=bytedance%2Fdola-seed-2.0-code-preview (accessed 2026-07-21)
+description = "Preview coding model for repository understanding, refactors, and engineering tasks"
+family = "seed-code"
+name = "Dola Seed 2.0 Code (preview)"
+open_weights = false
+release_date = "2026-03-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

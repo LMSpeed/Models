@@ -1,0 +1,18 @@
+model = "thedrummer/unslopnemo-12b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4232
+
+[cost.text.output]
+price = 0.4232
+
+[limit]
+context = 32_768
+output = 32_768

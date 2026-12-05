@@ -1,0 +1,43 @@
+# Reasoning HTTP format (accessed 2026-06-25):
+# Coding Plan exact-string allowlist model. Hybrid thinking is on by default;
+# top-level `enable_thinking`: true|false toggles it. The plan docs do not state
+# a numeric budget bound or a plan-specific effort control.
+# Sources:
+# https://help.aliyun.com/zh/model-studio/coding-plan
+# https://help.aliyun.com/zh/model-studio/deep-thinking
+# Mid-conversation: tools are a request-level parameter with no add/remove mechanism (tools.updates = false); not probed live (no plan key), so system_updates is left unset. Chat API: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions.
+# Tools: tool_choice auto|none|named on every API, plus required (`any`) on Anthropic Messages; no strict tool mode (sources in provider.toml).
+model = "alibaba/qwen3.7-plus"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://coding.dashscope.aliyuncs.com/apps/anthropic/v1"
+
+[api.messages.capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/alibaba/messages"
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+  write = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,27 @@
+model = "alibaba/qwen3.8-max"
+name = "Qwen3.8 Max (Alibaba Cloud)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+  write = 2.5
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 983_616

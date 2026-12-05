@@ -1,0 +1,14 @@
+model = "mistral/mistral-large-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5

@@ -1,0 +1,14 @@
+model = "openai/gpt-4.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 2.8
+
+  [cost.text.input.cache]
+  read = 0.7
+
+[cost.text.output]
+price = 11.2

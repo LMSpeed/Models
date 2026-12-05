@@ -1,0 +1,27 @@
+capabilities = { }
+license = "MIT"
+name = "Ling-3.1-flash-base"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ ]
+
+[parameters]
+active_billions = 25
+total_billions = 560
+
+[[sources]]
+checked_at = "2026-10-27"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/inclusionAI/Ling-3.1-flash-base"

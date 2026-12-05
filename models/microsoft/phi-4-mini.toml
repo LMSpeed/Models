@@ -1,0 +1,47 @@
+# https://huggingface.co/microsoft/Phi-4-mini-instruct: "Release date: February 2025", "cutoff date of
+#   June 2024 for publicly available data", 128K context.
+# Release day: https://azure.microsoft.com/en-us/blog/empowering-innovation-the-next-generation-of-the-phi-family/
+#   (2025-02-26). The previous 2024-12-11 / 2023-10 values belonged to Phi-4.
+# Sampling: open weights; temperature, top_p and top_k are standard sampling controls for this checkpoint.
+description = "Compact Microsoft instruction model tuned for efficient coding assistance, reasoning, and low-latency agent tasks"
+family = "phi-mini"
+knowledge = "2024-06"
+name = "Phi-4-mini"
+open_weights = true
+release_date = "2025-02-26"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "MMLU"
+score = 67.3
+source = "https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/README.md"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 4_096
+
+[[links]]
+label = "Weights"
+type = "weights"
+url = "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/microsoft/Phi-4-mini-instruct"

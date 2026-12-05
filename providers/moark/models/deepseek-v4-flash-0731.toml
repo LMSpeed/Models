@@ -1,0 +1,19 @@
+# Costs: Moark USD price list, https://moark.ai/serverless-api (accessed 2026-10-10)
+# No user-selectable reasoning control on Moark's chat API: https://moark.com/docs/openapi/v1 (accessed 2026-10-10)
+model = "deepseek/deepseek-v4-flash-0731"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.3

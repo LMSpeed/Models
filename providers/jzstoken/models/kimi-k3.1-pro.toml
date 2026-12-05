@@ -1,0 +1,31 @@
+# Pricing: https://jzstoken.com/model-pricing/kimi-k3.1-pro (2026-10-30).
+# Effort: reasoning_effort = low|high|max (default max); the model always thinks.
+model = "moonshotai/kimi-k3.1-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 1.17
+
+  [cost.text.input.cache]
+  read = 0.0778
+  write = 1.17
+
+[cost.text.output]
+price = 5.84

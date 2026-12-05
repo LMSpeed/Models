@@ -1,0 +1,41 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-realtime-2
+# https://developers.openai.com/api/docs/pricing
+# Deprecated: notice 2026-12-01, shutdown 2027-06-01, replacement gpt-realtime-2.1 (https://developers.openai.com/api/docs/deprecations; the model page also says "Status: Deprecated", accessed 2026-12-02).
+model = "openai/gpt-realtime-2"
+schema = 2
+status = "deprecated"
+
+[api.realtime.sdk]
+opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.audio.input]
+price = 32
+
+  [cost.audio.input.cache]
+  read = 0.4
+
+[cost.audio.output]
+price = 64
+
+[cost.image.input]
+price = 5
+
+  [cost.image.input.cache]
+  read = 0.5
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 24

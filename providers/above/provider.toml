@@ -1,0 +1,7 @@
+api = "https://api.above.dev/v1"
+doc = "https://above.dev/docs"
+env = [ "ABOVE_API_KEY" ]
+name = "above.dev"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

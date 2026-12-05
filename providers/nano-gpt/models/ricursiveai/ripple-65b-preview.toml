@@ -1,0 +1,28 @@
+model = "ricursiveai/ripple-65b-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 16_384
+input = 16_384
+output = 16_384

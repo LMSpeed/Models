@@ -1,0 +1,82 @@
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+# No lab: Doubao-Seed-Code (2025-11-11) predates Seed 2.0 Code. Image formats as the bytedance-seed labs.
+# Effort: Chat reasoning_effort = minimal|low|medium|high (https://docs.zenmux.ai/guide/advanced/reasoning.html).
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+name = "Doubao-Seed-Code"
+open_weights = false
+release_date = "2025-11-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.17
+
+  [cost.text.input.cache]
+  read = 0.034
+
+  [[cost.text.input.overrides]]
+  price = 0.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.034
+
+[cost.text.input.overrides.when.context]
+gte = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 0.39
+
+    [cost.text.input.overrides.cache]
+    read = 0.034
+
+[cost.text.input.overrides.when.context]
+gte = 128_000
+
+[cost.text.output]
+price = 1.12
+
+  [[cost.text.output.overrides]]
+  price = 1.69
+
+[cost.text.output.overrides.when.context]
+gte = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 2.25
+
+[cost.text.output.overrides.when.context]
+gte = 128_000
+
+[limit]
+context = 256_000
+output = 32_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/heic"
+]
+output = [ "text" ]

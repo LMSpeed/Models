@@ -1,0 +1,26 @@
+# Limits: max output 66K on the model page (https://www.siliconflow.com/models/step-3-5-flash, 2026-10-21).
+description = "StepFun flash model for efficient multimodal reasoning, coding, and tool use"
+model = "stepfun/step-3.5-flash"
+name = "stepfun-ai/Step-3.5-Flash"
+omit = [ "limit.input" ]
+provider_model_id = "stepfun-ai/Step-3.5-Flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+context = 262_000
+output = 66_000

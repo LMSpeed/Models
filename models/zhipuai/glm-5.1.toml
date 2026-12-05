@@ -1,0 +1,61 @@
+# Context 202,752: Z.AI documents "200K" (https://docs.z.ai/guides/llm/glm-5.1); max_position_embeddings 202,752 in https://huggingface.co/zai-org/GLM-5.1/blob/main/config.json; Z.AI's own endpoint reports context_length 202,752 (https://openrouter.ai/api/v1/models/z-ai/glm-5.1/endpoints) (accessed 2026-12-01).
+description = "Strong GLM coding model for agentic engineering, terminals, and repository generation"
+family = "glm"
+name = "GLM-5.1"
+open_weights = true
+release_date = "2026-04-07"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 52.7
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 73.2
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 19.8
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 65.1
+source = "https://artificialanalysis.ai/agents/coding-agents"
+version = "2.1"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 202_752
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-5.1"

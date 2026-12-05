@@ -1,0 +1,40 @@
+description = "Low-latency Gemini model for high-volume multimodal and agent workloads"
+knowledge = "2025-01"
+name = "gemini-2.5-flash-lite-preview-09-2025"
+open_weights = false
+release_date = "2025-09-26"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_000_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

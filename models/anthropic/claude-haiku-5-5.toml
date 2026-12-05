@@ -1,0 +1,103 @@
+# Specifications: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+# Thinking and sampling: https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
+# Evaluations: https://www.anthropic.com/claude-haiku-5-5
+description = "Fast Claude model for responsive assistance, classification, and lightweight agents"
+family = "claude-haiku"
+knowledge = "2026-06"
+name = "Claude Haiku 5.5"
+open_weights = false
+release_date = "2026-10-07"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_620
+source = "https://www.anthropic.com/claude-haiku-5-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "Elo"
+name = "AA-Briefcase"
+score = 1_578
+source = "https://www.anthropic.com/claude-haiku-5-5"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "partial score"
+name = "OSWorld"
+score = 72.4
+source = "https://www.anthropic.com/claude-haiku-5-5"
+variant = "offline subset"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "score"
+name = "Humanity's Last Exam"
+score = 45.9
+source = "https://www.anthropic.com/claude-haiku-5-5"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "score"
+name = "Humanity's Last Exam"
+score = 57.4
+source = "https://www.anthropic.com/claude-haiku-5-5"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "score"
+name = "Terminal-Bench"
+score = 39.2
+source = "https://www.anthropic.com/claude-haiku-5-5"
+version = "4.0"
+
+[[benchmarks]]
+dataset = "Main"
+date = "2026-10-07"
+metric = "score"
+name = "FrontierCode"
+score = 46.4
+source = "https://www.anthropic.com/claude-haiku-5-5"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-10-07"
+metric = "score"
+name = "Chartography"
+score = 46.4
+source = "https://www.anthropic.com/claude-haiku-5-5"
+variant = "no tools"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

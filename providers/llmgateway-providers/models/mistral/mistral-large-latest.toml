@@ -1,0 +1,27 @@
+# Output limit: capped at the 128,000 context; no host cap is documented and the 262,144 from the base model or host listing is larger.
+model = "mistral/mistral-large-latest"
+name = "Mistral Large Latest (Mistral AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 4
+
+[cost.text.output]
+price = 12
+
+[limit]
+context = 128_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

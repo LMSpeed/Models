@@ -1,0 +1,11 @@
+# Live probe through https://api.steadyrouter.com/v1/chat/completions, 2026-11-06.
+# tools.freeform left out: with a custom tool forced by tool_choice, replies were plain text asking which tool to call (regex, lark, text), 2026-11-06.
+model = "openai/gpt-6.1-sol"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true

@@ -1,0 +1,28 @@
+capabilities = { }
+license = "openmdw-1.1"
+name = "Nemotron 3.5 Parse"
+open_weights = true
+release_date = "2026-10-21"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image", "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-21"
+fields = [ "/release_date" ]
+url = "https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval"
+
+[[sources]]
+checked_at = "2026-10-21"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://huggingface.co/nvidia/Nemotron-3.5-Parse"

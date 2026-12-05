@@ -1,0 +1,30 @@
+capabilities = { }
+name = "openPangu-2.1-Pro"
+release_date = "2026-11-15"
+schema = 2
+type = "chat"
+
+[limit]
+context = 512_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-16"
+fields = [ "/release_date" ]
+url = "https://support.huaweicloud.com/bulletin-maas/bulletin-maas-0001.html"
+
+[[sources]]
+checked_at = "2026-11-16"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/type"
+]
+url = "https://support.huaweicloud.com/model-list-maas/model_list_0001.html"

@@ -1,0 +1,20 @@
+model = "openai/gpt-3.5-turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 4_097

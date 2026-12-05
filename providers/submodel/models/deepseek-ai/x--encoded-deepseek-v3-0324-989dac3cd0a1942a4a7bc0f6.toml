@@ -1,0 +1,19 @@
+# Output limit: capped at the 75,000 context; no host cap is documented and the 163,840 from the base model or host listing is larger.
+# Prices: https://submodel.gitbook.io/docs/instagen/overview-1/available-models (USD per 1M tokens, checked 2026-10-21).
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+model = "deepseek/deepseek-v3-0324"
+provider_model_id = "deepseek-ai/DeepSeek-V3-0324"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.8
+
+[limit]
+context = 75_000
+output = 75_000

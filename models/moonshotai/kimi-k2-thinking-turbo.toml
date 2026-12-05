@@ -1,0 +1,31 @@
+description = "Kimi reasoning model for long-horizon research, planning, and tool use"
+family = "kimi"
+knowledge = "2024-08"
+name = "Kimi K2 Thinking Turbo"
+open_weights = true
+release_date = "2025-11-06"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/moonshotai/Kimi-K2-Thinking"

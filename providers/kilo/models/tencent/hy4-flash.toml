@@ -1,0 +1,24 @@
+description = "Tencent Hy4 Flash is a lower-cost model in the Hy4 family for coding, reasoning, and agentic workflows. It supports deep reasoning with preserved thinking, tool calling, structured outputs, prompt caching, and image understanding, with a 1M-token context window."
+model = "tencent/hy4-flash"
+name = "Tencent: Hy4 flash"
+omit = [ "limit.input" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.05
+
+  [cost.text.input.cache]
+  read = 0.003
+
+[cost.text.output]
+price = 0.2

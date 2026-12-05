@@ -1,0 +1,22 @@
+# Source: GET https://api.gmi-serving.com/v1/models (verified 2026-08-25)
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+provider_model_id = "MiniMaxAI/MiniMax-M2.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 196_608

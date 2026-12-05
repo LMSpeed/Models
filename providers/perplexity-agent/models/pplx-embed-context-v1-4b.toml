@@ -1,0 +1,13 @@
+# Embeddings API (accessed 2026-10-21): https://docs.perplexity.ai/docs/embeddings/quickstart (prices per MTok, 32K context),
+#   POST /v1/contextualizedembeddings (https://docs.perplexity.ai/api-reference/contextualized-embeddings-post.md).
+model = "perplexity/pplx-embed-context-v1-4b"
+schema = 2
+
+[api.contextualized-embeddings]
+base_url = "https://api.perplexity.ai/v1"
+
+  [api.contextualized-embeddings.sdk]
+  opencodeai = "none"
+
+[cost.text.input]
+price = 0.05

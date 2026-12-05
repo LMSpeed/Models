@@ -1,0 +1,26 @@
+model = "amazon/ergo-1.0"
+name = "Ergo 1.0 (AWS Bedrock)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 1.25
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 1_000_000

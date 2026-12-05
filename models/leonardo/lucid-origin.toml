@@ -1,0 +1,29 @@
+# Released 2025-08-05 (datePublished): https://leonardo.ai/news/lucid-origin-ai-image-model
+# Leonardo.Ai's prompt-adherent text-to-image model with Full HD output and text rendering. Leonardo doesn't document
+# an output format, so output stays generic `image`. Prompts are not chat tokens, so context and output are 0.
+description = "Prompt-adherent Full HD text-to-image model with text rendering and a wide range of styles"
+family = "lucid"
+limit = { }
+name = "Lucid Origin"
+open_weights = false
+release_date = "2025-08-05"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[specs.image]
+generation = true

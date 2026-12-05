@@ -1,0 +1,20 @@
+# knowledge: kept from v1, where the generator copied the Helicone registry trainingDate; unsourced (lab: 2024-08).
+knowledge = "2024-12"
+model = "google/gemma-3-12b-it"
+name = "Google Gemma 3 12B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+output = 8_192

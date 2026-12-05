@@ -1,0 +1,33 @@
+# Effort: reasoning_effort = low|medium|high|xhigh|max, the lab's levels; thinking is always on
+# (https://platform.minimax.io/docs/api-reference/text-openai-api, providers/minimax/models/MiniMax-M3.1-Flash.toml).
+# Cortecs forwards reasoning_effort and maps an unavailable level to the next lower one
+# (https://docs.cortecs.ai/routing/reasoning, "How Cortecs maps effort").
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.153
+
+  [cost.text.input.cache]
+  read = 0.016
+
+[cost.text.output]
+price = 0.613
+
+[limit]
+context = 1_048_576
+output = 500_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

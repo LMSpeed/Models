@@ -1,0 +1,40 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=qwen%2Fqwen3.6-27b (accessed 2026-07-21)
+model = "alibaba/qwen3.6-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.4126
+
+[cost.text.output]
+price = 2.4754
+
+[limit]
+context = 256_000
+output = 64_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

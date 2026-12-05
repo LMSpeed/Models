@@ -1,0 +1,24 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-10-21); prices are USD per token there, per MTok here.
+# Reasoning: the catalog lists `reasoning` in supported_parameters; the control set is unchanged from v1 (not re-tested, no API key).
+# Toggle: thinking.type = enabled|disabled (lab wire field, as in providers/zhipuai; FastRouter documents no mapping)
+model = "zhipuai/glm-5.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.05
+
+  [cost.text.input.cache]
+  read = 0.205
+
+[cost.text.output]
+price = 3.5

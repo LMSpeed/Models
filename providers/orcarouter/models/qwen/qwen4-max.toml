@@ -1,0 +1,32 @@
+# Off is effort none (no separate toggle); budget: thinking_budget, as on Alibaba's API.
+# The host caps output at 65,536 tokens (max_completion_tokens in both endpoints).
+# Prices: https://api.orcarouter.ai/api/pricing and https://api.orcarouter.ai/api/v1/models (accessed 2026-11-30).
+model = "alibaba/qwen4-max"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+    min = 1
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.075
+  write = 1.875
+
+[cost.text.output]
+price = 4.5
+
+[limit]
+output = 65_536

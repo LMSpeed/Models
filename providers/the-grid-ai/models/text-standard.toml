@@ -1,0 +1,34 @@
+# contract spec: https://thegrid.ai/docs/instrument-specifications/current-instruments
+# Pricing on The Grid AI is variable.
+# Tokens trade on an open market, so cost is not fixed and is intentionally omitted here.
+# See the live price for Text Standard: https://app.thegrid.ai/trading/market-20536b70-3b9a-44be-aa50-3cd72d1ab8dd
+description = "Price-optimized models with low-latency, high-throughput and shorter maximum outputs. Any model that meets the contract spec can serve your request."
+last_updated = "2026-10-06"
+name = "Text Standard"
+open_weights = false
+release_date = "2026-02-26"
+schema = 2
+type = "chat"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+input = 120_000
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

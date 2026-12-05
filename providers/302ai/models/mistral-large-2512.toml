@@ -1,0 +1,18 @@
+# Output limit: capped at the 128,000 context; no host cap is documented and the 262,144 from the base model or host listing is larger.
+knowledge = "2024-12"
+model = "mistral/mistral-large-2512"
+name = "mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 1.1
+
+[cost.text.output]
+price = 3.3
+
+[limit]
+context = 128_000
+output = 128_000

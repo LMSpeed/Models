@@ -1,0 +1,32 @@
+# Capabilities the catalog doesn't state (capabilities.system_updates, capabilities.structured_output, capabilities.cache) come from claude-fable-5-1, this host's previous model in the family.
+model = "anthropic/claude-fable-5-2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    max_breakpoints = 4
+    min_tokens = 512
+    ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 10
+
+[cost.text.output]
+price = 40

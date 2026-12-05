@@ -1,0 +1,34 @@
+# Pricing: https://api.impossibl.com/v1/models
+# Billing (https://impossibl.com/docs/billing): prepaid credits at the GET /v1/models rates, no usage
+# markup; buying credits adds a 5% platform fee (not representable here). Catalog checked 2026-10-21.
+# Reasoning (https://impossibl.com/docs/reasoning): Chat Completions reasoning_effort / Responses reasoning.effort
+# accept none|minimal|low|medium|high|xhigh|max and move to the nearest level the model has.
+# No off switch: Fable 5 always thinks (https://impossibl.com/docs/reasoning#claude).
+# Effort: {"output_config":{"effort":"high"}}
+# Prompt caching (https://impossibl.com/docs/prompt-caching): cache_control breakpoints (or the request-level
+# marker), ttl "5m" (default) or "1h"; 1h write = catalog cache_write_1h_per_mtok_usd.
+model = "anthropic/claude-fable-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 1
+
+    [cost.text.input.cache.write]
+    1h = 20
+    5m = 12.5
+
+[cost.text.output]
+price = 50

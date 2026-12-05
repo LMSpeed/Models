@@ -1,0 +1,29 @@
+description = "Gemini Omni Flash (Preview) is a multimodal model designed for video, image, and text tasks. It is optimized for video generation, offering video output alongside text responses in a single model."
+model = "google/gemini-omni-flash-preview"
+name = "Google: Gemini Omni Flash Preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 9
+reasoning = 0
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text", "image", "application/pdf", "video" ]
+output = [ "text", "video" ]

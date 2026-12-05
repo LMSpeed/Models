@@ -1,0 +1,14 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type speech)
+# https://vercel.com/docs/ai-gateway/modalities/text-to-speech
+model = "openai/tts-1-hd"
+schema = 2
+
+[api.speech]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.speech.sdk]
+  opencodeai = "none"
+
+[cost.text.input]
+price = 30
+unit = "character"

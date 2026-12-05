@@ -1,0 +1,7 @@
+api = "https://api.butlercompute.com/v1"
+doc = "https://butlercompute.com/platform/"
+env = [ "BUTLER_API_KEY" ]
+name = "Butler"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

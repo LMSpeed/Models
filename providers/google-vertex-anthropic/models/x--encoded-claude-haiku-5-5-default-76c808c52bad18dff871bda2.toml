@@ -1,0 +1,78 @@
+# Model ID: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/haiku-5-5
+# Pricing and reasoning: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+# Toggle: thinking.type = adaptive|disabled (disabled only at low, medium, or high effort)
+# Effort: output_config.effort = low|medium|high|xhigh|max
+# v2 capabilities and prices:
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/prompt-caching (5m and 1h TTLs; 1h writes cost 2x input)
+# - https://platform.claude.com/docs/en/build-with-claude/prompt-caching (4 breakpoints; minimum cacheable length on Google Cloud)
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/structured-outputs (Claude 4.5 and later)
+# - https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+# Regional and multi-region (us, eu) endpoints cost 10% more than the global endpoint.
+# Mid-conversation updates follow the per-model lists in Anthropic's docs, which cover Google Cloud:
+# - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages (system messages; tool changes by reference)
+# - https://platform.claude.com/docs/en/build-with-claude/effort#change-effort-mid-conversation-beta (per-message effort)
+# tools.updates (live 2026-11-17 on Vertex rawPredict, tool_addition / tool_removal blocks with inline-tools-2026-09-15, claude-opus-5-5, opus-5, opus-4-8): add, a redefinition (the call uses the new schema) and a removal all work, 3/3 each. Other Claude models follow Anthropic's own API, where they pass the same checks.
+model = "anthropic/claude-haiku-5-5"
+provider_model_id = "claude-haiku-5-5@default"
+schema = 2
+
+[api]
+messages = { }
+
+[capabilities]
+effort_updates = true
+structured_output = true
+system_updates = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 512
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+  updates = [ "add", "remove", "replace" ]
+
+[[cost.multipliers]]
+factor = 1.1
+
+[cost.multipliers.when.not.region]
+equals = "global"
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+    [cost.text.input.cache.write]
+    1h = 0.2
+    5m = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.05
+
+      [cost.text.input.overrides.cache.write]
+      1h = 1
+      5m = 0.625
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 2.5
+
+[cost.text.output.overrides.when.context]
+gt = 100_000

@@ -1,0 +1,39 @@
+description = "This model always redirects to the latest model in the DeepSeek Flash family. This alias currently points to DeepSeek: DeepSeek V4.1 Flash 1017 (`deepseek/deepseek-v4.1-flash-1017`)."
+family = "deepseek-flash"
+name = "DeepSeek: DeepSeek Flash Latest (TEE)"
+open_weights = false
+provider_model_id = "~deepseek/deepseek-flash-latest:tee"
+release_date = "2026-09-14"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.007
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

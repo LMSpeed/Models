@@ -1,0 +1,35 @@
+# Live Chat Completions check 2026-11-14: thinking_budget = 16 returned 16 reasoning tokens, while 512 returned more.
+# Live chat-completions check 2026-11-14: enable_thinking = true|false.
+# Source: https://www.sandbase.ai/docs/api-reference/models/get
+# Prices: SandBase model detail API, checked 2026-11-14.
+model = "alibaba/qwen3.7-plus"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.08
+
+  [[cost.text.input.overrides]]
+  price = 1.2
+
+[cost.text.input.overrides.when.context]
+gte = 256_000
+
+[cost.text.output]
+price = 1.6
+
+  [[cost.text.output.overrides]]
+  price = 4.8
+
+[cost.text.output.overrides.when.context]
+gte = 256_000

@@ -1,0 +1,29 @@
+# Announced 2026-05-12 as Krea's first foundation image model: https://www.krea.ai/krea-2
+#   Variants and API: https://www.krea.ai/docs/developers/krea-2/overview (style references by URL or data URI)
+#   Output image/png through OpenRouter's Images API (2026-10-20); input formats per https://www.eachlabs.ai/krea/krea-3/krea-3-image-edit/llms.txt
+description = "Krea 2 image model for photorealism and raw textures"
+family = "krea-large"
+limit = { }
+name = "Krea 2 Large"
+open_weights = false
+release_date = "2026-05-12"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true

@@ -1,0 +1,43 @@
+description = "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exploration. It delivers text-to-image generation..."
+model = "google/gemini-3.1-flash-lite-image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.5
+
+[cost.web_search]
+price = 14
+
+[limit]
+output = 58_982
+
+[modalities]
+input = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "text",
+  "application/pdf"
+]
+output = [ "text", "image/png", "image/jpeg" ]

@@ -1,0 +1,17 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type image)
+# https://vercel.com/docs/ai-gateway/modalities/image-generation
+model = "minimax/x--encoded-minimax-h3-image-bfb1332008fa7219b021b217"
+schema = 2
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[cost.image.output]
+price = 3.8
+
+[cost.text.input]
+price = 2.3

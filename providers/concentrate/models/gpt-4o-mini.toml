@@ -1,0 +1,23 @@
+model = "openai/gpt-4o-mini"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 0.6
+
+[cost.web_search]
+price = 10

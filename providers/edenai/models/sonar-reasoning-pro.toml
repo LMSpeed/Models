@@ -1,0 +1,21 @@
+model = "perplexity/sonar-reasoning-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.0625
+
+[cost.text.output]
+price = 2.5

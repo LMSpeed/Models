@@ -1,0 +1,32 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=openai%2Fgpt-oss-20b (accessed 2026-07-21)
+# Merge Gateway GET /v1/models?model=openai/gpt-oss-20b (accessed 2026-07-16):
+# routes reporting `supports_reasoning = true` carry `configurable = false` and
+# no controls, so the model reasons on the gateway but callers have no
+# reasoning control.
+model = "openai/gpt-oss-20b"
+name = "GPT-OSS 20B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.04
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+output = 32_768

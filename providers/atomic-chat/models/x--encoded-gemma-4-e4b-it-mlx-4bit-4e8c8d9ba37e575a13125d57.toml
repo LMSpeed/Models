@@ -1,0 +1,26 @@
+model = "google/x--encoded-gemma-4-e4b-it-3ccc9bcd3e684341c44e227a"
+name = "Gemma 4 E4B Instruct (MLX 4-bit)"
+provider_model_id = "gemma-4-E4B-it-MLX-4bit"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

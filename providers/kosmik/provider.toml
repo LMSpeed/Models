@@ -1,0 +1,7 @@
+api = "https://api.koscompute.com/v1"
+doc = "https://api.koscompute.com/docs/"
+env = [ "KOSMIK_API_KEY" ]
+name = "Kosmik Compute"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

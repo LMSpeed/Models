@@ -1,0 +1,19 @@
+# Prices: STACKIT lists EUR per 1M tokens (net): https://stackit.com/en/products/data-ai/stackit-ai-model-serving
+# Existing USD values were converted at about 1.17 USD/EUR (original rate and date not recorded).
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+model = "meta/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B"
+provider_model_id = "cortecs/Llama-3.3-70B-Instruct-FP8-Dynamic"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.53
+
+[cost.text.output]
+price = 0.76

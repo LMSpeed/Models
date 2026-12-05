@@ -1,0 +1,26 @@
+# Toggle: chat_template_kwargs.enable_thinking = true|false (verified against
+# Inco; reasoning_effort and thinking.type are accepted but ignored). Reasons
+# by default; reasoning_content interleaved field verified against Inco
+# responses.
+# Prices from https://api.inco.ai/v1/models (public, checked 2026-10-21), including cached input.
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.4
+
+  [cost.text.input.cache]
+  read = 0.26
+
+[cost.text.output]
+price = 4.4

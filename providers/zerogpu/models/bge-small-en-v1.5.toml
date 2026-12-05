@@ -1,0 +1,10 @@
+# Pricing: https://docs.zerogpu.ai/docs/model-catalog (accessed 2026-10-12)
+# POST /v1/embeddings returns 384-dimensional vectors; billed on input tokens only.
+model = "baai/bge-small-en-v1.5"
+schema = 2
+
+[api.embeddings.sdk]
+opencodeai = "@opencode/ai/providers/openai-compatible/embeddings"
+
+[cost.text.input]
+price = 0.004

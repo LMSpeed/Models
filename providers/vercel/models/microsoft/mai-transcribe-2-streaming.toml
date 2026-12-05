@@ -1,0 +1,31 @@
+# Streaming-only route (websocket-transcription): raw PCM chunks, inputAudioFormat { type: "audio/pcm" },
+#   https://vercel.com/docs/ai-gateway/modalities/speech-to-text#streaming-transcription
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+family = "mai-transcribe"
+limit = { }
+name = "MAI-Transcribe-2-Streaming"
+open_weights = false
+release_date = "2026-10-01"
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "audio/pcm" ]
+output = [ "text" ]

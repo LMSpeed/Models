@@ -1,0 +1,27 @@
+# Synced from https://api.empiriolabs.ai/v1/models (accessed 2026-10-21); model page https://docs.empiriolabs.ai/models/mimo-v2-6-pro.md
+# Toggle: enable_thinking = true|false
+# Mid-conversation flags unset: EmpirioLabs forwards multiple system messages to the upstream as-is
+# (https://docs.empiriolabs.ai/compatibility.md) but documents no cache or effort/tool update behavior; not tested live.
+# APIs: /v1/chat/completions
+model = "xiaomi/mimo-v2.6-pro"
+name = "MiMo V2.6 Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.435
+
+  [cost.text.input.cache]
+  read = 0.435
+
+[cost.text.output]
+price = 0.87

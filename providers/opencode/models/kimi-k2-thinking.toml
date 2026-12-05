@@ -1,0 +1,23 @@
+# Mid-conversation flags left out: moonshotai has no provider file for moonshotai/kimi-k2-thinking to follow (Zen passes requests through).
+description = "Legacy model retained for compatibility with older integrations"
+model = "moonshotai/kimi-k2-thinking"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 2.5

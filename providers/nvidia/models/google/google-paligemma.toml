@@ -1,0 +1,35 @@
+# Description from the catalog entry (https://build.nvidia.com/models.md, accessed 2026-10-21); the earlier one
+# described Gemini.
+description = "Vision-language model for answering questions about images and text"
+last_updated = "2024-08-26"
+name = "paligemma"
+open_weights = true
+release_date = "2024-05-14"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 128_000
+output = 8_192
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

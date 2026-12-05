@@ -1,0 +1,28 @@
+description = "Higher-throughput variant of DeepSeek V4.1 Flash 1017 served by Baseten for multimodal reasoning, tool calling, and structured output, with automatic prefix caching."
+model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek: DeepSeek V4.1 Flash 1017 Fast"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.014
+
+[cost.text.output]
+price = 2.4
+reasoning = 0
+
+[limit]
+context = 1_048_576
+output = 262_144

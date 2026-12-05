@@ -1,0 +1,34 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Hy-SimulMT-30B-A3B"
+open_weights = true
+release_date = "2026-10-26"
+schema = 2
+type = "audio"
+
+[modalities]
+input = [ "audio" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 3
+total_billions = 30.4
+
+[[sources]]
+checked_at = "2026-10-26"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B"
+
+[[sources]]
+checked_at = "2026-10-26"
+fields = [ "/release_date" ]
+url = "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B#news"

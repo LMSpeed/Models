@@ -1,0 +1,8 @@
+api = "https://api.inceptionlabs.ai/v1/"
+doc = "https://docs.inceptionlabs.ai/get-started/models"
+env = [ "INCEPTION_API_KEY" ]
+icon = "inception"
+name = "Inception"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

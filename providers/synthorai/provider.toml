@@ -1,0 +1,7 @@
+api = "https://synthorai.io/v1"
+doc = "https://synthorai.io/docs/"
+env = [ "SYNTHORAI_API_KEY" ]
+name = "Synthorai"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

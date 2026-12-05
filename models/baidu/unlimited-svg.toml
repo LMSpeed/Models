@@ -1,0 +1,28 @@
+capabilities = { }
+license = "MIT"
+name = "Unlimited SVG"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 0.5
+total_billions = 3
+
+[[sources]]
+checked_at = "2026-12-02"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/baidu/Unlimited-SVG"

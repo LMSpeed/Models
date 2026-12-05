@@ -1,0 +1,38 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Flagship GLM model for hybrid reasoning, coding, and agentic engineering"
+family = "glm"
+name = "GLM-4.5 AirX"
+open_weights = false
+release_date = "2025-07-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.1
+
+  [cost.text.input.cache]
+  read = 0.22
+
+[cost.text.output]
+price = 4.5
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

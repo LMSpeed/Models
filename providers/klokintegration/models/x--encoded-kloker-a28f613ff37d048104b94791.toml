@@ -1,0 +1,38 @@
+# Cost from https://klokintegration.se/docs/ai-api (email-token rate):
+# €0.20 input / €1.00 output per MTok. EUR/USD 1.1583 (2026-08-28) → 0.23 / 1.16 USD.
+# Context 200k and max output 50k from Klok.
+description = "Cheap general model with a clean context. Nothing from the customer environment is packed in. It tracks the current best open source model. The Klok team verifies it and upgrades it periodically."
+name = "Kloker"
+open_weights = false
+provider_model_id = "Kloker"
+release_date = "2026-08-29"
+schema = 2
+status = "beta"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.23
+
+[cost.text.output]
+price = 1.16
+
+[limit]
+context = 200_000
+output = 50_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

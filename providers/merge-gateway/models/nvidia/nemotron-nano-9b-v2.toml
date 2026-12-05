@@ -1,0 +1,26 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=nvidia%2Fnemotron-nano-9b-v2 (accessed 2026-07-21)
+model = "nvidia/nemotron-nano-9b-v2"
+name = "Nemotron Nano 9B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.06
+
+[cost.text.output]
+price = 0.23
+
+[limit]
+context = 128_000
+output = 8_192

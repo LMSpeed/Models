@@ -1,0 +1,41 @@
+# Context verified with authenticated GET /v1/models on 2026-11-12.
+# metadata.limits.max_context_length = 262128.
+# Source: https://api.neuralwatt.com/v1/models
+description = "Efficient model for low-latency assistance, extraction, and routine automation"
+model = "alibaba/qwen3.6-35b-a3b"
+name = "Qwen3.6 35B Fast"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.29
+
+  [cost.text.input.cache]
+  read = 0.029
+
+[cost.text.output]
+price = 1.15
+
+[limit]
+context = 262_128
+output = 131_056
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

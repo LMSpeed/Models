@@ -1,0 +1,21 @@
+model = "alibaba/qwen3.8-omni-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.016
+
+[cost.text.output]
+price = 0.47
+
+[limit]
+context = 983_616

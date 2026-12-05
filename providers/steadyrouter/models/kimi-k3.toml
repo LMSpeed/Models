@@ -1,0 +1,10 @@
+# Live probe through https://api.steadyrouter.com/v1/chat/completions, 2026-11-02.
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true

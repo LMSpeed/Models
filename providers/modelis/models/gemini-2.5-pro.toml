@@ -1,0 +1,22 @@
+# Reasoning controls verified against https://modelishub.com/v1 on 2026-08-02.
+#   Effort:        {"reasoning_effort": "<value>"}
+#   Budget tokens: {"reasoning": {"max_tokens": <n>}}
+model = "google/gemini-2.5-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 10

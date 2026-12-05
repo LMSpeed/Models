@@ -1,0 +1,25 @@
+model = "minimax/x--encoded-minimax-m2.5-highspeed-eb4db62532c8d6ce8910b035"
+name = "MiniMax M2.5 Highspeed (MiniMax)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+output = 131_100

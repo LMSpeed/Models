@@ -1,0 +1,25 @@
+# Limit: max_input_tokens 128000, max_tokens 32000 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "mistral/mistral-small-3.1-24b-instruct"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.351
+
+[cost.text.output]
+price = 0.555
+
+[limit]
+output = 32_000
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

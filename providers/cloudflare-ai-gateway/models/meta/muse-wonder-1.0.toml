@@ -1,0 +1,39 @@
+# Route: REST API POST /ai/v1/chat/completions (https://developers.cloudflare.com/ai-gateway/usage/rest-api/), translated to Meta's Responses API: no per-turn effort or tool-change mechanism.
+# Live 2026-10-19 (muse-spark-1.1, same route, gateway logs): distinct mid-conversation system messages miss the warm cache every time while plain turns hit it (hoisted), so system_updates = false.
+# Live 2026-10-19: response_format json_schema is dropped and the answer is prose, so structured_output = false.
+# Effort: reasoning_effort = minimal|low|medium|high|xhigh|max (POST /ai/v1/chat/completions, translated to reasoning.effort; values from Cloudflare's validation error; none rejected; live 2026-10-19: low 456 / high 676 reasoning tokens).
+model = "meta/muse-wonder-1.0"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/cloudflare-ai-gateway"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20

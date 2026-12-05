@@ -1,0 +1,36 @@
+# https://huggingface.co/shibing624/text2vec-base-chinese (Apache-2.0; CoSENT-trained Chinese sentence embedding model, 768 dimensions)
+# Context: max_seq_length 128 (https://huggingface.co/shibing624/text2vec-base-chinese/blob/main/sentence_bert_config.json).
+# Released 2022-01-23: initial commit of the model repository (https://huggingface.co/shibing624/text2vec-base-chinese/commits/main)
+description = "Chinese sentence embedding model for semantic similarity and retrieval"
+family = "text2vec"
+license = "Apache-2.0"
+name = "text2vec-base-chinese"
+open_weights = true
+release_date = "2022-01-23"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 128
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 128
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/shibing624/text2vec-base-chinese"

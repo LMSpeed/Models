@@ -1,0 +1,27 @@
+model = "meta/llama-guard-4-12b"
+provider_model_id = "meta-llama/Llama-Guard-4-12B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.18
+
+[cost.text.output]
+price = 0.18

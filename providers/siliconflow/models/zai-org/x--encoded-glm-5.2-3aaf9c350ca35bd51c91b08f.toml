@@ -1,0 +1,30 @@
+# Sources: https://www.siliconflow.com/models (2026-09-08)
+# Cost values are the published USD list prices on SiliconFlow international
+# (https://www.siliconflow.com/pricing, accessed 2026-09-08), not FX conversions by this PR.
+model = "zhipuai/glm-5.2"
+provider_model_id = "zai-org/GLM-5.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.302
+
+  [cost.text.input.cache]
+  read = 0.26
+  write = 0
+
+[cost.text.output]
+price = 4.092
+
+[limit]
+context = 1_049_000
+output = 262_000

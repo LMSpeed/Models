@@ -1,0 +1,7 @@
+api = "https://ark.cn-beijing.volces.com/api/coding/v3"
+doc = "https://www.volcengine.com/docs/82379/1928261"
+env = [ "ARK_CODING_PLAN_API_KEY" ]
+name = "Volcengine Ark Coding Plan"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

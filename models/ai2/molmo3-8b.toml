@@ -1,0 +1,30 @@
+capabilities = { }
+license = "Apache 2.0"
+name = "Molmo3-8B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 8.69517824
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://huggingface.co/allenai/Molmo3-8B"
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [ "/parameters/total_billions" ]
+url = "https://huggingface.co/api/models/allenai/Molmo3-8B"

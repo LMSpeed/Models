@@ -1,0 +1,35 @@
+# https://huggingface.co/nomic-ai/nomic-embed-text-v1 (Apache-2.0; 8192-token input, 768 dimensions)
+# Repository created 2024-01-31 (Hugging Face API createdAt). Technical report: https://arxiv.org/abs/2402.01613
+description = "Long-context open text embedding model for retrieval and semantic similarity"
+family = "nomic-embed"
+license = "Apache-2.0"
+name = "Nomic Embed Text v1"
+open_weights = true
+release_date = "2024-01-31"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nomic-ai/nomic-embed-text-v1"

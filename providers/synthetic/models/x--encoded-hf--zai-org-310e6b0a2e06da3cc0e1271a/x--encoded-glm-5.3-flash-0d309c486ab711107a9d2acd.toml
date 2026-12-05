@@ -1,0 +1,32 @@
+# Pricing, limits, modalities, and reasoning efforts from the live model surface:
+# GET https://api.synthetic.new/openai/v1/models  (hf:zai-org/GLM-5.3-Flash)
+model = "zhipuai/glm-5.3-flash"
+provider_model_id = "hf:zai-org/GLM-5.3-Flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 524_288
+output = 65_536
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

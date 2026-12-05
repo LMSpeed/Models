@@ -1,0 +1,14 @@
+model = "alibaba/qwen3-coder-480b-a35b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 1.6

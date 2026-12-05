@@ -1,0 +1,7 @@
+api = "https://api.therouter.ai/v1"
+doc = "https://therouter.ai/docs/quickstart/"
+env = [ "THEROUTER_API_KEY" ]
+name = "TheRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

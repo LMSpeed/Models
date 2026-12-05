@@ -1,0 +1,25 @@
+model = "zhipuai/glm-5.3"
+name = "GLM-5.3 (glm-5.3-fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2.1
+
+  [cost.text.input.cache]
+  read = 0.39
+
+[cost.text.output]
+price = 6.6
+
+[limit]
+context = 1_048_576

@@ -1,0 +1,34 @@
+# `image` stays generic: Meta publishes no image format list for Llama 3.2 Vision. Its vision guide
+# (https://www.llama.com/docs/how-to-guides/vision-capabilities/) and model card name none, and Meta's API format lists
+# (Llama API, Meta Model API) cover the models those APIs served (Llama 4, Muse).
+description = "Open multimodal Llama model for image understanding, captioning, and visual QA"
+family = "llama"
+knowledge = "2023-12"
+name = "Llama-3.2-11B-Vision-Instruct"
+open_weights = true
+release_date = "2024-09-25"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct"

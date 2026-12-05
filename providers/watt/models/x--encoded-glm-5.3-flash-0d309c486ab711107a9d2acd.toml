@@ -1,0 +1,28 @@
+# Effort: reasoning_effort = low|high|max
+# (the zhipuai lab exposes no off switch for this
+# model; toggle only if live-proof shows
+# thinking = false works - see provider.toml)
+# Pricing & limits: Watt catalog (2026-10-23), GLM-5.3-Flash row:
+# 0.15/0.5 USD per MTok, context 1_048_576
+model = "zhipuai/glm-5.3-flash"
+provider_model_id = "GLM-5.3-Flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576

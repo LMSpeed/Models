@@ -1,0 +1,30 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "amazon/nova-pro-v1"
+name = "Amazon Nova Pro 1.0"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.799
+
+  [cost.text.input.cache]
+  read = 0.3995
+
+[cost.text.output]
+price = 3.196
+
+[limit]
+input = 300_000
+output = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,53 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Modalities: Kilo documents no formats; assumed to relay Alibaba's Qwen3.5 Flash (alibaba/qwen3.5-flash). Alibaba Model Studio image and video limits: https://www.alibabacloud.com/help/en/model-studio/vision
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+family = "qwen-flash"
+name = "Qwen: Qwen3.5-Flash"
+open_weights = false
+release_date = "2026-02-25"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.065
+
+[cost.text.output]
+price = 0.26
+
+[limit]
+context = 1_000_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]

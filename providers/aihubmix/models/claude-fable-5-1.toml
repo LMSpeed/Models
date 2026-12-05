@@ -1,0 +1,40 @@
+# Toggle: $.thinking.type = "enabled"|"disabled"|"adaptive" on the Anthropic-compatible
+# /v1/messages path; $.enable_thinking = true|false on /v1/chat/completions.
+# Effort: $.output_config.effort on /v1/messages; $.reasoning_effort on /v1/chat/completions.
+# https://docs.aihubmix.com/cn/api-reference/anthropic-compatible/create-a-message
+# Pricing, context window, max output and the effort levels come from
+# https://aihubmix.com/api/v1/models?type=llm (accessed 2026-09-18), which lists this
+# model on both faces. Cache read is a quarter of Claude Fable 5's rate; input, output
+# and cache write are unchanged from it, matching the sibling entry in this directory.
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+model = "anthropic/claude-fable-5-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 11
+
+  [cost.text.input.cache]
+  read = 0.275
+
+    [cost.text.input.cache.write]
+    1h = 22
+    5m = 13.75
+
+[cost.text.output]
+price = 55

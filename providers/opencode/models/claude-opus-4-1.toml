@@ -1,0 +1,34 @@
+# Budget: thinking.budget_tokens (min 1024) with thinking.type = enabled (deprecated; not re-verified on Zen)
+# Mid-conversation flags left out: anthropic has no provider file for anthropic/claude-opus-4-1 to follow (Zen passes requests through).
+# Tools follow Anthropic's Messages API: https://platform.claude.com/docs/en/build-with-claude/structured-outputs (strict), https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#model-compatibility (search), https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use (choice); Zen passes requests through.
+model = "anthropic/claude-opus-4-1"
+name = "Claude Opus 4.1"
+schema = 2
+status = "deprecated"
+
+[api.messages]
+base_url = "https://opencode.ai/inference/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic"
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  min = 1_024
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 15
+
+  [cost.text.input.cache]
+  read = 1.5
+  write = 18.75
+
+[cost.text.output]
+price = 75

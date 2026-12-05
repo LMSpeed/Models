@@ -1,0 +1,6 @@
+api = "https://api.inferall.ai/v1"
+doc = "https://inferall.ai/docs"
+env = [ "INFERALL_API_KEY" ]
+name = "InferAll"
+npm = "@ai-sdk/openai-compatible"
+schema = 2

@@ -1,0 +1,34 @@
+description = "Semantic router by Regolo.ai that directs each request to the most suitable model, optimizing costs and performance"
+family = "model-router"
+name = "Brick v1 Beta"
+open_weights = false
+release_date = "2026-02-06"
+schema = 2
+status = "beta"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 100_000
+output = 15_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

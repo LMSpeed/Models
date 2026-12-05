@@ -1,0 +1,18 @@
+model = "openai/gpt-4o-mini"
+name = "GPT-4o Mini (OpenAI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 0.6

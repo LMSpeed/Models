@@ -1,0 +1,29 @@
+# GLM-5.3-Flash reasons by default; toggle enable_thinking, effort low|high|max (default max).
+# Unlike first-party Z.AI, TensorX allows thinking to be disabled (enable_thinking).
+# https://docs.tensorx.ai/api-reference/reasoning
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+output = 64_000

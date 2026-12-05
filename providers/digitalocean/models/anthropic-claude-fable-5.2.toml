@@ -1,0 +1,61 @@
+model = "anthropic/claude-fable-5-2"
+name = "Anthropic Claude Fable 5.2"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+service_tier = [ "fast" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+
+    [cost.text.input.cache.write]
+    1h = 16
+    5m = 10
+
+  [[cost.text.input.overrides]]
+  price = 16
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+      [cost.text.input.overrides.cache.write]
+      1h = 32
+      5m = 20
+
+[cost.text.input.overrides.when.service_tier]
+equals = "fast"
+
+[cost.text.output]
+price = 40
+
+  [[cost.text.output.overrides]]
+  price = 80
+
+[cost.text.output.overrides.when.service_tier]
+equals = "fast"
+
+[cost.web_search]
+price = 0
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,23 @@
+model = "alibaba/qwen3.8-max"
+name = "Qwen3.8 Max (NovitaAI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6

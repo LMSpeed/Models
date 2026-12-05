@@ -1,0 +1,35 @@
+# Modalities (OpenRouter's documented formats, narrowed to the lab's list where it has one): image: https://openrouter.ai/docs/guides/overview/multimodal/image-understanding
+# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates = false: Gemini has one systemInstruction, so it is hoisted (live: cache prefix lost; https://openrouter.ai/docs/guides/best-practices/prompt-caching#google-gemini)
+# effort_updates = false: configuration_update is rejected with a 400 for this model (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#mid-conversation-effort)
+model = "google/gemini-3.1-flash-image"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/openrouter/images"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "high" ]
+  supported = true
+
+[cost.image.output]
+price = 60
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 3
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [ "image/png", "image/jpeg", "image/webp", "text" ]
+output = [ "text", "image/png", "image/jpeg" ]

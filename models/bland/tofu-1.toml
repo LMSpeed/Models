@@ -1,0 +1,13 @@
+capabilities = { }
+name = "Tofu-1"
+schema = 2
+type = "audio"
+
+[modalities]
+input = [ "audio" ]
+output = [ "audio" ]
+
+[[sources]]
+checked_at = "2026-11-15"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://www.bland.ai/speech-to-speech"

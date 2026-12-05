@@ -1,0 +1,30 @@
+# Modalities: MiniMax H3 image inputs JPG, JPEG, PNG, WEBP, HEIC, HEIF (https://platform.minimax.io/docs/api-reference/video-generation-v2-create); output MP4 per AI Gateway video docs (https://vercel.com/docs/ai-gateway/modalities/video-generation)
+model = "minimax/x--encoded-minimax-h3-max-15d999d4d2d2ff9729946ca5"
+schema = 2
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.08
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.05
+
+[cost.video.output.overrides.when.resolution]
+equals = "480p"
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "video/mp4" ]

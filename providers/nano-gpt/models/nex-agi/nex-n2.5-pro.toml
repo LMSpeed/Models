@@ -1,0 +1,38 @@
+description = "Nex N2.5 Pro is an open-source multimodal agentic model for coding, tool use, and long-horizon workflows. It supports image input, structured output, configurable reasoning, a 262K-token context window, and up to 235K output tokens."
+family = "nex-n-pro"
+name = "Nex N2.5 Pro"
+open_weights = true
+release_date = "2026-09-22"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.25
+
+[limit]
+context = 262_144
+input = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,35 @@
+# https://docs.cohere.com/docs/command-a-reasoning
+# https://huggingface.co/CohereLabs/command-a-reasoning-08-2025
+# License: https://huggingface.co/CohereLabs/command-a-reasoning-08-2025 (model card metadata: license: cc-by-nc-4.0).
+description = "Cohere reasoning model for multilingual enterprise agents, tools, and complex workflows"
+family = "command-a"
+knowledge = "2024-06-01"
+license = "CC-BY-NC-4.0"
+name = "Command A Reasoning"
+open_weights = true
+release_date = "2025-08-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/command-a-reasoning-08-2025"

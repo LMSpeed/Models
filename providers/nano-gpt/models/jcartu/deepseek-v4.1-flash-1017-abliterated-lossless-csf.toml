@@ -1,0 +1,41 @@
+description = """
+This model is based on DeepSeek-V4.1-Flash-1017-lossless-CSF by Local Inference Lab, Inc., a non-profit organization, available at https://huggingface.co/local-inference-lab/DeepSeek-V4.1-Flash-1017-lossless-CSF. DeepSeek-V4.1-Flash-1017-lossless-CSF is licensed under the Local Inference Lab License, Version 1.0.
+
+jcartu’s CSF derivative of DeepSeek V4.1 Flash 1017 applies norm-preserving abliteration to 132 dense tensors. It accepts text, supports tool calling and structured JSON output, and offers none, low, high and max reasoning effort. Input and output share a 1,048,576-token context window, with up to 943,718 output tokens. This offering uses jcartu/DeepSeek-V4.1-Flash-1017-abliterated-lossless-CSF."""
+family = "deepseek"
+name = "DeepSeek V4.1 Flash 1017 Abliterated CSF (jcartu)"
+open_weights = false
+release_date = "2026-11-18"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.315
+
+  [cost.text.input.cache]
+  read = 0.021
+
+[cost.text.output]
+price = 1.05
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

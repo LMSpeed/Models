@@ -1,0 +1,35 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Tool-capable chat model for instruction following and agentic application workflows"
+family = "hy-mt"
+name = "Hy-MT2 Plus"
+open_weights = false
+release_date = "2026-05-21"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.074
+
+[cost.text.output]
+price = 0.295
+
+[limit]
+context = 8_192
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

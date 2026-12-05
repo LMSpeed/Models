@@ -1,0 +1,15 @@
+model = "openai/gpt-4o"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+[limit]
+output = 8_192
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

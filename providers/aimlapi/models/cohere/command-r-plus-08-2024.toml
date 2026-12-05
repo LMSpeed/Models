@@ -1,0 +1,15 @@
+model = "cohere/command-r-plus-08-2024"
+name = "Command R+ (08-2024)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 2.645
+
+[cost.text.output]
+price = 10.58

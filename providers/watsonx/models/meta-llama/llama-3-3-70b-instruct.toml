@@ -1,0 +1,16 @@
+# Source: https://www.ibm.com/products/watsonx-ai/pricing (accessed 2026-08-08)
+# Model details: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models (accessed 2026-08-08)
+model = "meta/llama-3.3-70b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.7526
+
+[cost.text.output]
+price = 0.7526
+
+[limit]
+context = 131_072

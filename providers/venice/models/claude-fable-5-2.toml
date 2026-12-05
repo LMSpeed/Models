@@ -1,0 +1,41 @@
+description = "Claude model for creative writing, analysis, and controlled agent workflows"
+model = "anthropic/claude-fable-5-2"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 10
+
+[cost.text.output]
+price = 40
+
+[cost.web_search]
+price = 10
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

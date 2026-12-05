@@ -1,0 +1,8 @@
+api = "https://api.venice.ai/api/v1"
+doc = "https://docs.venice.ai"
+env = [ "VENICE_API_KEY" ]
+icon = "venice"
+name = "Venice AI"
+npm = "venice-ai-sdk-provider"
+opencodeai = "@opencode/ai/providers/venice"
+schema = 2

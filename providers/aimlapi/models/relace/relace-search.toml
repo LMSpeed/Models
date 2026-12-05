@@ -1,0 +1,18 @@
+model = "relace/relace-search"
+name = "Search"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.058
+
+[cost.text.output]
+price = 3.174

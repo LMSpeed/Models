@@ -1,0 +1,22 @@
+model = "meta/muse-spark-1.1"
+name = "Muse Spark 1.1 (Meta)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 4.25

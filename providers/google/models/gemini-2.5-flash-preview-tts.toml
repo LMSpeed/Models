@@ -1,0 +1,46 @@
+# Status: deprecated, shutdown 2026-12-18 (replacement gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts): https://ai.google.dev/gemini-api/docs/deprecations
+# v2 capabilities and prices:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-preview-tts
+# - https://ai.google.dev/gemini-api/docs/speech-generation (audio/l16 default output)
+# - https://generativelanguage.googleapis.com/v1beta/models (topP/topK per model)
+# Batch: not supported. The pricing page has a Batch tab ($0.25 text input, $5.00 audio output: https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-preview-tts),
+#   but the model page shows "Batch API: Not supported" (https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-preview-tts) and the Models API doesn't list
+#   batchGenerateContent for it (https://generativelanguage.googleapis.com/v1beta/models), both checked 2026-12-02.
+description = "Speech generation model for controllable voice, narration, and audio delivery"
+family = "gemini-tts-flash"
+knowledge = "2025-01"
+name = "Gemini 2.5 Flash Preview TTS"
+open_weights = false
+release_date = "2025-05-01"
+schema = 2
+status = "deprecated"
+type = "speech"
+
+[api.speech.sdk]
+opencodeai = "@opencode/ai/protocols/google-speech"
+
+[capabilities]
+cache = false
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 10
+
+[limit]
+context = 8_192
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/l16" ]

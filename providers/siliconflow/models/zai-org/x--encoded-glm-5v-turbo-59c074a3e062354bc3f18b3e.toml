@@ -1,0 +1,33 @@
+# Toggle: enable_thinking = true|false (top-level request field)
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "GLM vision model for visual reasoning, documents, and multimodal agents"
+model = "zhipuai/glm-5v-turbo"
+name = "zai-org/GLM-5V-Turbo"
+provider_model_id = "zai-org/GLM-5V-Turbo"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 1.2
+
+  [cost.text.input.cache]
+  read = 0.24
+  write = 0
+
+[cost.text.output]
+price = 4
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

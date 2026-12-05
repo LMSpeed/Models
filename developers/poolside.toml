@@ -1,0 +1,4 @@
+description = "Poolside builds open-weight foundation models and the systems that refine and improve them."
+icon = "poolside"
+name = "poolside"
+schema = 2

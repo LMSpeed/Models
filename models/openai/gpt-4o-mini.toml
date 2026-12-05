@@ -1,0 +1,48 @@
+description = "Small omni GPT for cheap multimodal assistance and production-scale traffic"
+family = "gpt-mini"
+knowledge = "2023-09"
+name = "GPT-4o mini"
+open_weights = false
+release_date = "2024-07-18"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2024-12-21"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 3.6
+source = "https://aider.chat/docs/leaderboards/"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 22.9
+source = "https://openrouter.ai/openai/gpt-4o-mini/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

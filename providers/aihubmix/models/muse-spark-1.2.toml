@@ -1,0 +1,24 @@
+# Sources (accessed 2026-09-20):
+# https://aihubmix.com/api/v1/models?type=llm (USD per million tokens)
+# https://dev.meta.ai/docs/overview/
+# Effort: reasoning_effort = minimal|low|medium|high|xhigh on /v1/chat/completions.
+# https://docs.aihubmix.com/cn/api/unified-inference
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+model = "meta/muse-spark-1.2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.375
+
+[cost.text.output]
+price = 4.675

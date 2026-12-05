@@ -1,0 +1,22 @@
+# Output limit: capped at the 256,000 context; no host cap is documented and the 262,144 from the base model or host listing is larger.
+model = "moonshotai/kimi-k2-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 256_000
+output = 256_000

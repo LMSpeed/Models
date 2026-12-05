@@ -1,0 +1,7 @@
+api = "https://api.xiaomimimo.com/v1"
+doc = "https://platform.xiaomimimo.com/#/docs"
+env = [ "XIAOMI_API_KEY" ]
+name = "Xiaomi"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

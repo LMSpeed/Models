@@ -1,0 +1,7 @@
+api = "https://api.vultrinference.com/v1"
+doc = "https://api.vultrinference.com/"
+env = [ "VULTR_API_KEY" ]
+name = "Vultr"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

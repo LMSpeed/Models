@@ -1,0 +1,21 @@
+model = "anthropic/claude-fable-5-2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 10
+
+[cost.text.output]
+price = 40

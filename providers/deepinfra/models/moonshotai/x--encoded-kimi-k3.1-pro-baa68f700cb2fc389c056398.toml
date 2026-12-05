@@ -1,0 +1,57 @@
+# DeepInfra OpenAI chat (POST https://api.deepinfra.com/v1/openai/chat/completions)
+# model = "moonshotai/Kimi-K3.1-Pro".
+# Prices, cached-read rate, service tiers and max_output_tokens (accessed 2026-11-07):
+#   https://api.deepinfra.com/models/moonshotai/Kimi-K3.1-Pro ($2 in, cached read 0.1x, $10 out,
+#   priority 1.5x, flex 0.8x; no explicit cache write price, so caching is implicit only)
+# Context 1,048,576: https://api.deepinfra.com/v1/openai/models
+# Request fields (prompt_cache_key, service_tier, response_format):
+#   https://api.deepinfra.com/models/moonshotai/Kimi-K3.1-Pro/schema/openai-chat-completions
+# Always-on reasoning; effort via top-level reasoning_effort = "low"|"high"|"max", the lab's native
+# levels (providers/moonshotai/models/kimi-k3.1-pro.toml), as on DeepInfra's Kimi-K3. Not probed live.
+# Image formats: jpg, png, webp (https://docs.deepinfra.com/chat/vision, Limitations).
+model = "moonshotai/kimi-k3.1-pro"
+provider_model_id = "moonshotai/Kimi-K3.1-Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 1.9
+
+  [cost.text.input.cache]
+  read = 0.19
+
+[cost.text.output]
+price = 9.5
+
+[limit]
+output = 943_718
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "text" ]

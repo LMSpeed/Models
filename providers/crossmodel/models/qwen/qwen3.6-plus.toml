@@ -1,0 +1,49 @@
+# Synced from CrossModel's catalog, https://www.crossmodel.ai/api/models (accessed 2026-10-21):
+# prices (USD micro/1M, threshold tiers -> context overrides), limits, modalities,
+# reasoning controls, structured_output.json_schema, context.caching, release_stage.
+# Toggle: thinking.type = enabled|disabled on /v1/messages
+# (https://www.crossmodel.ai/docs/api-reference/messages.md)
+# Cache: catalog context.caching = true; CrossModel documents no mechanism (implicit/explicit, TTL).
+# Mid-conversation flags unset: CrossModel documents none and nothing was tested live.
+# APIs: /v1/chat/completions, /v1/responses, /v1/messages (https://www.crossmodel.ai/docs/models-and-capabilities.md).
+model = "alibaba/qwen3.6-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.32
+
+  [cost.text.input.cache]
+  read = 0.032
+  write = 0.4
+
+  [[cost.text.input.overrides]]
+  price = 1.25
+
+    [cost.text.input.overrides.cache]
+    read = 0.124
+    write = 1.57
+
+[cost.text.input.overrides.when.context]
+gt = 256_000
+
+[cost.text.output]
+price = 1.88
+
+  [[cost.text.output.overrides]]
+  price = 7.5
+
+[cost.text.output.overrides.when.context]
+gt = 256_000

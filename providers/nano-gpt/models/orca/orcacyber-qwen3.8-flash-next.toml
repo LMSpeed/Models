@@ -1,0 +1,37 @@
+description = "An abliterated / uncensored variant of Qwen3.8 Flash Next for authorized security research, coding, and tool use. Accepts text and images, with reasoning enabled by default and an option to turn it off. Supports a 262K-token context window, up to 131K output tokens, tool calling, and structured output. Offensive work is permitted only within an authorized security engagement."
+name = "OrcaCyber Qwen3.8 Flash Next Uncensored"
+open_weights = false
+release_date = "2026-11-02"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 1.6
+
+[limit]
+context = 261_632
+input = 261_632
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

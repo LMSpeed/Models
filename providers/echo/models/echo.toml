@@ -1,0 +1,42 @@
+# Sources (accessed 2026-08-16):
+# - API and authentication: https://echo.tracerml.ai/docs/api
+# - Pricing and model controls: https://echo.tracerml.ai/docs/api#pricing
+# Echo charges actual serving cost times 1.25, capped at $10/$50 per million
+# input/output tokens. Models.dev has no route-based cost shape, so the catalog
+# uses the documented cap instead of presenting dynamically routed calls as free.
+description = "Adaptive model for coding, reasoning, and tool-driven agent workflows through one OpenAI-compatible endpoint"
+last_updated = "2026-08-16"
+name = "Echo"
+open_weights = false
+release_date = "2026-07-19"
+schema = 2
+status = "beta"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 10
+
+[cost.text.output]
+price = 50
+
+[limit]
+context = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

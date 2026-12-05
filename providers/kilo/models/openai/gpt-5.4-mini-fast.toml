@@ -1,0 +1,31 @@
+description = "GPT-5.4 Mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads."
+model = "openai/gpt-5.4-mini"
+name = "OpenAI: GPT 5.4 Mini (Fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 9
+reasoning = 0
+
+[cost.web_search]
+price = 10
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

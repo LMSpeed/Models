@@ -1,0 +1,30 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "mistral/ministral-3b-2512"
+name = "Ministral 3B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+input = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

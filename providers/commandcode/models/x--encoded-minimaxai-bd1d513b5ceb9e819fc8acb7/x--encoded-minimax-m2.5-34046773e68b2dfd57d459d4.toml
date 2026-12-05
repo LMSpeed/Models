@@ -1,0 +1,27 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# Reasoning controls follow the native/established-peer thinking-only baseline.
+# Baseline: providers/minimax/models/MiniMax-M2.5.toml and
+# providers/alibaba-token-plan/models/MiniMax-M2.5.toml
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+provider_model_id = "MiniMaxAI/MiniMax-M2.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 200_000

@@ -1,0 +1,34 @@
+description = "Multilingual text embedding model for retrieval and question answering pipelines"
+family = "nemotron-embed"
+license = "nvidia-open-model-license"
+name = "Llama Nemotron Embed 1B v2"
+open_weights = true
+release_date = "2025-10-16"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 2_048
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2"

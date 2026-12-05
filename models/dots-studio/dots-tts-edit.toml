@@ -1,0 +1,30 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "dots.tts.edit V1.1"
+open_weights = true
+schema = 2
+type = "speech"
+
+[modalities]
+input = [ "text", "audio" ]
+output = [ "audio" ]
+
+[parameters]
+total_billions = 2.198093314
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://github.com/studio-dots-ai/dots.tts/blob/main/README.md"
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [ "/parameters/total_billions" ]
+url = "https://huggingface.co/api/models/dots-studio/dots.tts.edit"

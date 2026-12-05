@@ -1,0 +1,36 @@
+# structured_output = false: Cohere's API rejects response_format for north-mini-code-1-0 (live 2026-10-19:
+#   400 "response_format is not supported with the specified model" on /v2/chat and the Compatibility API; GET
+#   /v1/models lists no json_mode/json_schema feature), and a proxy cannot add schema enforcement.
+# Effort: reasoning_effort = none|high (deprecated; not re-verified on Zen)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/cohere/models/north-mini-code-1-0.toml (Zen passes requests through).
+# Tools follow providers/cohere/models/north-mini-code-1-0.toml; Zen passes requests through.
+family = "north-mini-free"
+model = "cohere/north-mini-code-1-0"
+name = "North Mini Code Free"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

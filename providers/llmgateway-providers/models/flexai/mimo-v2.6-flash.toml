@@ -1,0 +1,22 @@
+model = "xiaomi/mimo-v2.6-flash"
+name = "MiMo V2.6 Flash (flexai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1358
+
+  [cost.text.input.cache]
+  read = 0.003589
+
+[cost.text.output]
+price = 0.2716

@@ -1,0 +1,18 @@
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "high" ]
+supported = true
+
+[cost.text.input]
+price = 1.848
+
+  [cost.text.input.cache]
+  read = 0.0616
+
+[cost.text.output]
+price = 5.544

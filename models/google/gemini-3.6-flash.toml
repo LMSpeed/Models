@@ -1,0 +1,140 @@
+description = "Fast Gemini model balancing multimodal reasoning, tool use, and cost"
+family = "gemini-flash"
+knowledge = "2026-03"
+name = "Gemini 3.6 Flash"
+open_weights = false
+release_date = "2026-07-21"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-21"
+harness = "Antigravity"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 58.7
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 49
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+variant = "high reasoning"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-07-21"
+harness = "Terminus 2"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 78
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+version = "2.1"
+
+[[benchmarks]]
+dataset = "Partial 30"
+date = "2026-07-21"
+metric = "average position score"
+name = "MLE-Bench"
+score = 63.9
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_421
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 83
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 85.2
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 89.4
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "GDM-MRCR"
+score = 91.8
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+variant = "128k average, 8-needle"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "GDM-MRCR"
+score = 54
+source = "https://deepmind.google/models/evals-methodology/gemini-3-6-flash/"
+variant = "1M pointwise, 8-needle"
+version = "v2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

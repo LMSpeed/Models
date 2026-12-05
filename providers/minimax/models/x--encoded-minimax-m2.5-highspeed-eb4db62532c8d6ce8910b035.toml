@@ -1,0 +1,76 @@
+# Source (accessed 2026-10-07): https://platform.minimax.io/docs/guides/pricing-paygo
+# MiniMax-M2.5-highspeed: input $0.6, output $2.4, cache read $0.03, cache write $0.375 per 1M tokens.
+# Closed to new users 2026-10-19; retired 2026-11-18 per the docs; still answering live 2026-11-24
+#   (https://platform.minimax.io/docs/faq/models). Prices are from before the model left the pricing page.
+# Thinking is always on; thinking.type = disabled is accepted and ignored.
+# Caching: cache_control (explicit) and, from M2.1, an automatic prefix cache from 512 input
+#   tokens; M2 caches only with cache_control (checked live 2026-10-19).
+# tools.updates: adding or removing a tool busts the cache (prefix order is tools, system, messages; live on api.minimax.io 2026-10-22).
+# Tools: tool_choice supports only auto (ToolChoice schema); no strict tool mode documented
+#   (https://platform.minimax.io/docs/api-reference/text-chat-anthropic).
+description = "High-speed MiniMax model for low-latency coding and agent workflows"
+family = "minimax-m"
+name = "MiniMax-M2.5-highspeed"
+open_weights = true
+provider_model_id = "MiniMax-M2.5-highspeed"
+recommended_api = "messages"
+release_date = "2026-02-13"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+messages = { }
+
+  [api.chat-completions]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.chat-completions.compatibility]
+    reasoning_field = "reasoning_content"
+
+    [api.chat-completions.sdk]
+    aisdk = "@ai-sdk/openai-compatible"
+    opencodeai = "@opencode/ai/providers/minimax/chat"
+
+  [api.responses]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/minimax/responses"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.cache]
+  explicit = true
+
+    [capabilities.cache.implicit]
+    min_tokens = 512
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 0.375
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

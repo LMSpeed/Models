@@ -1,0 +1,45 @@
+# Model IDs: https://elevenlabs.io/docs/overview/models
+# Generally available 2026-09-11: https://elevenlabs.io/docs/changelog/2026/9/11
+# Input formats: https://elevenlabs.io/docs/overview/capabilities/speech-to-text (FAQ "Which audio and video formats")
+description = "Scribe v2 speech-to-text model specialized for medical and clinical audio"
+family = "scribe"
+limit = { }
+name = "Scribe v2 Medical"
+open_weights = false
+release_date = "2026-09-11"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/aac",
+  "audio/aiff",
+  "audio/flac",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/ogg",
+  "audio/opus",
+  "audio/wav",
+  "audio/webm",
+  "video/mp4",
+  "video/mpeg",
+  "video/quicktime",
+  "video/webm",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/x-ms-wmv",
+  "video/x-flv",
+  "video/3gpp"
+]
+output = [ "text" ]

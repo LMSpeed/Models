@@ -1,0 +1,41 @@
+# Input formats (WAV, MP3, AAC incl. M4A/MP4, FLAC, Ogg): https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+limit = { }
+name = "Transcribe-1"
+open_weights = false
+release_date = "2026-03-01"
+schema = 2
+status = "deprecated"
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0.0001
+unit = "second"
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/aac",
+  "audio/mp4",
+  "audio/flac",
+  "audio/ogg"
+]
+output = [ "text" ]

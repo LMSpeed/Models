@@ -1,0 +1,44 @@
+# Modalities: image formats from models/alibaba/qwen3.8-max-preview.toml (same model)
+# structured_output = true: /v1/models structured_outputs, strict json_schema (https://docs.llmgateway.io/learn/structured-outputs)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+model = "alibaba/qwen3.8-max-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.54
+
+  [cost.text.input.cache]
+  read = 0.198
+  write = 2.5
+
+[cost.text.output]
+price = 4.631
+
+[limit]
+output = 1_000_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

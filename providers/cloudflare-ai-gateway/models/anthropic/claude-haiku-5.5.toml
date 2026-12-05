@@ -1,0 +1,73 @@
+# Route: provider-native passthrough /anthropic (Messages body and anthropic-beta headers forwarded): https://developers.cloudflare.com/ai-gateway/usage/providers/anthropic/
+# v2 capabilities and cache follow Anthropic's own API (providers/anthropic). Live via the gateway 2026-10-19: mid-conversation system text, per-message output_config.effort and tool_addition/tool_removal keep the cache on Sonnet 5.5; Haiku 4.5 rejects them upstream; cache_control ttl 1h is accepted; output_config.format json_schema is enforced on Sonnet 5.5 and Opus 5.5.
+# 1h cache writes: unified billing passes provider prices through with no markup (https://developers.cloudflare.com/ai-gateway/features/unified-billing/), i.e. Anthropic's 2x input rate.
+# Toggle: thinking.type = adaptive|disabled (disabled accepted at high effort or below; xhigh|max reject it).
+# Effort: output_config.effort = low|medium|high|xhigh|max (Anthropic Messages API; adaptive thinking on by default).
+# Sources: https://platform.claude.com/docs/en/build-with-claude/effort ; https://platform.claude.com/docs/en/models/haiku-5-5/overview ; https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
+model = "anthropic/claude-haiku-5-5"
+schema = 2
+
+[api.messages]
+base_url = "https://gateway.ai.cloudflare.com/v1/${CLOUDFLARE_ACCOUNT_ID}/${CLOUDFLARE_GATEWAY_ID}/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/cloudflare-ai-gateway"
+
+[capabilities]
+effort_updates = true
+structured_output = true
+system_updates = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 512
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  search = true
+  strict = true
+  supported = true
+  updates = [ "add", "remove", "replace" ]
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+    [cost.text.input.cache.write]
+    1h = 0.2
+    5m = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.05
+
+      [cost.text.input.overrides.cache.write]
+      1h = 1
+      5m = 0.625
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 2.5
+
+[cost.text.output.overrides.when.context]
+gt = 100_000
+
+[limit]
+context = 1_000_000

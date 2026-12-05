@@ -1,0 +1,14 @@
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|high|max
+# Live probe through https://api.steadyrouter.com/v1/chat/completions, 2026-11-06.
+# Live 2026-11-06: thinking.type = disabled returned no reasoning (0 reasoning tokens); enabled returned reasoning_content.
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+toggle = true

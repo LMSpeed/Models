@@ -1,0 +1,32 @@
+description = "The Qwen3.5 native vision-language Flash models are built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. Compared to the 3 series, these models deliver a leap forward in performance for both pure text and multimodal tasks, offering fast response times while balancing inference speed and overall performance."
+model = "alibaba/qwen3.5-flash"
+name = "Qwen: Qwen 3.5 Flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 0.125
+
+[cost.text.output]
+price = 0.4
+reasoning = 0
+
+[limit]
+output = 64_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

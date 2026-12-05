@@ -1,0 +1,24 @@
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+description = "Multilingual model excelling in conversational tasks, detailed instruction-following, and coding."
+model = "meta/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B"
+provider_model_id = "meta-llama/Llama-3.3-70B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.71
+
+  [cost.text.input.cache]
+  read = 0.71
+
+[cost.text.output]
+price = 0.71

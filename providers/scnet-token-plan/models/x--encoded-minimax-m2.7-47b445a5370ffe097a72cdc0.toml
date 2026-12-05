@@ -1,0 +1,18 @@
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+provider_model_id = "MiniMax-M2.7"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

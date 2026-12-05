@@ -1,0 +1,35 @@
+model = "anthropic/claude-fable-5-2"
+schema = 2
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 512
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+
+    [cost.text.input.cache.write]
+    1h = 16
+    5m = 10
+
+[cost.text.output]
+price = 40
+
+[cost.web_search]
+price = 10

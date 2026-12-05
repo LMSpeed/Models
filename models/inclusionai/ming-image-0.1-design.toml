@@ -1,0 +1,32 @@
+# Sources (accessed 2026-11-08):
+# - Release 2026-10-27 (changelog v2.0.5): https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/
+# - Text-to-image on /v1/images/generations (prompt-only, b64_json/url out) and image editing
+#   on /v1/images/edits (1-N input images): https://developer.ant-ling.com/zh-CN/docs/api-reference/image/
+# - Pricing (CNY 0.10 per output image): https://developer.ant-ling.com/zh-CN/docs/models/price/
+# Not open-weights as of 2026-11-08. No token limits documented; billed per output image.
+description = "Design image generation and editing model for UI drafts and visual design workflows"
+family = "ming-image"
+limit = { }
+name = "Ming Image 0.1 Design"
+open_weights = false
+release_date = "2026-10-27"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[specs.image]
+generation = true

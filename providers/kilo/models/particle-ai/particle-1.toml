@@ -1,0 +1,29 @@
+description = "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data..."
+model = "particle-ai/particle-1"
+name = "Particle AI: Particle-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.07
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+output = 943_718

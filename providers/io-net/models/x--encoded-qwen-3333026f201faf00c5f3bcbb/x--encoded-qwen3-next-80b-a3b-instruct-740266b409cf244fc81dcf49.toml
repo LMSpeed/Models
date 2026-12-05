@@ -1,0 +1,22 @@
+# Prices: GET https://api.intelligence.io.solutions/api/v1/models input/output/cache_read_token_price (USD per token, 2026-10-21); io.net documents this endpoint as the pricing source and lists no cache-write price.
+# knowledge: unsourced host value kept from the v1 file so v1 doesn't change.
+knowledge = "2024-12"
+model = "alibaba/qwen3-next-80b-a3b-instruct"
+name = "Qwen 3 Next 80B Instruct"
+provider_model_id = "Qwen/Qwen3-Next-80B-A3B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.11875
+
+  [cost.text.input.cache]
+  read = 0.059375
+
+[cost.text.output]
+price = 1.2625
+
+[limit]
+output = 4_096

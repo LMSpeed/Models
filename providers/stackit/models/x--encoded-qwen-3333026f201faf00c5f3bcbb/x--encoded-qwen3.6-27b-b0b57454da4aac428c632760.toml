@@ -1,0 +1,31 @@
+# Prices: STACKIT lists EUR per 1M tokens (net): https://stackit.com/en/products/data-ai/stackit-ai-model-serving
+# Existing USD values were converted at about 1.17 USD/EUR (original rate and date not recorded).
+# Deprecated: the shared-models page marks Qwen3.6 27B "Status: Deprecated" (successor Qwen3.8 27B;
+# checked 2026-10-21): https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models
+model = "alibaba/qwen3.6-27b"
+provider_model_id = "Qwen/Qwen3.6-27B"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.53
+
+[cost.text.output]
+price = 0.76
+
+[limit]
+context = 262_144
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

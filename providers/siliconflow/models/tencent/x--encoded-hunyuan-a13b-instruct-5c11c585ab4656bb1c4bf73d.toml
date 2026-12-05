@@ -1,0 +1,44 @@
+# enable_thinking = true|false; thinking_budget = 128..32768.
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+# Tools: the model page lists "Tools: Not supported" (https://www.siliconflow.com/models/hunyuan-a13b-instruct, 2026-10-21).
+description = "Tencent Hy reasoning model for coding, instruction following, and agent tasks"
+family = "hunyuan"
+last_updated = "2025-11-25"
+name = "tencent/Hunyuan-A13B-Instruct"
+open_weights = true
+provider_model_id = "tencent/Hunyuan-A13B-Instruct"
+release_date = "2025-06-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.14
+
+[cost.text.output]
+price = 0.57
+
+[limit]
+context = 131_000
+output = 131_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

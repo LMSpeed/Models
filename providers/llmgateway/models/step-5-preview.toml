@@ -1,0 +1,17 @@
+model = "stepfun/step-5-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.7

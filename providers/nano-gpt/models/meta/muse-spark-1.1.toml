@@ -1,0 +1,44 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# Modalities (image: the lab's formats that NanoGPT Chat Completions accepts; video: the lab's formats): https://docs.nano-gpt.com/api-reference/endpoint/chat-completion#image-input
+# Modalities (audio: Meta's Muse Spark formats; NanoGPT lists none): https://dev.meta.ai/docs/video-understanding#supported-formats
+model = "meta/muse-spark-1.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 4.25
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "video/mp4",
+  "audio/mpeg",
+  "audio/wav"
+]
+output = [ "text" ]

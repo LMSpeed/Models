@@ -1,0 +1,30 @@
+# structured_output = false: /v1/models structured_outputs, strict json_schema (https://docs.llmgateway.io/learn/structured-outputs)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+model = "alibaba/qwen-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.08
+  write = 0.5
+
+[cost.text.output]
+price = 1.2
+reasoning = 4
+
+[limit]
+context = 131_072

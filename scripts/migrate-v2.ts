@@ -1,0 +1,977 @@
+import { execFile, execFileSync } from 'node:child_process';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { join, resolve } from 'node:path';
+import { z } from 'zod';
+import {
+  aliasesSchema,
+  canonicalJson,
+  developerSchema,
+  hashText,
+  isEndpointTemplate,
+  isRecord,
+  leadingTomlComments,
+  loadCatalogFromDisk,
+  loadLobeHubIconSlugs,
+  logoMappingSchema,
+  modelSchema,
+  normalizeAsciiUrl,
+  parseToml,
+  providerModelSchema,
+  providerSchema,
+  SCHEMA_VERSION,
+  strictAsciiUrl,
+  toSafeModelRelPath,
+  writeToml,
+} from '../packages/core/src/index';
+import {
+  measureModelsDevCoverage,
+  serializeUpstreamState,
+  type UpstreamState,
+} from './catalog-coverage';
+
+const repository = 'https://github.com/anomalyco/models.dev';
+const specsUrl = 'https://lmspeed.net/api/v1/model-specs';
+const developerAliases: Record<string, string> = {
+  pruna: 'pruna-ai',
+  ltx: 'lightricks',
+  sensenova: 'sensetime',
+  kling: 'kuaishou',
+  'alibaba-mnn-team': 'alibaba',
+};
+const iconAliases: Record<string, string> = {
+  alibaba: 'qwen',
+  'alibaba-cn': 'qwen',
+  'black-forest-labs': 'flux',
+  'bytedance-seed': 'bytedance',
+  'google-vertex': 'vertexai',
+  'google-vertex-anthropic': 'vertexai',
+  'amazon-bedrock': 'bedrock',
+  'amazon-bedrock-mantle': 'bedrock',
+  'azure-cognitive-services': 'azure',
+  'cloudflare-workers-ai': 'cloudflare',
+  'cloudflare-ai-gateway': 'cloudflare',
+  kuaishou: 'kling',
+  moonshotai: 'moonshot',
+  'moonshotai-cn': 'moonshot',
+  'pruna-ai': 'prunaai',
+  stabilityai: 'stability',
+  zhipuai: 'zai',
+  'hugging-face': 'huggingface',
+  'together-ai': 'together',
+  'github-copilot': 'copilot',
+  'github-models': 'github',
+  'mistral-ai': 'mistral',
+  'vercel-ai-gateway': 'vercel',
+};
+const availableIcons = loadLobeHubIconSlugs();
+const annotations = new Map<string, number>();
+
+function counted(reason: string): void {
+  annotations.set(reason, (annotations.get(reason) ?? 0) + 1);
+}
+
+function iconFor(id: string, name?: string): string | undefined {
+  return [
+    iconAliases[id],
+    id,
+    name?.toLowerCase().replace(/[^a-z0-9]/g, ''),
+  ].find((slug) => slug !== undefined && availableIcons.has(slug));
+}
+
+function developerId(id: string): string {
+  return toSafeModelRelPath(
+    Object.hasOwn(developerAliases, id) ? developerAliases[id] : id,
+  );
+}
+
+function upstreamTomls(directory: string): string[] {
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory, { withFileTypes: true })
+    .flatMap((entry) => {
+      if (entry.isDirectory()) {
+        return upstreamTomls(join(directory, entry.name)).map(
+          (path) => `${entry.name}/${path}`,
+        );
+      }
+      return entry.name.endsWith('.toml') ? [entry.name] : [];
+    })
+    .sort();
+}
+
+function readUpstream(root: string, path: string) {
+  const text = readFileSync(join(root, path), 'utf8');
+  return { value: parseToml(text), comments: leadingTomlComments(text) };
+}
+
+function checked<T>(path: string, schema: z.ZodType<T>, value: unknown): T {
+  const result = schema.safeParse(value);
+  if (!result.success)
+    throw new Error(`${path}: ${z.prettifyError(result.error)}`);
+  return result.data;
+}
+
+function normalizeUpstreamUrls(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(normalizeUpstreamUrls);
+  if (!isRecord(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, child]) => {
+      if (
+        typeof child !== 'string' ||
+        !['url', 'source', 'website', 'doc', 'api', 'base_url'].includes(key)
+      ) {
+        return [key, normalizeUpstreamUrls(child)];
+      }
+      if (strictAsciiUrl(child) || isEndpointTemplate(child))
+        return [key, child];
+      counted('Normalized upstream URLs');
+      return [key, normalizeAsciiUrl(child)];
+    }),
+  );
+}
+
+function positiveLimits(
+  value: unknown,
+  zeroPaths: string[],
+  path = 'limit',
+): unknown {
+  if (!isRecord(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, number]) => {
+      const child = `${path}.${key}`;
+      if (number === 0) {
+        counted('Zero limit sentinels removed');
+        zeroPaths.push(child);
+        return [];
+      }
+      return [[key, positiveLimits(number, zeroPaths, child)]];
+    }),
+  );
+}
+
+function normalizedLimits(value: unknown, zeros: string[] = []) {
+  if (value === undefined) return {};
+  const limits = positiveLimits(value, zeros);
+  return { limit: limits };
+}
+
+type Draft = {
+  value: Record<string, unknown>;
+  comments?: string;
+  upstream?: Record<string, unknown>;
+};
+
+const tasks: Record<string, string> = {
+  'text-generation': 'chat',
+  'image-generation': 'image',
+  'image-editing': 'image',
+  'video-generation': 'video',
+  embedding: 'embedding',
+  rerank: 'reranking',
+  decision: 'decision',
+  'speech-to-text': 'transcription',
+  'text-to-speech': 'speech',
+  realtime: 'realtime',
+  extraction: 'extraction',
+  'audio-generation': 'audio',
+};
+
+const stringList = z.array(z.string().min(1));
+const specsResponse = z.object({
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  data: z.object({
+    developers: z.record(
+      z.string(),
+      z.object({
+        name: z.string().min(1),
+        website: z.string().nullish(),
+        description: z.string().nullish(),
+      }),
+    ),
+    models: z.record(
+      z.string(),
+      z.object({
+        developerId: z.string().min(1),
+        name: z.string().min(1),
+        type: z.string().optional(),
+        tasks: stringList,
+        familyId: z.string().nullish(),
+        description: z.string().nullish(),
+        openWeights: z.boolean().nullish(),
+        modelLicense: z.string().nullish(),
+        knowledgeCutoff: z.string().nullish(),
+        releaseDate: z.string().nullish(),
+        lastUpdated: z.string().nullish(),
+        architecture: z.string().nullish(),
+        languages: stringList.nullish(),
+        externalIds: z.record(z.string(), stringList).optional(),
+        modalities: z.object({
+          input: stringList.nullish(),
+          output: stringList.nullish(),
+        }),
+        fileFormats: z
+          .object({ input: stringList.nullish(), output: stringList.nullish() })
+          .optional(),
+        capabilities: z.record(z.string(), z.unknown()),
+        specs: z.record(z.string(), z.unknown()),
+        parameters: z.record(z.string(), z.unknown()).optional(),
+        sources: z.array(
+          z.object({
+            url: z.string(),
+            checkedAt: z.string().optional(),
+            fields: stringList.optional(),
+          }),
+        ),
+        links: z.array(z.record(z.string(), z.string())).optional(),
+        weights: z.array(z.record(z.string(), z.string())).optional(),
+      }),
+    ),
+    aliases: z.object({
+      models: z.array(
+        z.object({
+          canonicalId: z.string(),
+          routeKey: z.string(),
+          value: z.string(),
+        }),
+      ),
+    }),
+  }),
+});
+type SpecModel = z.infer<typeof specsResponse>['data']['models'][string];
+
+function cleaned(value: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      ([, item]) => item !== undefined && item !== null && item !== '',
+    ),
+  );
+}
+
+function positive(value: unknown): number | undefined {
+  return typeof value === 'number' && value > 0 ? value : undefined;
+}
+
+function snakeCase(value: string): string {
+  return value.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+}
+
+const specFieldNames: Record<string, string> = {
+  framesPerSecond: 'fps',
+  widthPixels: 'width',
+  heightPixels: 'height',
+};
+function specFieldName(field: string): string {
+  return specFieldNames[field] ?? snakeCase(field);
+}
+
+function renameSpecs(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(renameSpecs);
+  if (!isRecord(value)) return value;
+  return cleaned(
+    Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        specFieldName(key),
+        renameSpecs(item),
+      ]),
+    ),
+  );
+}
+
+function resolveSpecModalities(
+  model: SpecModel,
+  kind: 'input' | 'output',
+): string[] {
+  const formats = model.fileFormats?.[kind] ?? [];
+  const values = (model.modalities[kind] ?? []).flatMap((modality) => {
+    if (modality === 'document')
+      return formats.filter((format) => format.startsWith('application/'));
+    if (
+      modality === 'reranking' ||
+      modality === 'embedding' ||
+      modality === 'decision'
+    ) {
+      return kind === 'output' ? [modality] : [];
+    }
+    if (!['image', 'video', 'audio', 'text'].includes(modality)) return [];
+    return formats.some((format) => format.startsWith(`${modality}/`))
+      ? []
+      : [modality];
+  });
+  return [...new Set([...values, ...formats])];
+}
+
+const sourceFieldNames: Record<string, string> = {
+  '/tasks': '/type',
+  '/developerId': '',
+  '/familyId': '/family',
+  '/openWeights': '/open_weights',
+  '/modelLicense': '/license',
+  '/knowledgeCutoff': '/knowledge',
+  '/releaseDate': '/release_date',
+  '/lastUpdated': '/last_updated',
+  '/architecture': '/parameters/architecture',
+  '/specs/text/contextWindowTokens': '/limit/context',
+  '/specs/text/maxInputTokens': '/limit/input',
+  '/specs/text/maxOutputTokens': '/limit/output',
+  '/capabilities/toolCalling': '/capabilities/tools/supported',
+  '/capabilities/reasoning': '/capabilities/reasoning/supported',
+};
+
+function sourceFacts(model: SpecModel) {
+  const grouped = new Map<
+    string,
+    { url: string; checked_at?: string; fields: Set<string> }
+  >();
+  for (const source of model.sources) {
+    if (source.url === repository || source.url.startsWith(`${repository}/`))
+      continue;
+    const url = normalizeAsciiUrl(source.url);
+    const date = z.iso.date().safeParse(source.checkedAt);
+    const checked_at = date.success ? date.data : undefined;
+    const key = `${url}\n${checked_at ?? ''}`;
+    const group = grouped.get(key) ?? {
+      url,
+      checked_at,
+      fields: new Set<string>(),
+    };
+    for (const field of source.fields ?? []) {
+      const mapped =
+        sourceFieldNames[field] ??
+        field.split('/').map(specFieldName).join('/');
+      if (mapped) group.fields.add(mapped);
+    }
+    grouped.set(key, group);
+  }
+  return [...grouped.values()]
+    .map(({ fields, ...source }) => ({
+      ...source,
+      ...(fields.size ? { fields: [...fields].sort() } : {}),
+    }))
+    .sort((a, b) => (a.url < b.url ? -1 : Number(a.url > b.url)));
+}
+
+function lmspeedExtensions(model: SpecModel) {
+  const parameters = cleaned({
+    total_billions: positive(model.parameters?.totalBillions),
+    active_billions: positive(model.parameters?.activeBillions),
+    architecture: model.architecture,
+  });
+  const specs = Object.fromEntries(
+    ['image', 'video', 'audio', 'embedding', 'rerank'].flatMap((type) => {
+      const values = renameSpecs(model.specs[type]);
+      return isRecord(values) && Object.keys(values).length
+        ? [[type, values]]
+        : [];
+    }),
+  );
+  const sources = sourceFacts(model);
+  return {
+    ...(Object.keys(parameters).length ? { parameters } : {}),
+    ...(Object.keys(specs).length ? { specs } : {}),
+    ...(model.languages?.length ? { languages: model.languages } : {}),
+    ...(sources.length ? { sources } : {}),
+  };
+}
+
+function lmspeedExtra(
+  model: SpecModel,
+  extensions: ReturnType<typeof lmspeedExtensions>,
+) {
+  const type =
+    model.type ?? model.tasks.map((task) => tasks[task]).find(Boolean);
+  if (!type) return;
+  const input = resolveSpecModalities(model, 'input');
+  const output = resolveSpecModalities(model, 'output');
+  const text = isRecord(model.specs.text) ? model.specs.text : {};
+  const document = isRecord(model.specs.document) ? model.specs.document : {};
+  const pdf = cleaned({
+    max_bytes: positive(document.maxBytes),
+    max_pages: positive(document.maxPages),
+  });
+  const limit = cleaned({
+    context: positive(text.contextWindowTokens),
+    input: positive(text.maxInputTokens),
+    output: positive(text.maxOutputTokens),
+    pdf: Object.keys(pdf).length ? pdf : undefined,
+  });
+  if (
+    !(
+      input.length ||
+      output.length ||
+      Object.keys(limit).length ||
+      extensions.parameters ||
+      extensions.specs
+    )
+  )
+    return;
+  if (
+    !(
+      model.description ||
+      input.length ||
+      output.length ||
+      extensions.parameters ||
+      extensions.specs
+    )
+  )
+    return;
+
+  const { reasoning, toolCalling, temperature, topP, topK } =
+    model.capabilities;
+  return cleaned({
+    schema: SCHEMA_VERSION,
+    name: model.name,
+    type,
+    family: model.familyId,
+    description: model.description,
+    open_weights: model.openWeights,
+    license: model.modelLicense,
+    knowledge: model.knowledgeCutoff,
+    release_date: model.releaseDate,
+    last_updated: model.lastUpdated,
+    modalities: { input, output },
+    capabilities: cleaned({
+      reasoning:
+        typeof reasoning === 'boolean' ? { supported: reasoning } : undefined,
+      tools:
+        typeof toolCalling === 'boolean'
+          ? { supported: toolCalling }
+          : undefined,
+      temperature,
+      top_p: topP,
+      top_k: topK,
+    }),
+    limit: Object.keys(limit).length ? limit : undefined,
+    links: model.links?.length ? normalizeUpstreamUrls(model.links) : undefined,
+    weights: model.weights?.length
+      ? normalizeUpstreamUrls(model.weights)
+      : undefined,
+    ...extensions,
+  });
+}
+
+function sdkDefaults(source: string): Record<string, string> {
+  const block = source.match(
+    /const DEFAULT_NPM_BASE_URLS: Record<string, string> = \{([\s\S]*?)\n\};/,
+  )?.[1];
+  if (!block)
+    throw new Error('Cannot find the models.dev SDK endpoint defaults');
+  return Object.fromEntries(
+    [...block.matchAll(/"([^"]+)":\s*"([^"]+)",/g)].map(([, name, url]) => [
+      name,
+      url,
+    ]),
+  );
+}
+
+const defaultProtocols: Record<string, string> = {
+  '@ai-sdk/openai': 'responses',
+  '@ai-sdk/azure': 'responses',
+  '@ai-sdk/xai': 'responses',
+  '@ai-sdk/anthropic': 'messages',
+  '@ai-sdk/google-vertex/anthropic': 'messages',
+  '@ai-sdk/amazon-bedrock': 'converse',
+  '@ai-sdk/google': 'generate-content',
+  '@ai-sdk/google-vertex': 'generate-content',
+  '@ai-sdk/cohere': 'cohere-chat',
+};
+
+function inferredProtocol(
+  provider: string,
+  id: string,
+  type: unknown,
+  npm: string,
+): string {
+  if (type === 'decision') {
+    if (provider === 'cloudflare-workers-ai') return 'workers-ai-run';
+    if (provider === 'vercel') return 'decisions';
+    return 'systemone';
+  }
+  if (npm === '@ai-sdk/amazon-bedrock/mantle')
+    return id.includes('gpt-oss') ? 'chat-completions' : 'responses';
+  return defaultProtocols[npm] ?? 'chat-completions';
+}
+
+function migrateProviderModel(
+  raw: Record<string, unknown>,
+  id: string,
+  safePath: string,
+  providerId: string,
+  upstreamProvider: z.infer<typeof providerSchema>,
+  baseId: string | undefined,
+  base: Record<string, unknown> | undefined,
+  defaults: Record<string, string>,
+) {
+  const { base_model, base_model_omit, v2_only, api, ...fields } = raw;
+  if (base_model !== undefined && !baseId)
+    throw new Error(
+      `Cannot map base model ${String(base_model)} for ${providerId}/${id}`,
+    );
+  if (v2_only !== undefined) counted('V1 visibility markers removed');
+  const zeroPaths: string[] = [];
+  const limits = normalizedLimits(fields.limit, zeroPaths);
+  const existingOmissions = Array.isArray(base_model_omit)
+    ? base_model_omit
+    : [];
+  const omit = new Set<string>();
+  if (base) {
+    for (const path of zeroPaths) {
+      let child: unknown = base;
+      for (const key of path.split('.'))
+        child = isRecord(child) ? child[key] : undefined;
+      if (child !== undefined && child !== 0) omit.add(path);
+    }
+  }
+  for (const path of existingOmissions) {
+    if (typeof path !== 'string')
+      throw new Error(`Invalid omission in ${providerId}/${id}`);
+    if (path.startsWith('cost.') || path.startsWith('experimental.'))
+      counted('V1-only pricing omissions removed');
+    else
+      omit.add(
+        path === 'structured_output' ? 'capabilities.structured_output' : path,
+      );
+  }
+
+  const npm = upstreamProvider.npm ?? '';
+  const type = fields.type ?? base?.type ?? 'chat';
+  const entries = isRecord(api)
+    ? Object.entries(api)
+    : [[inferredProtocol(providerId, id, type, npm), {}]];
+  const table = Object.fromEntries(
+    entries.map(([protocol, entry]) => {
+      if (!isRecord(entry))
+        throw new Error(`Invalid API table in ${providerId}/${id}`);
+      const { legacy_shape, legacy_interleaved, ...clean } = entry;
+      if (legacy_shape !== undefined) counted('V1 protocol markers removed');
+      if (legacy_interleaved !== undefined)
+        counted('V1 reasoning replay markers removed');
+      const entryNpm =
+        isRecord(clean.sdk) &&
+        typeof clean.sdk.aisdk === 'string' &&
+        clean.sdk.aisdk !== 'none'
+          ? clean.sdk.aisdk
+          : npm;
+      const fallback = !upstreamProvider.api ? defaults[entryNpm] : undefined;
+      return [
+        protocol,
+        { ...(fallback ? { base_url: fallback } : {}), ...clean },
+      ];
+    }),
+  );
+  const firstApi = isRecord(api) ? Object.keys(api)[0] : undefined;
+  return normalizeUpstreamUrls({
+    ...fields,
+    ...limits,
+    ...(baseId ? { model: baseId } : { type }),
+    ...(safePath !== id ? { provider_model_id: id } : {}),
+    ...(omit.size ? { omit: [...omit].sort() } : {}),
+    api: table,
+    ...(firstApi && entries.length > 1 && fields.recommended_api === undefined
+      ? { recommended_api: firstApi }
+      : {}),
+  });
+}
+
+function buildCatalog(
+  upstream: string,
+  lmspeed: z.infer<typeof specsResponse>,
+) {
+  const drafts = new Map<string, Draft>();
+  const canonical = new Map<string, string>();
+  const aliases = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  const assignAlias = (alias: string, target: string) => {
+    if (
+      alias === target ||
+      drafts.has(`models/${alias}.toml`) ||
+      ambiguous.has(alias)
+    )
+      return;
+    const previous = aliases.get(alias);
+    if (previous && previous !== target) {
+      aliases.delete(alias);
+      ambiguous.add(alias);
+    } else aliases.set(alias, target);
+  };
+  function add(
+    path: string,
+    value: Record<string, unknown>,
+    comments?: string,
+    modelsDev = true,
+  ): void {
+    if (drafts.has(path)) throw new Error(`Destination collision: ${path}`);
+    drafts.set(path, {
+      value,
+      comments,
+      upstream: modelsDev ? value : undefined,
+    });
+  }
+  function ensureDeveloper(original: string) {
+    const id = developerId(original);
+    const path = `developers/${id}.toml`;
+    if (drafts.has(path)) return;
+    const info =
+      lmspeed.data.developers[id] ?? lmspeed.data.developers[original];
+    const name = info?.name ?? original;
+    const icon = iconFor(id, name);
+    add(
+      path,
+      checked(
+        path,
+        developerSchema,
+        cleaned({
+          schema: SCHEMA_VERSION,
+          name,
+          icon,
+          description: info?.description,
+          website: info?.website ? normalizeAsciiUrl(info.website) : undefined,
+        }),
+      ),
+      undefined,
+      false,
+    );
+  }
+
+  for (const input of upstreamTomls(join(upstream, 'labs'))) {
+    const original = input.split('/')[0];
+    const id = developerId(original);
+    const path = `developers/${id}.toml`;
+    const { value, comments } = readUpstream(upstream, `labs/${input}`);
+    const info =
+      lmspeed.data.developers[id] ?? lmspeed.data.developers[original];
+    const name = value.name ?? info?.name ?? original;
+    const icon = iconFor(id, String(name));
+    add(
+      path,
+      checked(path, developerSchema, {
+        ...value,
+        name,
+        ...(icon ? { icon } : {}),
+        ...(info?.website ? { website: normalizeAsciiUrl(info.website) } : {}),
+      }),
+      comments,
+    );
+  }
+
+  for (const input of upstreamTomls(join(upstream, 'models'))) {
+    const [developer, model] = input.slice(0, -5).split('/');
+    const id = `${developerId(developer)}/${toSafeModelRelPath(model)}`;
+    const path = `models/${id}.toml`;
+    const { value, comments } = readUpstream(upstream, `models/${input}`);
+    const { v2_only, ...fields } = value;
+    if (v2_only !== undefined) counted('V1 visibility markers removed');
+    ensureDeveloper(developer);
+    add(
+      path,
+      checked(
+        path,
+        modelSchema,
+        normalizeUpstreamUrls({
+          ...fields,
+          type: fields.type ?? 'chat',
+          ...normalizedLimits(fields.limit),
+        }),
+      ),
+      comments,
+    );
+    const original = input.slice(0, -5);
+    canonical.set(original, id);
+    assignAlias(original, id);
+  }
+
+  const lmspeedIds = new Map<string, string>();
+  for (const [id, spec] of Object.entries(lmspeed.data.models).sort(
+    ([a], [b]) => (a < b ? -1 : Number(a > b)),
+  )) {
+    if (spec.developerId === 'stealth') {
+      counted('LMSpeed anonymous models skipped');
+      continue;
+    }
+    const dev = developerId(spec.developerId);
+    const proposed = `${dev}/${toSafeModelRelPath(id)}`;
+    const external = spec.externalIds?.['models.dev'] ?? [];
+    const matched = [
+      ...new Set(external.flatMap((ref) => canonical.get(ref) ?? [])),
+    ];
+    const target = matched.includes(proposed)
+      ? proposed
+      : (matched[0] ?? proposed);
+    const path = `models/${target}.toml`;
+    const existing = drafts.get(path);
+    const extensions = lmspeedExtensions(spec);
+    if (existing) {
+      existing.value = checked(path, modelSchema, {
+        ...existing.value,
+        ...extensions,
+      });
+    } else {
+      const value = lmspeedExtra(spec, extensions);
+      if (!value) {
+        counted('LMSpeed models below the quality threshold');
+        continue;
+      }
+      ensureDeveloper(spec.developerId);
+      add(path, checked(path, modelSchema, value), undefined, false);
+    }
+    lmspeedIds.set(id, target);
+    assignAlias(id, target);
+    assignAlias(`${spec.developerId}/${id}`, target);
+    assignAlias(proposed, target);
+    for (const ref of external) {
+      assignAlias(ref, canonical.get(ref) ?? target);
+      assignAlias(`models.dev/${ref}`, canonical.get(ref) ?? target);
+    }
+  }
+  for (const { canonicalId, routeKey, value } of lmspeed.data.aliases.models) {
+    const target = lmspeedIds.get(canonicalId);
+    if (target) {
+      assignAlias(routeKey, target);
+      assignAlias(value, target);
+    }
+  }
+
+  const defaults = sdkDefaults(
+    readFileSync(join(upstream, 'packages/core/src/generate-v2.ts'), 'utf8'),
+  );
+  for (const providerId of readdirSync(join(upstream, 'providers'), {
+    withFileTypes: true,
+  })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort()) {
+    const id = toSafeModelRelPath(providerId);
+    const providerRoot = `providers/${providerId}`;
+    const outputRoot = `providers/${id}`;
+    const { value, comments } = readUpstream(
+      upstream,
+      `${providerRoot}/provider.toml`,
+    );
+    const { v1_alias, ...metadata } = value;
+    if (v1_alias !== undefined) counted('V1 provider aliases removed');
+    const icon = iconFor(id, String(metadata.name));
+    const defaultUrl =
+      typeof metadata.npm === 'string' ? defaults[metadata.npm] : undefined;
+    const path = `${outputRoot}/provider.toml`;
+    const provider = checked(
+      path,
+      providerSchema,
+      normalizeUpstreamUrls({
+        schema: SCHEMA_VERSION,
+        ...(defaultUrl ? { api: defaultUrl } : {}),
+        ...metadata,
+        ...(icon ? { icon } : {}),
+      }),
+    );
+    add(path, provider, comments);
+
+    for (const file of upstreamTomls(join(upstream, providerRoot, 'models'))) {
+      const providerModelId = file.slice(0, -5);
+      const safePath = toSafeModelRelPath(providerModelId);
+      const path = `${outputRoot}/models/${safePath}.toml`;
+      const { value, comments } = readUpstream(
+        upstream,
+        `${providerRoot}/models/${file}`,
+      );
+      const baseId =
+        typeof value.base_model === 'string'
+          ? canonical.get(value.base_model)
+          : undefined;
+      const base = drafts.get(`models/${baseId}.toml`)?.value;
+      const listing = migrateProviderModel(
+        value,
+        providerModelId,
+        safePath,
+        providerId,
+        provider,
+        baseId,
+        base,
+        defaults,
+      );
+      add(path, checked(path, providerModelSchema, listing), comments);
+    }
+  }
+
+  add(
+    'aliases.toml',
+    aliasesSchema.parse(
+      Object.fromEntries(
+        [...aliases].filter(([id]) => !drafts.has(`models/${id}.toml`)),
+      ),
+    ),
+    undefined,
+    false,
+  );
+  return { drafts, ambiguousAliases: ambiguous.size };
+}
+
+async function main() {
+  const root = resolve(import.meta.dirname, '..');
+  const upstream = mkdtempSync('/tmp/models-dev-src-');
+  try {
+    const lmspeedFetch = fetch(specsUrl, {
+      signal: AbortSignal.timeout(90_000),
+    }).then(async (response) => {
+      if (!response.ok)
+        throw new Error(`LMSpeed model specs returned HTTP ${response.status}`);
+      return specsResponse.parse(await response.json());
+    });
+    // Attach the rejection handler before cloning so either upstream failure is reported.
+    const results = await Promise.allSettled([
+      lmspeedFetch,
+      new Promise<void>((resolve, reject) => {
+        execFile(
+          'git',
+          [
+            '-c',
+            'core.symlinks=true',
+            'clone',
+            '--branch',
+            'dev',
+            '--depth',
+            '1',
+            repository,
+            upstream,
+          ],
+          { timeout: 120_000 },
+          (error) => (error ? reject(error) : resolve()),
+        );
+      }),
+    ]);
+    for (const result of results)
+      if (result.status === 'rejected') throw result.reason;
+    const lmspeed = await lmspeedFetch;
+    const modelsDevCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: upstream,
+      encoding: 'utf8',
+    }).trim();
+    const { drafts, ambiguousAliases } = buildCatalog(upstream, lmspeed);
+    const existingMapping = logoMappingSchema.parse(
+      JSON.parse(readFileSync(join(root, 'logos/mapping.json'), 'utf8')),
+    );
+    const mapping = logoMappingSchema.parse({
+      models: existingMapping.models ?? {},
+      families: existingMapping.families,
+      developers: Object.fromEntries(
+        [...drafts].flatMap(([file, { value }]) =>
+          file.startsWith('developers/') && value.icon
+            ? [[file.slice(11, -5), value.icon]]
+            : [],
+        ),
+      ),
+    });
+    const files: UpstreamState['files'] = Object.fromEntries(
+      [...drafts].map(([path, { value, upstream }]) => {
+        const keys = upstream && Object.keys(upstream).sort();
+        if (
+          keys &&
+          canonicalJson(upstream) !==
+            canonicalJson(
+              Object.fromEntries(keys.map((key) => [key, value[key]])),
+            )
+        ) {
+          throw new Error(
+            `LMSpeed enrichment overwrote models.dev fields in ${path}`,
+          );
+        }
+        return [
+          path,
+          {
+            hash: hashText(canonicalJson(value)),
+            value,
+            ...(keys
+              ? {
+                  modelsDev:
+                    keys.length === Object.keys(value).length ? true : keys,
+                }
+              : {}),
+          },
+        ];
+      }),
+    );
+    const state: UpstreamState = {
+      schemaVersion: SCHEMA_VERSION,
+      modelsDevCommit,
+      lmspeedSpecHash: lmspeed.sha256,
+      files,
+    };
+
+    for (const [file, { value, comments }] of drafts)
+      writeToml(join(root, file), value, comments);
+    writeFileSync(
+      join(root, 'logos/mapping.json'),
+      `${JSON.stringify(JSON.parse(canonicalJson(mapping)), null, 2)}\n`,
+    );
+    const catalog = loadCatalogFromDisk(root);
+    for (const [file, { hash }] of Object.entries(files)) {
+      if (
+        hashText(
+          canonicalJson(parseToml(readFileSync(join(root, file), 'utf8'))),
+        ) !== hash
+      ) {
+        throw new Error(`TOML round-trip changed ${file}`);
+      }
+    }
+    const coverage = measureModelsDevCoverage(root, state);
+    if (coverage.missingFiles.length || coverage.missingFields.length)
+      throw new Error('Incomplete models.dev import');
+    mkdirSync(join(root, '.sync'), { recursive: true });
+    writeFileSync(
+      join(root, '.sync/upstream-state.json'),
+      serializeUpstreamState(state),
+    );
+    const extraModels = Object.keys(catalog.models)
+      .filter((id) => !files[`models/${id}.toml`]?.modelsDev)
+      .sort();
+    const report = {
+      schemaVersion: SCHEMA_VERSION,
+      baselineCommit: modelsDevCommit,
+      ...coverage,
+      developerCoverage: 1,
+      modelCoverage: 1,
+      providerCoverage: 1,
+      providerModelCoverage: 1,
+      fieldCoverage: 1,
+      supersetAchieved: extraModels.length > 0,
+      fieldCoverageScope:
+        'Normalized v2 fields, with zero limit sentinels and v1 compatibility fields excluded.',
+      extraModels,
+      ambiguousAliases,
+      normalization: Object.fromEntries(
+        [...annotations].sort(([a], [b]) => (a < b ? -1 : Number(a > b))),
+      ),
+    };
+    writeFileSync(
+      join(root, 'coverage/models-dev.json'),
+      `${JSON.stringify(report, null, 2)}\n`,
+    );
+
+    const logoNotice = readFileSync(join(root, 'logos/NOTICE.md'), 'utf8');
+    const lobeLicense = logoNotice.slice(logoNotice.indexOf('MIT License'));
+    writeFileSync(
+      join(root, 'NOTICE.md'),
+      `${[
+        '# Third-party attribution',
+        '## models.dev',
+        `Developer, model and provider metadata includes content from [anomalyco/models.dev](${repository}).`,
+        readFileSync(join(upstream, 'LICENSE'), 'utf8').trim(),
+        '## LMSpeed model specifications',
+        `LMSpeed-owned source metadata is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model specifications from [LMSpeed](${specsUrl}) were adapted into the v2 catalog. The snapshot identifier is recorded in \`.sync/upstream-state.json\`.`,
+        '## LobeHub Icons',
+        'LobeHub icon slugs refer to the MIT-licensed [@lobehub/icons-static-svg](https://github.com/lobehub/lobe-icons) package. SVG assets are extracted from the pinned dependency at build time.',
+        lobeLicense.trim(),
+      ].join('\n\n')}\n`,
+    );
+    console.log(JSON.stringify(report.counts));
+  } finally {
+    rmSync(upstream, { recursive: true, force: true });
+  }
+}
+
+await main();

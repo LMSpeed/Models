@@ -1,0 +1,22 @@
+# Effort: reasoning_effort = low|medium|high (top level, as on Poe's other OpenAI/xAI bots in https://api.poe.com/v1/models)
+# Status: https://poe.com/o1 is titled "o1_DEPRECATED" (2026-10-21).
+model = "openai/o1"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 14
+
+[cost.text.output]
+price = 54
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

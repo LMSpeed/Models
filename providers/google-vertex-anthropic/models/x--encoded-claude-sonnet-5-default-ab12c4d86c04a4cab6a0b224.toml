@@ -1,0 +1,57 @@
+# v2 capabilities and prices:
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/prompt-caching (5m and 1h TTLs; 1h writes cost 2x input)
+# - https://platform.claude.com/docs/en/build-with-claude/prompt-caching (4 breakpoints; minimum cacheable length on Google Cloud)
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/structured-outputs (Claude 4.5 and later)
+# - https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+# Regional and multi-region (us, eu) endpoints cost 10% more than the global endpoint.
+# Mid-conversation updates follow the per-model lists in Anthropic's docs, which cover Google Cloud:
+# - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages (system messages; tool changes by reference)
+# - https://platform.claude.com/docs/en/build-with-claude/effort#change-effort-mid-conversation-beta (per-message effort)
+# system_updates = false: Anthropic's mid-conversation system message docs, which cover Google Cloud, say the feature
+# isn't available on Sonnet 5, and Google Cloud's Claude docs don't mention it. The first-party API accepting it live
+# isn't documented for Vertex, and Vertex Claude can't be tested with an API key (rawPredict needs OAuth).
+model = "anthropic/claude-sonnet-5"
+provider_model_id = "claude-sonnet-5@default"
+schema = 2
+
+[api]
+messages = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.1
+
+[cost.multipliers.when.not.region]
+equals = "global"
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+    [cost.text.input.cache.write]
+    1h = 4
+    5m = 2.5
+
+[cost.text.output]
+price = 10
+
+[limit]
+output = 128_000

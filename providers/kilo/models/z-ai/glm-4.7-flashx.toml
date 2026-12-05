@@ -1,0 +1,28 @@
+description = "GLM-4.7-Flash balances high performance with efficiency, making it the perfect lightweight deployment option."
+model = "zhipuai/glm-4.7-flashx"
+name = "Z.ai: GLM 4.7 FlashX"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.4
+reasoning = 0
+
+[limit]
+context = 200_000
+output = 128_000

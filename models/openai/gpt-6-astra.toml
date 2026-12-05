@@ -1,0 +1,182 @@
+# Sampling: live 2026-11-13: effort none is rejected (400) and temperature with any other effort returns 400
+# "Unsupported parameter: temperature", so temperature and top_p stay false.
+description = "GPT-6 Astra is OpenAI's most capable model for complex reasoning, coding, computer use, research, and document creation."
+family = "gpt-astra"
+knowledge = "2026-04-30"
+name = "GPT-6 Astra"
+open_weights = false
+release_date = "2026-09-04"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-03"
+name = "Agents' Last Exam"
+score = 59.3
+source = "https://openai.com/index/gpt-6-astra/"
+
+[[benchmarks]]
+dataset = "V2-Offline (v2026.08.08)"
+date = "2026-09-03"
+metric = "partial score"
+name = "OSWorld"
+score = 72.6
+source = "https://openai.com/index/gpt-6-astra/"
+version = "2.0"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "accuracy"
+name = "ScreenSpot-Pro"
+score = 92.7
+source = "https://openai.com/index/gpt-6-astra/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "success rate"
+name = "AutomationBench"
+score = 41.4
+source = "https://openai.com/index/gpt-6-astra/"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "geometric overlap"
+name = "BenchCAD"
+score = 95.9
+source = "https://openai.com/index/gpt-6-astra/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "accuracy"
+name = "BrowseComp"
+score = 91.5
+source = "https://openai.com/index/gpt-6-astra/"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 57.9
+source = "https://openai.com/index/gpt-6-astra/"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 74.1
+source = "https://openai.com/index/gpt-6-astra/"
+version = "1.1"
+
+[[benchmarks]]
+dataset = "Extended"
+date = "2026-09-03"
+metric = "score"
+name = "FrontierCode"
+score = 64.5
+source = "https://openai.com/index/gpt-6-astra/"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "success rate"
+name = "Terminal-Bench Science"
+score = 64.6
+source = "https://openai.com/index/gpt-6-astra/"
+version = "0.1"
+
+[[benchmarks]]
+dataset = "Tier 4"
+date = "2026-09-03"
+metric = "accuracy"
+name = "FrontierMath"
+score = 97.6
+source = "https://openai.com/index/gpt-6-astra/"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 96
+source = "https://openai.com/index/gpt-6-astra/"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 57.2
+source = "https://openai.com/index/gpt-6-astra/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "success rate"
+name = "ExploitBench"
+score = 100
+source = "https://openai.com/index/gpt-6-astra/"
+variant = "without production safeguards"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "success rate"
+name = "SRE-Bench"
+score = 88
+source = "https://openai.com/index/gpt-6-astra/"
+variant = "single attempt"
+
+[[benchmarks]]
+date = "2026-09-03"
+harness = "Responses API"
+metric = "RHAE"
+name = "ARC-AGI-3"
+score = 99.9
+source = "https://openai.com/index/gpt-6-astra/"
+
+[[benchmarks]]
+date = "2026-09-03"
+metric = "index score"
+name = "Artificial Analysis Intelligence Index"
+score = 61
+source = "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra"
+variant = "max"
+version = "4.1.1"
+
+[[benchmarks]]
+date = "2026-09-03"
+harness = "Codex"
+metric = "index score"
+name = "Artificial Analysis Coding Agent Index"
+score = 67
+source = "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra"
+variant = "max"
+version = "1.4"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

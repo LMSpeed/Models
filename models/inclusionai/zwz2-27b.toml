@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Not specified in model card; consult the released weight and applicable backbone terms"
+name = "ZwZ2-27B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 27
+
+[[sources]]
+checked_at = "2026-10-30"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/inclusionAI/ZwZ2-27B"

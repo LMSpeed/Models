@@ -1,0 +1,112 @@
+# Scores and methodology: https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin/blob/main/assets/ling-3.0-flash-fin-evaluation.png
+# https://novita.ai/models/model-detail/inclusionai-ling-3.0-flash-fin
+# https://openrouter.ai/api/v1/models/inclusionai/ling-3.0-flash-fin:free/endpoints
+# https://vercel.com/changelog/ling-3-0-flash-fin-now-available-on-ai-gateway-for-free
+# MIT weights published: https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin (2026-09-03)
+# Sampling: open weights; the model card recommends temperature, top_p and top_k (temperature=1.0, top_p=0.95, top_k=20)
+#   (https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin).
+description = "Finance-enhanced model for financial research, multi-step investment workflows, and long-horizon planning and execution"
+family = "ling-flash"
+last_updated = "2026-09-03"
+license = "MIT"
+name = "Ling 3.0 Flash Fin"
+open_weights = true
+release_date = "2026-08-27"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "ReAct with web search, visit, and Python"
+metric = "score"
+name = "FinFIRST"
+score = 52.85
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "expert-validated internal set"
+harness = "ReAct with web search, visit, and Python"
+metric = "score"
+name = "FinSearchComp Verified"
+score = 77.04
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "FinCRAFT"
+score = 51.74
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "strict-pass"
+name = "Finance Agent"
+score = 69.19
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort; 10 runs"
+version = "1.1"
+
+[[benchmarks]]
+metric = "strict-pass"
+name = "Finance Agent"
+score = 59.81
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort; 20 runs"
+version = "2"
+
+[[benchmarks]]
+metric = "score"
+name = "APEX-Agents"
+score = 29.17
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.173"
+metric = "score"
+name = "SpreadsheetBench"
+score = 86.5
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort; temperature=0.6; 120 turns; 3h timeout"
+version = "1"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.173"
+metric = "score"
+name = "SpreadsheetBench"
+score = 21.81
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort; temperature=0.6; 300 turns; 3h timeout"
+version = "2"
+
+[[benchmarks]]
+metric = "score"
+name = "tau3-bench"
+score = 41
+source = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+variant = "highest reasoning effort; banking"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"

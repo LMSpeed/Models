@@ -1,0 +1,26 @@
+model = "anthropic/claude-haiku-5-5"
+name = "Claude Haiku 5.5 (AWS Bedrock)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+    [cost.text.input.cache.write]
+    1h = 0.2
+    5m = 0.125
+
+[cost.text.output]
+price = 0.5

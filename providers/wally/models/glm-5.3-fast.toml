@@ -1,0 +1,34 @@
+# Effort: reasoning_effort = low|high|max. Thinking cannot be turned off; none is rejected.
+# Cache: automatic; a repeated prompt returns usage.prompt_tokens_details.cached_tokens.
+# top_k: not in the catalog's supported_sampling_parameters; the API ignores it (even top_k: "x" returns 200).
+# Pricing: https://www.runwally.com/pricing
+# Limits and modalities: GET https://inference.runanywhere.ai/v1/models
+model = "zhipuai/glm-5.3"
+name = "GLM-5.3 Fast"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.4
+
+  [cost.text.input.cache]
+  read = 0.26
+
+[cost.text.output]
+price = 4.4
+
+[limit]
+context = 1_048_576

@@ -1,0 +1,23 @@
+capabilities = { }
+license = "LTX community license"
+name = "LTX-2.5"
+open_weights = true
+schema = 2
+type = "video"
+
+[modalities]
+input = [ ]
+output = [ ]
+
+[parameters]
+total_billions = 22
+
+[[sources]]
+checked_at = "2026-11-15"
+fields = [ "/name", "/parameters/total_billions", "/type" ]
+url = "https://ltx.io/llm-info"
+
+[[sources]]
+checked_at = "2026-11-15"
+fields = [ "/license", "/open_weights" ]
+url = "https://ltx.io/model/license"

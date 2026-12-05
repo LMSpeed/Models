@@ -1,0 +1,19 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=google%2Fgemini-embedding-001 (accessed 2026-07-21)
+# Embeddings: POST /v1/ai-sdk/embeddings (merge-gateway-ai-sdk-provider embedding model)
+model = "google/gemini-embedding-001"
+schema = 2
+
+[api.embeddings.sdk]
+opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 4_096

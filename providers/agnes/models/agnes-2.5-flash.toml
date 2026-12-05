@@ -1,0 +1,35 @@
+# toggle: API: {"chat_template_kwargs": {"enable_thinking": true}}
+description = "Upgraded model with improved coding, agent workflows, tool calling, and multimodal understanding."
+name = "Agnes 2.5 Flash"
+open_weights = false
+release_date = "2026-07"
+schema = 2
+type = "chat"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 512_000
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,22 @@
+# Output limit: capped at the 128,000 context; no host cap is documented and the 131,072 from the base model or host listing is larger.
+model = "openai/gpt-oss-safeguard-20b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.08
+
+[cost.text.output]
+price = 0.23
+
+[limit]
+output = 128_000

@@ -1,0 +1,26 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=deepseek%2Fdeepseek-r1 (accessed 2026-07-21)
+model = "deepseek/deepseek-r1"
+name = "DeepSeek R1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1.35
+
+[cost.text.output]
+price = 5.4
+
+[limit]
+context = 163_840
+output = 40_960

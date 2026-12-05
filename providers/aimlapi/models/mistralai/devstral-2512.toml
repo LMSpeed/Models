@@ -1,0 +1,18 @@
+model = "mistral/devstral-2512"
+name = "Devstral 2 2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.46552
+
+  [cost.text.input.cache]
+  read = 0.046552
+
+[cost.text.output]
+price = 2.3276

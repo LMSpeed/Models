@@ -1,0 +1,38 @@
+# Beta catalog and pricing: https://www.arcee.ai/blog/open-models-api-beta
+# Cache hit: $0.028/MTok (Arcee correction, 2026-08-14).
+# No toggle: thinking.type=enabled|disabled is rejected by the live API.
+# Effort: reasoning_effort = high|max; low is rejected.
+# Arcee pricing page (accessed 2026-10-21; "pricing information for all models on Arcee Platform", USD per MTok,
+#   input / output / cached input): https://docs.arcee.ai/get-started/pricing.md
+# APIs on this host: OpenAI Chat Completions (https://api.arcee.ai/api/v1/chat/completions) and /api/v1/models. Reasoning
+#   is returned in reasoning_content, which the API also accepts back on assistant messages
+#   (https://docs.arcee.ai/capabilities/reasoning-traces.md).
+# Mid-conversation behavior is undocumented and could not be probed (no key), so those flags stay unset.
+# max_tokens_field: Arcee's Chat Completions API reference lists max_tokens and not max_completion_tokens (https://docs.arcee.ai/api-reference/chat-completion, accessed 2026-10-24)
+model = "deepseek/deepseek-v4-flash-0731"
+name = "DeepSeek V4 Flash Latest"
+schema = 2
+status = "beta"
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.028
+
+[cost.text.output]
+price = 0.28
+
+[limit]
+context = 1_048_576

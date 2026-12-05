@@ -1,0 +1,32 @@
+# Sources (accessed 2026-06-25):
+# https://platform.minimax.io/docs/api-reference/text-openai-api
+# https://docs.gmicloud.ai/inference-engine/billing/price
+# Lab reasoning controls on the OpenAI-compatible path: $.thinking.type
+# = "enabled" | "adaptive" | "disabled". reasoning_split=true returns the
+# reasoning stream in a separate reasoning_content field.
+# Interleaved field: reasoning_content.
+# Lab cost (token plan): input 0.30 / output 1.20 / cache_read 0.06.
+# Vancine public pricing (/api/pricing) is 0.24 / 0.96 / 0.048 (USD/MTok).
+# No tiered pricing is published on the public Vancine pricing endpoint.
+# Deprecated: MiniMax-M3 is no longer listed on https://vancine.com/api/pricing (checked 2026-10-21; the
+# public pricing feed now lists MiniMax-M3.1-Flash and MiniMax-H3 instead).
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+provider_model_id = "MiniMax-M3"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.24
+
+  [cost.text.input.cache]
+  read = 0.048
+
+[cost.text.output]
+price = 0.96

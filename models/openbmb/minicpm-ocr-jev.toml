@@ -1,0 +1,25 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "MiniCPM-OCR Jev"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image", "text" ]
+output = [ ]
+
+[parameters]
+total_billions = 2
+
+[[sources]]
+checked_at = "2026-10-28"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/openbmb/MiniCPM-OCR-Jev"

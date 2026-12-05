@@ -1,0 +1,93 @@
+# Max Output Length 131072 per Alibaba Model Studio qwen3.7-max (Context Window 1000000):
+# https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Qwen frontier model tuned for agent frameworks, coding assistants, and long tasks"
+family = "qwen-max"
+name = "Qwen3.7 Max"
+open_weights = false
+release_date = "2026-05-21"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 80.4
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 60.6
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 78.3
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 69.7
+source = "https://qwen.ai/blog?id=qwen3.7"
+version = "2.0"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 92.4
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 41.4
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+name = "SciCode"
+score = 53.5
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "MCP Atlas"
+score = 76.4
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[[benchmarks]]
+date = "2026-05-19"
+harness = "Claude Code"
+name = "NL2Repo"
+score = 47.2
+source = "https://qwen.ai/blog?id=qwen3.7"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

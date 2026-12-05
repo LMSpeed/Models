@@ -1,0 +1,25 @@
+model = "deepseek/deepseek-v3"
+provider_model_id = "deepseek-ai/DeepSeek-V3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.32
+
+[cost.text.output]
+price = 0.89
+
+[limit]
+context = 163_840

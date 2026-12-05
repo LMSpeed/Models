@@ -1,0 +1,29 @@
+model = "google/gemini-4-hydrogen"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.075
+  write = 1.5
+
+[cost.text.output]
+price = 7.5
+
+[modalities]
+input = [ "text", "image", "audio", "video" ]
+output = [ "text" ]

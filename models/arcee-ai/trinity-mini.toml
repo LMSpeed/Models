@@ -1,0 +1,50 @@
+# Source: https://huggingface.co/arcee-ai/Trinity-Mini
+# Sampling: open weights; generation_config.json sets temperature 0.15, top_p 0.75, top_k 50.
+description = "Reasoning-tuned 26B MoE model with 3B active parameters for agents, tools, and multi-step workloads"
+family = "trinity-mini"
+last_updated = "2026-05-28"
+license = "OpenMDW-1.1"
+name = "Trinity Mini"
+open_weights = true
+release_date = "2025-12-01"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/arcee-ai/Trinity-Mini"
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://www.arcee.ai/blog/the-trinity-manifesto"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://huggingface.co/arcee-ai/Trinity-Mini/blob/main/LICENSE"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+format = "safetensors"
+label = "Hugging Face"
+url = "https://huggingface.co/arcee-ai/Trinity-Mini"

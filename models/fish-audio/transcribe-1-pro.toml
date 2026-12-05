@@ -1,0 +1,36 @@
+# Released 2026-09-18: https://docs.fish.audio/developer-guide/getting-started/changelog
+# Input formats (WAV, MP3, AAC incl. M4A/MP4, FLAC, Ogg, WebM/Matroska, MOV):
+#   https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text
+description = "Speech-to-text model with speaker markers and emotion and vocal-event cues"
+family = "fish-transcribe-pro"
+limit = { }
+name = "Transcribe 1 Pro"
+open_weights = false
+release_date = "2026-09-18"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/aac",
+  "audio/mp4",
+  "audio/flac",
+  "audio/ogg",
+  "audio/webm",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

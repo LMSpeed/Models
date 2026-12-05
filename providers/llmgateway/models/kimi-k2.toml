@@ -1,0 +1,38 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Kimi model for long-context chat, coding, and agentic reasoning"
+family = "kimi"
+name = "Kimi K2"
+open_weights = true
+release_date = "2025-07-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.57
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 2.3
+
+[limit]
+context = 131_072
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

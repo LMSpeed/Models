@@ -1,0 +1,103 @@
+# Sources:
+# - Release: https://huggingface.co/moonshotai/Kimi-K2.7-Code, https://platform.kimi.ai/docs/guide/kimi-k2-7-code-quickstart
+# - Input formats: https://platform.kimi.ai/docs/guide/use-kimi-vision-model#supported-image-and-video-formats lists them
+#   literally as MIME types ("Images support the following formats (MIME types): image/jpeg, image/png, image/gif,
+#   image/webp, image/bmp, image/heic, image/heif"; "Videos support the following formats (MIME types): video/mp4,
+#   video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp"), so the strings are kept
+#   as written, the same as the Gemini lab files.
+# Sampling: Moonshot fixes temperature (1.0) and top_p (0.95) for this model and documents no top_k
+# (https://platform.kimi.ai/docs/api/models-overview); the lab keeps all three off.
+description = "Coding-focused Kimi model, stronger on long-horizon repo work with less overthinking"
+family = "kimi-code"
+knowledge = "2025-01"
+name = "Kimi K2.7 Code"
+open_weights = true
+release_date = "2026-06-12"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+name = "Kimi Code Bench"
+score = 62
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+name = "Program Bench"
+score = 53.6
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+name = "MLS Bench Lite"
+score = 35.1
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+metric = "success rate"
+name = "MCP Atlas"
+score = 76
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+metric = "success rate"
+name = "MCP Mark Verified"
+score = 81.1
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+
+[[benchmarks]]
+date = "2026-06-12"
+harness = "Kimi Code CLI"
+name = "Kimi Claw 24/7 Bench"
+score = 46.9
+source = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/moonshotai/Kimi-K2.7-Code"

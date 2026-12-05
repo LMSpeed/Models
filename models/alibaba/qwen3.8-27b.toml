@@ -1,0 +1,261 @@
+# Benchmark caveats and evaluation harnesses: https://huggingface.co/Qwen/Qwen3.8-27B#evaluation
+# Sources (accessed 2026-08-15):
+# https://huggingface.co/Qwen/Qwen3.8-27B
+# https://huggingface.co/api/models/Qwen/Qwen3.8-27B
+# https://qwen.ai/blog?id=qwen3.8
+# Hub lastModified 2026-08-14T15:00:01Z is the open-weight drop.
+# Do not use Hub createdAt 2026-08-05 (staged countdown page).
+# Input MIME types: images and video per https://www.alibabacloud.com/help/en/model-studio/vision (Image limits, Video limits; video lists extensions, registered MIME types used)
+# Output: the card's Best Practices recommend "Final Response: Set the maximum output length to 131,072 tokens"
+#   (262,144 for reasoning content when the framework caps it separately); the 32,768 on the card is only a benchmark max_tokens.
+#   Alibaba's Model Studio also caps qwen3.8-27b at 131,072 (providers/alibaba/models/qwen3.8-27b.toml).
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Dense 27B vision-language model for coding, agent tasks, and image and video understanding"
+family = "qwen"
+name = "Qwen3.8 27B"
+open_weights = true
+release_date = "2026-08-14"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-bench Pro"
+score = 61.7
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+harness = "Terminus"
+metric = "score"
+name = "Terminal-Bench"
+score = 73
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "NL2Repo"
+score = 42.3
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "DeepSWE"
+score = 42.2
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+version = "1.1"
+
+[[benchmarks]]
+dataset = "internal"
+harness = "Claude Code"
+metric = "avg@3"
+name = "QwenSWEBench"
+score = 79
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "CoWorkBench"
+score = 70.7
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "JobBench"
+score = 33.4
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Agents' Last Exam"
+score = 20.4
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 42.9
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "IFBench"
+score = 79.5
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "GPQA Diamond"
+score = 89.2
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "Humanity's Last Exam"
+score = 30.8
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "without tools; GPT-4o judge"
+
+[[benchmarks]]
+metric = "score"
+name = "LiveCodeBench"
+score = 90.3
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+version = "6"
+
+[[benchmarks]]
+metric = "score"
+name = "OSWorld-Verified"
+score = 84.3
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+harness = "OSWorld scaffold; official WebArena-Verified grader"
+metric = "score"
+name = "WebArena-Verified"
+score = 64.8
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "AndroidWorld"
+score = 81.9
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "SWE-MM"
+score = 38.6
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "RealWorldQA"
+score = 85.9
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "score"
+name = "ERQA"
+score = 65.5
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "RecreationBench"
+score = 47.1
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "pass@3"
+name = "ClawEval-MM"
+score = 57.4
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+metric = "average score"
+name = "ClawEval-MM"
+score = 56.9
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "Vision2Web"
+score = 62.9
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "gpt-5.4-2026-03-05 judge"
+
+[[benchmarks]]
+dataset = "corrected annotations"
+metric = "score"
+name = "MathVision"
+score = 90
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "without code interpreter"
+
+[[benchmarks]]
+dataset = "corrected annotations"
+metric = "score"
+name = "MathVision"
+score = 94.6
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "with code interpreter"
+
+[[benchmarks]]
+metric = "score"
+name = "BabyVision"
+score = 65.7
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "without code interpreter"
+
+[[benchmarks]]
+metric = "score"
+name = "BabyVision"
+score = 85.6
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "with code interpreter"
+
+[[benchmarks]]
+dataset = "corrected annotations"
+metric = "score"
+name = "CharXiv Reasoning"
+score = 83.7
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "without code interpreter"
+
+[[benchmarks]]
+dataset = "corrected annotations"
+metric = "score"
+name = "CharXiv Reasoning"
+score = 90.2
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+variant = "with code interpreter"
+
+[[benchmarks]]
+metric = "score"
+name = "OmniDocBench"
+score = 91.1
+source = "https://huggingface.co/Qwen/Qwen3.8-27B"
+version = "1.5"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3.8-27B"

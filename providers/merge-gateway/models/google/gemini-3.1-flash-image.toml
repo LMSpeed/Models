@@ -1,0 +1,32 @@
+model = "google/gemini-3.1-flash-image"
+name = "Gemini 3.1 Flash Image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text", "image/png", "image/jpeg" ]

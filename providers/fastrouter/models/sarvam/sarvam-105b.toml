@@ -1,0 +1,18 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-10-21); prices are USD per token there, per MTok here.
+model = "sarvam/sarvam-105b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.04
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 0.16

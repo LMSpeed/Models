@@ -1,0 +1,29 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=mistral%2Fmistral-large-2512 (accessed 2026-07-21)
+# Cache: default route mistral is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "mistral/mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 256_000
+output = 256_000

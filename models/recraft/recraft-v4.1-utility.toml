@@ -1,0 +1,29 @@
+# Released 2026-05-14: https://www.recraft.ai/docs/recraft-models/recraft-v4-1
+#   Inputs PNG, JPG or WEBP; raster output lossless WebP (default) or PNG, vector output SVG:
+#   https://www.recraft.ai/docs/api-reference/endpoints
+description = "Recraft V4.1 model with flat lighting and simple composition for mockups"
+family = "recraft"
+limit = { }
+name = "Recraft V4.1 Utility"
+open_weights = false
+release_date = "2026-05-14"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/webp", "image/png" ]
+
+[specs.image]
+generation = true

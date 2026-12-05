@@ -1,0 +1,31 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash-lite-tts
+# - https://ai.google.dev/gemini-api/docs/speech-generation
+# - https://ai.google.dev/gemini-api/docs/changelog (GA 2026-09-22)
+# - https://generativelanguage.googleapis.com/v1beta/models (limits, topP/topK)
+description = "Fast, cost-efficient text-to-speech model for high-volume narration and voice agent pipelines"
+family = "gemini-tts-flash-lite"
+name = "Gemini 3.8 Flash Lite TTS"
+open_weights = false
+release_date = "2026-09-22"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/wav", "audio/l16", "audio/mulaw", "audio/alaw" ]

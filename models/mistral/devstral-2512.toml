@@ -1,0 +1,52 @@
+description = "Mistral's coding-agent model for repository work, terminal tasks, and software fixes"
+family = "devstral"
+knowledge = "2025-12"
+name = "Devstral 2"
+open_weights = true
+release_date = "2025-12-09"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-31"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 23.7
+source = "https://openrouter.ai/mistralai/devstral-2512/benchmarks"
+
+[[benchmarks]]
+date = "2026-05-31"
+metric = "percent correct"
+name = "SciCode"
+score = 33.1
+source = "https://openrouter.ai/mistralai/devstral-2512/benchmarks"
+
+[[benchmarks]]
+date = "2026-05-31"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 18.9
+source = "https://openrouter.ai/mistralai/devstral-2512/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"

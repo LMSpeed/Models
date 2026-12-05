@@ -1,0 +1,7 @@
+api = "https://api.prod.adaptionlabs.ai/api/v1"
+doc = "https://docs.adaptionlabs.ai"
+env = [ "ADAPTION_API_KEY" ]
+name = "Adaption"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

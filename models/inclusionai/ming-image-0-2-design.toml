@@ -1,0 +1,26 @@
+capabilities = { }
+license = "MIT"
+name = "Ming-Image-0.2-Design"
+open_weights = true
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[parameters]
+total_billions = 6
+
+[[sources]]
+checked_at = "2026-11-29"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"

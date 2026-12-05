@@ -1,0 +1,38 @@
+description = "Solar Pro 4 Contributor is the same Solar Pro 4 model from Upstage, offered at a lower rate in exchange for allowing Upstage to use interaction data to improve its..."
+family = "solar-pro"
+name = "Upstage: Solar Pro 4 Contributor"
+open_weights = false
+release_date = "2026-11-24"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

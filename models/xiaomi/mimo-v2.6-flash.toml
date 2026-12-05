@@ -1,0 +1,159 @@
+# Benchmarks: official MiMo-V2.6 RL checkpoint evaluation table; metrics left as score where unspecified.
+# Formats (Xiaomi MiMo API, lists this model as supported):
+#   images JPEG, PNG, GIF, WebP, BMP: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/image-understanding
+#   audio MP3, WAV, FLAC, M4A, OGG: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/audio-understanding
+#   video MP4, MOV, AVI, WMV: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/video-understanding
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host. The checkpoint's
+#   generation_config.json sets temperature 1.0 and top_p 0.95; the MiMo API pins both in thinking mode
+#   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
+description = "MiMo Flash model for multimodal coding agents and long-context automation"
+family = "mimo-flash"
+name = "MiMo-V2.6-Flash"
+open_weights = true
+release_date = "2026-09-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "score"
+name = "DeepSWE"
+score = 67.9
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+version = "1.1"
+
+[[benchmarks]]
+metric = "score"
+name = "ProgramBench"
+score = 26
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo Code Bench"
+score = 61.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "AutomationBench"
+score = 52.3
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+version = "1.0.6"
+
+[[benchmarks]]
+metric = "score"
+name = "Toolathlon-Verified"
+score = 73.6
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 27.6
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "Terminal-Bench"
+score = 28.8
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+version = "4.0"
+
+[[benchmarks]]
+metric = "score"
+name = "Terminal-Bench"
+score = 87.6
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+version = "2.1"
+
+[[benchmarks]]
+metric = "score"
+name = "OSWorld-Verified"
+score = 80.8
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "JobBench"
+score = 61.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "CyberGym"
+score = 95.1
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo Cyber Bench"
+score = 77.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "ExploitGym"
+score = 6
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "ExploitBench"
+score = 25.3
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "SEC-Bench Pro"
+score = 47.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo VisualCoding"
+score = 71.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "video/mp4",
+  "video/quicktime",
+  "video/x-msvideo",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-17"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"

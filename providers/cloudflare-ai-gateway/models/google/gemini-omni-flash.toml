@@ -1,0 +1,34 @@
+# Route: REST POST /ai/run with { model, input }; input per GET /ai/catalog/models/{id}/schema. https://developers.cloudflare.com/ai-gateway/usage/rest-api/
+# Modalities: the schema's prompt/image/video/audio fields (the lab's MIME types) and output_format enum, else the lab's video outputs. Prices: catalog provider_details per second of output video, USD, passed through with no markup (https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+# Input: the schema also has an `audio` reference field, which Google's Omni docs don't list as an input, so it's left out.
+model = "google/gemini-omni-flash-preview"
+name = "Gemini Omni Flash"
+schema = 2
+
+[api.workers-ai-run]
+base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai"
+
+  [api.workers-ai-run.sdk]
+  opencodeai = "none"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.audio.input]
+price = 1.5
+
+[cost.image.input]
+price = 1.5
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 9
+reasoning = 9
+
+[cost.video.input]
+price = 1.5
+
+[cost.video.output]
+price = 17.5

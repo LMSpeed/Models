@@ -1,0 +1,28 @@
+# Toggle: reasoning_effort = "none" switches thinking off; any other value (or omitting it) leaves it on. The gateway also maps
+#   reasoning.enabled = false and thinking.type = "disabled" onto the same switch, but reasoning_effort is the canonical field.
+# Prices and limits: https://inferenceapis.com/pricing and https://inferenceapis.com/models (accessed 2026-10-21)
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+provider_model_id = "MiniMaxAI/MiniMax-M3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.39
+
+  [cost.text.input.cache]
+  read = 0.08
+
+[cost.text.output]
+price = 1.56
+
+[limit]
+context = 524_288

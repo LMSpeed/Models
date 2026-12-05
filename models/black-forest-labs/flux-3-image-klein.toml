@@ -1,0 +1,33 @@
+# Released 2026-10-15 under the FLUX Kommunity License: https://bfl.ai/blog/flux-3-image-klein
+#   Inputs PNG, JPEG or WebP: https://docs.bfl.ml/llms-full.txt ("Images can be PNG, JPEG, or WebP")
+#   Output: output_format jpeg (default) or png (Flux3ImageKleinInputs in https://api.bfl.ai/openapi.json)
+description = "5.6B open-weight FLUX 3 image generation and editing model"
+family = "flux-klein"
+limit = { }
+name = "FLUX 3 Image Klein"
+open_weights = true
+release_date = "2026-10-15"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/jpeg", "image/png" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/black-forest-labs/flux-3-image-klein"

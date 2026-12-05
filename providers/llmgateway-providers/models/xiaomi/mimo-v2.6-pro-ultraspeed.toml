@@ -1,0 +1,25 @@
+model = "xiaomi/mimo-v2.6-pro-ultraspeed"
+name = "MiMo V2.6 Pro UltraSpeed (Xiaomi)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4.35
+
+  [cost.text.input.cache]
+  read = 0.036
+
+[cost.text.output]
+price = 8.7
+
+[limit]
+context = 1_000_000

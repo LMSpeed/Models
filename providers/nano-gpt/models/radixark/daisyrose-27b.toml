@@ -1,0 +1,29 @@
+model = "radixark/daisyrose-27b"
+name = "DaisyRose 27B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.0375
+
+[cost.text.output]
+price = 1.875
+
+[limit]
+input = 262_144
+output = 65_536

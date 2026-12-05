@@ -1,0 +1,16 @@
+knowledge = "2025-06"
+model = "xai/grok-4-fast-reasoning"
+name = "grok-4-fast-reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.5

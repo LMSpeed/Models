@@ -1,0 +1,34 @@
+# attachment are for security reasons not supported on AKI.IO and are therefore disabled
+# AKI.IO offers discrete reasoning settings instead of a range, values map to 0, 25, 50, 75 and 100
+# cost as described on the AKI.IO pricing page at https://aki.io/#pricing
+# Prices: https://aki.io/#pricing lists EUR per 1M tokens (net); converted to USD at the ECB
+# reference rate of 1.1215 USD/EUR (2026-10-20). They were stored as unconverted EUR values.
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.280375
+
+  [cost.text.input.cache]
+  read = 0.11215
+
+[cost.text.output]
+price = 1.1215
+
+[limit]
+context = 1_048_576
+output = 81_920
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

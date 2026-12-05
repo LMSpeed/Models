@@ -1,0 +1,50 @@
+# https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-1.html
+# Runtime ID; Mantle uses deepseek.v3.1. Prices are US Standard.
+# Toggle: additionalModelRequestFields.reasoning_config = "high"; omit for default mode, matching V3.2.
+# Live 2026-09-09: high returns reasoningContent; maxTokens=81920 accepted (card's 8K is not the cap).
+# Service tiers: priority|flex (Converse serviceTier.type; Mantle service_tier), per model card + live 2026-10-19. Prices: AmazonBedrock us-east-1 price list (1.75x/0.5x; exact SKU prices where AWS rounds).
+# Mid-conversation (Converse): AWS documents system-role messages and tool changes for Claude only (https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html); live 2026-10-19 this model rejects them ("This model doesn't support system messages"). No per-turn effort on Converse.
+# Status: Legacy 2026-09-30, EOL 2027-03-30 per https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html.
+# tools.strict: Converse toolSpec.strict (structured outputs: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html); the model card lists Structured outputs on bedrock-runtime: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-1.html
+last_updated = "2025-09-18"
+model = "deepseek/deepseek-v3.1"
+provider_model_id = "deepseek.v3-v1:0"
+schema = 2
+status = "deprecated"
+
+[api]
+converse = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  strict = true
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.75
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.58
+
+[cost.text.output]
+price = 1.68
+
+[limit]
+context = 163_840
+output = 81_920

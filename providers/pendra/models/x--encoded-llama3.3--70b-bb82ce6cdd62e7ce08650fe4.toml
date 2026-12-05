@@ -1,0 +1,14 @@
+# Pendra serves Llama 3.3 70B as a text-only chat model (no vision).
+# Self-hosted on your own workers — no per-token charge at the API.
+model = "meta/llama-3.3-70b-instruct"
+provider_model_id = "llama3.3:70b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

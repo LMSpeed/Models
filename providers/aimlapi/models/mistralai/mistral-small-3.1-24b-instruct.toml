@@ -1,0 +1,18 @@
+model = "mistral/mistral-small-3.1-24b-instruct"
+name = "Small 3.1 24B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.371358
+
+[cost.text.output]
+price = 0.58719
+
+[limit]
+output = 128_000

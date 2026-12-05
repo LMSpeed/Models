@@ -1,0 +1,25 @@
+# Status: https://poe.com/Claude-Haiku-3 is titled "Claude-Haiku-3_DEPRECATED" (2026-10-21).
+model = "anthropic/claude-3-haiku-20240307"
+name = "Claude-Haiku-3"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+[cost.text.input]
+price = 0.21
+
+  [cost.text.input.cache]
+  read = 0.021
+  write = 0.26
+
+[cost.text.output]
+price = 1.1
+
+[limit]
+context = 189_096
+output = 8_192

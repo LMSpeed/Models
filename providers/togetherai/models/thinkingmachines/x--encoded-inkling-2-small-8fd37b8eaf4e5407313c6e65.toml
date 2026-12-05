@@ -1,0 +1,30 @@
+# Price and context: GET https://api.together.xyz/v1/models (accessed 2026-11-23): $0.30 input, $0.03 cached input, $1.00 output per 1M; context 1,048,576.
+# Effort: reasoning_effort = minimal|low|medium|high|max, as Eden AI lists for this same Together route
+#   (providers/edenai/models/together_ai/thinkingmachines/Inkling-2-Small.toml), and OpenRouter and Kilo. Not probed live here. This host has no earlier inkling-small model; flags follow its Inkling entry (structured output, implicit cache).
+# Reasoning field: returned in message.reasoning_content, and reasoning sent back in reasoning_content on an earlier assistant turn is read by the model (live 2026-11-23).
+model = "thinkingmachines/inkling-2-small"
+provider_model_id = "thinkingmachines/Inkling-2-Small"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+prompt_cache_key = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1

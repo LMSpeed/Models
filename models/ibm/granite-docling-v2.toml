@@ -1,0 +1,21 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Granite Docling V2"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image" ]
+output = [ ]
+
+[[sources]]
+checked_at = "2026-12-01"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"

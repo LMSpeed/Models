@@ -1,0 +1,24 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=qwen%2Fqwen3-next-80b-a3b-thinking (accessed 2026-07-21)
+model = "alibaba/qwen3-next-80b-a3b-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 131_072

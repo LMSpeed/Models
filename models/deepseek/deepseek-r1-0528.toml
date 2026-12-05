@@ -1,0 +1,32 @@
+# https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+description = "May 2025 DeepSeek R1 update with improved mathematics, coding, and reasoning"
+family = "deepseek-r"
+license = "MIT"
+name = "DeepSeek R1 0528"
+open_weights = true
+release_date = "2025-05-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 163_840
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528"

@@ -1,0 +1,224 @@
+# Added benchmarks are from the original V4 preview instruct-model comparison, not the later 0731/0813 releases.
+description = "Open MoE flagship with million-token context for coding and long agent runs"
+family = "deepseek-pro"
+knowledge = "2025-05"
+name = "DeepSeek V4 Pro"
+open_weights = true
+release_date = "2026-04-24"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 80.6
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 50.1
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 67.8
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 18
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 64.7
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+version = "2.1"
+
+[[benchmarks]]
+metric = "EM"
+name = "MMLU-Pro"
+score = 87.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "SimpleQA-Verified"
+score = 57.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Chinese SimpleQA"
+score = 84.4
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "GPQA Diamond"
+score = 90.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Humanity's Last Exam"
+score = 37.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort; without tools"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "LiveCodeBench"
+score = 93.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "rating"
+name = "Codeforces"
+score = 3_206
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "February 2026"
+metric = "pass@1"
+name = "HMMT"
+score = 95.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "IMOAnswerBench"
+score = 89.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "MathArena Apex"
+score = 38.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "MathArena Apex Shortlist"
+score = 90.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "1M context"
+metric = "MMR"
+name = "MRCR"
+score = 83.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "1M context"
+metric = "accuracy"
+name = "CorpusQA"
+score = 62
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 67.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+version = "2.0"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Pro"
+score = 55.4
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Multilingual"
+score = 76.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "BrowseComp"
+score = 83.4
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Humanity's Last Exam"
+score = 48.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort; with tools"
+
+[[benchmarks]]
+dataset = "public"
+metric = "pass@1"
+name = "MCP Atlas"
+score = 73.6
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_554
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Toolathlon"
+score = 51.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+variant = "preview checkpoint; max effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"

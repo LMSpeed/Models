@@ -1,0 +1,190 @@
+# Added benchmarks are from the original V4 preview instruct-model comparison, not the later 0731/0813 releases.
+description = "Fast DeepSeek V4 lane for economical reasoning, coding, and long-context work"
+family = "deepseek-flash"
+knowledge = "2025-05"
+name = "DeepSeek V4 Flash"
+open_weights = true
+release_date = "2026-04-24"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 79
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+
+[[benchmarks]]
+metric = "EM"
+name = "MMLU-Pro"
+score = 86.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "SimpleQA-Verified"
+score = 34.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Chinese SimpleQA"
+score = 78.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "GPQA Diamond"
+score = 88.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Humanity's Last Exam"
+score = 34.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort; without tools"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "LiveCodeBench"
+score = 91.6
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "rating"
+name = "Codeforces"
+score = 3_052
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "February 2026"
+metric = "pass@1"
+name = "HMMT"
+score = 94.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "IMOAnswerBench"
+score = 88.4
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "MathArena Apex"
+score = 33
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "MathArena Apex Shortlist"
+score = 85.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "1M context"
+metric = "MMR"
+name = "MRCR"
+score = 78.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+dataset = "1M context"
+metric = "accuracy"
+name = "CorpusQA"
+score = 60.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 56.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+version = "2.0"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Pro"
+score = 52.6
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Multilingual"
+score = 73.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "BrowseComp"
+score = 73.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Humanity's Last Exam"
+score = 45.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort; with tools"
+
+[[benchmarks]]
+dataset = "public"
+metric = "pass@1"
+name = "MCP Atlas"
+score = 69
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_395
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Toolathlon"
+score = 47.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+variant = "preview checkpoint; max effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"

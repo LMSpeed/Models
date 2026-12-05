@@ -1,0 +1,37 @@
+# Image input: POST https://ai-gateway.vercel.sh/v1/images/edits uses the input image (verified live 2026-10-28)
+# Synced from https://ai-gateway.vercel.sh/v1/models (type image)
+# https://vercel.com/docs/ai-gateway/modalities/image-generation
+model = "xai/grok-imagine-image-2.0"
+schema = 2
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[cost.image.output]
+price = 0.06
+unit = "image"
+
+  [[cost.image.output.overrides]]
+  price = 0.04
+
+[cost.image.output.overrides.when.quality]
+equals = "low"
+
+  [[cost.image.output.overrides]]
+  price = 0.08
+
+[cost.image.output.overrides.when.resolution]
+equals = "2048x2048"
+
+  [[cost.image.output.overrides]]
+  price = 0.06
+
+[cost.image.output.overrides.when.quality]
+equals = "low"
+
+[cost.image.output.overrides.when.resolution]
+equals = "2048x2048"

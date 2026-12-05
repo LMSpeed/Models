@@ -1,0 +1,41 @@
+# Modalities: Wan input images JPEG, PNG, BMP, WEBP; output MP4 (H.264), https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference
+# Inputs: AI Gateway's catalog video_capabilities.input_limits (kinds and supported_formats), https://ai-gateway.vercel.sh/v1/models
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "wan"
+limit = { }
+name = "Wan v2.6 Text-to-Video"
+open_weights = false
+release_date = "2025-12-16"
+schema = 2
+type = "video"
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.video.output]
+price = 0.1
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.15
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+[modalities]
+input = [ "text", "audio/wav", "audio/mpeg" ]
+output = [ "video/mp4" ]

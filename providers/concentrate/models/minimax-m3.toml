@@ -1,0 +1,51 @@
+# Toggle: reasoning.effort = none (off) | omitted (on); reasoning_effort on Chat Completions
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 512
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+  [[cost.text.input.overrides]]
+  price = 0.6
+
+    [cost.text.input.overrides.cache]
+    read = 0.12
+
+[cost.text.input.overrides.when.context]
+gte = 512_000
+
+[cost.text.output]
+price = 1.2
+
+  [[cost.text.output.overrides]]
+  price = 2.4
+
+[cost.text.output.overrides.when.context]
+gte = 512_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

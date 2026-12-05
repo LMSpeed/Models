@@ -1,0 +1,35 @@
+# Type speech: text in, audio out "in wav format" (https://build.nvidia.com/nvidia/magpie-tts-zeroshot); the zero-shot
+# voice prompt is a 16-bit mono WAV (https://docs.nvidia.com/nim/speech/latest/tts/voice-cloning.html).
+# Description from the catalog entry (https://build.nvidia.com/models.md, accessed 2026-10-21).
+description = "Expressive text-to-speech that clones a voice from a short audio sample"
+last_updated = "2025-06-12"
+name = "magpie-tts-zeroshot"
+open_weights = true
+release_date = "2025-05-22"
+schema = 2
+type = "speech"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 4_096
+
+[modalities]
+input = [ "text", "audio/wav" ]
+output = [ "audio/wav" ]

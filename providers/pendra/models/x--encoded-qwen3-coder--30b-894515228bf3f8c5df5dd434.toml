@@ -1,0 +1,13 @@
+# Self-hosted on your own workers — no per-token charge at the API.
+model = "alibaba/qwen3-coder-30b-a3b-instruct"
+provider_model_id = "qwen3-coder:30b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,24 @@
+model = "alibaba/qwen3.8-2.4t-a95b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 1_000_000

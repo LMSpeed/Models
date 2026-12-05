@@ -1,0 +1,29 @@
+# Sampling: the MiMo chat API takes temperature and top_p and has no top_k
+#   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
+description = "Earlier MiMo Pro model for multimodal agents, reasoning, and code tasks"
+family = "mimo-pro"
+knowledge = "2024-12"
+name = "MiMo-V2-Pro"
+open_weights = false
+release_date = "2026-03-18"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

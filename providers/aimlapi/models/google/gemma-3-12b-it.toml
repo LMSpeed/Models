@@ -1,0 +1,22 @@
+model = "google/gemma-3-12b-it"
+name = "Gemma 3 12B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.0529
+
+  [cost.text.input.cache]
+  read = 0.04232
+
+[cost.text.output]
+price = 0.1587
+
+[limit]
+context = 131_000
+output = 96_000

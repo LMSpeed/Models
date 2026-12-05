@@ -1,0 +1,35 @@
+# Lab metadata carried over from providers/openrouter/models/thedrummer/cydonia-24b-v4.1.toml (curated catalogue
+#   data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# Sampling: open weights, so temperature, top_p and top_k are runtime sampler settings on any host.
+description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
+family = "cydonia"
+knowledge = "2024-04-30"
+name = "Cydonia 24B V4.1"
+open_weights = true
+release_date = "2025-09-27"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 131_072
+output = 117_964
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/TheDrummer/Cydonia-24B-v4.1"

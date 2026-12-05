@@ -1,0 +1,28 @@
+model = "zhipuai/glm-5.3"
+name = "GLM 5.3"
+provider_model_id = "zai-org/GLM-5.3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.0953
+  write = 0
+
+[cost.text.output]
+price = 2.82
+
+[limit]
+context = 1_048_576
+output = 1_048_576

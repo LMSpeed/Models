@@ -1,0 +1,23 @@
+# Retired: absent from GET https://zenmux.ai/api/v1/models and its model page redirects to /bytedance/doubao-seed-2.0-code (2026-10-21).
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+knowledge = "2025-01-01"
+model = "bytedance-seed/seed-2.0-code"
+name = "Doubao Seed 2.0 Code"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0.9
+
+[cost.text.output]
+price = 4.48
+
+[limit]
+context = 256_000
+output = 32_000

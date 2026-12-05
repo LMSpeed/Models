@@ -1,0 +1,20 @@
+model = "mistral/ministral-3b-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1587
+
+  [cost.text.input.cache]
+  read = 0.01058
+
+[cost.text.output]
+price = 0.1587

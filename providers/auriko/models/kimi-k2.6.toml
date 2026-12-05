@@ -1,0 +1,24 @@
+# Auriko maps effort to Moonshot's native control; "off" disables thinking.
+# https://docs.auriko.ai/guides/extensions-and-thinking
+model = "moonshotai/kimi-k2.6"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.95
+
+  [cost.text.input.cache]
+  read = 0.16
+
+[cost.text.output]
+price = 4

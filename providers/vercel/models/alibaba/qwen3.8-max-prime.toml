@@ -1,0 +1,68 @@
+# https://ai-gateway.vercel.sh/v1/models (alibaba/qwen3.8-max-prime, 2026-09-24)
+# https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning
+# Effort: reasoning.effort = none|low|medium|high; none turns thinking off,
+# so the catalog's separate toggle is redundant. No budget is advertised.
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-19, default route): a mid-conversation system message stays in place (cache prefix kept). No per-turn effort or tool-change mechanism reaches this model on this API.
+# Per API: system_updates on [api.chat-completions] (@ai-sdk/gateway) only, where it was tested. /v1/responses and /v1/messages are untested for this model or move the message (live 2026-10-23: /v1/responses lost the cache after a mid-conversation system message on Grok 4.3, GLM 5.1 and DeepSeek V4 Pro).
+model = "alibaba/qwen3.8-max-prime"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.messages]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+[api.responses]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/open-responses"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+    min = 0
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 5
+
+[cost.text.output]
+price = 12
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

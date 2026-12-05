@@ -1,0 +1,35 @@
+# Knowledge: pre-training data cutoff June 25, 2025 (post-training November 28, 2025):
+#   https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host;
+#   the model card recommends temperature 1.0 and top_p 1.0 for reasoning.
+description = "Small Nemotron 3 MoE for efficient coding, math, and long-context agents"
+family = "nemotron-nano"
+knowledge = "2025-06-25"
+name = "Nemotron 3 Nano 30B A3B"
+open_weights = true
+release_date = "2025-12-15"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"

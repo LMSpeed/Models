@@ -1,0 +1,38 @@
+description = "Astorias' uncensored version of Moonshot AI's Kimi K3.1 Pro, tuned to remove unnecessary refusals. It always reasons, with low to max effort, and supports tool calling, structured output and image input. Its behavior and response quality may differ from Kimi K3.1 Pro."
+family = "kimi-pro"
+name = "Kimi K3.1 Pro Uncensored (Astorias)"
+open_weights = false
+release_date = "2026-12-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.6
+
+  [cost.text.input.cache]
+  read = 0.6
+
+[cost.text.output]
+price = 12.5
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

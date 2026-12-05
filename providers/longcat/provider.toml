@@ -1,0 +1,8 @@
+api = "https://api.longcat.chat/openai"
+doc = "https://longcat.chat/platform/docs/"
+env = [ "LONGCAT_API_KEY" ]
+icon = "longcat"
+name = "LongCat"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

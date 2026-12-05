@@ -1,0 +1,20 @@
+model = "mistral/mistral-saba"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2116
+
+  [cost.text.input.cache]
+  read = 0.02116
+
+[cost.text.output]
+price = 0.6348

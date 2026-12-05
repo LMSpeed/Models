@@ -1,0 +1,35 @@
+description = "Compact MoE model for responsive agents, instruction following, and multi-turn conversations"
+family = "ling-tiny-free"
+name = "Ling-3.0-tiny Free"
+open_weights = false
+release_date = "2026-08-06"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,32 @@
+# Toggle: enable_thinking = true|false (top-level request field)
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+model = "deepseek/deepseek-v3.1"
+name = "deepseek-ai/DeepSeek-V3.1"
+provider_model_id = "deepseek-ai/DeepSeek-V3.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+[cost.text.input]
+price = 0.27
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 164_000
+output = 164_000

@@ -1,0 +1,38 @@
+description = "An uncensored edit of Qwen's open-weight Qwen4 35B A3B mixture-of-experts model (35B total, 3B active parameters), served in NVFP4. It handles chat, coding and tool calling on text input. Reasoning is off by default; set a reasoning effort to turn it on. It has a 262,144-token context window. This model is not available with zero data retention."
+family = "qwen"
+name = "Qwen4 35B A3B Uncensored"
+open_weights = true
+release_date = "2026-12-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 262_144
+input = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

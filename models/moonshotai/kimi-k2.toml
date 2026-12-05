@@ -1,0 +1,33 @@
+# Lab metadata carried over from providers/openrouter/models/moonshotai/kimi-k2.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+description = "Kimi model for long-context chat, coding, and agentic reasoning"
+family = "kimi"
+knowledge = "2024-12-31"
+name = "Kimi K2 0711"
+open_weights = true
+release_date = "2025-07-11"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 98_304
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/moonshotai/Kimi-K2-Instruct"

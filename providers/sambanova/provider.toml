@@ -1,0 +1,8 @@
+api = "https://api.sambanova.ai/v1"
+doc = "https://docs.sambanova.ai/cloud/docs/get-started/supported-models"
+env = [ "SAMBANOVA_API_KEY" ]
+icon = "sambanova"
+name = "SambaNova"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

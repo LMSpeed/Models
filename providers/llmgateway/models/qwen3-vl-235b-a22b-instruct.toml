@@ -1,0 +1,29 @@
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen3-vl-235b-a22b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 0.88
+
+[limit]
+context = 262_144
+output = 8_192

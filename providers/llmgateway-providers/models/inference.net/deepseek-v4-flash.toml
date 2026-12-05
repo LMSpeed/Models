@@ -1,0 +1,21 @@
+model = "deepseek/deepseek-v4-flash"
+name = "DeepSeek V4 Flash (Inference.net)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.23
+
+  [cost.text.input.cache]
+  read = 0.0028
+
+[cost.text.output]
+price = 0.62

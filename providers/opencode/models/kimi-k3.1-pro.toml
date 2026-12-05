@@ -1,0 +1,37 @@
+# Pricing and endpoint (Chat Completions): Zen list price set 2026-11-24 ($2 input / $0.20 cache read / $2 cache write / $10 output).
+# Served on Zen through Fireworks (accounts/fireworks/models/kimi-k3p1-pro). Streaming, tool calls and reasoning confirmed live on Zen on 2026-11-24.
+# Capabilities follow providers/opencode-go/models/kimi-k3.1-pro.toml; Zen passes requests through.
+model = "moonshotai/kimi-k3.1-pro"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 2
+
+[cost.text.output]
+price = 10

@@ -1,0 +1,21 @@
+# Pricing and endpoint support: https://daoxe.com/api/pricing (accessed 2026-07-11)
+# USD quota basis: https://daoxe.com/api/status (accessed 2026-07-11)
+model = "anthropic/claude-sonnet-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+  write = 3.75
+
+[cost.text.output]
+price = 15

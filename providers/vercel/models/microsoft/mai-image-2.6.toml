@@ -1,0 +1,38 @@
+# Image input: POST https://ai-gateway.vercel.sh/v1/images/edits uses the input image (verified live 2026-10-28)
+# Modalities: MAI image generation output is always PNG, https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "mai-image"
+limit = { }
+name = "MAI-Image-2.6"
+open_weights = false
+release_date = "2026-10-13"
+schema = 2
+type = "image"
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.image.output]
+price = 38
+
+[cost.text.input]
+price = 5
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image/png" ]

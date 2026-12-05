@@ -1,0 +1,33 @@
+# Mid-conversation: Cortecs serves this model on POST https://api.cortecs.ai/v1/chat/completions; reasoning_effort is a per-request field with no per-turn effort mechanism (effort_updates = false). https://docs.cortecs.ai/api/chat-completions
+# Cache: not supported by the routed providers (amazon_ireland, amazon_paris). https://docs.cortecs.ai/routing/prompt-caching
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+model = "mistral/mixtral-8x7b-instruct-v0.1"
+provider_model_id = "mixtral-8x7B-instruct-v0.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+cache = false
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.488
+
+[cost.text.output]
+price = 0.758
+
+[limit]
+context = 32_000
+output = 4_096
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

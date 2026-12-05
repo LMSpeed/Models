@@ -1,0 +1,26 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "cohere/command-r-plus-08-2024"
+name = "Cohere: Command R+"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 2.856
+
+  [cost.text.input.cache]
+  read = 1.428
+
+[cost.text.output]
+price = 14.246
+
+[limit]
+input = 128_000
+output = 4_096

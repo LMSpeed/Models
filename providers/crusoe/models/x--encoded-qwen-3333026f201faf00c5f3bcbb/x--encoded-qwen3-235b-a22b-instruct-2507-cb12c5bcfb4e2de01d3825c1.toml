@@ -1,0 +1,19 @@
+# Pricing: https://www.crusoe.ai/cloud/pricing (accessed 2026-09-04)
+# Deprecated on 2026-09-12: https://docs.crusoecloud.com/serverless-inference/available-models
+# (accessed 2026-10-21).
+model = "alibaba/qwen3-235b-a22b-instruct-2507"
+provider_model_id = "Qwen/Qwen3-235B-A22B-Instruct-2507"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 0.8

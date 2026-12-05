@@ -1,0 +1,24 @@
+capabilities = { }
+name = "Samaya Sterling"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 3
+total_billions = 30
+
+[[sources]]
+checked_at = "2026-10-30"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://samaya.ai/blog/rl-post-trained-agentic-model"

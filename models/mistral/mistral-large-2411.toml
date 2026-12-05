@@ -1,0 +1,52 @@
+description = "Flagship Mistral model for advanced reasoning, coding, and multilingual work"
+family = "mistral-large"
+knowledge = "2024-11"
+name = "Mistral Large 2.1"
+open_weights = true
+release_date = "2024-11-18"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 13.8
+source = "https://openrouter.ai/mistralai/mistral-large-2407/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 29.2
+source = "https://openrouter.ai/mistralai/mistral-large-2407/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 6.1
+source = "https://openrouter.ai/mistralai/mistral-large-2407/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411"

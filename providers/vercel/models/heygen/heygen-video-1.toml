@@ -1,0 +1,134 @@
+# Modalities: HeyGen assets png, jpeg, mp4, webm, mp3, wav (https://developers.heygen.com/reference/upload-asset); heygen-video-1 returns an MP4 (https://developers.heygen.com/docs/quick-start)
+# Inputs: AI Gateway's catalog video_capabilities.input_limits (kinds and supported_formats), https://ai-gateway.vercel.sh/v1/models
+# Price: AI Gateway catalog video_duration_pricing, per second by mode and resolution, with a higher rate past 15 seconds for text and image to video (https://ai-gateway.vercel.sh/v1/models, 2026-11-19). Later overrides win, so the over-15s rows come last.
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "heygen-video"
+limit = { }
+name = "HeyGen Video"
+open_weights = false
+release_date = "2026-10-09"
+schema = 2
+type = "video"
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.video.output]
+price = 0.02
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.035
+
+[cost.video.output.overrides.when.mode]
+equals = "text_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "768p"
+
+  [[cost.video.output.overrides]]
+  price = 0.075
+
+[cost.video.output.overrides.when.mode]
+equals = "text_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+  [[cost.video.output.overrides]]
+  price = 0.075
+
+[cost.video.output.overrides.when.mode]
+equals = "text_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "2k"
+
+  [[cost.video.output.overrides]]
+  price = 0.035
+
+[cost.video.output.overrides.when.mode]
+equals = "image_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "768p"
+
+  [[cost.video.output.overrides]]
+  price = 0.075
+
+[cost.video.output.overrides.when.mode]
+equals = "image_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+  [[cost.video.output.overrides]]
+  price = 0.075
+
+[cost.video.output.overrides.when.mode]
+equals = "image_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "2k"
+
+  [[cost.video.output.overrides]]
+  price = 0.025
+
+[cost.video.output.overrides.when.mode]
+equals = "reference_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "480p"
+
+  [[cost.video.output.overrides]]
+  price = 0.05
+
+[cost.video.output.overrides.when.mode]
+equals = "reference_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "768p"
+
+  [[cost.video.output.overrides]]
+  price = 0.08
+
+[cost.video.output.overrides.when.mode]
+equals = "reference_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+  [[cost.video.output.overrides]]
+  price = 0.095
+
+[cost.video.output.overrides.when.mode]
+equals = "reference_to_video"
+
+[cost.video.output.overrides.when.resolution]
+equals = "2k"
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "video/mp4",
+  "video/webm",
+  "audio/mpeg",
+  "audio/wav"
+]
+output = [ "video/mp4" ]

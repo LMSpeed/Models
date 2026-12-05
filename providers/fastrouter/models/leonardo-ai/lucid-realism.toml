@@ -1,0 +1,33 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-10-21); prices are USD per token there, per MTok here.
+# Not represented: no price in the catalog (prompt and completion are 0).
+# Limits: context is the catalog's context_length (4096; max_completion_tokens 4096).
+# Input: text only per GET https://go.fastrouter.ai/api/v1/models (2026-10-21).
+# API: POST /api/v1/images/generations, async taskId (https://docs.fastrouter.ai/api-reference/image/image-generation.md).
+# Type: image generation only (same API page), so it is not a chat model.
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "lucid"
+name = "Lucid Realism"
+open_weights = false
+release_date = "2025-06-01"
+schema = 2
+type = "image"
+
+[api.images.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]

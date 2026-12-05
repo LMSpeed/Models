@@ -1,0 +1,44 @@
+# Modalities: image formats from models/openai/gpt-6-astra.toml (same model)
+# system_updates = true: the gateway keeps later system messages in place on openai, azure, aws-mantle (theopenco/llmgateway@1a1791f packages/actions/src/prepare-request-body.ts: Claude native or <system-reminder> user turn, Gemini user turn, OpenAI/xAI forwarded)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+# Cache: automatic, plus prompt_cache_options explicit mode with prompt_cache_breakpoint and optional 30m TTL on GPT-5.6+ (https://docs.llmgateway.io/features/caching/provider-cache-control)
+description = "GPT model for general reasoning, writing, coding, and tool-assisted tasks"
+model = "openai/gpt-6-astra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    ttl = [ "30m" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 1
+  write = 12.5
+
+[cost.text.output]
+price = 50
+
+[limit]
+output = 1_050_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

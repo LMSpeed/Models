@@ -1,0 +1,27 @@
+# https://novita.ai/models/model-detail/deepseek-deepseek-r1-turbo
+# thinking.type and separate_reasoning did not change the inline <think> reasoning observed on this route.
+model = "deepseek/deepseek-r1"
+name = "DeepSeek R1 (Turbo)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.7
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 64_000
+output = 16_000

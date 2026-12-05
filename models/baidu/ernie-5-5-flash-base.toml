@@ -1,0 +1,30 @@
+capabilities = { }
+license = "ERNIE 5.5 Flash Base Model License Agreement v1.0"
+name = "ERNIE 5.5 Flash Base"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ ]
+
+[parameters]
+active_billions = 14
+total_billions = 280
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [
+  "/modalities/input",
+  "/name",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://ernie.baidu.com/release/ernie-5-5-flash-base/"
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/main/LICENSE"

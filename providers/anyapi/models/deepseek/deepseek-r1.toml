@@ -1,0 +1,8 @@
+model = "deepseek/deepseek-reasoner"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true

@@ -1,0 +1,36 @@
+# https://macaron.im/mindlab/research/introducing-macaron-v1
+# https://huggingface.co/mindlab-research/Macaron-V1-Venti
+# Output limit: https://novita.ai/models/model-detail/mindai-macaron-v1-venti
+# Sampling: open weights; generation_config.json sets temperature 1.0 and top_p 0.95
+# (https://huggingface.co/mindlab-research/Macaron-V1-Venti/blob/main/generation_config.json).
+description = "GLM-5.2-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI"
+family = "macaron-venti"
+license = "MIT"
+name = "Macaron V1 Venti"
+open_weights = true
+release_date = "2026-07-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mindlab-research/Macaron-V1-Venti"

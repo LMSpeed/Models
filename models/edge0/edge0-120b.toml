@@ -1,0 +1,38 @@
+capabilities = { }
+license = "Edge0 Community Model License 1.0; upstream Qwen Community License 1.0 still applies"
+name = "Edge0-120B"
+open_weights = true
+release_date = "2026-11-12"
+schema = 2
+type = "chat"
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 8.64
+total_billions = 120
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [ "/release_date" ]
+url = "https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer"
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/Edge0/Edge0-120B-q3k"

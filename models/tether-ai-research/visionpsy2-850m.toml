@@ -1,0 +1,28 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "VisionPsy2-850M"
+open_weights = true
+release_date = "2026-12-03"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 0.85
+
+[[sources]]
+checked_at = "2026-12-03"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://huggingface.co/blog/qvac/visionpsy2-blog"

@@ -1,0 +1,41 @@
+model = "openai/gpt-6.2-astra"
+name = "GPT-6.2 Astra (EU)"
+provider_model_id = "gpt-6.2-astra@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 9.6
+
+  [cost.text.input.cache]
+  read = 0.48
+  write = 12
+
+  [[cost.text.input.overrides]]
+  price = 19.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.96
+    write = 24
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 48
+
+  [[cost.text.output.overrides]]
+  price = 72
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

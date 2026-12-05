@@ -1,0 +1,38 @@
+description = "Gemma 4 12B Starry Ocean is an open-weight merge for storytelling, roleplay, and creative writing. It supports image understanding, tool calling, optional reasoning, and a 131,072-token context window."
+family = "gemma"
+name = "Gemma 4 12B Starry Ocean"
+open_weights = true
+release_date = "2026-10-15"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.05
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 0.25
+
+[limit]
+context = 131_072
+input = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

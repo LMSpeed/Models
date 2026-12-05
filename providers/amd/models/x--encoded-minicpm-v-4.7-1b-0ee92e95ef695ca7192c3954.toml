@@ -1,0 +1,32 @@
+# AMD Token Factory catalog (accessed 2026-10-21): https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B
+# Section "Public Free Model APIs"; pricing note "Free to use. Points show relative usage, not a charge.", so every price is 0.
+# vision: true (capability "VLM (Vision)", video not listed), context_length 262144, tools and reasoning true;
+#   supported_parameters temperature, max_tokens, top_p, stream, response_format, tools, tool_choice (no top_k).
+# reasoning_effort values are unverified on this host (no key), so no effort list is published.
+# APIs on this host: OpenAI Chat Completions (/v1/chat/completions), /v1/models.
+model = "openbmb/minicpm-v-4.7-1b"
+provider_model_id = "MiniCPM-V-4.7-1B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+top_k = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

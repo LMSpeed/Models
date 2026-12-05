@@ -1,0 +1,20 @@
+# Sources (accessed 2026-11-12):
+# - API: POST https://api-singapore.klingai.com/v1/images/omni-image with model_name = "kling-image-o1"
+#   (https://kling.ai/document-api/api/image/o1/image-generation). resolution "1k" (default) or "2k"; n 1-9.
+# - Pricing: https://kling.ai/document-api/pricing/base/image ("Balance" tab): $0.028 per image for text-to-image and
+#   image-to-image at 1K and 2K. Prepaid resource packages (https://kling.ai/dev/pricing) are not recorded.
+# aisdk = "none": @ai-sdk/klingai only has video models. opencodeai = "none": @opencode/ai has no Kling package.
+model = "kuaishou/kling-image-o1"
+schema = 2
+
+[api.images]
+base_url = "https://api-singapore.klingai.com/v1"
+path = "/images/omni-image"
+
+  [api.images.sdk]
+  aisdk = "none"
+  opencodeai = "none"
+
+[cost.image.output]
+price = 0.028
+unit = "image"

@@ -1,0 +1,21 @@
+model = "ibm/granite-4.2-8b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.25

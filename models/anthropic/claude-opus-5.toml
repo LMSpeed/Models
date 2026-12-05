@@ -1,0 +1,187 @@
+description = "Strongest Claude Opus model for coding, agents, and professional work"
+family = "claude-opus"
+knowledge = "2026-05"
+name = "Claude Opus 5"
+open_weights = false
+release_date = "2026-07-24"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 96
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 79.2
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 89.5
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "resolve rate"
+name = "SWE-Bench Multimodal"
+score = 59.4
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 68.8
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+version = "1.1"
+
+[[benchmarks]]
+dataset = "Main"
+date = "2026-07-24"
+metric = "mean@5"
+name = "FrontierCode"
+score = 53.4
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "medium effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-07-24"
+harness = "mini-SWE-agent"
+metric = "mean reward"
+name = "Frontier-Bench"
+score = 43.3
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+version = "v0.1"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "accuracy"
+name = "BrowseComp"
+score = 90.8
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "single agent"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 56.3
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 64.7
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "F1"
+name = "DeepSearchQA"
+score = 95
+source = "https://www.anthropic.com/news/claude-opus-5"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "success rate"
+name = "OSWorld"
+score = 70.6
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+version = "2.0"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_861
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "Elo"
+name = "AA-Briefcase"
+score = 1_720
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "success rate"
+name = "AutomationBench"
+score = 26
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "accuracy"
+name = "ARC-AGI-1"
+score = 97.5
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "accuracy"
+name = "ARC-AGI-2"
+score = 90.4
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "RHAE"
+name = "ARC-AGI-3"
+score = 30.2
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "high effort"
+
+[[benchmarks]]
+date = "2026-07-24"
+metric = "score"
+name = "HealthBench Professional"
+score = 59.8
+source = "https://www.anthropic.com/claude-opus-5-system-card"
+variant = "max effort"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

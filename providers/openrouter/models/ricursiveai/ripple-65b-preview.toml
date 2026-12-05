@@ -1,0 +1,46 @@
+description = "Preview model for early access evaluation, prototyping, and compatibility testing"
+name = "Ripple 65B Preview"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-11-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 131_072
+output = 117_964
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,23 @@
+description = "Fast Claude model for responsive assistance, classification, and lightweight agents"
+model = "anthropic/claude-haiku-4-5"
+name = "Claude Haiku 4.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  min = 1_024
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 1.25
+
+[cost.text.output]
+price = 5

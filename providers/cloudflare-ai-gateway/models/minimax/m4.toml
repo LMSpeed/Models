@@ -1,0 +1,37 @@
+# Prices: catalog provider_details (upstream minimax), USD, passed through with no markup (https://developers.cloudflare.com/ai-gateway/features/unified-billing/); they match MiniMax's own (https://platform.minimax.io/docs/pricing/overview#models/text).
+# Effort: reasoning_effort = low|medium|high|xhigh|max, thinking always on. The catalog schema's reasoning_effort has no enum, so the levels are MiniMax's (https://platform.minimax.io/docs/guides/text-generation).
+# tool_choice: the catalog schema leaves it unconstrained; MiniMax's API takes only auto (https://platform.minimax.io/docs/api-reference/text-chat-anthropic). Not probed live: our gateway key reads the catalog but can't run inference.
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/cloudflare-ai-gateway"
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto" ]
+supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+  write = 0.8
+
+[cost.text.output]
+price = 3.1
+
+[limit]
+context = 1_000_000

@@ -1,0 +1,25 @@
+model = "deepseek/deepseek-v4.1-flash"
+name = "DeepSeek V4.1 Flash (Alibaba Cloud)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.006
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+output = 393_216

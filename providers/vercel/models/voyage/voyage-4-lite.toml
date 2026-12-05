@@ -1,0 +1,14 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type embedding)
+# https://vercel.com/docs/ai-gateway/modalities/embeddings
+model = "voyageai/voyage-4-lite"
+schema = 2
+
+[api.embeddings]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/embeddings"
+
+[cost.text.input]
+price = 0.02

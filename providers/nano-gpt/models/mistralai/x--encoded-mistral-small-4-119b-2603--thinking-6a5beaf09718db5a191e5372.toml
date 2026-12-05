@@ -1,0 +1,35 @@
+# Included in subscription
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+description = "Efficient Mistral model for fast chat, extraction, and production assistants"
+model = "mistral/mistral-small-2603"
+name = "Mistral Small 4 119B Thinking"
+provider_model_id = "mistralai/mistral-small-4-119b-2603:thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 1.4
+
+[limit]
+context = 262_144
+input = 262_144
+output = 16_384

@@ -1,0 +1,38 @@
+description = "An OrcaCyber model built on DeepSeek V4.1 Flash for authorized security research, coding, and tool use. Accepts text and images, with reasoning off by default. Supports a 1M-token context window, up to 393K output tokens, tool calling, and structured output. Offensive work is permitted only within an authorized security engagement."
+family = "deepseek"
+name = "OrcaCyber DeepSeek V4.1 Flash"
+open_weights = false
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 1.6
+
+[limit]
+context = 1_048_064
+input = 1_048_064
+output = 393_216
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,33 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=xai%2Fgrok-4.20-0309-non-reasoning (accessed 2026-07-21)
+# Cache: default route xai is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "xai/grok-4.20-0309-non-reasoning"
+name = "Grok 4.20 Non-Reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+output = 1_000_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

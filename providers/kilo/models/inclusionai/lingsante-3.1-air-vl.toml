@@ -1,0 +1,26 @@
+description = "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE. It takes text and up to 16 images (scans, skin and meal photos, lab..."
+model = "inclusionai/lingsante-3.1-air-vl"
+name = "inclusionAI: LingSante 3.1 Air VL"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.012
+
+[cost.text.output]
+price = 0.18
+
+[limit]
+context = 131_072

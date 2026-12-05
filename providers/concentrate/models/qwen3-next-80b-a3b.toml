@@ -1,0 +1,18 @@
+model = "alibaba/qwen3-next-80b-a3b-instruct"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.14
+
+[cost.text.output]
+price = 1.2
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

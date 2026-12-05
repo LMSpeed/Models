@@ -1,0 +1,8 @@
+api = "https://llm.chutes.ai/v1"
+doc = "https://llm.chutes.ai/v1/models"
+env = [ "CHUTES_API_KEY" ]
+icon = "chutes"
+name = "Chutes"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

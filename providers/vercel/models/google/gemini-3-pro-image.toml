@@ -1,0 +1,46 @@
+model = "google/gemini-3-pro-image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.image.output]
+price = 0.1344
+unit = "image"
+
+  [[cost.image.output.overrides]]
+  price = 0.24
+
+[cost.image.output.overrides.when.resolution]
+equals = "4K"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text.input]
+price = 0.5
+
+[cost.multipliers.factor.text.output]
+price = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 12
+
+[cost.web_search]
+price = 14

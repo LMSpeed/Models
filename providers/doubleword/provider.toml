@@ -1,0 +1,7 @@
+api = "https://api.doubleword.ai/v1"
+doc = "https://docs.doubleword.ai/inference-api/models"
+env = [ "DOUBLEWORD_API_KEY" ]
+name = "Doubleword"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

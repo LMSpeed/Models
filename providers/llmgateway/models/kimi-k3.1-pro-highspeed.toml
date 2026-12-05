@@ -1,0 +1,39 @@
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+family = "kimi-pro"
+name = "Kimi K3.1 Pro Highspeed"
+open_weights = false
+release_date = "2026-10-23"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 3.8
+
+  [cost.text.input.cache]
+  read = 0.19
+  write = 4
+
+[cost.text.output]
+price = 19
+
+[limit]
+context = 1_048_576
+output = 1_048_576
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

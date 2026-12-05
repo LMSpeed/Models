@@ -1,0 +1,27 @@
+# Catalog: GET https://api.synthetic.new/openai/v1/models (accessed 2026-10-21).
+# Effort: reasoning_effort (reasoning_parameters.efforts in the catalog).
+# Lists reasoning efforts none|low|medium|high, max_output_length 65536 and
+# input_cache_reads $0.00000002.
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+model = "openai/gpt-oss-120b"
+provider_model_id = "hf:openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+output = 65_536

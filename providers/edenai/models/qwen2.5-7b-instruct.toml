@@ -1,0 +1,17 @@
+model = "alibaba/qwen2.5-7b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.04
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+context = 32_768

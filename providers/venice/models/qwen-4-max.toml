@@ -1,0 +1,38 @@
+model = "alibaba/qwen4-max"
+name = "Qwen 4 Max"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "high", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 1.875
+
+  [cost.text.input.cache]
+  read = 0.09375
+
+[cost.text.output]
+price = 5.625
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,35 @@
+description = "Legacy model retained for compatibility with older integrations"
+family = "ling-flash-free"
+knowledge = "2025-06"
+name = "Ling 2.6 Flash Free"
+open_weights = true
+release_date = "2026-04-21"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_100
+output = 32_800
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,65 @@
+description = "Microsoft coding model built for fast, efficient assistance in everyday developer workflows"
+family = "mai-code-flash"
+knowledge = "2025-12"
+last_updated = "2026-06-08"
+name = "MAI-Code-1-Flash"
+open_weights = false
+release_date = "2026-06-02"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-02"
+harness = "GitHub Copilot"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 51.2
+source = "https://microsoft.ai/news/introducingmai-code-1-flash/"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 71.6
+source = "https://llm-stats.com/benchmarks/swe-bench-verified"
+
+[[benchmarks]]
+metric = "success rate"
+name = "Terminal-Bench"
+score = 54.8
+source = "https://llm-stats.com/benchmarks/terminal-bench-2"
+version = "2.0"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 84.6
+source = "https://llm-stats.com/benchmarks/gpqa"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 128_000
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF"
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://microsoft.ai/news/introducingmai-code-1-flash/"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

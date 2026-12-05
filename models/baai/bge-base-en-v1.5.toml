@@ -1,0 +1,35 @@
+# https://huggingface.co/BAAI/bge-base-en-v1.5 (MIT, 512-token input)
+# Released 2023-09-12 ("New models: bge-*-v1.5"): https://github.com/FlagOpen/FlagEmbedding#news
+description = "English text embedding model for retrieval and semantic search"
+family = "bge-base"
+license = "MIT"
+name = "BGE Base EN v1.5"
+open_weights = true
+release_date = "2023-09-12"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/BAAI/bge-base-en-v1.5"

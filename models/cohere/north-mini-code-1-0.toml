@@ -1,0 +1,77 @@
+# License: https://huggingface.co/CohereLabs/North-Mini-Code-1.0 (model card metadata: license: apache-2.0).
+description = "Cohere coding model for practical software engineering and agentic edits"
+family = "north-mini"
+knowledge = "2025-09-23"
+license = "Apache-2.0"
+name = "North Mini Code"
+open_weights = true
+release_date = "2026-06-09"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-09"
+harness = "SWE-agent"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 67.6
+source = "https://huggingface.co/CohereLabs/North-Mini-Code-1.0"
+
+[[benchmarks]]
+date = "2026-06-09"
+harness = "SWE-agent"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 40.2
+source = "https://huggingface.co/CohereLabs/North-Mini-Code-1.0"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "index score"
+name = "Artificial Analysis Intelligence Index"
+score = 27.6
+source = "https://artificialanalysis.ai/articles/north-mini-code-cohere-s-small-coding-focused-moe-model"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "index score"
+name = "Artificial Analysis Coding Index"
+score = 33.4
+source = "https://artificialanalysis.ai/articles/north-mini-code-cohere-s-small-coding-focused-moe-model"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "win rate"
+name = "GDPval-AA"
+score = 14
+source = "https://artificialanalysis.ai/articles/north-mini-code-cohere-s-small-coding-focused-moe-model"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "success rate"
+name = "τ²-Bench Telecom"
+score = 37
+source = "https://artificialanalysis.ai/articles/north-mini-code-cohere-s-small-coding-focused-moe-model"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 64_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/North-Mini-Code-1.0"

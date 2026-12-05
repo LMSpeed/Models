@@ -1,0 +1,19 @@
+# Sources:
+#   GET https://api.mistral.ai/v1/models (2026-11-23: voxtral-mini-transcribe-realtime-3-0, alias voxtral-mini-transcribe-realtime-3, capability audio_transcription_realtime)
+#   https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0 (Public Preview) and https://docs.mistral.ai/inference/pricing
+#     ($0.008 per minute of audio, $0.0008 cached)
+# API: wss://api.mistral.ai/v1/audio/transcriptions/realtime (https://docs.mistral.ai/studio/audio/speech_to_text/realtime_transcription).
+model = "mistral/voxtral-mini-transcribe-realtime-3-0"
+schema = 2
+status = "beta"
+
+[api.realtime.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[cost.audio.input]
+price = 0.008
+unit = "minute"
+
+  [cost.audio.input.cache]
+  read = 0.0008

@@ -1,0 +1,20 @@
+model = "alibaba/qwen3-235b-a22b-thinking-2507"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.23
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.3

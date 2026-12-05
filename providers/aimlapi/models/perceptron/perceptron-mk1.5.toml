@@ -1,0 +1,19 @@
+model = "perceptron/perceptron-mk1.5"
+name = "Mk1.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1587
+
+[cost.text.output]
+price = 1.587

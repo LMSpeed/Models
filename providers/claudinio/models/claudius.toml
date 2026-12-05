@@ -1,0 +1,33 @@
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+knowledge = "2026-05"
+name = "Claudius"
+open_weights = false
+release_date = "2026-05-12"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.9
+
+[cost.text.output]
+price = 8
+
+[limit]
+context = 256_000
+output = 64_000
+
+[modalities]
+input = [ "text", "image", "audio", "video" ]
+output = [ "text" ]

@@ -1,0 +1,29 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type realtime)
+# https://vercel.com/docs/ai-gateway/modalities/realtime
+model = "google/gemini-3.8-live-extended-thinking"
+schema = 2
+
+[api.realtime]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.realtime.sdk]
+  opencodeai = "none"
+
+[capabilities.reasoning]
+supported = false
+
+[cost.audio.input]
+price = 3
+
+[cost.audio.output]
+price = 12
+
+[cost.text.input]
+price = 0.75
+
+[cost.text.output]
+price = 4.5
+
+[modalities]
+input = [ "text", "audio/pcm" ]
+output = [ "text", "audio/pcm" ]

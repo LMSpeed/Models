@@ -1,0 +1,42 @@
+# Source (accessed 2026-10-25): https://inference.phala.com/v1/models
+# Effort: reasoning_effort = low|high|max (accepted 2026-10-25)
+# Modalities: catalog input_modalities text,image,video (no pdf listed); video uses lab MIME types.
+# Limits: catalog context_length 1048576, max_output_length 131072; cache: pricing.input_cache_read.
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

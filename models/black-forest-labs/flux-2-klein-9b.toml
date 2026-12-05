@@ -1,0 +1,35 @@
+# Released 2026-01-15 under the FLUX Non-Commercial License: https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence,
+#   https://huggingface.co/black-forest-labs/FLUX.2-klein-9B (license_name flux-non-commercial-license)
+#   Inputs PNG, JPEG or WebP: https://docs.bfl.ml/llms-full.txt ("Images can be PNG, JPEG, or WebP")
+#   Output: output_format jpeg (default), png or webp on POST /v1/flux-2-klein-9b (https://api.bfl.ai/openapi.json)
+description = "Fast 9B open-weight image generation and multi-reference editing model"
+family = "flux-klein"
+license = "FLUX Non-Commercial License"
+limit = { }
+name = "FLUX.2 [klein] 9B"
+open_weights = true
+release_date = "2026-01-15"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B"

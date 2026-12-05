@@ -1,0 +1,21 @@
+model = "mistral/mistral-nemo"
+name = "Mistral NeMo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.1587
+
+  [cost.text.input.cache]
+  read = 0.1587
+
+[cost.text.output]
+price = 0.17986
+
+[limit]
+output = 16_384

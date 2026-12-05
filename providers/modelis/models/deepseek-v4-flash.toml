@@ -1,0 +1,20 @@
+# Reasoning controls verified against https://modelishub.com/v1 on 2026-08-02.
+#   Effort:        {"reasoning_effort": "none"|"high"|"max"} — "none" disables reasoning
+model = "deepseek/deepseek-v4-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.0983
+
+[cost.text.output]
+price = 0.1966

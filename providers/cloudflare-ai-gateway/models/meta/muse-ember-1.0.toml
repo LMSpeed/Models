@@ -1,0 +1,26 @@
+model = "meta/muse-ember-1.0"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/cloudflare-ai-gateway"
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.004
+
+[cost.text.output]
+price = 0.5

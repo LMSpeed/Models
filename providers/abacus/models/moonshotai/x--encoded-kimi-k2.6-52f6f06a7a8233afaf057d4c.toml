@@ -1,0 +1,31 @@
+# Source: https://routellm.abacus.ai/v1/models
+# RouteLLM input_modalities: ['text', 'image', 'video']
+# RouteLLM output_modalities: ['text']
+# RouteLLM context_length: 262144
+# RouteLLM max_completion_tokens: 262144
+# RouteLLM input_token_rate: 0.00000095
+# RouteLLM output_token_rate: 0.000004
+# RouteLLM cached_input_token_rate: 0.00000016
+# RouteLLM thinking: True
+# Prices refreshed from https://routellm.abacus.ai/v1/models (accessed 2026-10-21).
+model = "moonshotai/kimi-k2.6"
+provider_model_id = "moonshotai/Kimi-K2.6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.95
+
+  [cost.text.input.cache]
+  read = 0.16
+
+[cost.text.output]
+price = 4

@@ -1,0 +1,53 @@
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+description = "Fast Mistral production model for chat, extraction, and cost-sensitive agents"
+family = "mistral-small"
+knowledge = "2025-06"
+name = "Mistral Small 4"
+open_weights = true
+release_date = "2026-03-16"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-01"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 24.3
+source = "https://openrouter.ai/mistralai/mistral-small-2603/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-01"
+metric = "percent correct"
+name = "SciCode"
+score = 38
+source = "https://openrouter.ai/mistralai/mistral-small-2603/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-01"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 17.4
+source = "https://openrouter.ai/mistralai/mistral-small-2603/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"

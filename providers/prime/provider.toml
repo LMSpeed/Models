@@ -1,0 +1,7 @@
+api = "https://api.pinference.ai/api/v1"
+doc = "https://docs.primeintellect.ai/inference/overview"
+env = [ "PRIME_API_KEY" ]
+name = "Prime Inference"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

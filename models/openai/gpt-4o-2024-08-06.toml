@@ -1,0 +1,55 @@
+description = "GPT model for general reasoning, writing, coding, and tool-assisted tasks"
+family = "gpt"
+knowledge = "2023-09"
+name = "GPT-4o (2024-08-06)"
+open_weights = false
+release_date = "2024-08-06"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2024-12-30"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 23.1
+source = "https://aider.chat/docs/leaderboards/"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 16.6
+source = "https://openrouter.ai/openai/gpt-4o-2024-08-06/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 33.1
+source = "https://openrouter.ai/openai/gpt-4o-2024-08-06/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 8.3
+source = "https://openrouter.ai/openai/gpt-4o-2024-08-06/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

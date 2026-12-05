@@ -1,0 +1,18 @@
+capabilities = { }
+name = "Doubao Seed TTS 3.0"
+schema = 2
+type = "speech"
+
+[modalities]
+input = [ "text" ]
+output = [ "audio" ]
+
+[[sources]]
+checked_at = "2026-12-02"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh"
+
+[[sources]]
+checked_at = "2026-12-03"
+fields = [ "/modalities/input", "/modalities/output" ]
+url = "https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh"

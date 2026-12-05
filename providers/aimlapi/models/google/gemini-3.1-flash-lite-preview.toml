@@ -1,0 +1,28 @@
+model = "google/gemini-3.1-flash-lite-preview"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_details"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2645
+
+  [cost.text.input.cache]
+  read = 0.02645
+  write = 0.088167
+
+[cost.text.output]
+price = 1.587
+
+[limit]
+context = 1_000_000

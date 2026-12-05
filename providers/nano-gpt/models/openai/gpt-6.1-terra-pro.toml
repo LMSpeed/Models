@@ -1,0 +1,29 @@
+model = "openai/gpt-6.1-terra"
+name = "GPT 6.1 Terra Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.05
+  write = 1.25
+
+[cost.text.output]
+price = 5
+
+[limit]
+input = 1_050_000

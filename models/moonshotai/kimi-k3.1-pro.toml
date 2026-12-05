@@ -1,0 +1,81 @@
+# Output limit: max_completion_tokens defaults to 131072 and "can be set up to 1048576" for the K3-series models, listed as kimi-k3.1-pro, kimi-k3.1-pro-highspeed and kimi-k3 (https://platform.kimi.ai/docs/api/chat, accessed 2026-11-13). The limit is the maximum, not the default.
+# Sources:
+# - Release and availability (2026-10-23): https://www.kimi.com/en/blog/kimi-k3-1-pro
+# - API guide: https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
+# - Open weights: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+# - Input formats: https://platform.kimi.ai/docs/guide/use-kimi-vision-model#supported-image-and-video-formats
+# Sampling is fixed at temperature=1.0 and top_p=0.95; top_k is not documented.
+description = "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research"
+family = "kimi-pro"
+name = "Kimi K3.1 Pro"
+open_weights = true
+release_date = "2026-10-23"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 1_048_576
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp"
+]
+output = [ "text" ]
+
+[parameters]
+active_billions = 104
+total_billions = 2_800
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/parameters/active_billions",
+  "/parameters/total_billions"
+]
+url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE"
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [ "/release_date" ]
+url = "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"

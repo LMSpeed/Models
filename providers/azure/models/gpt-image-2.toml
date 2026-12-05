@@ -1,0 +1,21 @@
+# Image prices (accessed 2026-11-12): no Azure retail meter for this model yet (https://prices.azure.com/api/retail/prices lists gpt-image-1 only), so OpenAI's rate is used: https://developers.openai.com/api/docs/pricing (Images, standard tier).
+model = "openai/gpt-image-2"
+schema = 2
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/azure/images"
+
+[cost.image.input]
+price = 8
+
+  [cost.image.input.cache]
+  read = 2
+
+[cost.image.output]
+price = 30
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 1.25

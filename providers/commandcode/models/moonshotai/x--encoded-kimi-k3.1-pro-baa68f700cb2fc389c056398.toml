@@ -1,0 +1,24 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-29)
+# Live catalog: https://api.commandcode.ai/provider/v1/models
+# Pricing: https://commandcode.ai/models and https://commandcode.ai/docs/resources/pricing-limits
+# Reasoning: the levels this host publishes for Kimi K3. Live 2026-10-29: reasoning tokens
+#   rise low 61, high 85, max 118.
+model = "moonshotai/kimi-k3.1-pro"
+provider_model_id = "moonshotai/Kimi-K3.1-Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 10

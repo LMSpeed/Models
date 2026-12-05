@@ -1,0 +1,8 @@
+model = "openai/gpt-4.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true

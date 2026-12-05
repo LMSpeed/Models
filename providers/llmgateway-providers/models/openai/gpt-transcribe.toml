@@ -1,0 +1,17 @@
+# API: realtime transcription on /v1/realtime (https://docs.llmgateway.io/features/realtime); /v1/audio/transcriptions only routes `transcriptions: true` mappings, xAI only (https://github.com/theopenco/llmgateway/blob/main/apps/gateway/src/transcriptions/transcriptions.ts)
+model = "openai/gpt-transcribe"
+name = "GPT Transcribe (OpenAI)"
+schema = 2
+
+[api.realtime.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,29 @@
+# Released 2026-06-05: https://www.riverflow.ai/research/introducing-riverflow-2-5
+#   Output formats webp, png, jpg and thinking_level: https://replicate.com/sourceful/riverflow-v2.5-pro
+# Reasoning: the planner and judge run inside the service; no reasoning output is returned.
+description = "Most capable Riverflow 2.5 agentic image model with candidate scoring and 4K output"
+family = "riverflow-pro"
+limit = { }
+name = "Riverflow 2.5 Pro"
+open_weights = false
+release_date = "2026-06-05"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/webp", "image/png", "image/jpeg" ]
+
+[specs.image]
+generation = true

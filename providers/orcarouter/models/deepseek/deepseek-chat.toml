@@ -1,0 +1,39 @@
+# Peak hours (accessed 2026-10-21): https://api.orcarouter.ai/api/pricing lists
+# timed_pricing in UTC: 01:00-04:00 and 06:00-10:00 at 2x, on every day (the host
+# gives no weekday or holiday condition).
+# Prices: https://api.orcarouter.ai/v1/models (accessed 2026-10-21).
+model = "deepseek/deepseek-chat"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[[cost.multipliers]]
+factor = 2
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.007
+
+[cost.text.output]
+price = 0.66

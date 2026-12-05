@@ -1,0 +1,54 @@
+# Sources (accessed 2026-11-12):
+# - Model ID kling-video-o1 (Kling O1): https://kling.ai/document-api/guides/capability-map/video
+# - API: POST https://api-singapore.klingai.com/omni-video/kling-o1 (https://kling.ai/document-api/api/video/o1/video-omni);
+#   the legacy /v1/videos/omni-video endpoint takes model_name = "kling-video-o1".
+#   Resolution 720p (default) or 1080p. Reference and edited videos (feature_video, base_video) are .mp4/.mov.
+#   No native audio: audio is off or the original sound of the reference video.
+# - Pricing: https://kling.ai/document-api/pricing/base/video ("Balance" tab, USD per second of output). Prepaid
+#   resource packages (https://kling.ai/dev/pricing) bill in units at a lower effective rate and are not recorded.
+# Cost conditions: resolution uses the API's own values ("720p", "1080p");
+#   input_video = a feature_video or base_video item in contents.
+model = "kuaishou/kling-video-o1"
+schema = 2
+
+[api.videos]
+base_url = "https://api-singapore.klingai.com"
+
+  [api.videos.sdk]
+  aisdk = "none"
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.084
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.112
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+  [[cost.video.output.overrides]]
+  price = 0.126
+
+[cost.video.output.overrides.when.input_video]
+equals = true
+
+  [[cost.video.output.overrides]]
+  price = 0.168
+
+[cost.video.output.overrides.when.input_video]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/quicktime"
+]
+output = [ "video/mp4" ]

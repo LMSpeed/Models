@@ -1,0 +1,21 @@
+# Source: https://www.ibm.com/products/watsonx-ai/pricing (accessed 2026-08-08)
+# Reasoning: https://github.com/IBM/watsonx-ai-provider/blob/main/package/README.md (accessed 2026-08-08)
+# Effort: providerOptions.watsonx.reasoningEffort
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.159
+
+[cost.text.output]
+price = 0.636

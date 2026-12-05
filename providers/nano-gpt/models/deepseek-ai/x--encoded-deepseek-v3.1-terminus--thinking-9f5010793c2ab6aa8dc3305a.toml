@@ -1,0 +1,41 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+family = "deepseek"
+last_updated = "2025-09-22"
+name = "DeepSeek V3.1 Terminus (Thinking)"
+open_weights = true
+provider_model_id = "deepseek-ai/DeepSeek-V3.1-Terminus:thinking"
+release_date = "2024-01-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.34
+
+  [cost.text.input.cache]
+  read = 0.32
+
+[cost.text.output]
+price = 1.24
+
+[limit]
+context = 128_000
+input = 128_000
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

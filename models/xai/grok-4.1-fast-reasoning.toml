@@ -1,0 +1,29 @@
+# Sources:
+# - https://x.ai/news/grok-4-1-fast
+# - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/grok/grok-4-1-fast
+description = "xAI's fast agentic tool-calling model with a 2M context window and built-in reasoning"
+family = "grok"
+name = "Grok 4.1 Fast (Reasoning)"
+open_weights = false
+release_date = "2025-11-19"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 2_000_000
+output = 30_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

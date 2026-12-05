@@ -1,0 +1,27 @@
+description = "Efficient GLM model for fast reasoning, coding, and agent workflows"
+family = "glm-flash"
+knowledge = "2025-04"
+name = "GLM-4.5-Flash"
+open_weights = false
+release_date = "2025-07-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 98_304
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

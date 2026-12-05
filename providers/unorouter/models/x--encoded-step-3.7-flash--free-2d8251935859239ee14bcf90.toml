@@ -1,0 +1,18 @@
+# Retired: absent from https://unorouter.com/en/models; its model page shows it offline ("online": false, accessed 2026-10-21).
+family = "step-flash-free"
+model = "stepfun/step-3.7-flash"
+provider_model_id = "step-3.7-flash:free"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

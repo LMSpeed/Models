@@ -1,0 +1,15 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type reranking)
+# https://vercel.com/docs/ai-gateway/modalities/reranking
+model = "voyageai/rerank-2.5"
+name = "Voyage Rerank 2.5"
+schema = 2
+
+[api.rerank]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.rerank.sdk]
+  aisdk = "@ai-sdk/cohere"
+  opencodeai = "none"
+
+[cost.text.input]
+price = 0.05

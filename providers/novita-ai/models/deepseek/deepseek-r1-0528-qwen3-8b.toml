@@ -1,0 +1,19 @@
+# https://novita.ai/models/model-detail/deepseek-deepseek-r1-0528-qwen3-8b
+# Always-on distilled reasoning model; live availability checks returned 503, not MODEL_NOT_FOUND.
+model = "deepseek/deepseek-r1-0528-qwen3-8b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.06
+
+[cost.text.output]
+price = 0.09
+
+[limit]
+context = 128_000

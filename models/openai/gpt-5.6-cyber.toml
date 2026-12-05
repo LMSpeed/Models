@@ -1,0 +1,29 @@
+# Sampling: not probed (no API access on 2026-11-13); left false.
+description = "Cybersecurity model for authorized vulnerability research and security testing"
+family = "gpt"
+knowledge = "2026-02-16"
+name = "GPT-5.6 Cyber"
+open_weights = false
+release_date = "2026-08-07"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

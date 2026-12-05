@@ -1,0 +1,43 @@
+# Toggle: enable_thinking true|false
+# Budget: thinking_budget (integer reasoning tokens)
+# Cost: 302.AI price list https://dash-api.302.ai/products/price?page_size=2000 (retrieved 2026-10-21).
+model = "alibaba/qwen3.5-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.12
+
+  [[cost.text.input.overrides]]
+  price = 0.29
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+  [[cost.text.input.overrides]]
+  price = 0.58
+
+[cost.text.input.overrides.when.context]
+gt = 256_000
+
+[cost.text.output]
+price = 0.69
+
+  [[cost.text.output.overrides]]
+  price = 1.72
+
+[cost.text.output.overrides.when.context]
+gt = 128_000
+
+  [[cost.text.output.overrides]]
+  price = 3.44
+
+[cost.text.output.overrides.when.context]
+gt = 256_000

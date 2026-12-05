@@ -1,0 +1,31 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type video)
+# https://vercel.com/docs/ai-gateway/modalities/video-generation
+model = "minimax/x--encoded-minimax-h3-1a9d7e3bd0692264c2cf7c17"
+schema = 2
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.13
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.08
+
+[cost.video.output.overrides.when.resolution]
+equals = "768p"
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "video/mp4" ]

@@ -1,0 +1,36 @@
+# Toggle: reasoning_effort = none (off) | any other value (on)
+model = "google/gemma-4-31b-it"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.default]
+    type = "toggle"
+    value = false
+
+[cost.text.input]
+price = 0.09
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.34
+
+[limit]
+context = 256_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

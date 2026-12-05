@@ -1,0 +1,29 @@
+# Sampling: temperature and top_p only; Mistral's chat API has no top_k (https://docs.mistral.ai/api/endpoint/chat; 400 "top_k sampling is not enabled for this model", 2026-10-19)
+description = "Mistral reasoning model for transparent analysis, math, and complex decisions"
+family = "magistral-medium"
+knowledge = "2025-06"
+last_updated = "2025-03-20"
+name = "Magistral Medium (latest)"
+open_weights = false
+release_date = "2025-03-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

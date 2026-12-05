@@ -1,0 +1,45 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Mid-conversation flags unset: Zen documents none and this model wasn't testable (the free tier only serves OpenCode clients).
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+family = "big-pickle"
+knowledge = "2025-01"
+name = "Big Pickle"
+open_weights = false
+release_date = "2025-10-17"
+schema = 2
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+  write = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 200_000
+input = 160_000
+output = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

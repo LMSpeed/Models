@@ -1,0 +1,107 @@
+# Relay of the official DeepSeek API: reasoning controls and reasoning_content pass through
+# unchanged; reasoning tokens billed at the output rate. The current Flash build served under
+# this id is DeepSeek-V4.1-Flash-1017; limits match the official GET /models values.
+# Toggle: thinking.type = enabled|disabled (default enabled)
+# Effort: reasoning_effort = low|high|max (default high; `none` also disables thinking upstream)
+# max_tokens: the upstream accepts only the legacy `max_tokens` output-cap field.
+# Cost (retrieved 2026-11-13): https://proxystacks.com/public/model-rates ,
+# https://proxystacks.com/en/pricing . Rate card per MTok (input/cache read/output):
+# peak $0.18/$0.0039/$0.74, off-peak $0.0895/$0.002/$0.37 — the card's peak rates are not
+# exact doubles, so both tiers are written as explicit prices. Base prices are the peak
+# rate; the overrides give the off-peak rate, billed outside Mon-Fri 09:00-11:59 and
+# 14:00-17:59 Asia/Shanghai (= 01:00-03:59 and 06:00-09:59 UTC). The windows coincide
+# with the official DeepSeek peak hours, but the published rate card defines them purely
+# by weekday and time — it lists no Chinese-public-holiday exception, so none is applied.
+model = "deepseek/deepseek-v4.1-flash-1017"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[capabilities]
+stream_usage = true
+structured_output = true
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.18
+
+  [cost.text.input.cache]
+  read = 0.0039
+
+  [[cost.text.input.overrides]]
+  price = 0.0895
+
+    [cost.text.input.overrides.cache]
+    read = 0.002
+
+[[cost.text.input.overrides.when.not.any]]
+[[cost.text.input.overrides.when.not.any.all]]
+[cost.text.input.overrides.when.not.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.text.input.overrides.when.not.any.all]]
+[cost.text.input.overrides.when.not.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.text.input.overrides.when.not.any]]
+[[cost.text.input.overrides.when.not.any.all]]
+[cost.text.input.overrides.when.not.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.text.input.overrides.when.not.any.all]]
+[cost.text.input.overrides.when.not.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.input.overrides.when.not.utc_days]
+in = [ "mon", "tue", "wed", "thu", "fri" ]
+
+[cost.text.output]
+price = 0.74
+reasoning = 0.74
+
+  [[cost.text.output.overrides]]
+  price = 0.37
+  reasoning = 0.37
+
+[[cost.text.output.overrides.when.not.any]]
+[[cost.text.output.overrides.when.not.any.all]]
+[cost.text.output.overrides.when.not.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.text.output.overrides.when.not.any.all]]
+[cost.text.output.overrides.when.not.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.text.output.overrides.when.not.any]]
+[[cost.text.output.overrides.when.not.any.all]]
+[cost.text.output.overrides.when.not.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.text.output.overrides.when.not.any.all]]
+[cost.text.output.overrides.when.not.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.output.overrides.when.not.utc_days]
+in = [ "mon", "tue", "wed", "thu", "fri" ]
+
+[limit]
+context = 1_048_576
+output = 393_216

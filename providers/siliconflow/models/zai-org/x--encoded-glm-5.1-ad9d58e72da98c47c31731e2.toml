@@ -1,0 +1,37 @@
+# Prices verified against SiliconFlow international, GLM-5.1 model page
+# (https://www.siliconflow.com/models/glm-5-1, accessed 2026-09-08):
+# input $1.19, cached input $0.6, output $3.74 per M tokens.
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "Flagship GLM model for hybrid reasoning, coding, and agentic engineering"
+model = "zhipuai/glm-5.1"
+name = "zai-org/GLM-5.1"
+provider_model_id = "zai-org/GLM-5.1"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+[cost.text.input]
+price = 1.19
+
+  [cost.text.input.cache]
+  read = 0.6
+  write = 0
+
+[cost.text.output]
+price = 3.74
+
+[limit]
+context = 205_000
+output = 131_000

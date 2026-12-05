@@ -1,0 +1,7 @@
+api = "https://api.code.umans.ai/v1"
+doc = "https://app.umans.ai/offers/code/docs"
+env = [ "UMANS_AI_CODING_PLAN_API_KEY" ]
+name = "Umans AI Coding Plan"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

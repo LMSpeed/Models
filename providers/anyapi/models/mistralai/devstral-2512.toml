@@ -1,0 +1,6 @@
+model = "mistral/devstral-2512"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }

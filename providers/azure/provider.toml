@@ -1,0 +1,8 @@
+api = "https://${AZURE_RESOURCE_NAME}.openai.azure.com/openai/v1"
+doc = "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models"
+env = [ "AZURE_RESOURCE_NAME", "AZURE_API_KEY" ]
+icon = "azure"
+name = "Azure"
+npm = "@ai-sdk/azure"
+opencodeai = "@opencode/ai/providers/azure/responses"
+schema = 2

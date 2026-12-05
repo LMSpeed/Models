@@ -1,0 +1,33 @@
+# Lab metadata carried over from providers/openrouter/models/google/gemma-2-27b-it.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+description = "Open Gemma instruction model for efficient chat and self-hosted deployments"
+family = "gemma"
+knowledge = "2024-06-30"
+name = "Gemma 2 27B"
+open_weights = true
+release_date = "2024-07-13"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 2_048
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/google/gemma-2-27b-it"

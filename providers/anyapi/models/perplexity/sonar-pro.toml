@@ -1,0 +1,5 @@
+model = "perplexity/sonar-pro"
+schema = 2
+
+[api]
+chat-completions = { }

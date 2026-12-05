@@ -1,0 +1,40 @@
+# Sources (accessed 2026-09-19):
+# https://docs.quiver.ai/developers/models
+# https://docs.quiver.ai/developers/models/arrow-2
+# Sampling: https://docs.quiver.ai/api-reference/create-svgs/generate-svg (Arrow 2 accepts
+#   temperature and top_p on native SVG endpoints; there is no top_k field).
+# Formats: https://docs.quiver.ai/api-reference/vectorize-svg/vectorize-svg ("Accepted direct media types:
+#   image/png, image/jpeg, image/webp, image/gif, image/svg+xml"; outputs are mime_type image/svg+xml).
+description = "Fast SVG generation model for creation, vectorization, editing, and animation"
+family = "arrow"
+name = "Arrow 2"
+open_weights = false
+release_date = "2026-09-16"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/svg+xml"
+]
+output = [ "text", "image/svg+xml" ]

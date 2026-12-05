@@ -1,0 +1,46 @@
+# Modalities (image: Anthropic's vision formats; Poe lists none): https://docs.anthropic.com/en/docs/build-with-claude/vision
+description = "Legacy model retained for compatibility with older integrations"
+family = "claude-sonnet"
+name = "Claude-Sonnet-3.5-June"
+open_weights = false
+release_date = "2024-11-18"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.6
+
+  [cost.text.input.cache]
+  read = 0.26
+  write = 3.2
+
+[cost.text.output]
+price = 13
+
+[limit]
+context = 189_096
+output = 8_192
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

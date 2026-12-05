@@ -1,0 +1,39 @@
+description = "ArliAI-hosted Gemma 4 31B Fabled finetune for mythic narrative writing, adventure scenes, and multimodal roleplay."
+family = "gemma"
+name = "Gemma 4 31B Fabled (ArliAI)"
+open_weights = true
+provider_model_id = "Gemma-4-31B-Fabled"
+release_date = "2026-05-02"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.306
+
+  [cost.text.input.cache]
+  read = 0.153
+
+[cost.text.output]
+price = 0.306
+
+[limit]
+context = 262_144
+input = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,38 @@
+description = "GLM vision model for visual reasoning, documents, and multimodal agents"
+family = "glm"
+name = "GLM-5.3 FlashX"
+open_weights = false
+release_date = "2026-09-18"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.37
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 1.25
+
+[limit]
+context = 1_048_576
+output = 1_000_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

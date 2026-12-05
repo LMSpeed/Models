@@ -1,0 +1,15 @@
+limit = { }
+model = "meta/llama-3.3-70b-instruct"
+name = "llama-3.3-70b-cs"
+omit = [ "limit.context", "limit.output" ]
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.tools]
+  supported = false

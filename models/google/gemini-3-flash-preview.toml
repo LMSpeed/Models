@@ -1,0 +1,85 @@
+description = "New Gemini flash lane bringing frontier-style multimodal reasoning to cheaper runs"
+family = "gemini-flash"
+knowledge = "2025-01"
+name = "Gemini 3 Flash Preview"
+open_weights = false
+release_date = "2025-12-17"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+dataset = "public"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 34.63
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[[benchmarks]]
+harness = "Mini-SWE-Agent"
+metric = "score"
+name = "SWE-Atlas Codebase QnA"
+score = 8.2
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+harness = "Mini-SWE-Agent"
+metric = "score"
+name = "SWE-Atlas Refactoring"
+score = 10
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+harness = "Mini-SWE-Agent"
+metric = "score"
+name = "SWE-Atlas Test Writing"
+score = 30.3
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

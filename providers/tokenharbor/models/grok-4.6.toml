@@ -1,0 +1,39 @@
+# Pricing, context, output and cache:
+# https://tokenharbor.ai/models/grok-4.6 (accessed 2026-11-28)
+# Effort: reasoning_effort = low|medium|high|xhigh; the catalog reports no effort
+# levels for this id, so the levels follow the first-party xAI host entry
+# (providers/xai/models/grok-4.6.toml); the lab file carries only
+# reasoning = { supported = true }.
+# Cache: automatic prefix caching (catalog supports_prompt_cache and a cache-hit
+# price on the model page); no per-host minimum or TTL is published, so none is
+# claimed.
+# Modalities: https://tokenharbor.ai/models/grok-4.6 lists text, image and file
+# (accessed 2026-11-29), so the lab's image types are kept and PDF is added.
+model = "xai/grok-4.6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 6
+
+[limit]
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
+output = [ "text" ]

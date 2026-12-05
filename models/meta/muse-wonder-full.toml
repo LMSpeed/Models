@@ -1,0 +1,158 @@
+# Sources:
+# https://research.meta.ai/blog/muse-wonder
+# https://research.meta.ai/static/muse-wonder-model-card (PDF; scores on the capabilities scorecard)
+# The model card states a 1M-token context; Meta documents its 1M Muse context as 1,048,576 tokens.
+# Meta has not yet published an output limit, knowledge cutoff, or API reference for this model.
+# Only available in Muse Code (https://dev.meta.ai/docs/models), not the API; sampling
+# follows Muse Wonder 1.0's documented API parameters.
+# Modalities stay generic: Muse Wonder Full runs only in Muse Code, not on Model API (https://dev.meta.ai/docs/models),
+# and the Muse Code docs (https://dev.meta.ai/docs/muse-code/interactive) name no image, video or audio formats.
+# Model API's format lists cover muse-wonder-1.0 only.
+description = "Muse Wonder Full is the most capable model in Meta's Muse Wonder series, built for long-running professional agents and ultra-long-horizon software engineering. It shares Muse Wonder's Active Memory and Active Focus capabilities and generally scores higher on Meta's agentic and coding evaluations."
+family = "muse-wonder"
+name = "Muse Wonder Full"
+open_weights = false
+release_date = "2026-10-12"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "all-pass rate"
+name = "Harvey Legal Agent Benchmark"
+score = 13.1
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort; Artificial Analysis LAB-AA"
+version = "1.1"
+
+[[benchmarks]]
+dataset = "Vals AI private test set"
+date = "2026-10-12"
+metric = "accuracy"
+name = "Finance Agent"
+score = 59.1
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "length-normalized weighted rubric score"
+name = "HealthBench Professional"
+score = 62.3
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "strict pass@1"
+name = "AutomationBench"
+score = 45.4
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort; Artificial Analysis AutomationBench-AA"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "score"
+name = "GDP.pdf"
+score = 33.2
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "mean reward"
+name = "JobBench"
+score = 75.3
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "mean partial score"
+name = "OSWorld"
+score = 78.4
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "binary completion rate"
+name = "OSWorld"
+score = 39.4
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 57.1
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort; Artificial Analysis Terminal-Bench 4.0-AA"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "pass@1"
+name = "DeepSWE"
+score = 79
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "pass@1"
+name = "SWE-Marathon"
+score = 57.5
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-12"
+harness = "mini-swe-agent"
+metric = "share of rollouts passing at least 95% of tests"
+name = "ProgramBench"
+score = 59
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-10-12"
+metric = "index score"
+name = "Artificial Analysis Intelligence Index"
+score = 56
+source = "https://research.meta.ai/static/muse-wonder-model-card"
+variant = "max effort"
+version = "4.3"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://research.meta.ai/blog/muse-wonder"
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://research.meta.ai/static/muse-wonder-model-card"
+
+[modalities]
+input = [ "text", "image", "video", "audio" ]
+output = [ "text" ]

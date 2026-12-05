@@ -1,0 +1,38 @@
+description = "Fast DeepSeek model for efficient chat, coding help, and agent loops"
+family = "deepseek"
+name = "DeepSeek V4.1 Flash Latest (CanopyWave)"
+open_weights = false
+release_date = "2026-10-17"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.003
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 1_000_000
+output = 393_216
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

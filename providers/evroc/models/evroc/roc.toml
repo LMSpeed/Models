@@ -1,0 +1,35 @@
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+knowledge = "2026-01"
+name = "roc"
+open_weights = false
+release_date = "2026-06-06"
+schema = 2
+type = "chat"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.875
+
+[cost.text.output]
+price = 11.516
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

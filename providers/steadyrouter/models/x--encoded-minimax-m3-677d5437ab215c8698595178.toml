@@ -1,0 +1,13 @@
+# Toggle: thinking.type = adaptive|disabled
+# Live probe through https://api.steadyrouter.com/v1/chat/completions, 2026-11-06.
+# Live 2026-11-06: adaptive returned reasoning_content; disabled returned none.
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+provider_model_id = "MiniMax-M3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+toggle = true

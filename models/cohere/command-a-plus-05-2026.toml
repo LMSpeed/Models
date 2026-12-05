@@ -1,0 +1,36 @@
+# Image formats: https://docs.cohere.com/docs/image-inputs ("Limitations > File types": PNG, JPEG, WEBP,
+#   non-animated GIF; listed as extensions, so the registered MIME types are used).
+# License: https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16 (model card metadata: license: apache-2.0).
+description = "Cohere's stronger command model for multilingual agents and enterprise workflows"
+family = "command-a-plus"
+knowledge = "2025-04-01"
+last_updated = "2026-06-09"
+license = "Apache-2.0"
+name = "Command A Plus"
+open_weights = true
+release_date = "2026-05-20"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 64_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16"

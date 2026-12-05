@@ -1,0 +1,28 @@
+model = "moonshotai/kimi-k3"
+name = "Kimi K3 (US)"
+provider_model_id = "kimi-k3@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 3.3
+
+  [cost.text.input.cache]
+  read = 0.33
+  write = 4.125
+
+[cost.text.output]
+price = 16.5
+
+[limit]
+output = 128_000

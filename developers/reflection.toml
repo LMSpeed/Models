@@ -1,0 +1,4 @@
+description = "Reflection works to make intelligence open and accessible to all, starting with Beam, a sparse MoE model for coding and agentic workflows."
+icon = "reflection"
+name = "reflection"
+schema = 2

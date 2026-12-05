@@ -1,0 +1,43 @@
+# Effort: reasoning_effort = none|low|high|max (default high); none turns thinking off (minimal maps to low, medium to high).
+# Images: PNG, JPEG and WebP (GIF is rejected with a 400).
+# Cache: automatic; a repeated prompt returns usage.prompt_tokens_details.cached_tokens.
+# top_k: not in the catalog's supported_sampling_parameters; the API ignores it (even top_k: "x" returns 200).
+# Pricing: https://www.runwally.com/pricing
+# Limits and modalities: GET https://inference.runanywhere.ai/v1/models
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+[cost.text.input]
+price = 0.275
+
+  [cost.text.input.cache]
+  read = 0.006
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "text" ]

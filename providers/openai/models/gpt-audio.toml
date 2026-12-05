@@ -1,0 +1,27 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-audio
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+# No tools.updates: OpenAI's additional_tools items are Responses-only, and this model is Chat Completions only.
+model = "openai/gpt-audio"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/openai/chat"
+
+[capabilities]
+structured_output = false
+system_updates = true
+
+[cost.audio.input]
+price = 32
+
+[cost.audio.output]
+price = 64
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10

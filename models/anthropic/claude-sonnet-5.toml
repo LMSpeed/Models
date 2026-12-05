@@ -1,0 +1,87 @@
+description = "Everyday Claude agent model for coding, planning, browsing, and general work"
+family = "claude-sonnet"
+knowledge = "2026-01-31"
+name = "Claude Sonnet 5"
+open_weights = false
+release_date = "2026-06-30"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 85.2
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 63.2
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 78.3
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+
+[[benchmarks]]
+date = "2026-06-30"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 80.4
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 81.2
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "accuracy"
+name = "BrowseComp"
+score = 84.7
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+variant = "single agent"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "pass rate"
+name = "FrontierCode"
+score = 38.8
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+version = "v1"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

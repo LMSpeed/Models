@@ -1,0 +1,18 @@
+model = "alibaba/qwen3-235b-a22b-instruct-2507"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.09
+
+[cost.text.output]
+price = 0.55
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

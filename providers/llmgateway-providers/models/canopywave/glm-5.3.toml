@@ -1,0 +1,25 @@
+model = "zhipuai/glm-5.3"
+name = "GLM-5.3 (CanopyWave)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.84
+
+  [cost.text.input.cache]
+  read = 0.156
+
+[cost.text.output]
+price = 2.64
+
+[limit]
+output = 943_717

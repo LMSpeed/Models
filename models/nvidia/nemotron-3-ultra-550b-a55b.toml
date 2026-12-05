@@ -1,0 +1,118 @@
+# Knowledge: pre-training data cutoff September 2025 (post-training May 2026):
+#   https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host;
+#   the model card recommends temperature 1.0 and top_p 0.95.
+description = "Largest Nemotron 3 model for maximum open-weight reasoning and agent accuracy"
+family = "nemotron-ultra"
+knowledge = "2025-09"
+name = "Nemotron 3 Ultra 550B A55B"
+open_weights = true
+release_date = "2026-06-04"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 70.7
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 67.7
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 56.4
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "GPQA"
+score = 87
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 26.7
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 37.4
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "pass@1"
+name = "LiveCodeBench"
+score = 89
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+version = "v6"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "MMLU-Pro"
+score = 86.8
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "BrowseComp"
+score = 44.4
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "accuracy"
+name = "IFBench"
+score = 81.7
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+variant = "prompt loose"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "wins or ties"
+name = "GDPval"
+score = 46.7
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"

@@ -1,0 +1,7 @@
+api = "https://model.graphn.ai/v1"
+doc = "https://graphn.ai/docs/getting-started"
+env = [ "GRAPHN_API_KEY" ]
+name = "GraphN"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

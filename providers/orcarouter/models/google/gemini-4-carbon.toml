@@ -1,0 +1,23 @@
+# Cache write: https://api.orcarouter.ai/api/pricing lists no create_cache_ratio for this model (accessed 2026-11-30), so no write price is authored.
+# Prices: https://api.orcarouter.ai/api/pricing and https://api.orcarouter.ai/api/v1/models (accessed 2026-11-30).
+model = "google/gemini-4-carbon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20

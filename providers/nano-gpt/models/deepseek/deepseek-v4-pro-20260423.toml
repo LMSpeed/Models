@@ -1,0 +1,37 @@
+description = "DeepSeek V4 Pro April preview (2026-04-23), the first V4 Pro checkpoint: a large-scale Mixture-of-Experts model with a 1M-token context window for reasoning, coding, long-horizon agent workflows, knowledge, math and software engineering. Plain DeepSeek V4 Pro now means V4 Pro 0813."
+family = "deepseek-pro"
+name = "DeepSeek V4 Pro (April preview)"
+open_weights = true
+release_date = "2026-04-24"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.86979
+
+  [cost.text.input.cache]
+  read = 0.08873
+
+[cost.text.output]
+price = 1.77565
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

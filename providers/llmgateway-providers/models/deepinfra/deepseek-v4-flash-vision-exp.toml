@@ -1,0 +1,23 @@
+model = "deepseek/deepseek-v4-flash-vision-exp"
+name = "DeepSeek V4 Flash Vision Exp (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.44
+
+[cost.text.output]
+price = 1.32
+
+[limit]
+context = 1_048_576
+output = 262_144

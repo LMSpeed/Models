@@ -1,0 +1,39 @@
+# Capabilities the catalog doesn't state (capabilities.tools.choice, api.chat-completions.capabilities.system_updates) come from stepfun/step-5-preview, this host's previous model in the family.
+description = "StepFun flash model for efficient multimodal reasoning, coding, and tool use"
+model = "stepfun/step-5"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.7
+
+[limit]
+context = 1_048_576

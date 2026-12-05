@@ -1,0 +1,27 @@
+# Released 2025-08-11: https://blog.voyageai.com/2025/08/11/rerank-2-5/
+# Context length: https://docs.voyageai.com/docs/reranker
+description = "Instruction-following reranker optimized for latency and quality"
+family = "voyage-rerank-lite"
+name = "rerank-2.5-lite"
+open_weights = false
+release_date = "2025-08-11"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]

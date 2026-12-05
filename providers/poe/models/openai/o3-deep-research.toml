@@ -1,0 +1,23 @@
+# Status: https://poe.com/o3-deep-research is titled "o3-deep-research_DEPRECATED" (2026-10-21).
+model = "openai/o3-deep-research"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 9
+
+  [cost.text.input.cache]
+  read = 2.2
+
+[cost.text.output]
+price = 36
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

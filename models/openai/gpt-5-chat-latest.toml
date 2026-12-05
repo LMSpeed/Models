@@ -1,0 +1,28 @@
+description = "Chat-tuned GPT model for conversational assistance, writing, and tool workflows"
+family = "gpt"
+knowledge = "2024-09-30"
+name = "GPT-5 Chat (latest)"
+open_weights = false
+release_date = "2025-08-07"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

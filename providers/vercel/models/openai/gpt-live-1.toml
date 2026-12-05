@@ -1,0 +1,22 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type realtime)
+# https://vercel.com/docs/ai-gateway/modalities/realtime
+# Price: session duration billed as audio input per second
+model = "openai/gpt-live-1"
+schema = 2
+
+[api.live]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.live.sdk]
+  aisdk = "none"
+  opencodeai = "none"
+
+[capabilities]
+temperature = true
+
+[cost.audio.input]
+price = 0.0008334
+unit = "second"
+
+[cost.web_search]
+price = 10

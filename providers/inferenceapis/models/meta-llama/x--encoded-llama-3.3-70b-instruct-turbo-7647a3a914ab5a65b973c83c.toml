@@ -1,0 +1,21 @@
+# Prices and limits: https://inferenceapis.com/pricing and https://inferenceapis.com/models (accessed 2026-10-21)
+# This gateway accepts llama-3.3-70b-versatile and llama-3.1-8b-instant as alias ids for this model (verified live 2026-10-21; the response echoes
+#   the requested id), so configs written for Groq work without a model-name change.
+model = "meta/llama-3.3-70b-instruct"
+provider_model_id = "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 131_072

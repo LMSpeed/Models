@@ -1,0 +1,46 @@
+# https://novita.ai/models/model-detail/mindai-macaron-v1-venti
+# Effort: reasoning_effort = none|high|max; none suppresses reasoning. Graded baseline follows GLM-5.2/Macaron's native high|max modes; accepted aliases are not distinct levels.
+# https://recipes.vllm.ai/mindlab-research/Macaron-V1-Coding-Venti
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "mindlab/macaron-v1-venti"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.825
+
+  [cost.text.input.cache]
+  read = 0.165
+
+[cost.text.output]
+price = 2.475

@@ -1,0 +1,22 @@
+model = "google/gemma-4-26b-a4b-it"
+name = "Gemma 4 26B A4B IT (flexai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06499
+
+  [cost.text.input.cache]
+  read = 0.0097
+
+[cost.text.output]
+price = 0.2813

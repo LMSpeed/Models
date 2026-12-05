@@ -1,0 +1,26 @@
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+description = "Lower latency Mixture-of-Experts model trained on OpenAI's Harmony response format with reasoning capabilities."
+model = "openai/gpt-oss-20b"
+name = "gpt-oss-20b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.03
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.13

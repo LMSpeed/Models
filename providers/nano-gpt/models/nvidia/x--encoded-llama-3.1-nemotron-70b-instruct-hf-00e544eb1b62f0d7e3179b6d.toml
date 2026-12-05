@@ -1,0 +1,27 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "nvidia/llama-3.1-nemotron-70b-instruct"
+name = "Nvidia Nemotron 70b"
+provider_model_id = "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.357
+
+  [cost.text.input.cache]
+  read = 0.1785
+
+[cost.text.output]
+price = 0.408
+
+[limit]
+context = 16_384
+input = 16_384

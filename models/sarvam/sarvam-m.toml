@@ -1,0 +1,31 @@
+description = "Hybrid-reasoning multilingual model for Indian languages built on Mistral Small"
+family = "sarvam"
+license = "Apache 2.0"
+name = "Sarvam-M"
+open_weights = true
+release_date = "2025-05-20"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/sarvamai/sarvam-m"

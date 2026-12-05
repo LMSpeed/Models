@@ -1,0 +1,8 @@
+api = "https://router.huggingface.co/v1"
+doc = "https://huggingface.co/docs/inference-providers"
+env = [ "HF_TOKEN" ]
+icon = "huggingface"
+name = "Hugging Face"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

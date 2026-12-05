@@ -1,0 +1,30 @@
+capabilities = { }
+name = "ERNIE-Light-DT-1.0"
+release_date = "2026-11-12"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-12"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/type"
+]
+url = "https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j"
+
+[[sources]]
+checked_at = "2026-11-12"
+fields = [ "/release_date" ]
+url = "https://mp.weixin.qq.com/s/86RwPSRG7antHF0SHS3K-g"

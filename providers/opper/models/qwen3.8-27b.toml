@@ -1,0 +1,24 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+# Effort: top-level reasoning_effort; levels shared by the pool members.
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.5811
+
+[cost.text.output]
+price = 3
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,21 @@
+model = "openai/gpt-4.1-mini"
+name = "GPT-4.1 Mini (Azure)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1.6
+
+[limit]
+context = 1_000_000

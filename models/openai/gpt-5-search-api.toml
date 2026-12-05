@@ -1,0 +1,31 @@
+# Sources:
+# https://developers.openai.com/api/docs/pricing (Search: gpt-5-search-api)
+# No model page; probed on /v1/chat/completions (snapshot gpt-5-search-api-2025-10-14):
+# 200,000-token context and 100,000 max completion tokens from API errors; tools,
+# temperature, top_p and reasoning_effort are rejected; text-only input.
+description = "GPT-5 model trained for web search in the Chat Completions API"
+family = "gpt"
+name = "GPT-5 Search API"
+open_weights = false
+release_date = "2025-10-14"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 200_000
+output = 100_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

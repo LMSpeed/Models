@@ -1,0 +1,19 @@
+model = "google/gemma-4-31b-it"
+name = "Gemma 4 31B IT FP8"
+provider_model_id = "gemma-4-31B-it-fp8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

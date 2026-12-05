@@ -1,0 +1,37 @@
+# Released 2026-08-05: https://www.linkedin.com/posts/alibaba-cloud-computing-company_qwen-qwenimage3-alibabacloud-activity-7490710686034116610--0U-
+#   https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference
+#   Input JPG, JPEG, PNG, BMP, TIFF, WEBP or GIF; output PNG: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
+description = "Unified image generation and editing model with dense layouts and small-text rendering"
+family = "qwen-image"
+limit = { }
+name = "Qwen-Image-3.0"
+open_weights = false
+release_date = "2026-08-05"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/bmp",
+  "image/tiff",
+  "image/webp",
+  "image/gif"
+]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true

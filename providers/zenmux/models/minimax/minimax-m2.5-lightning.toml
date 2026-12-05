@@ -1,0 +1,29 @@
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+knowledge = "2025-01-01"
+model = "minimax/x--encoded-minimax-m2.5-highspeed-eb4db62532c8d6ce8910b035"
+name = "MiniMax M2.5 highspeed"
+schema = 2
+
+[api.messages]
+base_url = "https://zenmux.ai/api/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 0.375
+
+[cost.text.output]
+price = 2.4

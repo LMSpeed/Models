@@ -1,0 +1,49 @@
+# Anthropic standard API prices in USD per million tokens; checked 2026-10-13.
+# https://platform.claude.com/docs/en/about-claude/pricing
+# https://platform.claude.com/docs/en/models/haiku-5-5/overview
+# Cache writes use the 5-minute rate; higher rates apply above 100K input tokens, including cached tokens.
+# Toggle: thinking.type = adaptive|disabled; disabled requires low, medium, or high effort.
+# Effort: output_config.effort; https://platform.claude.com/docs/en/build-with-claude/effort
+model = "anthropic/claude-haiku-5-5"
+schema = 2
+
+[api.messages]
+base_url = "https://api.aixy-gateway.com/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.05
+    write = 0.625
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 2.5
+
+[cost.text.output.overrides.when.context]
+gt = 100_000

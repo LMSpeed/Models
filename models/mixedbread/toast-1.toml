@@ -1,0 +1,31 @@
+# Sources (accessed 2026-09-19):
+# https://www.mixedbread.com/docs/agent/models
+# https://www.mixedbread.com/docs/agent/chat-completions
+# Sampling: the chat completions API takes temperature and top_p, no top_k
+# (https://www.mixedbread.com/api-reference/endpoints/chat/create-chat-completion).
+description = "Specialized search model for knowledge-intensive questions, multi-step retrieval, and evidence synthesis"
+family = "toast"
+name = "Toast 1"
+open_weights = false
+release_date = "2026-08-13"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_000
+output = 4_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,38 @@
+# Sources (accessed 2026-12-01):
+# - Release: https://api-docs.deepseek.com/news/news250929 (2025-09-29)
+# - Open weights and MIT license: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+# - Context: config.json max_position_embeddings = 163,840 (https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/config.json). No separate output cap is
+#   published for the weights, so output = context, like models/tngtech/deepseek-tng-r1t2-chimera.toml.
+# Built on V3.1-Terminus with DeepSeek Sparse Attention; keeps its thinking/non-thinking modes (model card and release note).
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Experimental DeepSeek model built on V3.1-Terminus that adds DeepSeek Sparse Attention for cheaper long-context work"
+family = "deepseek"
+license = "MIT License"
+name = "DeepSeek-V3.2-Exp"
+open_weights = true
+release_date = "2025-09-29"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 163_840
+output = 163_840
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp"

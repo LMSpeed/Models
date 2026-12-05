@@ -1,0 +1,140 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen
+# - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen (knowledge cutoff March 2026)
+# Benchmarks: Google's launch table (an image) in the blog post, high thinking default.
+# Input, thinking, and output share one 1,048,576-token window. A single
+# request returns at most 65,536 output tokens; longer outputs (up to 1M) need
+# long decode.
+description = "Google's Gemini 4 model for everyday coding and agentic workflows, with four thinking levels and a 1M-token context window"
+family = "gemini"
+knowledge = "2026-03"
+name = "Gemini 4 Hydrogen"
+open_weights = false
+release_date = "2026-11-12"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "%"
+name = "SWE-sweep"
+score = 13.5
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+
+[[benchmarks]]
+metric = "cheating-adjusted"
+name = "Terminal-Bench"
+score = 57
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+version = "4.1"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 71.6
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+version = "1.1"
+
+[[benchmarks]]
+metric = "%"
+name = "AutomationBench-AA"
+score = 76.1
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+
+[[benchmarks]]
+metric = "bank balance (USD)"
+name = "Vending-Bench"
+score = 14_549
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+version = "2"
+
+[[benchmarks]]
+metric = "offline subset"
+name = "OSWorld"
+score = 77.6
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+version = "2.1"
+
+[[benchmarks]]
+metric = "Climb WSR accuracy"
+name = "MKA"
+score = 53.4
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+
+[[benchmarks]]
+metric = "%"
+name = "Chartography"
+score = 66.6
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+
+[[benchmarks]]
+metric = "%"
+name = "Terminal-Bench-Science"
+score = 51.4
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+version = "0.1"
+
+[[benchmarks]]
+metric = "%"
+name = "HLE-Diamond"
+score = 58.8
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [ "/release_date" ]
+url = "https://aistudio.google.com/docs/changelog#11-12-2026"
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [ "/limit/context", "/limit/output", "/modalities/output" ]
+url = "https://aistudio.google.com/docs/models/gemini-4-hydrogen"

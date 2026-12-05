@@ -1,0 +1,20 @@
+model = "alibaba/qwen3-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 1.2
+
+  [cost.text.input.cache]
+  read = 0.24
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 256_000

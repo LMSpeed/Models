@@ -1,0 +1,36 @@
+# Sources:
+# https://mistral.ai/news/devstral-2-vibe-cli/
+# https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+description = "Compact multimodal coding model for repository exploration, file editing, and software agents"
+family = "devstral-small"
+knowledge = "2025-12"
+license = "Apache-2.0"
+name = "Devstral Small 2"
+open_weights = true
+release_date = "2025-12-09"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"

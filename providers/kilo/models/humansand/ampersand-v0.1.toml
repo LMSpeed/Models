@@ -1,0 +1,39 @@
+description = "Ampersand v0.1 is a collaborator model from Humans& for shared goals, group conversations, and long-running collaboration. Its Responses API supports text, reasoning, client-side function tools, and implicit prompt caching."
+family = "ampersand"
+name = "Ampersand v0.1"
+open_weights = false
+release_date = "2026-11-06"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 5.2
+reasoning = 0
+
+[limit]
+context = 1_000_000
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

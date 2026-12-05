@@ -1,0 +1,36 @@
+# Model card (https://huggingface.co/EssentialAI/rnj-1-instruct): 8B dense instruction-tuned model from
+# Essential AI for code and STEM with tool calling; context extended to 32K during mid-training; Apache 2.0.
+# Published 2025-12-04 (Hugging Face API createdAt).
+# Output: no separate generation cap is published, so output = context.
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Open 8B Essential AI model for code, STEM reasoning, and agentic tool use"
+family = "rnj"
+license = "Apache 2.0"
+name = "Rnj-1 Instruct"
+open_weights = true
+release_date = "2025-12-04"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 32_768
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/EssentialAI/rnj-1-instruct"

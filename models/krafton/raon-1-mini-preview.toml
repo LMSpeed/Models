@@ -1,0 +1,32 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Raon-1 mini preview"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 4.3
+total_billions = 28.8
+
+[[sources]]
+checked_at = "2026-10-26"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/KRAFTON/Raon-1-mini-preview"

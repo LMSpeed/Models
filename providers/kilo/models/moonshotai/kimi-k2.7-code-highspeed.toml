@@ -1,0 +1,32 @@
+description = "Kimi K2.7 Code HighSpeed is the high-speed version of Kimi K2.7 Code, the same model as Kimi K2.7 Code, but with an output speed of approximately 180 Tokens/s and up to 260 Tokens/s in short context scenarios, delivering a more extreme coding experience."
+model = "moonshotai/kimi-k2.7-code-highspeed"
+name = "MoonshotAI: Kimi K2.7 Code High Speed"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.9
+
+  [cost.text.input.cache]
+  read = 0.38
+
+[cost.text.output]
+price = 8
+reasoning = 0
+
+[limit]
+output = 32_768
+
+[modalities]
+input = [ "text", "image", "application/pdf", "video" ]
+output = [ "text" ]

@@ -1,0 +1,26 @@
+description = "Speech generation model for controllable voice, narration, and audio delivery"
+family = "elevenlabs"
+name = "ElevenLabs-Music"
+open_weights = false
+release_date = "2025-08-29"
+schema = 2
+type = "audio"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 2_000
+
+[modalities]
+input = [ "text" ]
+output = [ "audio" ]

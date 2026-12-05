@@ -1,0 +1,38 @@
+# Was a symlink into providers/llama/models; replaced with a regular file when the Llama API
+# entries were deprecated, so Vercel's entry no longer follows them.
+description = "Open multimodal Llama model for long-context analysis and efficient agents"
+model = "meta/llama-4-scout-17b-instruct"
+name = "Llama-4-Scout-17B-16E-Instruct-FP8"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.17
+
+[cost.text.output]
+price = 0.66
+
+[limit]
+context = 128_000
+output = 8_192

@@ -1,0 +1,30 @@
+# Embedding model (POST /v1/embeddings): https://docs.mistral.ai/models/mistral-embed-23-12
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "mistral-embed"
+name = "Mistral Embed"
+open_weights = false
+release_date = "2023-12-11"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_000
+output = 3_072
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_000

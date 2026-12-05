@@ -1,0 +1,34 @@
+# Modalities: AI Gateway speech outputFormat mp3 | wav (https://vercel.com/docs/ai-gateway/modalities/text-to-speech); MAI-Voice uses Azure Speech output formats (https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-voices)
+description = "Speech generation model for controllable voice, narration, and audio delivery"
+family = "mai-voice-flash"
+limit = { }
+name = "MAI-Voice-2-Flash"
+open_weights = false
+release_date = "2026-07-23"
+schema = 2
+type = "speech"
+
+[api.speech]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.speech.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 15
+unit = "character"
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/wav" ]

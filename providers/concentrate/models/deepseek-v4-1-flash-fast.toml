@@ -1,0 +1,32 @@
+# Limit: max_input_tokens 1048576, max_tokens 65536 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.275
+
+  [cost.text.input.cache]
+  read = 0.006
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

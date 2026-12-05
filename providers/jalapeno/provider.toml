@@ -1,0 +1,7 @@
+api = "https://api.jalapeno-cloud.ai/v1"
+doc = "https://www.jalapeno-cloud.ai/docs/"
+env = [ "JALAPENO_API_KEY" ]
+name = "Jalapeno Cloud"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

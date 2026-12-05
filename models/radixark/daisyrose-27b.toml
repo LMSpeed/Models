@@ -1,0 +1,75 @@
+# Sources (accessed 2026-11-30):
+# - https://huggingface.co/RadixArk/DaisyRose-27B (model card: Apache-2.0; input text and images, output text;
+#   262,144-token context; thinking model with tool calling via --tool-call-parser qwen3_coder;
+#   recommended sampling temperature 1.0, top_p 0.95, top_k 20; card tag "daisyrose")
+# - https://huggingface.co/RadixArk/DaisyRose-27B/raw/main/config.json (max_position_embeddings 262144)
+# - https://www.radixark.com/blog/daisyrose-27b (published 2026-11-18; Hub createdAt 2026-11-18)
+# Output: the card sets no output cap ("no max_tokens cap within the 256K context", "leave max_tokens unset"),
+# so output = context.
+# Image input stays generic: neither the card nor preprocessor_config.json lists accepted image formats.
+# Knowledge cutoff: not stated on the card.
+description = "Open-weight multimodal reasoning model based on Qwen3.8-27B, post-trained with RL on long-horizon agent tasks"
+family = "daisyrose"
+license = "Apache-2.0"
+name = "DaisyRose-27B"
+open_weights = true
+release_date = "2026-11-18"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[[links]]
+type = "announcement"
+url = "https://www.radixark.com/blog/daisyrose-27b"
+
+[[links]]
+type = "weights"
+url = "https://huggingface.co/RadixArk/DaisyRose-27B"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 27
+
+[[sources]]
+checked_at = "2026-11-22"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin"
+
+[[weights]]
+label = "Hugging Face (BF16)"
+url = "https://huggingface.co/RadixArk/DaisyRose-27B"
+
+[[weights]]
+label = "Hugging Face (FP8)"
+url = "https://huggingface.co/RadixArk/DaisyRose-27B-FP8"
+
+[[weights]]
+label = "Hugging Face (NVFP4)"
+url = "https://huggingface.co/RadixArk/DaisyRose-27B-NVFP4"

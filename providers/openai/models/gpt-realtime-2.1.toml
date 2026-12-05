@@ -1,0 +1,37 @@
+# Pricing (accessed 2026-11-23): https://developers.openai.com/api/docs/pricing (Realtime & Audio: audio input $32, cached $0.40; image input $5, cached $0.50; text input $4, cached $0.40)
+model = "openai/gpt-realtime-2.1"
+schema = 2
+
+[api.realtime.sdk]
+opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.audio.input]
+price = 32
+
+  [cost.audio.input.cache]
+  read = 0.4
+
+[cost.audio.output]
+price = 64
+
+[cost.image.input]
+price = 5
+
+  [cost.image.input.cache]
+  read = 0.5
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 24

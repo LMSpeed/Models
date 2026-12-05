@@ -1,0 +1,28 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+model = "deepseek/deepseek-v4-flash-0423"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.139
+
+[cost.text.output]
+price = 0.278
+
+[limit]
+context = 131_072
+output = 32_768

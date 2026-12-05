@@ -1,0 +1,7 @@
+api = "https://api.unorouter.com/v1"
+doc = "https://unorouter.com/models"
+env = [ "UNOROUTER_API_KEY" ]
+name = "UnoRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

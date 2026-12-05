@@ -1,0 +1,24 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "WeMM-Ecom-4B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ ]
+
+[parameters]
+total_billions = 4
+
+[[sources]]
+checked_at = "2026-11-29"
+fields = [
+  "/license",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/tencent/WeMM-Ecom-4B"

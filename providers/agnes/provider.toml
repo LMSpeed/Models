@@ -1,0 +1,8 @@
+api = "https://apihub.agnes-ai.com/v1"
+doc = "https://agnes-ai.com/en/docs/overview"
+env = [ "AGNES_API_KEY" ]
+icon = "agnesai"
+name = "Agnes AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

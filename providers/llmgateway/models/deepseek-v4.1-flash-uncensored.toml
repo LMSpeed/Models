@@ -1,0 +1,38 @@
+description = "Fast DeepSeek model for efficient chat, coding help, and agent loops"
+family = "deepseek"
+name = "DeepSeek V4.1 Flash 1017 Uncensored (HeimdaLLM)"
+open_weights = false
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.18
+
+  [cost.text.input.cache]
+  read = 0.005
+
+[cost.text.output]
+price = 0.65
+
+[limit]
+context = 1_048_576
+output = 1_048_576
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

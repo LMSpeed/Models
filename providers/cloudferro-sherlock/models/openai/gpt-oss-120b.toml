@@ -1,0 +1,26 @@
+# The configured OpenAI effort shape is `reasoning_effort = low|medium|high`,
+# but Sherlock documents no reasoning control or token budget.
+# https://docs.sherlock.cloudferro.com/ (accessed 2026-06-25)
+model = "openai/gpt-oss-120b"
+name = "OpenAI GPT OSS 120B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 2.92
+
+[cost.text.output]
+price = 2.92
+
+[limit]
+context = 131_000
+output = 131_000

@@ -1,0 +1,37 @@
+description = "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16."
+name = "Ricursive: Ripple 65B Preview"
+open_weights = false
+release_date = "2026-11-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 131_072
+output = 117_964
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

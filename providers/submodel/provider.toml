@@ -1,0 +1,8 @@
+api = "https://llm.submodel.ai/v1"
+doc = "https://submodel.gitbook.io"
+env = [ "SUBMODEL_INSTAGEN_ACCESS_KEY" ]
+icon = "submodel"
+name = "submodel"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

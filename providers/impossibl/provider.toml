@@ -1,0 +1,7 @@
+api = "https://api.impossibl.com/v1"
+doc = "https://impossibl.com/docs/models"
+env = [ "IMPOSSIBL_API_KEY" ]
+name = "Impossibl"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

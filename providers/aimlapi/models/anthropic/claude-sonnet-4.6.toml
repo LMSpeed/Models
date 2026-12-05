@@ -1,0 +1,34 @@
+# Cache: the chat-completions catalog row prices cache writes at 5m (cache_write) and 1h (cache_write_1h), and the request schema takes cache_control { type: ephemeral, ttl: 5m | 1h }. https://api.aimlapi.com/v1/models?include=pricing,modalities
+model = "anthropic/claude-sonnet-4-6"
+name = "Claude 4.6 Sonnet"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "max" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 3.174
+
+  [cost.text.input.cache]
+  read = 0.3174
+
+    [cost.text.input.cache.write]
+    1h = 6.348
+    5m = 3.9675
+
+[cost.text.output]
+price = 15.87
+
+[limit]
+context = 200_000
+output = 64_000

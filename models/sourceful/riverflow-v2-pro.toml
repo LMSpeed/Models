@@ -1,0 +1,29 @@
+# Released 2026-02-02: https://www.riverflow.ai/research/introducing-riverflow-2-0 (a reasoning model reviews
+#   and corrects candidates). Output image/webp, as Riverflow 2.0 Fast returned through OpenRouter (2026-10-20).
+# Reasoning: the planner and judge run inside the service; no reasoning output is returned.
+description = "Most capable Riverflow 2.0 image generation and editing model with a reasoning judge"
+family = "riverflow-pro"
+limit = { }
+name = "Riverflow 2.0 Pro"
+open_weights = false
+release_date = "2026-02-02"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/webp" ]
+
+[specs.image]
+generation = true

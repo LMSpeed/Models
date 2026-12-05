@@ -1,0 +1,35 @@
+description = "Reliable GPT generation for broad coding, writing, and tool-assisted product work"
+family = "gpt"
+knowledge = "2025-08-31"
+name = "GPT-5.2"
+open_weights = false
+release_date = "2025-12-11"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+dataset = "public"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 29.94
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

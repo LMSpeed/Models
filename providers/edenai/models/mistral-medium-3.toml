@@ -1,0 +1,20 @@
+model = "mistral/mistral-medium-3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 7.5
+
+[limit]
+context = 262_144

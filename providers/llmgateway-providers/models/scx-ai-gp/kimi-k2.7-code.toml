@@ -1,0 +1,22 @@
+model = "moonshotai/kimi-k2.7-code"
+name = "Kimi K2.7 Code (SCX.ai)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.737
+
+  [cost.text.input.cache]
+  read = 0.143
+
+[cost.text.output]
+price = 3.08

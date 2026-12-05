@@ -1,0 +1,14 @@
+model = "cohere/c4ai-aya-expanse-32b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5

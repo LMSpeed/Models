@@ -1,0 +1,30 @@
+# Deprecated: the model page shows "State: Deprecated" (https://www.siliconflow.com/models/minimax-m2-5, 2026-10-21); SiliconFlow China
+# retired the same model on 2026-09-11 (https://docs.siliconflow.cn/docs/release-notes/overview).
+description = "MiniMax model for chat, coding, office work, and agentic tasks"
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+name = "MiniMaxAI/MiniMax-M2.5"
+provider_model_id = "MiniMaxAI/MiniMax-M2.5"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 197_000
+output = 131_000

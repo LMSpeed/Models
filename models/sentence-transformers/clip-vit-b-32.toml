@@ -1,0 +1,36 @@
+# https://huggingface.co/sentence-transformers/clip-ViT-B-32: OpenAI CLIP ViT-B/32 packaged for sentence-transformers;
+# maps text and images into a shared 512-dimensional space. Text encoder takes 77 tokens. No image file formats are
+# documented, so image input stays generic.
+# Released 2021-06-22: initial commit of the model repository (https://huggingface.co/sentence-transformers/clip-ViT-B-32/commits/main)
+description = "CLIP model that embeds text and images into a shared vector space"
+family = "clip"
+name = "CLIP ViT-B-32"
+open_weights = true
+release_date = "2021-06-22"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 77
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 77
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/sentence-transformers/clip-ViT-B-32"

@@ -1,0 +1,18 @@
+# Prices: GET https://api.intelligence.io.solutions/api/v1/models input/output/cache_read_token_price (USD per token, 2026-10-21); io.net documents this endpoint as the pricing source and lists no cache-write price.
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+model = "meta/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B Instruct"
+provider_model_id = "meta-llama/Llama-3.3-70B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.5466
+
+  [cost.text.input.cache]
+  read = 0.2733
+
+[cost.text.output]
+price = 1.0226

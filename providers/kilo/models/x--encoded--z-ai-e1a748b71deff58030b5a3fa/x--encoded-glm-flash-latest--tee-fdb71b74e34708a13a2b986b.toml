@@ -1,0 +1,39 @@
+description = "This model always redirects to the latest model in the GLM Flash family. This alias currently points to Z.ai: GLM 5.3 Flash (`z-ai/glm-5.3-flash`)."
+family = "glm-flash"
+name = "Z.ai: GLM Flash Latest (TEE)"
+open_weights = false
+provider_model_id = "~z-ai/glm-flash-latest:tee"
+release_date = "2026-08-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

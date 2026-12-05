@@ -1,0 +1,16 @@
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+model = "meta/llama-3.2-1b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.01
+
+[cost.text.output]
+price = 0.01
+
+[limit]
+context = 16_000
+output = 4_096

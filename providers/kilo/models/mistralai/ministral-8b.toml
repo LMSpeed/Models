@@ -1,0 +1,38 @@
+description = "A more powerful model with faster, memory-efficient inference, ideal for complex workflows and demanding edge applications."
+family = "ministral"
+name = "Mistral: Ministral 8B"
+open_weights = false
+release_date = "2024-10-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.15
+reasoning = 0
+
+[limit]
+context = 262_144
+output = 4_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

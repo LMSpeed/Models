@@ -1,0 +1,29 @@
+description = "TrustedRouter speed routing alias that prefers low-latency healthy model endpoints."
+last_updated = "2026-06-27"
+name = "Fast"
+open_weights = false
+release_date = "2026-06-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

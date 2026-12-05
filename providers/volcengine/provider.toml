@@ -1,0 +1,8 @@
+api = "https://ark.cn-beijing.volces.com/api/v3"
+doc = "https://www.volcengine.com/docs/82379/1330310"
+env = [ "ARK_API_KEY" ]
+icon = "volcengine"
+name = "Volcengine Ark"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

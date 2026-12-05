@@ -1,0 +1,40 @@
+# https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B
+# Sampling: open weights; generation_config.json sets temperature 1.0, top_p 0.95, top_k 20.
+# Input: image input comes from the Qwen3.5 vision stack (config.json image_token_id). Neither the model card nor
+#   DeepReinforce (no first-party API) lists image formats, so input stays generic `image`.
+description = "Mixture-of-experts coding-reasoning model for agentic software tasks, tool use, and image understanding"
+family = "ornith"
+last_updated = "2026-08-23"
+license = "MIT"
+name = "Ornith 1.5 35B A3B"
+open_weights = true
+release_date = "2026-08-18"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B"

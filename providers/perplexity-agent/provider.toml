@@ -1,0 +1,7 @@
+api = "https://api.perplexity.ai/v1"
+doc = "https://docs.perplexity.ai/docs/agent-api/models"
+env = [ "PERPLEXITY_API_KEY" ]
+name = "Perplexity Agent"
+npm = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+schema = 2

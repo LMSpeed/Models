@@ -1,0 +1,22 @@
+model = "openai/o3-pro"
+name = "o3 Pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_details"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 21.16
+
+[cost.text.output]
+price = 84.64

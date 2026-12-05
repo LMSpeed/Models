@@ -1,0 +1,58 @@
+# Custom tools: regex grammar ZZ[0-9]{3} enforced on Responses (live probe 2026-11-13)
+model = "openai/gpt-5.6-terra"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+ttl = [ "30m", "12h" ]
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  freeform = [ "text", "lark", "regex" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+    [cost.text.input.cache.write]
+    30m = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+      [cost.text.input.overrides.cache.write]
+      30m = 5
+
+[cost.text.input.overrides.when.context]
+gte = 272_000
+
+[cost.text.output]
+price = 12
+
+  [[cost.text.output.overrides]]
+  price = 18
+
+[cost.text.output.overrides.when.context]
+gte = 272_000
+
+[cost.web_search]
+price = 14

@@ -1,0 +1,31 @@
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+family = "llama"
+knowledge = "2023-12"
+name = "Llama-3.1-70B-Instruct"
+open_weights = true
+release_date = "2024-07-23"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct"

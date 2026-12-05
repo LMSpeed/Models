@@ -1,0 +1,32 @@
+# https://huggingface.co/ResembleAI/chatterbox-nano
+# https://github.com/resemble-ai/chatterbox
+# Input is limited by characters, not tokens, so limits are left at 0.
+# Output format depends on the host, so it stays generic.
+description = "Compact English text-to-speech model with zero-shot voice cloning"
+family = "chatterbox"
+license = "MIT"
+limit = { }
+name = "Chatterbox Nano"
+open_weights = true
+release_date = "2026-04-14"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/ResembleAI/chatterbox-nano"

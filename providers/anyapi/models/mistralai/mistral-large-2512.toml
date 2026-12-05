@@ -1,0 +1,5 @@
+model = "mistral/mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }

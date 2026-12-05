@@ -1,0 +1,7 @@
+api = "https://tokenhub.tencentmaas.com/v1"
+doc = "https://cloud.tencent.com/document/product/1823/130050"
+env = [ "TENCENT_TOKENHUB_API_KEY" ]
+name = "Tencent TokenHub"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

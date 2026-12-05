@@ -1,0 +1,26 @@
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "imagen"
+name = "Imagen-4"
+open_weights = false
+release_date = "2025-05-22"
+schema = 2
+type = "image"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 480
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]

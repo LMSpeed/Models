@@ -1,0 +1,29 @@
+# Effort: reasoning_effort = none|high (none disables
+# thinking; the tencent first-party entries and the
+# relay peers author exactly this shape)
+# Pricing & limits: Watt catalog (2026-10-23), Hy4-preview row:
+# 0.83/2.5 USD per MTok, context 1_048_576, output 131_072
+# (lab base: 1_024_000/64_000)
+model = "tencent/hy4-preview"
+provider_model_id = "Hy4-preview"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.83
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 1_048_576
+output = 131_072

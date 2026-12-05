@@ -1,0 +1,33 @@
+# Sources:
+# - Model card (launch Apr 30, 2024; text in, embedding out): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html
+# - Max input 8,192 tokens or 50,000 characters; output 1,024 (default), 512 or 256 dimensions: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+# - Request fields (inputText, dimensions, normalize, embeddingTypes; no sampling): https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-embed-text.html
+description = "Amazon's second-generation text embedding model with selectable output dimensions"
+family = "titan-embed"
+name = "Titan Text Embeddings V2"
+open_weights = false
+release_date = "2024-04-30"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 1_024
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

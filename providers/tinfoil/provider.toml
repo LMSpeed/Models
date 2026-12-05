@@ -1,0 +1,7 @@
+api = "https://inference.tinfoil.sh/v1"
+doc = "https://docs.tinfoil.sh"
+env = [ "TINFOIL_API_KEY" ]
+name = "Tinfoil"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

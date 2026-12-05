@@ -1,0 +1,52 @@
+model = "xai/grok-4.3"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.2
+
+  [[cost.text.input.overrides]]
+  price = 2.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+[cost.text.input.overrides.when.context]
+gte = 200_000
+
+[cost.text.output]
+price = 2.5
+
+  [[cost.text.output.overrides]]
+  price = 5
+
+[cost.text.output.overrides.when.context]
+gte = 200_000
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

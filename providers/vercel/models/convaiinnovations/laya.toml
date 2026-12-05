@@ -1,0 +1,32 @@
+description = "General-purpose chat model for instruction following, writing, and analysis"
+name = "Laya"
+open_weights = false
+release_date = "2026-10-01"
+schema = 2
+type = "decision"
+
+[api.decisions]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.decisions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/decisions"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.0105
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

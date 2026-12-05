@@ -1,0 +1,27 @@
+# MegaNova identifies GLM-5 as a reasoning model, but its raw Chat request
+# schema documents no field or values that enable and disable reasoning.
+# https://docs.meganova.ai/inference-models/text-generation.md (accessed 2026-06-25)
+# Price: GET https://api.meganova.ai/api/v1/serverless/models (public catalog behind console.meganova.ai/serverless, accessed 2026-10-21)
+description = "Flagship GLM model for hybrid reasoning, coding, and agentic engineering"
+model = "zhipuai/glm-5"
+provider_model_id = "zai-org/GLM-5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.56
+
+[limit]
+context = 202_752

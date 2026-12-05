@@ -1,0 +1,39 @@
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+family = "deepseek"
+knowledge = "2025-09"
+last_updated = "2026-02-28"
+name = "DeepSeek Chat"
+open_weights = true
+release_date = "2025-12-01"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-10-03"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 70.2
+source = "https://aider.chat/docs/leaderboards/"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"

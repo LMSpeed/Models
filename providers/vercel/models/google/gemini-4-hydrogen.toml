@@ -1,0 +1,63 @@
+# Capabilities the catalog doesn't state (capabilities.structured_output) come from google/gemini-4-carbon, this host's previous model in the family.
+description = "Gemini multimodal model for text, image, audio, video, and document tasks"
+model = "google/gemini-4-hydrogen"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities]
+service_tier = [ "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 1.8
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 7.5
+
+[cost.web_search]
+price = 14
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

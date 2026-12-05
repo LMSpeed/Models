@@ -1,0 +1,37 @@
+description = "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture..."
+name = "inclusionAI: Ling 3.2 Air"
+open_weights = false
+release_date = "2026-11-25"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

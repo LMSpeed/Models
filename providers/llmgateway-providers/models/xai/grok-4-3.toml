@@ -1,0 +1,40 @@
+model = "xai/grok-4.3"
+name = "Grok 4.3 (xAI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.2
+
+  [[cost.text.input.overrides]]
+  price = 2.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 2.5
+
+  [[cost.text.output.overrides]]
+  price = 5
+
+[cost.text.output.overrides.when.context]
+gt = 200_000
+
+[limit]
+output = 1_000_000

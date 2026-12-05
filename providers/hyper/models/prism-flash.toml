@@ -1,0 +1,33 @@
+description = "Efficient model for low-latency assistance, extraction, and routine automation"
+last_updated = "2026-11-06"
+name = "Prism Flash"
+open_weights = false
+release_date = "1970-01-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.33
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.31
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

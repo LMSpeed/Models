@@ -1,0 +1,33 @@
+# Canopy Labs publishes no weights or model card for this model; its only public documentation is the
+# GroqCloud model page https://console.groq.com/docs/model/canopylabs/orpheus-v1-english and
+# https://console.groq.com/docs/text-to-speech/orpheus (accessed 2026-10-21).
+# Release date: the GroqCloud launch (Models API `created` = 1766186316).
+# Limits: 4,000-token context and 50,000 max output (Models API context_window / max_completion_tokens).
+# Output: WAV; Orpheus decodes SNAC tokens to 24 kHz audio, and `response_format` "wav" is the only format offered.
+# Sampling: no temperature, top_p or top_k request parameters (the speech request takes input, voice, response_format).
+description = "Expressive English text-to-speech model with bracketed vocal directions"
+family = "orpheus"
+name = "Orpheus V1 English"
+open_weights = false
+release_date = "2025-12-19"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 4_000
+output = 50_000
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/wav" ]

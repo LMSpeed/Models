@@ -1,0 +1,30 @@
+# https://novita.ai/models/model-detail/deepseek-deepseek-r1-0528
+# Always-on reasoning is emitted as <think> in ordinary content on this route; no separate reasoning side channel was observed.
+# system_updates = false: the turn after a mid-conversation system message missed the cache in two trials while control turns hit (live 2026-10-20).
+# max_tokens_field: this route ignores max_completion_tokens while max_tokens caps output (live probe 2026-10-24)
+model = "deepseek/deepseek-r1-0528"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.7
+
+  [cost.text.input.cache]
+  read = 0.35
+
+[cost.text.output]
+price = 2.5

@@ -1,0 +1,25 @@
+# Auriko derives a Gemini thinking budget from effort; "off" disables thinking.
+# Provider extension keys google/google_ai/googleai/gemini are aliases.
+# https://docs.auriko.ai/guides/extensions-and-thinking
+model = "google/gemini-2.5-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 2.5

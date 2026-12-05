@@ -1,0 +1,40 @@
+# Sources (accessed 2026-08-16):
+# https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+# https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/raw/main/README.md
+# https://qwen.ai/blog?id=qwen3.8
+# https://openrouter.ai/qwen/qwen3.8-2.4t-a95b
+# Open-weight twin of Qwen3.8 Max: text-only, thinking always on,
+# reasoning_effort low|medium|xhigh (default xhigh). Native context 262K,
+# extensible to ~1.01M. Distinct from closed multimodal qwen3.8-max.
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Open-weight sparse MoE (2.4T total, 95B active), the open-weight twin of Qwen3.8 Max for coding, research, complex reasoning, and agentic workflows"
+family = "qwen"
+license = "qwen3.8-max"
+name = "Qwen3.8 2.4T A95B"
+open_weights = true
+release_date = "2026-08-12"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"

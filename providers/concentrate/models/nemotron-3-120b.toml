@@ -1,0 +1,26 @@
+# Limit: max_input_tokens 262144, max_tokens 32768 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "nvidia/nemotron-3-super-120b-a12b"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium" ]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+output = 32_768
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

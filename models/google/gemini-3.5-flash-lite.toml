@@ -1,0 +1,129 @@
+description = "Fast Gemini model balancing multimodal reasoning, tool use, and cost"
+family = "gemini-flash-lite"
+knowledge = "2026-03"
+name = "Gemini 3.5 Flash Lite"
+open_weights = false
+release_date = "2026-07-21"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 54.2
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+
+[[benchmarks]]
+date = "2026-07-21"
+harness = "Terminus 2"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 54
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "average position score"
+name = "MLE-Bench"
+score = 39.2
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_140
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 74
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 74.5
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 76.5
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "GDM-MRCR"
+score = 72.2
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+variant = "128k average, 8-needle"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-21"
+metric = "accuracy"
+name = "GDM-MRCR"
+score = 21.3
+source = "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+variant = "1M pointwise, 8-needle"
+version = "v2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

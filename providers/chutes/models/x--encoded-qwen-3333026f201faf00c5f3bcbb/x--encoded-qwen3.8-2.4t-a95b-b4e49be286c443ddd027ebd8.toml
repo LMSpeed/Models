@@ -1,0 +1,28 @@
+description = "Qwen instruction model for multilingual chat, reasoning, and tool use"
+model = "alibaba/qwen3.8-2.4t-a95b"
+provider_model_id = "Qwen/Qwen3.8-2.4T-A95B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 1_000_000

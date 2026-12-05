@@ -1,0 +1,31 @@
+# https://help.aliyun.com/zh/model-studio/embedding (dimensions 256-1024, up to 128,000 tokens per input row)
+# https://help.aliyun.com/en/model-studio/qwen3-7-text-embedding-flash (model info page)
+# Release: 2026-09-01 on https://help.aliyun.com/zh/model-studio/newly-released-models. Accessed 2026-11-08.
+description = "Lightweight multilingual Qwen3.7 text embedding model for cost and throughput sensitive workloads"
+family = "qwen-embedding-flash"
+name = "Qwen3.7 Text Embedding Flash"
+open_weights = false
+release_date = "2026-09-01"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 128_000

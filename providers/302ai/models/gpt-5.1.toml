@@ -1,0 +1,21 @@
+# Effort: reasoning_effort = none|low|medium|high
+model = "openai/gpt-5.1"
+name = "gpt-5.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 10

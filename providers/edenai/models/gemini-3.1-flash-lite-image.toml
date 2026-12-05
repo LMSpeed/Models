@@ -1,0 +1,33 @@
+# Images: POST /v3/images/generations only (https://www.edenai.co/docs/v3/llms/image-generation)
+model = "google/gemini-3.1-flash-lite-image"
+schema = 2
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/openai-compatible/images"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.25
+
+[cost.text.output]
+price = 1.5
+
+[modalities]
+input = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "text"
+]
+output = [ "text", "image/png", "image/jpeg" ]

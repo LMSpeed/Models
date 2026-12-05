@@ -1,0 +1,147 @@
+# NVIDIA BF16 reasoning evaluation, not the NVFP4 checkpoint. Benchmark-specific recipes:
+# https://github.com/NVIDIA-NeMo/Gym/tree/main/nemotron_recipes/lightning-3.5/reproducibility.md
+# Knowledge: pre-training data cutoff September 2025 (post-training May 2026):
+#   https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host;
+#   the model card recommends temperature 1.0 and top_p 0.95.
+description = "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads"
+family = "nemotron-lightning"
+knowledge = "2025-09"
+name = "Nemotron 3.5 Lightning 30B A3B"
+open_weights = true
+release_date = "2026-08-11"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "MMLU-Pro"
+score = 81.94
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "AA-Omniscience"
+score = 17.5
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "SciCode"
+score = 32.6
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "PinchBench"
+score = 85.37
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "BrowseComp"
+score = 36.97
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Gym / NeMo Evaluator SDK"
+metric = "score"
+name = "AA-LCR"
+score = 52
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 75.44
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning; no tools"
+
+[[benchmarks]]
+dataset = "text-only"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 11.72
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning; no tools"
+
+[[benchmarks]]
+harness = "NeMo Evaluator"
+metric = "accuracy"
+name = "SWE-Bench Verified"
+score = 51.56
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Evaluator"
+metric = "accuracy"
+name = "SWE-Bench Multilingual"
+score = 39.33
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+
+[[benchmarks]]
+harness = "NeMo Evaluator"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 24.58
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+version = "2.1"
+
+[[benchmarks]]
+metric = "score"
+name = "tau3-bench"
+score = 9.28
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning; banking"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 832
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning"
+version = "2"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "IFBench"
+score = 71.88
+source = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+variant = "BF16; reasoning; loose"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"

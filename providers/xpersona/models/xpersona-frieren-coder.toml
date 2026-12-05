@@ -1,0 +1,42 @@
+# Image input: https://www.xpersona.co/docs#vision documents image_url parts.
+# Price and limits match GET https://www.xpersona.co/v1/pricing (accessed 2026-10-21).
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+knowledge = "2025-12-30"
+last_updated = "2026-05-25"
+name = "Xpersona Frieren 1"
+open_weights = false
+release_date = "2026-05-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 6
+reasoning = 6
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

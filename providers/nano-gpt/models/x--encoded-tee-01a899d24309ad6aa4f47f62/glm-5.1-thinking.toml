@@ -1,0 +1,27 @@
+model = "zhipuai/glm-5.1"
+name = "GLM 5.1 Thinking TEE"
+provider_model_id = "TEE/glm-5.1-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.9
+
+  [cost.text.input.cache]
+  read = 0.09
+
+[cost.text.output]
+price = 2.9
+
+[limit]
+input = 202_752
+output = 65_535

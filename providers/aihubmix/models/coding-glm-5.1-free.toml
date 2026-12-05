@@ -1,0 +1,23 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Toggle: see provider.toml (Chat `reasoning_effort = none`, Messages `thinking.type = disabled`).
+description = "Flagship GLM model for hybrid reasoning, coding, and agentic engineering"
+family = "glm-free"
+model = "zhipuai/glm-5.1"
+name = "Coding GLM 5.1 (free)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

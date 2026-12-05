@@ -1,0 +1,53 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Modalities: Kilo documents no formats; assumed to relay Meta's Muse Spark 1.2 at the contributor tier (meta/muse-spark-1.2). Meta image formats https://dev.meta.ai/docs/image-understanding; video and audio formats https://dev.meta.ai/docs/video-understanding#supported-formats
+description = "Muse Spark 1.2 contributor tier is a reasoning model from Meta designed for developers who want to start building at an even lower cost. It’s meaningfully cheaper than Muse Spark..."
+family = "muse-spark"
+name = "Meta: Muse Spark 1.2 Contributor"
+open_weights = false
+release_date = "2026-08-21"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.002
+
+[cost.text.output]
+price = 0.2
+
+[cost.web_search]
+price = 2.5
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "video/mp4",
+  "application/pdf"
+]
+output = [ "text" ]

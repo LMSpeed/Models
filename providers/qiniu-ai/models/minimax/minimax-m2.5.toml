@@ -1,0 +1,24 @@
+# Prices: Qiniu model square (https://www.qiniu.com/ai/models, accessed 2026-10-21), CNY per 1K tokens
+# converted at 6.9 CNY/USD (the rate behind the square's own USD figures), rounded to 8 decimals.
+# Reasoning: always on. MiniMax accepts and ignores thinking.type = disabled (providers/minimax), so no toggle.
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+name = "Minimax/Minimax-M2.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.30434783
+
+[cost.text.output]
+price = 1.2173913
+
+[limit]
+output = 128_000

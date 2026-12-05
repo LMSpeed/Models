@@ -1,0 +1,44 @@
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+name = "Tinsel Alpha"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-12-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text", "image", "video", "application/pdf", "audio" ]
+output = [ "text" ]

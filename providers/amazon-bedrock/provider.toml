@@ -1,0 +1,13 @@
+api = "https://bedrock-runtime.${AWS_REGION}.amazonaws.com"
+doc = "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html"
+env = [
+  "AWS_ACCESS_KEY_ID",
+  "AWS_SECRET_ACCESS_KEY",
+  "AWS_REGION",
+  "AWS_BEARER_TOKEN_BEDROCK"
+]
+icon = "bedrock"
+name = "Amazon Bedrock"
+npm = "@ai-sdk/amazon-bedrock"
+opencodeai = "@opencode/ai/providers/amazon-bedrock"
+schema = 2

@@ -1,0 +1,8 @@
+api = "https://api.gmi-serving.com/v1"
+doc = "https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference"
+env = [ "GMICLOUD_API_KEY" ]
+icon = "gmicloud"
+name = "GMI Cloud"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

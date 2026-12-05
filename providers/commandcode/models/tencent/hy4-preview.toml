@@ -1,0 +1,22 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# Live /chat/completions (2026-10-14): reasoning_effort = none -> HTTP 400 invalid option.
+model = "tencent/hy4-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.834
+
+  [cost.text.input.cache]
+  read = 0.042
+
+[cost.text.output]
+price = 2.501

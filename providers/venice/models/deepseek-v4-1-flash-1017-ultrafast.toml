@@ -1,0 +1,49 @@
+description = "Fast DeepSeek model for efficient chat, coding help, and agent loops"
+family = "deepseek"
+last_updated = "2026-11-06"
+name = "DeepSeek V4.1 Flash 1017 Ultrafast"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-10-23"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 6
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,22 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+# No pool-wide effort control: at least one member does not forward reasoning_effort.
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.69732
+
+[cost.text.output]
+price = 2.78928
+
+[limit]
+context = 196_608

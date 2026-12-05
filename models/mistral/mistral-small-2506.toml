@@ -1,0 +1,33 @@
+# Image input: https://docs.mistral.ai/models/mistral-small-3-2-25-06 lists text and image input, so attachment is true
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+description = "Efficient Mistral model for fast chat, extraction, and production assistants"
+family = "mistral-small"
+knowledge = "2025-03"
+name = "Mistral Small 3.2"
+open_weights = true
+release_date = "2025-06-20"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"

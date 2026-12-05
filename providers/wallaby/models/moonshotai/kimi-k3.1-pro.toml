@@ -1,0 +1,28 @@
+# Pricing: https://wallabytoken.com/pricing.json (accessed 2026-11-05), USD per 1M tokens.
+# Wallaby retail is 10% below the official list; effort values are the three the
+# gateway accepts for this model (low/high/max, default max).
+model = "moonshotai/kimi-k3.1-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 1.8
+
+  [cost.text.input.cache]
+  read = 0.18
+
+[cost.text.output]
+price = 9

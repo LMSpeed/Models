@@ -1,0 +1,38 @@
+description = "Built for knowledge-intensive questions, multi-step retrieval, and evidence synthesis. Toast 1 can work with any backend exposed through function calling."
+family = "toast"
+name = "Toast 1"
+open_weights = false
+release_date = "2026-08-13"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.036
+
+[cost.text.output]
+price = 0.72
+reasoning = 0
+
+[limit]
+context = 131_000
+output = 4_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

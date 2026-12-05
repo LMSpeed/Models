@@ -1,0 +1,30 @@
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "text-embedding"
+name = "text-embedding-ada-002"
+open_weights = false
+release_date = "2022-12-15"
+schema = 2
+type = "embedding"
+
+[api.embeddings.sdk]
+opencodeai = "@opencode/ai/providers/azure/embeddings"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_192
+output = 1_536
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]

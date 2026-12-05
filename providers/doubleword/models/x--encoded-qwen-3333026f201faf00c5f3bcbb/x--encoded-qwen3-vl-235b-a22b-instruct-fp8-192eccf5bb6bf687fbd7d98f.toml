@@ -1,0 +1,36 @@
+# Pricing: realtime tariff from GET https://api.doubleword.ai/v1/models?include=pricing (2026-11-05),
+# matching https://docs.doubleword.ai/inference-api/models/qwen-qwen3-vl-235b-a22b-instruct-fp8. Async/batch tiers are cheaper and not modelled here.
+# Tools and json_schema structured output probed live 2026-11-12.
+# Cache hits verified live 2026-11-12.
+# Cache: implicit by default, explicit via cache_control (ttl 5m|1h, min prefix 1024 tokens):
+# https://docs.doubleword.ai/inference-api/prompt-caching (max 4 breakpoints: #multiple-breakpoints)
+model = "alibaba/qwen3-vl-235b-a22b-instruct"
+provider_model_id = "Qwen/Qwen3-VL-235B-A22B-Instruct-FP8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    max_breakpoints = 4
+    min_tokens = 1_024
+    ttl = [ "5m", "1h" ]
+
+[cost.text.input]
+price = 0.21
+
+  [cost.text.input.cache]
+  read = 0.1155
+
+    [cost.text.input.cache.write]
+    1h = 0.42
+    5m = 0.2625
+
+[cost.text.output]
+price = 1.9

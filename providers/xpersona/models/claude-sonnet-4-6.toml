@@ -1,0 +1,27 @@
+model = "anthropic/claude-sonnet-4-6"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.9
+
+  [cost.text.input.cache]
+  read = 0.09
+
+[cost.text.output]
+price = 5.55
+reasoning = 5.55
+
+[limit]
+context = 200_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

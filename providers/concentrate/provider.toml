@@ -1,0 +1,7 @@
+api = "https://api.concentrate.ai/v1"
+doc = "https://concentrate.ai/docs"
+env = [ "CONCENTRATE_API_KEY" ]
+name = "Concentrate"
+npm = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+schema = 2

@@ -1,0 +1,27 @@
+# No caller control: reasoning_effort is validated (invalid value -> 400) but low/high
+# do not order reasoning tokens; toggle/budget fields are dropped by the gateway.
+model = "xiaomi/mimo-v2.5"
+name = "MiMo V2.5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_details"
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.14812
+
+  [cost.text.input.cache]
+  read = 0.002962
+
+[cost.text.output]
+price = 0.29624
+
+[limit]
+context = 1_000_000
+output = 128_000

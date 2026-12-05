@@ -1,0 +1,112 @@
+description = "More exact GPT-5.4 tier for demanding professional reasoning and agent tasks"
+family = "gpt-pro"
+knowledge = "2025-08-31"
+name = "GPT-5.4 Pro"
+open_weights = false
+release_date = "2026-03-05"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 94.4
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 42.7
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 58.7
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "BrowseComp"
+score = 89.3
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "wins or ties"
+name = "GDPval"
+score = 82
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+dataset = "Tier 1-3"
+date = "2026-04-23"
+metric = "accuracy"
+name = "FrontierMath"
+score = 50
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+dataset = "Tier 4"
+date = "2026-04-23"
+metric = "accuracy"
+name = "FrontierMath"
+score = 38
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "ARC-AGI-1"
+score = 94.5
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "Verified"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "ARC-AGI-2"
+score = 83.3
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "Verified"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "FinanceAgent"
+score = 61.5
+source = "https://openai.com/index/introducing-gpt-5-5/"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "GeneBench"
+score = 25.6
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

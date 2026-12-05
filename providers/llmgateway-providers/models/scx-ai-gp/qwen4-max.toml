@@ -1,0 +1,25 @@
+model = "alibaba/qwen4-max"
+name = "Qwen4 Max (scx-ai-gp)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.45
+
+  [cost.text.input.cache]
+  read = 0.072
+
+[cost.text.output]
+price = 4.25
+
+[limit]
+output = 131_072

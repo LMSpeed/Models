@@ -1,0 +1,28 @@
+# Sources (accessed 2026-09-20):
+# https://aihubmix.com/api/v1/models?type=llm (USD per million tokens)
+# https://platform.stepfun.com/docs/zh/guides/models/step-3.7-flash
+# Effort: reasoning_effort = low|medium|high on /v1/chat/completions.
+# https://docs.aihubmix.com/cn/api/unified-inference
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+model = "stepfun/step-3.7-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.044
+
+[cost.text.output]
+price = 1.32

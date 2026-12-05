@@ -1,0 +1,33 @@
+# Limits: max output 131K on the model page (https://www.siliconflow.com/models/glm-5, 2026-10-21), as in the lab.
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "Flagship GLM model for hybrid reasoning, coding, and agentic engineering"
+model = "zhipuai/glm-5"
+name = "zai-org/GLM-5"
+provider_model_id = "zai-org/GLM-5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+[cost.text.input]
+price = 0.95
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.55
+
+[limit]
+context = 205_000

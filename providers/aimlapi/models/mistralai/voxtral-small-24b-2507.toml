@@ -1,0 +1,21 @@
+model = "mistral/voxtral-small-24b-2507"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.1058
+
+  [cost.text.input.cache]
+  read = 0.01058
+
+[cost.text.output]
+price = 0.3174
+
+[limit]
+context = 32_000
+output = 32_000

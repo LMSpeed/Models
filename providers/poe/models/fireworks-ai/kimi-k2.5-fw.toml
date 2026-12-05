@@ -1,0 +1,34 @@
+# Status: https://poe.com/Kimi-K2.5-FW is titled "Kimi-K2.5-FW_DEPRECATED" (2026-10-21).
+model = "moonshotai/kimi-k2.5"
+name = "Kimi-K2.5-FW"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+input = 245_760
+output = 16_384
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

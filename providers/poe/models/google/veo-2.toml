@@ -1,0 +1,35 @@
+# Status: https://poe.com/Veo-2 is titled "Veo-2_DEPRECATED" (2026-10-21).
+# Modalities (video: Veo returns video/mp4; Poe lists none): https://ai.google.dev/gemini-api/docs/veo
+# APIs: POST /v1/videos (https://creator.poe.com/api-reference/createVideo) and Chat Completions for media bots (https://creator.poe.com/docs/external-applications/openai-compatible-api)
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "veo"
+name = "Veo-2"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2024-12-02"
+schema = 2
+status = "deprecated"
+type = "video"
+
+[api]
+chat-completions = { }
+
+[api.videos.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 480
+
+[modalities]
+input = [ "text" ]
+output = [ "video/mp4" ]

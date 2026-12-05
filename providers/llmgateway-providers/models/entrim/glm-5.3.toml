@@ -1,0 +1,26 @@
+model = "zhipuai/glm-5.3"
+name = "GLM-5.3 (entrim)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.135
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+context = 1_048_576
+output = 943_717

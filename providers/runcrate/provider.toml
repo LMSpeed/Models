@@ -1,0 +1,7 @@
+api = "https://api.runcrate.ai/v1"
+doc = "https://www.runcrate.ai/docs/models/overview"
+env = [ "RUNCRATE_API_KEY" ]
+name = "Runcrate"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

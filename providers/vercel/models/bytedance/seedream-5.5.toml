@@ -1,0 +1,25 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type image)
+# https://vercel.com/docs/ai-gateway/modalities/image-generation
+model = "bytedance-seed/seedream-5.5"
+schema = 2
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[cost.image.output]
+price = 0.035
+unit = "image"
+
+  [[cost.image.output.overrides]]
+  price = 0.02
+
+[cost.image.output.overrides.when.megapixels]
+lte = 2.601123
+
+[modalities]
+input = [ "text" ]
+output = [ "image/png", "image/jpeg" ]

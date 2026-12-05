@@ -1,0 +1,37 @@
+description = "Veiled Calla 12B is a 12B parameter model that is a more advanced version of Calla 12B."
+name = "Veiled Calla 12B"
+open_weights = true
+provider_model_id = "soob3123/Veiled-Calla-12B"
+release_date = "2025-04-13"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+context = 32_768
+input = 32_768
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

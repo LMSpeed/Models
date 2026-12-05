@@ -1,0 +1,40 @@
+# DotHoosh bills in Toman (IRT) from a prepaid wallet. Its Toman price is derived from the
+# vendor's USD list price: USD price x 77/60 (5% margin, 10% USD acquisition premium, 1% payment
+# fee, 10% VAT), converted at the gateway's current USD/IRT rate. The costs below are that USD
+# figure before conversion, so they do not depend on the exchange rate (checked 2026-10-31).
+# https://gateway.dothoosh.com/models
+# Images and files are not accepted on any DotHoosh route yet (text only).
+# Gateway wire facts (DotHoosh verifies request fields per vendor against captured
+# vendor responses and refuses unverified ones with HTTP 400):
+# - Anthropic Messages at /anthropic/v1/messages (x-api-key). Effort: thinking.type =
+#   adaptive with output_config.effort = low|medium|high|xhigh|max (forwarded).
+model = "anthropic/claude-fable-5-1"
+schema = 2
+
+[api.messages]
+base_url = "https://gateway.dothoosh.com/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 12.833336
+
+  [cost.text.input.cache]
+  read = 0.320837
+
+    [cost.text.input.cache.write]
+    1h = 25.666668
+    5m = 16.041669
+
+[cost.text.output]
+price = 64.166668
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

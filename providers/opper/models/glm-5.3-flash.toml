@@ -1,0 +1,29 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+# No pool-wide effort control: at least one member does not forward reasoning_effort.
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

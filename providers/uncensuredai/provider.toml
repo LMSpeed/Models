@@ -1,0 +1,9 @@
+# API reference: https://uncensuredai.com/en/api/reference
+# OpenCode setup: https://uncensuredai.com/en/guides/opencode
+api = "https://uncensuredai.com/v1"
+doc = "https://uncensuredai.com/en/api/reference"
+env = [ "UNCENSURED_API_KEY" ]
+name = "UncensuredAI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

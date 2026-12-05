@@ -1,0 +1,8 @@
+api = "https://api.githubcopilot.com"
+doc = "https://docs.github.com/en/copilot"
+env = [ "COPILOT_GITHUB_TOKEN" ]
+icon = "copilot"
+name = "GitHub Copilot"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

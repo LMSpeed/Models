@@ -1,0 +1,36 @@
+# Toggle: enable_thinking; budget: thinking_budget
+# Prices and context tiers: https://api.orcarouter.ai/v1/models (accessed 2026-10-21).
+model = "alibaba/qwen3.7-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.35
+
+  [cost.text.input.cache]
+  read = 0.071
+
+  [[cost.text.input.overrides]]
+  price = 1.06
+
+    [cost.text.input.overrides.cache]
+    read = 0.21
+
+[cost.text.input.overrides.when.context]
+gt = 256_000
+
+[cost.text.output]
+price = 1.42
+
+  [[cost.text.output.overrides]]
+  price = 4.25
+
+[cost.text.output.overrides.when.context]
+gt = 256_000

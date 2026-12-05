@@ -1,0 +1,21 @@
+model = "google/gemini-3-pro-image"
+name = "Gemini 3 Pro Image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 12
+
+[limit]
+output = 65_536

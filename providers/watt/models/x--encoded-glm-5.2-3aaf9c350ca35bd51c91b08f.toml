@@ -1,0 +1,26 @@
+# Toggle: chat_template_kwargs.thinking true|false (Watt docs:
+# https://www.watt-cloud.com/docs/inference/features/deep-thinking/)
+# Pricing & limits: Watt catalog (2026-10-23), GLM-5.2 row:
+# 1.4/4.4 USD per MTok, context 1_048_576
+model = "zhipuai/glm-5.2"
+provider_model_id = "GLM-5.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.4
+
+[cost.text.output]
+price = 4.4
+
+[limit]
+context = 1_048_576

@@ -1,0 +1,50 @@
+# Modalities: Veo generated videos are video/mp4, https://ai.google.dev/gemini-api/docs/veo
+# Inputs: AI Gateway's catalog video_capabilities.input_limits (kinds and supported_formats), https://ai-gateway.vercel.sh/v1/models
+model = "google/veo-3.1-generate-001"
+schema = 2
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.2
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.4
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "720p"
+
+  [[cost.video.output.overrides]]
+  price = 0.4
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+  [[cost.video.output.overrides]]
+  price = 0.4
+
+[cost.video.output.overrides.when.generate_audio]
+equals = false
+
+[cost.video.output.overrides.when.resolution]
+equals = "4k"
+
+  [[cost.video.output.overrides]]
+  price = 0.6
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "4k"

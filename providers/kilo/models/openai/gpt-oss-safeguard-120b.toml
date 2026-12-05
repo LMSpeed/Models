@@ -1,0 +1,25 @@
+description = "GPT OSS Safeguard 120B is OpenAI’s open-weight safety model for content moderation and guardrail enforcement. It helps teams evaluate content against custom safety policies and build scalable, adaptable protections for production AI applications."
+model = "openai/gpt-oss-safeguard-120b"
+name = "OpenAI: GPT OSS Safeguard 120B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.6
+reasoning = 0
+
+[limit]
+context = 128_000
+output = 16_000

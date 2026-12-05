@@ -1,0 +1,14 @@
+# Endpoints: https://docs.digitalocean.com/products/inference/how-to/si-endpoints/ (fal models: POST /v1/async-invoke, no OpenAI protocol)
+# Prices: https://docs.digitalocean.com/products/inference/details/pricing/ ($0.10 per 1,000 characters)
+description = "Speech generation model for controllable voice, narration, and audio delivery"
+model = "elevenlabs/eleven_multilingual_v2"
+name = "ElevenLabs Multilingual TTS v2"
+schema = 2
+
+[api.speech.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[cost.text.input]
+price = 100
+unit = "character"

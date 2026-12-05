@@ -1,0 +1,52 @@
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen4-35b-a3b"
+name = "Qwen 4 35B A3B"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+explicit = true
+implicit = true
+
+[capabilities.reasoning]
+budget = { }
+effort = [ "none", "low", "high", "xhigh" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.003
+  write = 0.075
+
+[cost.text.output]
+price = 0.36
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

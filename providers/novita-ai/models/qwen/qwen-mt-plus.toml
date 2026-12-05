@@ -1,0 +1,13 @@
+# https://novita.ai/models/model-detail/qwen-qwen-mt-plus
+# system_updates = false: a mid-conversation system message returns 400 "invalid request error" for any system message (live 2026-10-20).
+model = "alibaba/qwen-mt-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.259
+
+[cost.text.output]
+price = 0.775

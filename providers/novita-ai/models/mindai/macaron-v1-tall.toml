@@ -1,0 +1,43 @@
+# https://novita.ai/models/model-detail/mindai-macaron-v1-tall
+# Modalities: text only on Novita; its catalog (https://api.novita.ai/openai/v1/models) lists mindai/macaron-v1-tall with
+# input_modalities ["text"].
+# Effort: reasoning_effort = none|high; this field, not thinking.type, suppresses reasoning with none.
+# Other accepted effort values were not demonstrated to be distinct depth controls, so only the verified off/on effort values are represented.
+# thinking.type=disabled does not suppress reasoning on this route; thinking_budget is not honored.
+# system_updates = false: the turn after a mid-conversation system message missed the cache in two trials while control turns hit (live 2026-10-20).
+model = "mindlab/macaron-v1-tall"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "high" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.2475
+
+  [cost.text.input.cache]
+  read = 0.044
+
+[cost.text.output]
+price = 1.43
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

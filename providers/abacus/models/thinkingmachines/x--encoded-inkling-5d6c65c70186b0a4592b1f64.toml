@@ -1,0 +1,35 @@
+# Source: https://routellm.abacus.ai/v1/models
+# RouteLLM input_modalities: ['text', 'image']
+# RouteLLM output_modalities: ['text']
+# RouteLLM context_length: 262144
+# RouteLLM max_completion_tokens: 131072
+# RouteLLM input_token_rate: 0.00000374
+# RouteLLM output_token_rate: 0.00000936
+# RouteLLM cached_input_token_rate: 0.000000748
+# RouteLLM thinking: True
+model = "thinkingmachines/inkling"
+provider_model_id = "thinkingmachines/Inkling"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 3.74
+
+  [cost.text.input.cache]
+  read = 0.748
+
+[cost.text.output]
+price = 9.36
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg" ]
+output = [ "text" ]

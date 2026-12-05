@@ -1,0 +1,23 @@
+# https://novita.ai/models/model-detail/meta-llama-llama-3.1-8b-instruct
+# Tools: no function-calling in the catalog features; a tools request returns 400 "model features function calling not support" (live 2026-10-20).
+model = "meta/llama-3.1-8b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.02
+
+[cost.text.output]
+price = 0.05
+
+[limit]
+context = 16_384
+output = 16_384

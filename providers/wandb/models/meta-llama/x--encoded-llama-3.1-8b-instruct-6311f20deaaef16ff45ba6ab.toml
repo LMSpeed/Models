@@ -1,0 +1,30 @@
+# Meta lists the Llama 3.1 release date as July 23, 2024.
+# https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+description = "Efficient conversational model optimized for responsive multilingual chatbot interactions."
+model = "meta/llama-3.1-8b-instruct"
+name = "Llama 3.1 8B"
+provider_model_id = "meta-llama/Llama-3.1-8B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.22
+
+[cost.text.output]
+price = 0.22
+
+[limit]
+context = 131_072
+output = 131_072

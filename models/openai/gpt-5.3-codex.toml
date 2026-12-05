@@ -1,0 +1,56 @@
+description = "Coding-optimized GPT model for repository edits, reviews, and agentic software work"
+family = "gpt-codex"
+knowledge = "2025-08-31"
+name = "GPT-5.3 Codex"
+open_weights = false
+release_date = "2026-02-05"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Codex"
+metric = "score"
+name = "SWE-Atlas Codebase QnA"
+score = 32.6
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+harness = "Codex"
+metric = "score"
+name = "SWE-Atlas Refactoring"
+score = 42.38
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+harness = "Codex"
+metric = "score"
+name = "SWE-Atlas Test Writing"
+score = 38.98
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 400_000
+input = 272_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

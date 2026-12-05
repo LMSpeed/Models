@@ -1,0 +1,31 @@
+# Source (accessed 2026-10-25): https://inference.phala.com/v1/models
+# Toggle: reasoning.enabled = true|false (gateway src/middleware/reasoning.rs; live-tested 2026-10-25)
+# Limits: catalog context_length 163840, max_output_length 64000
+# Cache: catalog pricing.input_cache_read
+model = "deepseek/deepseek-v3.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 163_840

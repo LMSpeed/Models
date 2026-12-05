@@ -1,0 +1,86 @@
+# Modalities: AI Gateway KlingAI video results are MP4 (https://vercel.com/docs/ai-gateway/modalities/video-generation/text-to-video)
+# Inputs: AI Gateway's catalog video_capabilities.input_limits (kinds and supported_formats), https://ai-gateway.vercel.sh/v1/models
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "kling"
+limit = { }
+name = "Kling v3.0 Image-to-Video"
+open_weights = false
+release_date = "2026-02-05"
+schema = 2
+type = "video"
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.video.output]
+price = 0.168
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.252
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.mode]
+equals = "std"
+
+  [[cost.video.output.overrides]]
+  price = 0.224
+
+[cost.video.output.overrides.when.generate_audio]
+equals = false
+
+[cost.video.output.overrides.when.mode]
+equals = "pro"
+
+  [[cost.video.output.overrides]]
+  price = 0.336
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.mode]
+equals = "pro"
+
+  [[cost.video.output.overrides]]
+  price = 0.308
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.mode]
+equals = "std"
+
+[cost.video.output.overrides.when.voice_control]
+equals = true
+
+  [[cost.video.output.overrides]]
+  price = 0.392
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.mode]
+equals = "pro"
+
+[cost.video.output.overrides.when.voice_control]
+equals = true
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "video/mp4" ]

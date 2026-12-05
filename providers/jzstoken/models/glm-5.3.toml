@@ -1,0 +1,31 @@
+# Pricing: https://jzstoken.com/model-pricing/glm-5.3 (2026-10-30).
+# Effort: reasoning_effort = low|high|max (default max).
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 0.6228
+
+  [cost.text.input.cache]
+  read = 0.0623
+  write = 0.6228
+
+[cost.text.output]
+price = 3.11

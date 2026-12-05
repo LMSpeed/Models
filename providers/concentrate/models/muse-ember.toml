@@ -1,0 +1,53 @@
+model = "meta/muse-ember-1.0"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.004
+
+  [[cost.text.input.overrides]]
+  price = 0.3
+
+    [cost.text.input.overrides.cache]
+    read = 0.012
+
+[cost.text.input.overrides.when.context]
+gte = 200_001
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 1.5
+
+[cost.text.output.overrides.when.context]
+gte = 200_001
+
+[cost.web_search]
+price = 2.5
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

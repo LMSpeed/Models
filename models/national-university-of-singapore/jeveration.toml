@@ -1,0 +1,28 @@
+capabilities = { }
+name = "Jeveration"
+release_date = "2026-11-18"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[parameters]
+total_billions = 5.2
+
+[[sources]]
+checked_at = "2026-11-24"
+fields = [ "/release_date" ]
+url = "https://arxiv.org/abs/2611.24738"
+
+[[sources]]
+checked_at = "2026-11-24"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://carol-lyh.github.io/Jeveration/"

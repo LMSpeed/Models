@@ -1,0 +1,25 @@
+model = "amazon/ergo-1.0"
+name = "Amazon Ergo 1.0 TEE"
+provider_model_id = "TEE/ergo-1.0"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.85
+
+  [cost.text.input.cache]
+  read = 0.085
+
+[cost.text.output]
+price = 2.65
+
+[limit]
+input = 1_048_576

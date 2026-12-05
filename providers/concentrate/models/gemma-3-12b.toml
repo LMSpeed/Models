@@ -1,0 +1,26 @@
+# Limit: max_input_tokens 128000, max_tokens 8192 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "google/gemma-3-12b-it"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.09
+
+[cost.text.output]
+price = 0.29
+
+[limit]
+context = 128_000
+output = 8_192
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

@@ -1,0 +1,36 @@
+# Modalities: image input but no video, per the model page ("Support image input: Supported",
+# https://www.siliconflow.com/models/qwen3-5-9b, 2026-10-21); image formats from the lab.
+model = "alibaba/qwen3.5-9b"
+name = "Qwen/Qwen3.5-9B"
+provider_model_id = "Qwen/Qwen3.5-9B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.15
+
+[limit]
+output = 262_144
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

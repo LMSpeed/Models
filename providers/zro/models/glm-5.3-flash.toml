@@ -1,0 +1,37 @@
+# Prices: https://zro.moonmath.ai/pricing (API tab, USD per 1M tokens, list price).
+# Limits and modalities: https://zro.moonmath.ai/models (context 1,048,576 tokens on every Zro model).
+# Cache: repeated prompt prefixes are cached automatically, no cache_control markers.
+# Effort: reasoning_effort = low|high|max on /v1/chat/completions; thinking is always on, no off level.
+# Zro serves this model text-only (lab is multimodal). Host output cap is 64,000 tokens (lab 131,072).
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+output = 64_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

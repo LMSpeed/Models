@@ -1,0 +1,38 @@
+description = "A very low cost multimodal model that is lightning fast for processing image, video, and text inputs."
+family = "nova-lite"
+name = "Amazon: Nova Lite"
+open_weights = false
+release_date = "2024-12-03"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.24
+reasoning = 0
+
+[limit]
+context = 300_000
+output = 8_192
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

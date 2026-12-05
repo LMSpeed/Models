@@ -1,0 +1,18 @@
+model = "minimax/x--encoded-minimax-m2.5-highspeed-eb4db62532c8d6ce8910b035"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 0.375
+
+[cost.text.output]
+price = 2.4

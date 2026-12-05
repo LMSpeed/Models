@@ -1,0 +1,19 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+model = "mistral/mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 256_000
+output = 8_192

@@ -1,0 +1,34 @@
+# Model ID qwen/qwen3.7-max. Each request is charged against the plan's monthly compute budget
+# (https://docs.standardcompute.com/budgets-and-limits, accessed 2026-10-16). Costs are the current price
+# of the endpoint Standard Compute routes this model to, as charged against the budget
+# (price listing: https://openrouter.ai/api/v1/models/qwen/qwen3.7-max/endpoints, accessed 2026-10-16).
+# Toggle: reasoning.enabled = true|false (https://docs.standardcompute.com/reasoning)
+# Budget: reasoning.max_tokens (passed through as the upstream thinking budget)
+model = "alibaba/qwen3.7-max"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_details"
+
+[api.chat-completions.sdk]
+aisdk = "@openrouter/ai-sdk-provider"
+opencodeai = "@opencode/ai/providers/openrouter"
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 1.475
+
+  [cost.text.input.cache]
+  read = 0.295
+  write = 1.84375
+
+[cost.text.output]
+price = 4.425
+
+[limit]
+input = 850_000
+output = 50_000

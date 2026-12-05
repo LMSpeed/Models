@@ -1,0 +1,37 @@
+description = "OrcaRouter's frontier cybersecurity model, post-trained for authorized security research: vulnerability research and reproduction, exploit development, penetration testing, and security auditing. Supports a 1M-token context window, optional reasoning, tool calling, and structured output. Offensive work is permitted only within an authorized security engagement."
+name = "OrcaCyber Zero 1.5"
+open_weights = false
+release_date = "2026-10-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.75
+
+[cost.text.output]
+price = 7.5
+
+[limit]
+context = 999_488
+input = 999_488
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,33 @@
+# Pricing: catalog credit rates x 0.01 USD/credit, expressed per million tokens
+# Source: https://router.hostinger.com/v1/models (public catalog: supported_parameters, pricing, limits)
+# Effort: reasoning_effort = "none"|"low"|"medium"|"high"|"xhigh"|"max" (OpenRouter peer set; off lives
+# in effort = "none", accepted per 2026-10-22 probe)
+# No toggle: reasoning = {"enabled": ...} is accepted but provokes no observable change (probed on/off, identical completions)
+model = "anthropic/claude-opus-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 6.6
+
+  [cost.text.input.cache]
+  read = 0.66
+
+    [cost.text.input.cache.write]
+    1h = 13.2
+    5m = 8.25
+
+[cost.text.output]
+price = 33

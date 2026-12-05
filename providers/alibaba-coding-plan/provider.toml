@@ -1,0 +1,7 @@
+api = "https://coding-intl.dashscope.aliyuncs.com/v1"
+doc = "https://www.alibabacloud.com/help/en/model-studio/coding-plan"
+env = [ "ALIBABA_CODING_PLAN_API_KEY" ]
+name = "Alibaba Coding Plan"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/alibaba/chat"
+schema = 2

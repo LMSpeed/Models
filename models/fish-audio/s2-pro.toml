@@ -1,0 +1,31 @@
+# Released March 2026: https://docs.fish.audio/developer-guide/getting-started/changelog
+# Weights and license: https://huggingface.co/fishaudio/s2-pro
+# Output formats (mp3, wav, pcm, opus): https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech
+description = "Open multilingual text-to-speech model with bracket emotion cues and multi-speaker dialogue"
+family = "fish-s-pro"
+license = "Fish Audio Research License"
+limit = { }
+name = "S2 Pro"
+open_weights = true
+release_date = "2026-03"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/wav", "audio/pcm", "audio/opus" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/fishaudio/s2-pro"

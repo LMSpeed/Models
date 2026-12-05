@@ -1,0 +1,18 @@
+model = "mistral/mistral-small-2506"
+name = "Mistral Small 3.2 (Mistral AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.3

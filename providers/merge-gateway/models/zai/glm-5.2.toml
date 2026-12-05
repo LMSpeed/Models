@@ -1,0 +1,37 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=zai%2Fglm-5.2 (accessed 2026-07-21)
+# Cache: default route zai is in the explicit caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "zhipuai/glm-5.2"
+name = "GLM 5.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 50_000
+    min = 1
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.05
+
+  [cost.text.input.cache]
+  read = 0.195
+
+[cost.text.output]
+price = 3.3

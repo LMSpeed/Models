@@ -1,0 +1,21 @@
+# limit.output confirmed working at 100_000 via live test
+model = "deepreinforce/ornith-1.0-35b"
+name = "Ornith-1.0-35B-FP8"
+provider_model_id = "Ornith-1.0-35B-FP8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_000
+output = 100_000

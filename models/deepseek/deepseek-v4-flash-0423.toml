@@ -1,0 +1,35 @@
+# Sources:
+# https://www.deepseek.com/en/news/v4-preview/
+# https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash
+description = "Initial DeepSeek V4 Flash snapshot for economical reasoning, coding, and million-token agent workloads"
+family = "deepseek-flash"
+knowledge = "2025-05"
+license = "MIT"
+name = "DeepSeek V4 Flash 0423"
+open_weights = true
+release_date = "2026-04-23"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"

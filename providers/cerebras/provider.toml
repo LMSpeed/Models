@@ -1,0 +1,8 @@
+api = "https://api.cerebras.ai/v1"
+doc = "https://inference-docs.cerebras.ai/models/overview"
+env = [ "CEREBRAS_API_KEY" ]
+icon = "cerebras"
+name = "Cerebras"
+npm = "@ai-sdk/cerebras"
+opencodeai = "@opencode/ai/providers/cerebras"
+schema = 2

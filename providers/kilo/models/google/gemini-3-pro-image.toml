@@ -1,0 +1,42 @@
+description = "Nano Banana Pro is Google’s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and..."
+model = "google/gemini-3-pro-image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 0.375
+
+[cost.text.output]
+price = 12
+reasoning = 12
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "text",
+  "application/pdf"
+]
+output = [ "text", "image/png", "image/jpeg" ]

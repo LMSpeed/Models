@@ -1,0 +1,85 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# Toggle: see provider.toml (Chat `reasoning_effort = none`, Messages `thinking.type = disabled`).
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+model = "bytedance-seed/seed-2.0-code"
+name = "Doubao Seed 2.0 Code Preview"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.4822
+
+  [cost.text.input.cache]
+  read = 0.09644
+
+  [[cost.text.input.overrides]]
+  price = 0.72328
+
+    [cost.text.input.overrides.cache]
+    read = 0.144656
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 1.4466
+
+    [cost.text.input.overrides.cache]
+    read = 0.28932
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+[cost.text.output]
+price = 2.411
+
+  [[cost.text.output.overrides]]
+  price = 3.6164
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 7.233
+
+[cost.text.output.overrides.when.context]
+gt = 128_000
+
+[limit]
+context = 256_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/x-icon",
+  "image/x-icns",
+  "image/sgi",
+  "image/jp2",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/quicktime",
+  "application/pdf"
+]
+output = [ "text" ]

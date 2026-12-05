@@ -1,0 +1,22 @@
+model = "zhipuai/glm-5"
+name = "GLM-5 (Alibaba Cloud)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.573
+
+[cost.text.output]
+price = 2.58
+
+[limit]
+output = 16_384

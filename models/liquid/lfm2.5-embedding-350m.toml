@@ -1,0 +1,36 @@
+# Released 2026-06-18: https://www.liquid.ai/blog/lfm2-5-retrievers
+# https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M
+# Context: 512 tokens as served on OpenRouter (https://openrouter.ai/liquid/lfm-2.5-embedding-350m:free)
+description = "Open multilingual text embedding model for retrieval and semantic search"
+family = "lfm-embedding"
+license = "LFM Open License v1.0"
+name = "LFM2.5-Embedding-350M"
+open_weights = true
+release_date = "2026-06-18"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M"

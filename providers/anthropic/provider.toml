@@ -1,0 +1,8 @@
+api = "https://api.anthropic.com/v1"
+doc = "https://docs.anthropic.com/en/docs/about-claude/models"
+env = [ "ANTHROPIC_API_KEY" ]
+icon = "anthropic"
+name = "Anthropic"
+npm = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic"
+schema = 2

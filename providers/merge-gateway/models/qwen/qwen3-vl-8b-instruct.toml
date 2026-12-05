@@ -1,0 +1,28 @@
+model = "alibaba/qwen3-vl-8b-instruct"
+name = "Qwen3-VL 8B Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.125
+
+[cost.text.output]
+price = 0.75
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

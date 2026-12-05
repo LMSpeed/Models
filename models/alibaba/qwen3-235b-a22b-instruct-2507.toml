@@ -1,0 +1,32 @@
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Updated large open Qwen3 MoE instruct model for multilingual chat, coding, and tool use"
+family = "qwen"
+license = "Apache 2.0"
+name = "Qwen3 235B-A22B Instruct 2507"
+open_weights = true
+release_date = "2025-07-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"

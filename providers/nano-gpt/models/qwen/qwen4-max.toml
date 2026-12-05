@@ -1,0 +1,31 @@
+model = "alibaba/qwen4-max"
+name = "Qwen 4 Max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.413
+
+  [cost.text.input.cache]
+  read = 0.071
+  write = 1.767
+
+[cost.text.output]
+price = 4.24
+
+[limit]
+input = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

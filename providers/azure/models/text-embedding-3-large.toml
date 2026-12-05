@@ -1,0 +1,32 @@
+# Azure lists an 8,192-token maximum request for text-embedding-3-large:
+# https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#embeddings
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "text-embedding"
+name = "text-embedding-3-large"
+open_weights = false
+release_date = "2024-01-25"
+schema = 2
+type = "embedding"
+
+[api.embeddings.sdk]
+opencodeai = "@opencode/ai/providers/azure/embeddings"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.13
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_192
+output = 3_072
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]

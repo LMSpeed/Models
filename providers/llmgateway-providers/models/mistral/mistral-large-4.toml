@@ -1,0 +1,24 @@
+model = "mistral/mistral-large-4"
+name = "Mistral Large 4 (Mistral AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 1.36
+
+  [cost.text.input.cache]
+  read = 0.14
+
+[cost.text.output]
+price = 4.18
+
+[limit]
+context = 1_000_000

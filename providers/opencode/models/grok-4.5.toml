@@ -1,0 +1,58 @@
+# Pricing and endpoint (Responses): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Effort: reasoning.effort = low|medium|high (not re-verified on Zen: model access is disabled for the probe key)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/xai/models/grok-4.5.toml (Zen passes requests through).
+# Tools follow xAI's API: https://docs.x.ai/developers/tools/function-calling#tool-choice; Zen passes requests through.
+# Batch: OpenCode's batch API (POST /inference/v1/batches) runs it on the lab's own batch API and bills it at 80% of every token price, as the lab does.
+model = "xai/grok-4.5"
+schema = 2
+
+[api.responses]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+batch = true
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.8
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.3
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.6
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 6
+
+  [[cost.text.output.overrides]]
+  price = 12
+
+[cost.text.output.overrides.when.context]
+gt = 200_000

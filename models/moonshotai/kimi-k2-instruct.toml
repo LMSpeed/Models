@@ -1,0 +1,32 @@
+# https://huggingface.co/moonshotai/Kimi-K2-Instruct
+description = "Non-thinking Kimi K2 MoE instruction model for coding and tool-using agents"
+family = "kimi"
+license = "Modified MIT"
+name = "Kimi K2 Instruct"
+open_weights = true
+release_date = "2025-07-11"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/moonshotai/Kimi-K2-Instruct"

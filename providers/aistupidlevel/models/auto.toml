@@ -1,0 +1,38 @@
+# Routing mode, not a fixed model: the router picks a model per request. No [cost]: requests
+# are billed by the chosen model's provider to the caller's own key (BYOK). [limit] is the
+# smallest context/output among the models the router can choose (Kimi K2.7 Code context,
+# Claude Sonnet 4.6 output), so it holds whichever model is picked.
+# temperature is passed on to models that accept it; top_p and top_k are not forwarded.
+# Sources (accessed 2026-10-23): https://aistupidlevel.info/router/docs#strategies (routing
+# modes), https://aistupidlevel.info/router/docs#features (text only, tools, JSON output),
+# https://aistupidlevel.info/terms#router (BYOK billing)
+description = "Routes with the strategy saved on the account's routing preferences"
+family = "auto"
+name = "Auto (account strategy)"
+open_weights = false
+release_date = "2025-10-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 64_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

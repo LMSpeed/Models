@@ -1,0 +1,20 @@
+# The Neon gateway caps output below the upstream entry: `max_tokens` one above
+# 8_192 returns 400. Measured at the boundary 2026-08-08. `context` is inherited.
+# Catalog: https://neon.com/models.json and https://neon.com/docs/ai-gateway/overview (accessed 2026-10-21).
+model = "meta/llama-4-maverick-17b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+output = 8_192

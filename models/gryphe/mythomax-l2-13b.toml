@@ -1,0 +1,33 @@
+# https://huggingface.co/Gryphe/MythoMax-L2-13b
+# Sampling: open weights; generation_config.json sets temperature 0.9 and top_p 0.6
+# (https://huggingface.co/Gryphe/MythoMax-L2-13b/blob/main/generation_config.json).
+description = "Llama 2 merge combining MythoLogic and Huginn for creative writing and roleplay"
+family = "mythomax"
+name = "MythoMax L2 13B"
+open_weights = true
+release_date = "2023-08-10"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 4_096
+output = 3_200
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Gryphe/MythoMax-L2-13b"

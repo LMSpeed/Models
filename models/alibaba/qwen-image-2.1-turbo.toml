@@ -1,0 +1,41 @@
+# Released 2026-10-09 with open weights: https://github.com/QwenLM/Qwen-Image-2.1,
+#   https://www.alibabacloud.com/help/en/model-studio/qwen-image-2-1-turbo
+#   Input JPG, JPEG, PNG, BMP, TIFF, WEBP or GIF; output PNG: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
+description = "8-step Qwen-Image-2.1 model for fast image generation and editing"
+family = "qwen-image-turbo"
+limit = { }
+name = "Qwen-Image-2.1-Turbo"
+open_weights = true
+release_date = "2026-10-09"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/bmp",
+  "image/tiff",
+  "image/webp",
+  "image/gif"
+]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"

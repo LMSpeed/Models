@@ -1,0 +1,7 @@
+api = "https://api.berget.ai/v1"
+doc = "https://api.berget.ai"
+env = [ "BERGET_API_KEY" ]
+name = "Berget.AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

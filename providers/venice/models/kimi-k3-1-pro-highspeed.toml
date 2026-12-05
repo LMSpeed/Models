@@ -1,0 +1,44 @@
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+model = "moonshotai/kimi-k3.1-pro-highspeed"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.375
+
+[cost.text.output]
+price = 25
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

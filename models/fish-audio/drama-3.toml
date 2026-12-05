@@ -1,0 +1,25 @@
+# Released 2026-10-13: https://docs.fish.audio/developer-guide/getting-started/changelog
+# Output formats (mp3, wav, pcm, opus): https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech
+description = "Text-to-speech model directed with plain-language performance notes"
+family = "fish-drama"
+limit = { }
+name = "Drama 3"
+open_weights = false
+release_date = "2026-10-13"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/wav", "audio/pcm", "audio/opus" ]

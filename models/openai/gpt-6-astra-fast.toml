@@ -1,0 +1,35 @@
+# Sampling: not probed (no API access on 2026-11-13); left false.
+description = "Fast variant of GPT-6 Astra for low-latency assistance and high-volume workloads."
+family = "gpt-astra"
+name = "GPT-6 Astra (Fast)"
+open_weights = false
+release_date = "2026-09-04"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,32 @@
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "xhigh"
+
+[cost.text.input]
+price = 0.039
+
+  [cost.text.input.cache]
+  read = 0.0039
+
+[cost.text.output]
+price = 1.25
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

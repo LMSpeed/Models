@@ -1,0 +1,8 @@
+api = "https://api.meta.ai/v1"
+doc = "https://dev.meta.ai/docs"
+env = [ "META_MODEL_API_KEY" ]
+icon = "meta"
+name = "Meta"
+npm = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/meta/responses"
+schema = 2

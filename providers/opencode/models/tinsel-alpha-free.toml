@@ -1,0 +1,43 @@
+# Pricing and endpoint (Responses): https://opencode.ai/v2/docs/console/models/.
+# Modalities, capabilities, effort levels and limits supplied by the operator on 2026-12-04.
+description = "Stealth reasoning model, free for a limited time"
+name = "Tinsel Alpha Free"
+open_weights = false
+release_date = "2026-12-04"
+schema = 2
+type = "chat"
+
+[api.responses]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_048_576
+output = 524_288
+
+[modalities]
+input = [ "text", "image", "video", "audio", "application/pdf" ]
+output = [ "text" ]

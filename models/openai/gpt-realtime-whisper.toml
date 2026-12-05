@@ -1,0 +1,29 @@
+# Native model details: 16,000-token context and 2,000 max output tokens.
+# https://developers.openai.com/api/docs/models/gpt-realtime-whisper
+# Realtime audio MIME types: https://developers.openai.com/api/reference/resources/realtime (audio/pcm, audio/pcmu, audio/pcma)
+description = "Streaming speech-to-text model for low-latency transcript deltas from live audio"
+family = "whisper"
+name = "GPT Realtime Whisper"
+open_weights = false
+release_date = "2026-05-07"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 16_000
+output = 2_000
+
+[modalities]
+input = [ "audio/pcm", "audio/pcmu", "audio/pcma" ]
+output = [ "text" ]

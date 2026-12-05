@@ -1,0 +1,34 @@
+# Sources:
+# - Model card (launch Sep 28, 2023; text in, embedding out; 8K-token context): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-embeddings-g1---text.html
+# - Max input 8,192 tokens: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+# - 1,536 dimensions: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html (vector dimensions table)
+# - No inference parameters: https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-embed-text.html
+description = "Amazon's first-generation text embedding model for search, personalization and clustering"
+family = "titan-embed"
+name = "Titan Embeddings G1 - Text"
+open_weights = false
+release_date = "2023-09-28"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 1_536
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

@@ -1,0 +1,7 @@
+api = "https://api.openreason.app/v1"
+doc = "https://openreason.app/docs"
+env = [ "OPENREASON_API_KEY" ]
+name = "OpenReason"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,23 @@
+# Toggle: thinking.type = enabled|disabled
+# Effort: output_config.effort = low|medium|high|xhigh|max
+# Cost: 302.AI price list https://dash-api.302.ai/products/price?page_size=2000 (retrieved 2026-10-21).
+model = "anthropic/claude-sonnet-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 2.5
+
+[cost.text.output]
+price = 10

@@ -1,0 +1,32 @@
+description = "OpenAI's o4-mini delivers fast, cost-efficient reasoning with exceptional performance for its size, particularly excelling in math (best-performing on AIME benchmarks), coding, and visual tasks."
+model = "openai/o4-mini"
+name = "OpenAI: o4-mini"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.1
+
+  [cost.text.input.cache]
+  read = 0.275
+  write = 0
+
+[cost.text.output]
+price = 4.4
+reasoning = 0
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

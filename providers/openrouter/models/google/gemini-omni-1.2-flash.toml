@@ -1,0 +1,61 @@
+description = "Omni-modal model for text, vision, audio, and multimodal agent tasks"
+model = "google/gemini-omni-1.2-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 9
+
+[cost.video.output]
+price = 0.104256
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.208512
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "4K"
+
+  [[cost.video.output.overrides]]
+  price = 0.023172
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "360p"
+
+  [[cost.video.output.overrides]]
+  price = 0.069504
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.resolution]
+equals = "720p"
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text", "video" ]

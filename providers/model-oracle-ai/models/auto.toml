@@ -1,0 +1,29 @@
+description = "Model Oracle AI decision engine that selects and routes among configured coding-agent models"
+last_updated = "2026-07-07"
+name = "Auto"
+open_weights = false
+release_date = "2026-06-29"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

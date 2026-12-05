@@ -1,0 +1,220 @@
+# Sources (accessed 2026-10-15):
+# https://research.meta.ai/blog/muse-spark-open (816B total/42B active, 1M context, released Oct 15 2026, coding/agentic)
+# https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B (1M context, Input Text+Image+Video+Audio/Output Text, reasoning effort low/medium/high/xhigh default xhigh, temp 1.0, tool calling, Muse Model License, release Oct 15 2026)
+# https://huggingface.co/blog/meta-muse-spark-open (inputs text/images/audio/video, output text, knowledge cutoff 2026-01-04, reasoning cannot be disabled, tool calling)
+# https://dev.meta.ai/models/muse-spark-open/ (takes text, image, video and audio input, 1M context, 816B/42B)
+# https://openrouter.ai/meta/muse-spark-open/llms.txt (temperature, tools, response_format, reasoning_effort accepted)
+# Output 131072 follows Muse Spark 1.2/1.3 lab convention (1M context / 131K output); no separate first-party max-output doc found for Open yet.
+# https://dev.meta.ai/docs/muse-spark-open (model variants table: text, image, audio, video in; text out)
+# https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4 (NVFP4 weights)
+# Benchmarks: Muse Spark Open (xhigh) column of the Hugging Face model card benchmark table
+# (xhigh reasoning effort, temperature 1.0, top_p 1.0, top_k disabled). Safety rows omitted.
+# Methodology: https://research.meta.ai/static/muse-spark-open-evaluation-methodology
+# Audio MIME types: input_audio takes format wav or mp3 (https://dev.meta.ai/docs/muse-spark-open/deploy).
+# `image` and `video` stay generic: the model is self-hosted or served by third parties, not on Model API
+# (https://dev.meta.ai/docs/models), and its deploy and prompting guides name no image or video formats.
+description = "Muse Spark Open is an 816B total / 42B active open-weight multimodal reasoning model from Meta for coding and long-horizon agentic work, with 1M-token context."
+family = "muse-spark"
+knowledge = "2026-01-04"
+license = "Muse Model License"
+name = "Muse Spark Open"
+open_weights = true
+release_date = "2026-10-15"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-10-15"
+metric = "index score"
+name = "Artificial Analysis Intelligence Index"
+score = 39
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "JobBench"
+score = 61.8
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "MCP Atlas"
+score = 89.2
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_401
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+version = "2"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "OSWorld-Verified"
+score = 80.4
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "Toolathlon-Verified"
+score = 72.8
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "HLE-Diamond"
+score = 26.1
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, no tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "AA-Omniscience"
+score = 25
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "SciCode"
+score = 58.5
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "Humanity's Last Exam"
+score = 61
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, with tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "GPQA Diamond"
+score = 89
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+harness = "preferred harness"
+name = "DeepSWE"
+score = 60
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-10-15"
+harness = "preferred harness"
+name = "SWE-Atlas Codebase QnA"
+score = 58
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+harness = "Terminus 2"
+name = "Terminal-Bench"
+score = 76.4
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "ZeroBench"
+score = 50
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, with tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "BabyVision"
+score = 80.2
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, with tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "SimpleVQA"
+score = 73.6
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, with tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "WorldVQA"
+score = 49.4
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort, with tools"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "IntPhys2"
+score = 68.3
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-10-15"
+name = "Video-MME"
+score = 61.5
+source = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+variant = "xhigh effort"
+version = "2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://research.meta.ai/blog/muse-spark-open"
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+
+[[links]]
+label = "Developer docs"
+type = "docs"
+url = "https://dev.meta.ai/docs/muse-spark-open"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md"
+
+[modalities]
+input = [ "text", "image", "video", "audio/wav", "audio/mpeg" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face (BF16)"
+url = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+
+[[weights]]
+label = "Hugging Face (NVFP4)"
+url = "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"

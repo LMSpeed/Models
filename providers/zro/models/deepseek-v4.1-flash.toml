@@ -1,0 +1,33 @@
+# Prices: https://zro.moonmath.ai/pricing (API tab, USD per 1M tokens, list price).
+# Limits and modalities: https://zro.moonmath.ai/models (context 1,048,576 tokens on every Zro model).
+# Cache: repeated prompt prefixes are cached automatically, no cache_control markers.
+# Effort: reasoning_effort = none|low|high|max on /v1/chat/completions; none turns thinking off, so no toggle.
+# Host output cap is 64,000 tokens (lab 384,000).
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 1.1
+
+[limit]
+context = 1_048_576
+output = 64_000

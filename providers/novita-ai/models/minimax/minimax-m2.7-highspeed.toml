@@ -1,0 +1,40 @@
+# Route is absent from Novita's public catalog but still answers live requests (2026-10-09).
+# Always-on reasoning; enable_thinking, chat_template_kwargs.enable_thinking, and effort=none did not suppress it.
+# Preserve curated pricing: /models does not return this route.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "minimax/x--encoded-minimax-m2.7-highspeed-38b95aec2589b2d6ed5bb6a9"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.06
+  write = 0.375
+
+[cost.text.output]
+price = 2.4

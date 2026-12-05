@@ -1,0 +1,28 @@
+# Status: https://poe.com/GPT-3.5-Turbo is titled "GPT-3.5-Turbo_DEPRECATED" (2026-10-21).
+model = "openai/gpt-3.5-turbo"
+name = "GPT-3.5-Turbo"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.45
+
+[cost.text.output]
+price = 1.4
+
+[limit]
+context = 16_384
+output = 2_048
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

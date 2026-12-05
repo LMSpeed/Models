@@ -1,0 +1,8 @@
+api = "https://api.mistral.ai/v1"
+doc = "https://docs.mistral.ai/getting-started/models/"
+env = [ "MISTRAL_API_KEY" ]
+icon = "mistral"
+name = "Mistral"
+npm = "@ai-sdk/mistral"
+opencodeai = "@opencode/ai/providers/mistral"
+schema = 2

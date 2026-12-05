@@ -1,0 +1,49 @@
+# https://novita.ai/models/model-detail/qwen-qwen3.8-flash
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|medium|xhigh
+# Budget: thinking_budget (reasoning tokens); cannot be combined with effort.
+model = "alibaba/qwen3.8-flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.016
+  write = 0.2
+
+[cost.text.output]
+price = 0.47

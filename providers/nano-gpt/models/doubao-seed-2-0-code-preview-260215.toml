@@ -1,0 +1,34 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "bytedance-seed/seed-2.0-code"
+name = "Doubao Seed 2.0 Code Preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.782
+
+  [cost.text.input.cache]
+  read = 0.391
+
+[cost.text.output]
+price = 3.893
+
+[limit]
+context = 256_000
+input = 256_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

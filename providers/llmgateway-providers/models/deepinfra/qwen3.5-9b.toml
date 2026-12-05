@@ -1,0 +1,21 @@
+model = "alibaba/qwen3.5-9b"
+name = "Qwen3.5 9B (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.15
+
+[limit]
+output = 32_768

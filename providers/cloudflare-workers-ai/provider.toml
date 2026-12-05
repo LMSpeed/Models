@@ -1,0 +1,8 @@
+api = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+doc = "https://developers.cloudflare.com/workers-ai/models/"
+env = [ "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_KEY" ]
+icon = "cloudflare"
+name = "Cloudflare Workers AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/cloudflare-workers-ai"
+schema = 2

@@ -1,0 +1,9 @@
+# OpenAI-compatible API: https://docs.zerogpu.ai/api-reference/chat-completions
+# Auth: Authorization: Bearer <key> (or the x-api-key header).
+api = "https://api.zerogpu.ai/v1"
+doc = "https://docs.zerogpu.ai/docs/model-catalog"
+env = [ "ZEROGPU_API_KEY" ]
+name = "ZeroGPU"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

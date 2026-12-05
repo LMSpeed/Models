@@ -1,0 +1,25 @@
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+model = "google/gemini-3.1-flash-image-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 3
+
+[cost.web_search]
+price = 14
+
+[limit]
+output = 58_982

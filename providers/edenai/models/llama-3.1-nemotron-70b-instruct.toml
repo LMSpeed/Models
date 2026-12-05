@@ -1,0 +1,17 @@
+model = "nvidia/llama-3.1-nemotron-70b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 131_072

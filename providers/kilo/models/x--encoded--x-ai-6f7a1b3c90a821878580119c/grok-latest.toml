@@ -1,0 +1,44 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Modalities: Kilo documents no formats; this alias redirects to the latest Grok, and every current Grok model in the lab catalog lists the same formats. xAI image inputs jpg/jpeg and png: https://docs.x.ai/docs/guides/image-understanding
+description = "This model always redirects to the latest Grok model from xAI."
+family = "grok"
+name = "xAI: Grok Latest"
+open_weights = false
+provider_model_id = "~x-ai/grok-latest"
+release_date = "2026-07-08"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 0
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 500_000
+output = 450_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
+output = [ "text" ]

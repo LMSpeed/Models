@@ -1,0 +1,29 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-live-transcribe
+# https://developers.openai.com/api/docs/changelog
+# Temperature: realtime-only (no /v1/audio/transcriptions); the realtime transcription config has no
+# temperature field ("Unknown parameter: 'session.audio.input.transcription.temperature'", 2026-10-19).
+# Realtime audio MIME types: https://developers.openai.com/api/reference/resources/realtime (audio/pcm, audio/pcmu, audio/pcma)
+description = "Low-latency streaming speech-to-text model with keyword and language hints"
+family = "gpt-transcribe"
+limit = { }
+name = "GPT-Live-Transcribe"
+open_weights = false
+release_date = "2026-07-28"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "audio/pcm", "audio/pcmu", "audio/pcma" ]
+output = [ "text" ]

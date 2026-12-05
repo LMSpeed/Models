@@ -1,0 +1,7 @@
+api = "https://api.entrim.ai/v1"
+doc = "https://docs.entrim.ai/model-api/"
+env = [ "ENTRIM_API_KEY" ]
+name = "Entrim"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

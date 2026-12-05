@@ -1,0 +1,32 @@
+# https://openrouter.ai/api/v1/models?output_modalities=text,decisions
+# OpenRouter is a relay: supported_parameters = [] advertises no reasoning controls.
+# Host image formats: https://openrouter.ai/docs/guides/overview/multimodal/image-understanding
+# Keep the relay's PNG/JPEG/WebP/GIF inputs separately from the self-hosted lab's PNG/JPEG inputs.
+# Decision answers generate no text here.
+limit = { }
+model = "respan/span-02"
+omit = [ "limit.output" ]
+schema = 2
+
+[api.systemone.compatibility]
+media_input = "state"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.01
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]

@@ -1,0 +1,35 @@
+# https://huggingface.co/Qwen/Qwen3-Embedding-4B
+# Released 2025-06-05 with Qwen3 Embedding 8B: https://qwenlm.github.io/blog/qwen3-embedding/
+description = "Multilingual text embedding model for retrieval, code search, classification, and clustering"
+family = "qwen-embedding"
+license = "Apache-2.0"
+name = "Qwen3 Embedding 4B"
+open_weights = true
+release_date = "2025-06-05"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_768
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3-Embedding-4B"

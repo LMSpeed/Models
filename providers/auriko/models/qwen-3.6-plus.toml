@@ -1,0 +1,36 @@
+# Auriko's schema accepts reasoning_effort, but its provider support table gives
+# no Qwen 3.6 mapping; no meaningful toggle, effort, or budget is documented.
+# https://docs.auriko.ai/guides/extensions-and-thinking
+model = "alibaba/qwen3.6-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.1
+
+  [[cost.text.input.overrides]]
+  price = 2
+
+    [cost.text.input.overrides.cache]
+    read = 0.2
+    write = 2.5
+
+[cost.text.input.overrides.when.context]
+gt = 256_000
+
+[cost.text.output]
+price = 3
+
+  [[cost.text.output.overrides]]
+  price = 6
+
+[cost.text.output.overrides.when.context]
+gt = 256_000

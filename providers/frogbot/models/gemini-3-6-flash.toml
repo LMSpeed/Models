@@ -1,0 +1,21 @@
+# Effort: reasoning_effort = minimal|low|medium|high; FrogBot's LiteLLM proxy
+# (litellm 1.104.0) maps it to generationConfig.thinkingConfig.thinkingLevel.
+# https://docs.frogbot.ai/api-reference/chat-completions
+model = "google/gemini-3.6-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "minimal", "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 7.5

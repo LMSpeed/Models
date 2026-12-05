@@ -1,0 +1,34 @@
+# https://huggingface.co/MiniMaxAI/MiniMax-M1-80k
+# https://www.minimax.io/news/minimaxm1
+# Recommended sampling: temperature 1.0, top_p 0.95 (model card); top_k not exposed.
+description = "Open hybrid-attention MoE reasoning model with a million-token context and an 80K thinking budget"
+family = "minimax-m"
+license = "Apache-2.0"
+name = "MiniMax M1 80K"
+open_weights = true
+release_date = "2025-06-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 80_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k"

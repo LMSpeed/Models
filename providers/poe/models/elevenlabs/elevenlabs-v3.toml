@@ -1,0 +1,12 @@
+model = "elevenlabs/eleven_v3"
+name = "ElevenLabs-v3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[limit]
+context = 128_000

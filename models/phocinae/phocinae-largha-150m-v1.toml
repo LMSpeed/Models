@@ -1,0 +1,39 @@
+# Source: https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1
+# Output: decision probabilities from an encoder, not generated text, so there is nothing to sample
+#   (temperature/top_p/top_k false).
+description = "Encoder decision model that answers typed questions (noul, choice, score) over text with calibrated probabilities, on CPU and GPU"
+family = "phocinae-largha"
+last_updated = "2026-10-09"
+license = "Apache-2.0"
+name = "Phocinae Largha 150M v1"
+open_weights = true
+release_date = "2026-10-08"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1"
+
+[modalities]
+input = [ "text" ]
+output = [ "decision" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1"

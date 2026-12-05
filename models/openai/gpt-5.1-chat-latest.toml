@@ -1,0 +1,27 @@
+description = "Chat-tuned GPT-5.1 for polished assistants, writing, and product conversations"
+family = "gpt"
+knowledge = "2024-09-30"
+name = "GPT-5.1 Chat"
+open_weights = false
+release_date = "2025-11-13"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

@@ -1,0 +1,28 @@
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.65
+
+  [cost.text.input.cache]
+  read = 0.138
+
+[cost.text.output]
+price = 3.301
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

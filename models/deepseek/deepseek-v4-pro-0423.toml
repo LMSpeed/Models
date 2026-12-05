@@ -1,0 +1,33 @@
+# https://ofox.ai/models/deepseek/deepseek-v4-pro-0423
+# https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+description = "DeepSeek V4 Pro initial snapshot with million-token context and support for thinking and non-thinking modes"
+family = "deepseek-pro"
+knowledge = "2025-05"
+name = "DeepSeek V4 Pro 0423"
+open_weights = true
+release_date = "2026-04-23"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"

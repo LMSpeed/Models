@@ -1,0 +1,44 @@
+description = "Free provider route for experiments, demos, and cost-sensitive chat workloads"
+name = "Toolcall (free)"
+open_weights = false
+provider_model_id = "scaledown/toolcall:free"
+recommended_api = "chat-completions"
+release_date = "2026-12-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+output = 900_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

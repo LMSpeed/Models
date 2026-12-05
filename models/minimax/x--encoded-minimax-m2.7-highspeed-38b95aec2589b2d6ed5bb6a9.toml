@@ -1,0 +1,32 @@
+# Sampling: top_p defaults to 0.9 on M2.x and top_k is ignored
+# (https://platform.minimax.io/docs/api-reference/text-anthropic-api).
+description = "Low-latency M2.7 variant for interactive coding plans and agent loops"
+family = "minimax-m"
+name = "MiniMax-M2.7-highspeed"
+open_weights = true
+release_date = "2026-03-18"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-M2.7"

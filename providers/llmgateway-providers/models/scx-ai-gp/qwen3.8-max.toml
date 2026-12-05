@@ -1,0 +1,24 @@
+model = "alibaba/qwen3.8-max"
+name = "Qwen3.8 Max (SCX.ai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.54
+
+  [cost.text.input.cache]
+  read = 0.198
+  write = 2.5
+
+[cost.text.output]
+price = 4.631

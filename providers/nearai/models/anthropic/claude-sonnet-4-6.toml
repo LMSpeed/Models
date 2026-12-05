@@ -1,0 +1,22 @@
+model = "anthropic/claude-sonnet-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  min = 1_024
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+  write = 3.75
+
+[cost.text.output]
+price = 15

@@ -1,0 +1,34 @@
+# Toggle: chat_template_kwargs.enable_thinking = true|false
+# Source: https://huggingface.co/google/gemma-4-31b-it (chat template exposes enable_thinking)
+# Verified live on POST https://llm.chutes.ai/v1/chat/completions: reasoning_content present when on, absent when off
+# Mid-conversation: Chutes serves this model on POST https://llm.chutes.ai/v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://llm.chutes.ai/v1/models
+model = "google/gemma-4-31b-it"
+name = "gemma 4 31B turbo TEE"
+provider_model_id = "google/gemma-4-31B-turbo-TEE"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.12
+
+  [cost.text.input.cache]
+  read = 0.012
+
+[cost.text.output]
+price = 0.37
+
+[limit]
+context = 131_072
+output = 65_536

@@ -1,0 +1,30 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type video)
+# https://vercel.com/docs/ai-gateway/modalities/video-generation
+model = "xai/grok-imagine-video-1.5"
+schema = 2
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.08
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.14
+
+[cost.video.output.overrides.when.resolution]
+equals = "720p"
+
+  [[cost.video.output.overrides]]
+  price = 0.25
+
+[cost.video.output.overrides.when.resolution]
+equals = "1080p"
+
+[modalities]
+input = [ "text" ]
+output = [ "video/mp4" ]

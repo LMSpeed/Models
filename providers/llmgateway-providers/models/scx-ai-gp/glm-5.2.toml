@@ -1,0 +1,22 @@
+model = "zhipuai/glm-5.2"
+name = "GLM-5.2 (SCX.ai)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.605
+
+  [cost.text.input.cache]
+  read = 0.154
+
+[cost.text.output]
+price = 2.123

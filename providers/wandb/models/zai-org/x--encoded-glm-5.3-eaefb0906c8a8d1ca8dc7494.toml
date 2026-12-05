@@ -1,0 +1,35 @@
+# W&B lists always-on reasoning with low/high/max effort; no on/off toggle.
+# Effort: reasoning_effort = low|high|max, matching the lab and relay peers.
+# https://trace.wandb.ai/inference/catalog/models
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+description = "GLM-5.3 is a 744B-parameter MoE model built for advanced reasoning, software engineering, and long-horizon agentic tasks."
+model = "zhipuai/glm-5.3"
+name = "GLM 5.3"
+provider_model_id = "zai-org/GLM-5.3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.19
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 1_048_576
+output = 1_048_576

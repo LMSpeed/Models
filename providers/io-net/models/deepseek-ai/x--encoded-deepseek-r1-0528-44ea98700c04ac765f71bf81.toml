@@ -1,0 +1,27 @@
+# Prices: GET https://api.intelligence.io.solutions/api/v1/models input/output/cache_read_token_price (USD per token, 2026-10-21); io.net documents this endpoint as the pricing source and lists no cache-write price.
+# knowledge: unsourced host value kept from the v1 file so v1 doesn't change.
+description = "DeepSeek reasoning model for multi-step analysis, math, coding, and tools"
+knowledge = "2024-07"
+model = "deepseek/deepseek-r1-0528"
+name = "DeepSeek R1"
+provider_model_id = "deepseek-ai/DeepSeek-R1-0528"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.523667
+
+  [cost.text.input.cache]
+  read = 0.261834
+
+[cost.text.output]
+price = 2.205333
+
+[limit]
+context = 128_000
+output = 4_096

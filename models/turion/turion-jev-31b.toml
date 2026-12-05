@@ -1,0 +1,38 @@
+# Sources (accessed 2026-11-11):
+# - https://turion.ai/docs/guides/decision-models/#turion-jev-31b: Turion's own decision model, a Gemma 4 31B fine-tune
+#   with Apache-2.0 weights (https://huggingface.co/turion-ai/turion-jev-31b). Answers typed choice (up to 255 options),
+#   score (2 to 10 levels) and noul (yes/no) questions with probabilities; output tokens are always 0.
+# - https://turion.ai/docs/reference/rest-api/: on POST /v1/systemone `state` is a string, an object or an array, and no
+#   image input is documented; a deploy of the model has a 16,384-token context.
+# - Release: 2026-10-24, when Turion first listed the public turion-ai/turion-jev-31b weights.
+# Output: typed decision probabilities, no generated text, so there is nothing to sample (temperature/top_p/top_k false).
+description = "Open-weight System One decision model fine-tuned from Gemma 4 31B that returns probabilities for typed choice, yes/no and score questions about text or JSON"
+family = "turion-jev"
+license = "Apache-2.0"
+name = "Turion Jev 31B"
+open_weights = true
+release_date = "2026-10-24"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "decision" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/turion-ai/turion-jev-31b"

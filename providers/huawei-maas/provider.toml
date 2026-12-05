@@ -1,0 +1,7 @@
+api = "https://api.modelarts-maas.com/openai/v1"
+doc = "https://support.huaweicloud.com/model-call-maas/model-call-021.html"
+env = [ "MAAS_API_KEY" ]
+name = "Huawei Cloud MAAS"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

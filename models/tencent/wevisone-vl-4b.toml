@@ -1,0 +1,29 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "WeVisOne-VL-4B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image", "text" ]
+output = [ ]
+
+[parameters]
+total_billions = 4.830581248
+
+[[sources]]
+checked_at = "2026-11-04"
+fields = [ "/parameters/total_billions" ]
+url = "https://huggingface.co/api/models/tencent/WeVisOne-VL-4B"
+
+[[sources]]
+checked_at = "2026-11-04"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://huggingface.co/tencent/WeVisOne-VL-4B"

@@ -1,0 +1,38 @@
+model = "google/gemini-2.5-flash-image"
+name = "Nano Banana (Gemini 2.5 Flash Image)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+
+  [capabilities.cache]
+  implicit = true
+
+[cost.image.output]
+price = 0.039
+unit = "image"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text.input]
+price = 0.5
+
+[cost.multipliers.factor.text.output]
+price = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 32_768

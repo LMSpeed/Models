@@ -1,0 +1,27 @@
+# Toggle: chat_template_kwargs.enable_thinking true|false
+# Effort: reasoning_effort = low|medium|xhigh (high and max are rejected with 400 on this host)
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.045
+
+[cost.text.output]
+price = 3.2

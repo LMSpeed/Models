@@ -1,0 +1,34 @@
+# https://docs.fortytwo.network/docs/models (accessed 2026-11-16)
+# https://docs.fortytwo.network/docs/pricing (USD per million tokens; verified 2026-11-16)
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+stream_usage = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.425
+
+  [cost.text.input.cache]
+  read = 0.085
+
+[cost.text.output]
+price = 2.55
+
+[limit]
+output = 235_929
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "text" ]

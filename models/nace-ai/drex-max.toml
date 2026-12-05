@@ -1,0 +1,54 @@
+# Sources (accessed 2026-12-02):
+# - https://github.com/nace-ai/drex-decision-models (README: "Oct 14, 2026: Drex Max is out", Nace.AI Open RAIL-M)
+# - https://github.com/nace-ai/drex-decision-models/blob/main/models/drex-max-v1/README.md (dense 27B, text, JSON and
+#   images, 262,144-token backbone window)
+# - https://huggingface.co/nace-ai/drex-max-v1 (weights)
+# - https://console.nace.ai/docs/drex/guides/drex-max (Drex Max and Drex Max Finance take PNG, JPEG or WebP images)
+# Nace's own API retired the drex-max id on 2026-11-08 (served by drex-max-v1.2 since,
+#   https://console.nace.ai/docs/drex/reference/models); hosts such as Deep Infra still serve it.
+# Output: decision probabilities, not generated text. Sampling: no tokens are sampled.
+description = "27B dense multimodal System One decision model that returns typed, calibrated probabilities over text, JSON or images without generating text"
+family = "drex"
+license = "Nace.AI Open RAIL-M"
+name = "Drex Max"
+open_weights = true
+release_date = "2026-10-14"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 262_144
+
+[[links]]
+label = "Documentation"
+type = "docs"
+url = "https://github.com/nace-ai/drex-decision-models/blob/main/models/drex-max-v1/README.md"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://github.com/nace-ai/drex-decision-models/blob/main/models/drex-max-v1/LICENSE"
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "decision" ]
+
+[[sources]]
+checked_at = "2026-10-20"
+fields = [ "/license", "/name", "/open_weights", "/type" ]
+url = "https://nace.ai/drex"
+
+[[weights]]
+format = "safetensors"
+url = "https://huggingface.co/nace-ai/drex-max-v1"

@@ -1,0 +1,16 @@
+# Source: https://www.ibm.com/products/watsonx-ai/pricing (accessed 2026-08-08)
+# Model details: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models (accessed 2026-08-08)
+model = "ibm/granite-4-h-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.0636
+
+[cost.text.output]
+price = 0.265

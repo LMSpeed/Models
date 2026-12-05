@@ -1,0 +1,26 @@
+# Native exception (accessed 2026-06-25): `reasoning_effort` is minimal, low,
+# medium, or high; no numeric reasoning-token budget is documented.
+# https://docs.perplexity.ai/api-reference/sonar-post
+model = "perplexity/sonar-deep-research"
+name = "Perplexity Sonar Deep Research"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 8
+
+[limit]
+context = 127_000
+output = 4_096

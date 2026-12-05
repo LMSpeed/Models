@@ -1,0 +1,14 @@
+model = "tencent/hy-mt2-7b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.078292
+
+[cost.text.output]
+price = 0.31211

@@ -1,0 +1,25 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=writer%2Fpalmyra-x4 (accessed 2026-07-21)
+# Lab model: writer/palmyra-x4 (Merge serves it on its bedrock route, the Bedrock writer.palmyra-x4-v1:0 model).
+model = "writer/palmyra-x4"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10
+
+[limit]
+output = 32_000

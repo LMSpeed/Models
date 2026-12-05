@@ -1,0 +1,36 @@
+description = "Synth 2.5 Pro Preview is a low-cost text model designed for role-play, character dialogue, and collaborative storytelling."
+name = "Synth 2.5 Pro Preview"
+open_weights = false
+release_date = "2026-09-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+context = 30_000
+input = 30_000
+output = 30_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

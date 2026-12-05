@@ -1,0 +1,34 @@
+# Sources:
+# - Models: https://docs.cohere.com/docs/cohere-embed (modalities, dimensions, context length)
+# - Image MIME types: https://docs.cohere.com/reference/embed ("The image must be in either `image/jpeg`,
+#   `image/png`, `image/webp`, or `image/gif` format.")
+# - Release: https://cohere.com/blog/introducing-embed-v3 (Nov 2, 2023); image input added later (docs above)
+description = "Multilingual embedding model covering over 100 languages"
+family = "cohere-embed"
+name = "Embed Multilingual 3"
+open_weights = false
+release_date = "2023-11-02"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+output = 1_024
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp", "image/gif" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512

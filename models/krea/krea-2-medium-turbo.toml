@@ -1,0 +1,33 @@
+# Released 2026-06-03: https://www.krea.ai/blog/krea-2-turbo; API endpoint krea-2/medium-turbo:
+#   https://www.krea.ai/docs/api-reference/krea/krea-2-turbo. Weights: https://huggingface.co/krea/Krea-2-Turbo (custom license).
+#   Output image/png through OpenRouter's Images API (2026-10-20).
+description = "8-step distilled Krea 2 Medium image model for fast iteration"
+family = "krea-medium-turbo"
+limit = { }
+name = "Krea 2 Turbo"
+open_weights = true
+release_date = "2026-06-03"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/krea/Krea-2-Turbo"

@@ -1,0 +1,26 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=openai%2Fgpt-4o-mini (accessed 2026-07-21)
+# Cache: default route openai is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "openai/gpt-4o-mini"
+name = "GPT-4o Mini"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 0.6

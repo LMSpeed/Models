@@ -1,0 +1,26 @@
+model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek V4.1 Flash 1017 (flexai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.0776
+
+  [cost.text.input.cache]
+  read = 0.005335
+
+[cost.text.output]
+price = 0.58685
+
+[limit]
+context = 1_048_576
+output = 393_216

@@ -1,0 +1,42 @@
+# Capabilities the catalog doesn't state (api.chat-completions.capabilities.system_updates) come from minimax/minimax-m3, this host's previous model in the family.
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+name = "MiniMax M4"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.messages]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+[api.responses]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/open-responses"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3.1

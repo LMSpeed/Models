@@ -1,0 +1,31 @@
+# Released 2022-12-15: https://openai.com/index/new-and-improved-embedding-model/
+# https://developers.openai.com/api/docs/models/text-embedding-ada-002
+# Context: "Max input 8192": https://developers.openai.com/api/docs/guides/embeddings
+description = "Legacy OpenAI text embedding model"
+family = "text-embedding"
+name = "text-embedding-ada-002"
+open_weights = false
+release_date = "2022-12-15"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

@@ -1,0 +1,31 @@
+# Source: https://infer.flow7.org/api/public/catalog (2026-11-14 UTC)
+# Exact selector: infer/gpt-5.6-sol:official
+# Responses request reasoning.effort follows the underlying OpenAI model.
+model = "openai/gpt-5.6-sol"
+name = "GPT-5.6 Sol (Official API)"
+omit = [ "limit.input" ]
+provider_model_id = "infer/gpt-5.6-sol:official"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 6.25
+
+[cost.text.output]
+price = 25
+
+[limit]
+context = 271_999

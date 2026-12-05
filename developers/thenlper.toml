@@ -1,0 +1,3 @@
+# Name: Hugging Face handle the GTE models are published under (huggingface.co/thenlper)
+name = "thenlper"
+schema = 2

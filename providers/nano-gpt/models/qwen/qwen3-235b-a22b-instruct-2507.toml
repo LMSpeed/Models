@@ -1,0 +1,26 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+model = "alibaba/qwen3-235b-a22b-instruct-2507"
+name = "Qwen 3 235b A22B 2507"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.09495
+
+  [cost.text.input.cache]
+  read = 0.047475
+
+[cost.text.output]
+price = 0.58025
+
+[limit]
+input = 262_144

@@ -1,0 +1,20 @@
+# Costs: Moark USD price list, https://moark.ai/serverless-api (accessed 2026-10-10)
+# No user-selectable reasoning control on Moark's chat API: https://moark.com/docs/openapi/v1 (accessed 2026-10-10)
+model = "moonshotai/kimi-k2.6"
+provider_model_id = "Kimi-K2.6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.98
+
+[cost.text.output]
+price = 4

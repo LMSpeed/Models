@@ -1,0 +1,27 @@
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.15
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

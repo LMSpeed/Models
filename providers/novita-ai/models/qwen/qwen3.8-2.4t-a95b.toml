@@ -1,0 +1,44 @@
+# https://novita.ai/models/model-detail/qwen-qwen3.8-2.4t-a95b
+# Effort: reasoning_effort = low|medium|xhigh; thinking.type=disabled is rejected.
+# Budget: thinking_budget (reasoning tokens); cannot be combined with effort.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "alibaba/qwen3.8-2.4t-a95b"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 1_000_000
