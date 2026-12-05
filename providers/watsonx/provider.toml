@@ -4,4 +4,5 @@ env = [ "WATSONX_AI_APIKEY", "WATSONX_AI_PROJECT_ID" ]
 name = "watsonx.ai"
 npm = "watsonx-ai-provider"
 opencodeai = "none"
+icon = "ibm"
 schema = 2

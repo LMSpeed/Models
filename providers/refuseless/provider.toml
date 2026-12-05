@@ -6,4 +6,5 @@ env = [ "REFUSELESS_API_KEY" ]
 name = "Refuseless"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "refuseless"
 schema = 2

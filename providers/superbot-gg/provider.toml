@@ -8,4 +8,5 @@ env = [ "SUPERBOT_API_KEY" ]
 name = "superbot"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "superbot-gg"
 schema = 2

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import {
   appendFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -11,14 +12,14 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { parseToml } from '../packages/core/src/index';
+import { loadUpstreamIconSlugs, parseToml } from '../packages/core/src/index';
 import {
   measureModelsDevCoverage,
   readUpstreamState,
   serializeUpstreamState,
   type UpstreamState,
 } from './catalog-coverage';
-import { planSync, type SyncPatch } from './sync-lib';
+import { planLogoSync, planSync, type SyncPatch } from './sync-lib';
 import { importUpstreamCatalog } from './upstream-catalog';
 
 const statePath = '.sync/upstream-state.json';
@@ -28,6 +29,7 @@ const managed = [
   'models',
   'providers',
   'aliases.toml',
+  'logos',
   statePath,
   coveragePath,
 ];
@@ -49,7 +51,10 @@ function buildPatch(
   incoming: UpstreamState,
   current: ReadonlyMap<string, string>,
   patch: SyncPatch,
-): string {
+  currentLogos: ReadonlyMap<string, string>,
+  incomingLogos: ReadonlyMap<string, string>,
+  mappedLogos: ReadonlySet<string>,
+) {
   const projected = new Map(current);
   const state = {
     ...(patch.complete ? incoming : base),
@@ -65,6 +70,30 @@ function buildPatch(
       else projected.set(path, after);
     }
   }
+  const referenced = new Set(mappedLogos);
+  for (const [path, text] of projected) {
+    if (path === 'aliases.toml' || /^providers\/[^/]+\/models\//.test(path))
+      continue;
+    const { icon } = parseToml(text);
+    if (typeof icon === 'string') referenced.add(icon);
+  }
+  const logos = planLogoSync(
+    base.logos ?? {},
+    currentLogos,
+    incomingLogos,
+    referenced,
+  );
+  for (const [path, value] of logos.files) files.set(path, value);
+  if (
+    !patch.changes.length &&
+    !logos.files.size &&
+    JSON.stringify(logos.baseline) === JSON.stringify(base.logos ?? {})
+  ) {
+    return { diff: '', review: logos.review };
+  }
+  if (base.logos || Object.keys(logos.baseline).length) {
+    state.logos = Object.fromEntries(Object.entries(logos.baseline).sort());
+  } else delete state.logos;
   files.set(statePath, serializeUpstreamState(state));
   const coverage = measureModelsDevCoverage(root, state, (file) => {
     const text = projected.get(file);
@@ -97,6 +126,7 @@ function buildPatch(
       !coverage.missingFields.length &&
       extraModels.length > 0,
     extraModels,
+    upstreamLogoAssets: Object.keys(state.logos ?? {}).length,
   };
   files.set(coveragePath, `${JSON.stringify(report, null, 2)}\n`);
 
@@ -126,7 +156,7 @@ function buildPatch(
       ),
     ];
     git(['update-index', '-z', '--index-info'], entries.join(''), index);
-    return git(
+    const diff = git(
       [
         'diff',
         '--cached',
@@ -140,6 +170,7 @@ function buildPatch(
       undefined,
       index,
     );
+    return { diff, review: logos.review };
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }
@@ -173,25 +204,71 @@ const current = new Map(
     .map((file) => [file, readFileSync(join(root, file), 'utf8')]),
 );
 const base = readUpstreamState(root);
-const { state: incoming, drafts } = await importUpstreamCatalog(
+const {
+  state: incoming,
+  drafts,
+  logos: incomingLogos,
+} = await importUpstreamCatalog(
   process.env.MODELS_DEV_SOURCE,
   process.env.MODEL_SPECS_SOURCE,
 );
 const comments = new Map(
   [...drafts].map(([file, { comments }]) => [file, comments]),
 );
+const currentLogos = new Map(
+  [...loadUpstreamIconSlugs(root)].map((slug) => [
+    slug,
+    readFileSync(join(root, 'logos', 'upstream', `${slug}.svg`), 'utf8'),
+  ]),
+);
+const mappingPath = join(root, 'logos', 'mapping.json');
+const mapping = existsSync(mappingPath)
+  ? (JSON.parse(readFileSync(mappingPath, 'utf8')) as Record<
+      string,
+      Record<string, string>
+    >)
+  : {};
+const mappedLogos = new Set(
+  Object.values(mapping).flatMap((entries) => Object.values(entries)),
+);
 const patches = planSync(base.files, current, incoming.files, comments);
+if (
+  !patches.some(({ safe }) => safe) &&
+  (currentLogos.size || incomingLogos.size)
+) {
+  patches.unshift({
+    target: 'catalog',
+    safe: true,
+    changes: [],
+    complete: !patches.length,
+    body: 'Routine logo synchronization.\n',
+  });
+}
 let emitted = 0;
 for (const patch of patches) {
-  const diff = buildPatch(head, base, incoming, current, patch);
-  if (!diff) continue;
-  const dir = join(out, `sync-${patch.target}`);
+  const { diff, review } = buildPatch(
+    head,
+    base,
+    incoming,
+    current,
+    patch,
+    currentLogos,
+    incomingLogos,
+    mappedLogos,
+  );
+  if (!diff) {
+    for (const reason of review) console.warn(reason);
+    continue;
+  }
+  const safe = patch.safe && !review.length;
+  const target = patch.safe && !safe ? 'review-logos' : patch.target;
+  const dir = join(out, `sync-${target}`);
   mkdirSync(dir);
   writeFileSync(join(dir, 'changes.patch'), diff);
-  writeFileSync(join(dir, 'target'), `${patch.target}\n`);
-  writeFileSync(join(dir, 'safe'), `${patch.safe}\n`);
+  writeFileSync(join(dir, 'target'), `${target}\n`);
+  writeFileSync(join(dir, 'safe'), `${safe}\n`);
   writeFileSync(join(dir, 'base'), `${head}\n`);
-  writeFileSync(join(dir, 'report.md'), patch.body);
+  writeFileSync(join(dir, 'report.md'), [patch.body, ...review].join('\n'));
   if (patch.details) writeFileSync(join(dir, 'details.md'), patch.details);
   emitted++;
 }

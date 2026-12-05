@@ -8,4 +8,5 @@ env = [ "GISOO_API_KEY" ]
 name = "Gisoo"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "gisoo"
 schema = 2

@@ -16,4 +16,5 @@ env = [ "TOKENGO_API_KEY" ]
 name = "TokenGo"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tokengo"
 schema = 2

@@ -9,4 +9,5 @@ env = [ "ABLITERATEDLLM_API_KEY" ]
 name = "AbliteratedLLM"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "abliteratedllm"
 schema = 2

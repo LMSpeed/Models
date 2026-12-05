@@ -5,4 +5,5 @@ env = [ "MONEO_API_KEY" ]
 name = "Moneo"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "moneo"
 schema = 2

@@ -6,4 +6,5 @@ env = [ "DAOXE_API_KEY" ]
 name = "DaoXE"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "daoxe"
 schema = 2

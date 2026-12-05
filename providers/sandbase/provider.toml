@@ -4,4 +4,5 @@ env = [ "SANDBASE_API_KEY" ]
 name = "SandBase"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "sandbase"
 schema = 2

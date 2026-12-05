@@ -8,4 +8,5 @@ env = [ "QVAC_API_KEY" ]
 name = "QVAC"
 npm = "@qvac/ai-sdk-provider"
 opencodeai = "none"
+icon = "qvac"
 schema = 2

@@ -4,4 +4,5 @@ doc = "https://www.hostinger.com/ai-router"
 env = [ "HOSTINGER_ROUTER_API_KEY" ]
 name = "Hostinger Router"
 npm = "@ai-sdk/openai-compatible"
+icon = "hostinger-router"
 schema = 2

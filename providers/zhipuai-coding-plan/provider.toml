@@ -11,4 +11,5 @@ env = [ "ZHIPU_API_KEY" ]
 name = "Zhipu AI Coding Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/zai-coding-plan/chat"
+icon = "zai"
 schema = 2

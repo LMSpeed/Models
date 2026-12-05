@@ -4,4 +4,5 @@ env = [ "TEAMOROUTER_API_KEY" ]
 name = "TeamoRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "teamorouter"
 schema = 2

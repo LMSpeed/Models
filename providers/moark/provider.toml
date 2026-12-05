@@ -7,4 +7,5 @@ env = [ "MOARK_API_KEY" ]
 name = "Moark"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "moark"
 schema = 2

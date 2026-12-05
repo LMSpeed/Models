@@ -17,4 +17,5 @@ env = [ "AIPG_API_KEY" ]
 name = "AI Power Grid"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "aipg"
 schema = 2

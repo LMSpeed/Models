@@ -13,6 +13,10 @@ const t = messages[locale];
 const sorted = [...providers].sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
 ---
 <Directory locale={locale} section="providers" count={providers.length}>
+  <colgroup slot="columns" class="provider-columns">
+    <col class="col-provider" /><col class="col-count" /><col class="col-types" />
+    <col class="col-api" /><col class="col-sdk" /><col class="col-docs" />
+  </colgroup>
   <TableHead initial="name" columns={[
     ['name', t.provider], ['models', t.models, 'number'], ['types', t.typesLabel],
     ['api', 'API'], ['sdk', t.sdk], ['docs', t.docsLink],
@@ -29,7 +33,7 @@ const sorted = [...providers].sort((a, b) => a.name.localeCompare(b.name, locale
         <tr data-entry data-search={[provider.name, provider.id, endpoint, sdk, ...types].join(' ')}>
           <th scope="row" data-value={provider.name}>
             <a class="entity-link entity-with-logo" href={href} aria-label={provider.name} data-detail="provider" data-id={provider.id}>
-              <Logo icon={provider.icon} size={20} />
+              <Logo icon={provider.icon} name={provider.name} size={20} />
               <span><span class="entity-name" title={provider.name}>{provider.name}</span><code class="entity-id">{provider.id}</code></span>
             </a>
           </th>

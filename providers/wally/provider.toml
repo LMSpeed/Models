@@ -4,4 +4,5 @@ env = [ "WALLY_API_KEY" ]
 name = "Wally"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "wally"
 schema = 2

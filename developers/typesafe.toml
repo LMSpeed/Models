@@ -1,3 +1,4 @@
 description = "TypeSafe builds Jev, a System One model that answers typed questions about text or images with calibrated probabilities."
 name = "TypeSafe"
+icon = "typesafeai"
 schema = 2

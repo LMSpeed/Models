@@ -3,4 +3,5 @@ doc = "https://confidential.ai/docs/inference-api/get-started"
 env = [ "CONFIDENTIAL_API_KEY" ]
 name = "Confidential AI"
 npm = "@ai-sdk/openai-compatible"
+icon = "confidential-ai"
 schema = 2

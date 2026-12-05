@@ -9,7 +9,7 @@ import {
   sections,
   siteUrl,
 } from '../apps/site/src/lib/catalogue';
-import { normalizedCatalogSchema } from '../packages/core/src/index';
+import { hashText, normalizedCatalogSchema } from '../packages/core/src/index';
 import {
   artifacts,
   deploymentMetadata,
@@ -103,6 +103,15 @@ assert.deepEqual(
 );
 assert.equal(await read('v2/schema.json'), JSON.stringify(artifacts.schema));
 assert.equal(await read('logos.json'), JSON.stringify(logoIndex));
+for (const [base, variants] of Object.entries(logoIndex.variants)) {
+  assert.equal(variants.mono, `/v2/logos/${base}.svg`);
+  for (const [variant, path] of Object.entries(variants)) {
+    const metadata = logoIndex.icons[path];
+    assert.equal(metadata.variant, variant);
+    assert.equal(metadata.sha256, hashText(await read(path.slice(1))));
+  }
+}
+
 assert.equal(await read('coverage/models-dev.json'), artifacts.coverage);
 const coverage = JSON.parse(artifacts.coverage);
 assert(coverage.schemaVersion === 2 && coverage.supersetAchieved === true);

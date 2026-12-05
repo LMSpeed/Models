@@ -43,4 +43,5 @@ env = [ "WATT_API_KEY" ]
 name = "Watt Cloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "watt"
 schema = 2

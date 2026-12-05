@@ -10,4 +10,5 @@ env = [ "LOGITS_API_KEY" ]
 name = "Logits"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "logits"
 schema = 2

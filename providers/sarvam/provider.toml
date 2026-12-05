@@ -12,4 +12,5 @@ env = [ "SARVAM_API_KEY" ]
 name = "Sarvam AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "sarvam"
 schema = 2

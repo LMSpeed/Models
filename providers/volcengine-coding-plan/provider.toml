@@ -4,4 +4,5 @@ env = [ "ARK_CODING_PLAN_API_KEY" ]
 name = "Volcengine Ark Coding Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "volcengine"
 schema = 2

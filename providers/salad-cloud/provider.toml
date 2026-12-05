@@ -8,4 +8,5 @@ env = [ "SALAD_CLOUD_API_KEY" ]
 name = "SaladCloud AI Gateway"
 npm = "@saladtechnologies-oss/ai-sdk-provider"
 opencodeai = "none"
+icon = "salad-cloud"
 schema = 2

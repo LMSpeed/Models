@@ -10,4 +10,5 @@ env = [ "MUNITO_API_KEY" ]
 name = "Munito AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "munito"
 schema = 2

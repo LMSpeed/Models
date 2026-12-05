@@ -3,4 +3,5 @@ doc = "https://inferenceapis.com/models"
 env = [ "INFERENCEAPIS_API_KEY" ]
 name = "Inference APIs"
 npm = "@ai-sdk/openai-compatible"
+icon = "inferenceapis"
 schema = 2

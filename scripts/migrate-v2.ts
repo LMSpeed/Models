@@ -2,9 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   canonicalJson,
+  createIconSchema,
+  createLogoMappingSchema,
   hashText,
+  loadAvailableIconSlugs,
   loadCatalogFromDisk,
-  logoMappingSchema,
   parseToml,
   SCHEMA_VERSION,
   writeToml,
@@ -20,9 +22,13 @@ import {
 } from './upstream-catalog';
 
 const root = resolve(import.meta.dirname, '..');
-const { drafts, state, ambiguousAliases, normalization, license } =
+const { drafts, logos, state, ambiguousAliases, normalization, license } =
   await importUpstreamCatalog();
 const { files, modelsDevCommit } = state;
+const iconSchema = createIconSchema(
+  new Set([...loadAvailableIconSlugs(root), ...logos.keys()]),
+);
+const logoMappingSchema = createLogoMappingSchema(iconSchema);
 const existingMapping = logoMappingSchema.parse(
   JSON.parse(readFileSync(join(root, 'logos/mapping.json'), 'utf8')),
 );
@@ -43,6 +49,10 @@ writeFileSync(
   join(root, 'logos/mapping.json'),
   `${JSON.stringify(JSON.parse(canonicalJson(mapping)), null, 2)}\n`,
 );
+const upstreamLogoDir = join(root, 'logos/upstream');
+mkdirSync(upstreamLogoDir, { recursive: true });
+for (const [slug, svg] of logos)
+  writeFileSync(join(upstreamLogoDir, `${slug}.svg`), svg);
 const catalog = loadCatalogFromDisk(root);
 for (const [file, { hash }] of Object.entries(files)) {
   if (
@@ -77,6 +87,7 @@ const report = {
   fieldCoverageScope:
     'Normalized v2 fields, with zero limit sentinels and v1 compatibility fields excluded.',
   extraModels,
+  upstreamLogoAssets: logos.size,
   ambiguousAliases,
   normalization,
 };
@@ -86,13 +97,15 @@ writeFileSync(
 );
 
 const logoNotice = readFileSync(join(root, 'logos/NOTICE.md'), 'utf8');
-const lobeLicense = logoNotice.slice(logoNotice.indexOf('MIT License'));
+const lobeLicense = logoNotice
+  .split('\n## models.dev')[0]
+  .slice(logoNotice.indexOf('MIT License'));
 writeFileSync(
   join(root, 'NOTICE.md'),
   `${[
     '# Third-party attribution',
     '## models.dev',
-    `Developer, model and provider metadata includes content from [anomalyco/models.dev](${repository}).`,
+    `Developer, model and provider metadata and sanitized logo SVGs include content from [anomalyco/models.dev](${repository}).`,
     license,
     '## LMSpeed model specifications',
     `LMSpeed-owned source metadata is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model specifications from [LMSpeed](${specsUrl}) were adapted into the v2 catalog. The snapshot identifier is recorded in \`.sync/upstream-state.json\`.`,

@@ -1,10 +1,12 @@
 import {
   type DetailKind,
   detailPath,
+  entityMonogram,
   type Locale,
-  logoUrl,
   messages,
   type SearchItem,
+  squareLogoTone,
+  squareLogoUrl,
 } from './catalogue';
 import { element } from './element';
 import { searchTerms } from './table-controls';
@@ -23,13 +25,32 @@ export function loadSearchIndex() {
   return indexPromise;
 }
 
-export function logoImage(icon: string | undefined, size: number) {
-  const img = document.createElement('img');
-  img.src = logoUrl(icon);
-  img.alt = '';
-  img.width = size;
-  img.height = size;
-  return img;
+const iconDataset = (value: string | undefined) =>
+  new Set((value ?? '').split(' ').filter(Boolean));
+export const colorIcons = iconDataset(document.body.dataset.colorIcons);
+export const monoIcons = iconDataset(document.body.dataset.monoIcons);
+export const plateIcons = iconDataset(document.body.dataset.plateIcons);
+export const plateSlugs = iconDataset(document.body.dataset.plateSlugs);
+
+export function logoTile(icon: string | undefined, name: string, size: number) {
+  const logo = document.createElement('span');
+  logo.className = 'logo';
+  logo.setAttribute('aria-hidden', 'true');
+  logo.style.setProperty('--logo-size', `${size}px`);
+  const src = squareLogoUrl(icon, colorIcons);
+  if (src) {
+    logo.dataset.tone = squareLogoTone(icon, monoIcons, plateIcons);
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.width = size;
+    img.height = size;
+    logo.append(img);
+  } else {
+    logo.classList.add('logo-monogram');
+    logo.textContent = entityMonogram(name);
+  }
+  return logo;
 }
 
 function highlight(element: HTMLElement, value: string, terms: string[]) {
@@ -119,9 +140,6 @@ export function setupSearch(
       option.tabIndex = -1;
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', 'false');
-      const logo = document.createElement('span');
-      logo.className = 'logo';
-      logo.append(logoImage(icon, 20));
       const label = document.createElement('span');
       label.className = 'palette-label';
       const title = document.createElement('strong');
@@ -132,7 +150,7 @@ export function setupSearch(
       const category = document.createElement('span');
       category.className = 'chip';
       category.textContent = t[kind];
-      option.append(logo, label, category);
+      option.append(logoTile(icon, name, 20), label, category);
       option.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
           return;

@@ -12,4 +12,5 @@ env = [ "CHEAPAIMODEL_API_KEY" ]
 name = "cheapaimodel"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "cheapaimodel"
 schema = 2

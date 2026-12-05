@@ -9,4 +9,5 @@ env = [ "NODECODE_API_KEY" ]
 name = "Nodecode"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "nodecode"
 schema = 2

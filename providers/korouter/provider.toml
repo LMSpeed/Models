@@ -7,4 +7,5 @@ env = [ "KOROUTER_API_KEY" ]
 name = "KoRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "korouter"
 schema = 2

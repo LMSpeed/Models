@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   isEndpointTemplate,
   isSafePathSegment,
-  loadLobeHubIconSlugs,
+  loadAvailableIconSlugs,
   SCHEMA_VERSION,
   strictAsciiUrl,
 } from './validation';
@@ -42,7 +42,9 @@ export const canonicalModelIdSchema = z
     (value) => value.split('/').every(isSafePathSegment),
     'Expected a safe developer/model reference',
   );
-export const iconSchema = z.enum([...loadLobeHubIconSlugs()]);
+export const createIconSchema = (slugs = loadAvailableIconSlugs()) =>
+  z.enum([...slugs]);
+export const iconSchema = createIconSchema();
 export const modelTypeSchema = z.enum([
   'chat',
   'image',
@@ -609,11 +611,13 @@ export const providerModelSchema = providerModelOverridesSchema
     }
   });
 export const aliasesSchema = z.record(text, canonicalModelIdSchema);
-export const logoMappingSchema = z.strictObject({
-  models: z.record(canonicalModelIdSchema, iconSchema).optional(),
-  families: z.record(text, iconSchema).optional(),
-  developers: z.record(safeSegmentSchema, iconSchema).optional(),
-});
+export const createLogoMappingSchema = (icon: typeof iconSchema) =>
+  z.strictObject({
+    models: z.record(canonicalModelIdSchema, icon).optional(),
+    families: z.record(text, icon).optional(),
+    developers: z.record(safeSegmentSchema, icon).optional(),
+  });
+export const logoMappingSchema = createLogoMappingSchema(iconSchema);
 
 export type DeveloperFile = z.infer<typeof developerSchema>;
 export type ModelFile = z.infer<typeof modelSchema>;

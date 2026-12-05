@@ -10,4 +10,5 @@ env = [ "RELAY_API_KEY" ]
 name = "ProxyStacks Relay"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "proxystacks"
 schema = 2

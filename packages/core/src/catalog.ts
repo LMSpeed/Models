@@ -2,10 +2,11 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   aliasesSchema,
+  createIconSchema,
+  createLogoMappingSchema,
   type DeveloperFile,
   developerSchema,
   type LogoMapping,
-  logoMappingSchema,
   type ModelFile,
   modelSchema,
   type ProviderFile,
@@ -14,7 +15,7 @@ import {
   providerSchema,
 } from './schema';
 import { readToml } from './toml';
-import { isSafePathSegment } from './validation';
+import { isSafePathSegment, loadAvailableIconSlugs } from './validation';
 
 export interface RepoCatalog {
   developers: Record<string, DeveloperFile>;
@@ -72,13 +73,18 @@ export function loadCatalogFromDisk(root: string): RepoCatalog {
     if (!lstatSync(join(root, name)).isFile())
       throw new Error(`Expected a regular file: ${name}`);
   }
+  const icon = createIconSchema(loadAvailableIconSlugs(root));
+  const developerFileSchema = developerSchema.extend({ icon: icon.optional() });
+  const modelFileSchema = modelSchema.extend({ icon: icon.optional() });
+  const providerFileSchema = providerSchema.extend({ icon: icon.optional() });
+
   const developerDir = join(root, 'developers');
   const developers = Object.fromEntries(
     listCatalogTomlFiles(developerDir).map((file) => {
       const id = file.slice(0, -5);
       if (id === 'stealth')
         throw new Error('Developer stealth is an anonymous placeholder');
-      return [id, readToml(join(developerDir, file), developerSchema)];
+      return [id, readToml(join(developerDir, file), developerFileSchema)];
     }),
   );
 
@@ -90,7 +96,7 @@ export function loadCatalogFromDisk(root: string): RepoCatalog {
       const directory = join(modelsDir, id);
       return listCatalogTomlFiles(directory).map((file) => [
         `${id}/${file.slice(0, -5)}`,
-        readToml(join(directory, file), modelSchema),
+        readToml(join(directory, file), modelFileSchema),
       ]);
     }),
   );
@@ -113,7 +119,7 @@ export function loadCatalogFromDisk(root: string): RepoCatalog {
       if (!hasMetadata) throw new Error(`Missing provider.toml: ${providerId}`);
       const provider = readToml(
         join(directory, 'provider.toml'),
-        providerSchema,
+        providerFileSchema,
       );
       const providerModels = new Map<string, ProviderModelFile>();
       for (const file of hasModelsDirectory
@@ -146,7 +152,7 @@ export function loadCatalogFromDisk(root: string): RepoCatalog {
     }
   }
 
-  const logoMapping = logoMappingSchema.parse(
+  const logoMapping = createLogoMappingSchema(icon).parse(
     JSON.parse(readFileSync(join(root, 'logos/mapping.json'), 'utf8')),
   );
   for (const [id, records] of [

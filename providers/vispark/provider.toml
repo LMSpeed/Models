@@ -10,4 +10,5 @@ env = [ "VISPARK_LAB_API_KEY" ]
 name = "Vispark"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "vispark"
 schema = 2

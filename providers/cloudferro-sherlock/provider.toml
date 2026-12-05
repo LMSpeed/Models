@@ -4,4 +4,5 @@ env = [ "CLOUDFERRO_SHERLOCK_API_KEY" ]
 name = "CloudFerro Sherlock"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "cloudferro-sherlock"
 schema = 2

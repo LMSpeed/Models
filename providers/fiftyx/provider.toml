@@ -4,4 +4,5 @@ env = [ "FIFTYX_API_KEY" ]
 name = "50X"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "fiftyx"
 schema = 2

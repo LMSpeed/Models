@@ -4,4 +4,5 @@ env = [ "DOUBLEWORD_API_KEY" ]
 name = "Doubleword"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "doubleword"
 schema = 2

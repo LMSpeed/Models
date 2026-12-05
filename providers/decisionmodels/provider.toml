@@ -4,4 +4,5 @@ env = [ "DECISIONMODELS_API_KEY" ]
 name = "Decision Models"
 npm = "@ai-sdk/typesafe-ai"
 opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+icon = "decisionmodels"
 schema = 2

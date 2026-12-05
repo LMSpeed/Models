@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/noto-sans';
 import { type Locale, localePath, locales, markdownPath, messages, type Section, siteUrl } from '../lib/catalogue';
+import { colorIcons, monoIcons, plateIcons, plateSlugs } from '../lib/directory-data';
 import { glyphs } from '../lib/glyphs';
 import '../styles/catalogue.css';
 import DevelopersDirectory from './DevelopersDirectory.astro';
@@ -45,7 +46,12 @@ const github = 'https://github.com/LMSpeed/models';
     {locales.map(language => <link rel="alternate" hreflang={language} href={`${siteUrl}${localePath(language, section)}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}${localePath('en', section)}`} />
   </head>
-  <body>
+  <body
+    data-color-icons={[...colorIcons].join(' ')}
+    data-mono-icons={[...monoIcons].join(' ')}
+    data-plate-icons={[...plateIcons].join(' ')}
+    data-plate-slugs={[...plateSlugs].join(' ')}
+  >
     <svg width="0" height="0" class="glyph-library" aria-hidden="true">
       {Object.entries(glyphs).map(([name, shape]) => <symbol id={`glyph-${name}`} viewBox="0 0 24 24" set:html={shape} />)}
     </svg>
@@ -115,13 +121,14 @@ const github = 'https://github.com/LMSpeed/models';
         <LocaleLinks locale={locale} section={section} />
         <button class="icon-button" type="button" data-close aria-label={t.close}><Icon name="close" size={20} /></button>
       </div>
-      <div class="drawer-body">
+      <div class="drawer-body" tabindex="-1">
         <div class="drawer-heading">
-          <span class="logo" id="detail-logo" hidden></span>
+          <span id="detail-logo" hidden></span>
           <div><h2 id="detail-title">{t.loading}</h2>
             <div class="identity-line"><code id="detail-id"></code><button type="button" class="button copy" id="detail-copy" data-copy="">{t.copy}</button></div>
           </div>
         </div>
+        <div id="detail-logos" hidden></div>
         <div id="detail-content"></div>
       </div>
     </dialog>

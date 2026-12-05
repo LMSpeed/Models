@@ -8,4 +8,5 @@ env = [ "TOKENWATT_API_KEY" ]
 name = "TokenWatt"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tokenwatt"
 schema = 2

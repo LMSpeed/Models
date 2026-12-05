@@ -2,7 +2,7 @@
 
 ## models.dev
 
-Developer, model and provider metadata includes content from [anomalyco/models.dev](https://github.com/anomalyco/models.dev).
+Developer, model and provider metadata and sanitized SVGs in `logos/upstream/` include content from [anomalyco/models.dev](https://github.com/anomalyco/models.dev). Upstream logos are included when the pinned LobeHub package has no matching brand.
 
 MIT License
 
@@ -32,7 +32,7 @@ LMSpeed-owned source metadata is licensed under [CC BY 4.0](https://creativecomm
 
 ## LobeHub Icons
 
-LobeHub icon slugs refer to the MIT-licensed [@lobehub/icons-static-svg](https://github.com/lobehub/lobe-icons) package. SVG assets are extracted from the pinned dependency at build time.
+LobeHub icon slugs refer to the MIT-licensed [@lobehub/icons-static-svg](https://github.com/lobehub/lobe-icons) package. Logo variants are extracted from the pinned dependency at build time.
 
 MIT License
 

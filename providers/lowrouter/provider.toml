@@ -8,4 +8,5 @@ env = [ "LOWROUTER_API_KEY" ]
 name = "LowRouter"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "lowrouter"
 schema = 2

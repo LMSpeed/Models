@@ -4,4 +4,5 @@ env = [ "VERDA_INFERENCE_API_KEY" ]
 name = "Verda"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "verda"
 schema = 2

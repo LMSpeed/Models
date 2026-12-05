@@ -4,4 +4,5 @@ env = [ "MAAS_API_KEY" ]
 name = "Huawei Cloud MAAS"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "huaweicloud"
 schema = 2

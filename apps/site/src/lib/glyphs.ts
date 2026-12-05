@@ -1,4 +1,4 @@
-// Interface glyphs. Catalog logos are served as separate LobeHub assets.
+// Interface glyphs. Catalog logos are served as separate SVG assets.
 export const glyphs = {
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',

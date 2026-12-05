@@ -8,4 +8,5 @@ env = [ "TENCENT_TOKEN_PLAN_API_KEY" ]
 name = "Tencent Token Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tencentcloud"
 schema = 2

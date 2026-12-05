@@ -1,22 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
 import {
   compileCatalogV2,
+  findCatalogRoot,
   loadCatalogFromDisk,
   type NormalizedCatalogV2,
 } from '@lmspeed/models-core';
 
-function repositoryRoot(start: string): string {
-  let directory = start;
-  while (!existsSync(join(directory, 'aliases.toml'))) {
-    const parent = dirname(directory);
-    if (parent === directory) throw new Error('TOML catalog root not found');
-    directory = parent;
-  }
-  return directory;
-}
-export const root = repositoryRoot(process.cwd());
+const catalogRoot = findCatalogRoot();
+if (!catalogRoot) throw new Error('TOML catalog root not found');
+export const root = catalogRoot;
 export const catalog = compileCatalogV2(loadCatalogFromDisk(root));
 
 export interface DeploymentMetadata {

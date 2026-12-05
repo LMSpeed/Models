@@ -19,4 +19,5 @@ env = [ "OPPER_API_KEY" ]
 name = "Opper"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "opper"
 schema = 2

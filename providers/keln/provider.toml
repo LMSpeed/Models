@@ -4,4 +4,5 @@ env = [ "KELN_API_KEY" ]
 name = "Keln"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "keln"
 schema = 2

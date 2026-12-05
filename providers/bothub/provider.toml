@@ -4,4 +4,5 @@ env = [ "BOTHUB_API_KEY" ]
 name = "Bothub"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "bothub"
 schema = 2

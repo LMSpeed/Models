@@ -1,3 +1,4 @@
 description = "Vispark builds India-centered foundational multimodal intelligence (Vision) with 1M-token context, served via Vispark Lab's API."
 name = "vispark"
+icon = "vispark"
 schema = 2

@@ -5,4 +5,5 @@ env = [ "PARETO_API_KEY" ]
 name = "Pareto Inference"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "pareto"
 schema = 2

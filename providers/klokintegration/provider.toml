@@ -4,4 +4,5 @@ env = [ "KLOKINTEGRATION_API_KEY" ]
 name = "klokintegration.se"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "klokintegration"
 schema = 2

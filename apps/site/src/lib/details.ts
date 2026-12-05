@@ -8,10 +8,10 @@ import {
   detailPath,
   developerId,
   displayNumber,
+  entityMonogram,
   formatCost,
   type Locale,
   localePath,
-  logoUrl,
   messages,
   missing,
   modelPath,
@@ -19,8 +19,16 @@ import {
   providerPath,
   publicLink,
   type SearchItem,
+  squareLogoTone,
+  squareLogoUrl,
 } from './catalogue';
 import { element } from './element';
+import {
+  colorIcons,
+  monoIcons,
+  plateIcons,
+  plateSlugs,
+} from './search-controls';
 import { setupFilter, setupTable } from './table-controls';
 
 const escapeHtml = (value: string | number) =>
@@ -40,8 +48,70 @@ function link(label: string, href: string, className = '') {
   return `<a class="${className}" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
 }
 
-function logo(icon?: string) {
-  return `<span class="logo"><img src="${escapeHtml(logoUrl(icon))}" width="16" height="16" alt="" loading="lazy"></span>`;
+function logo(icon: string | undefined, name: string) {
+  const src = squareLogoUrl(icon, colorIcons);
+  if (!src)
+    return `<span class="logo logo-monogram" aria-hidden="true">${escapeHtml(entityMonogram(name))}</span>`;
+  const tone = squareLogoTone(icon, monoIcons, plateIcons);
+  return `<span class="logo" data-tone="${tone}" aria-hidden="true"><img src="${escapeHtml(src)}" width="16" height="16" alt="" loading="lazy"></span>`;
+}
+
+type LogoIndex = typeof import('@lmspeed/models-publish').logoIndex;
+let logoIndexPromise: Promise<LogoIndex> | undefined;
+
+function loadLogoIndex() {
+  logoIndexPromise ??= fetch('/logos.json')
+    .then((response) => {
+      if (!response.ok) throw new Error('Logo index unavailable');
+      return response.json() as Promise<LogoIndex>;
+    })
+    .catch((error) => {
+      logoIndexPromise = undefined;
+      throw error;
+    });
+  return logoIndexPromise;
+}
+
+export async function renderLogoVariants(icon: string, locale: Locale) {
+  const { variants, icons } = await loadLogoIndex();
+  if (!Object.hasOwn(variants, icon)) return '';
+  const t = messages[locale];
+  const cards = (
+    ['color', 'mono', 'text', 'text-cn', 'brand', 'brand-color'] as const
+  ).flatMap((variant) => {
+    const path = variants[icon][variant];
+    if (!path) return [];
+    const { icon: slug, source } = icons[path];
+    const square = variant === 'color' || variant === 'mono';
+    const isMonoVariant =
+      variant === 'text' ||
+      variant === 'text-cn' ||
+      variant === 'brand' ||
+      (variant === 'mono' &&
+        (source === '@lobehub/icons-static-svg' || monoIcons.has(icon)));
+    const previewTone = isMonoVariant
+      ? 'mono'
+      : plateSlugs.has(slug)
+        ? 'plate'
+        : 'color';
+    return [
+      `<li class="logo-variant">
+        <div class="logo-preview${square ? ' logo-preview-square' : ''}" data-tone="${previewTone}"><img src="${escapeHtml(path)}" alt=""></div>
+        <div class="logo-variant-meta">
+          <strong>${escapeHtml(t.logoVariants[variant])}</strong>
+          <code>${escapeHtml(slug)}</code>
+          ${source === 'anomalyco/models.dev' ? '<small>models.dev (MIT)</small>' : ''}
+        </div>
+        <div class="logo-variant-actions">
+          <button class="button" type="button" data-copy="${escapeHtml(new URL(path, location.origin).href)}" data-copy-label="${escapeHtml(t.copyUrl)}">${escapeHtml(t.copyUrl)}</button>
+          <a href="${escapeHtml(path)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.openSvg)}">SVG</a>
+        </div>
+      </li>`,
+    ];
+  });
+  return cards.length
+    ? section(t.logos, `<ul class="logo-variants">${cards.join('')}</ul>`)
+    : '';
 }
 
 function chips(items: string[]) {
@@ -237,7 +307,7 @@ export function renderModel(
   return [
     chips(badges),
     description(model.description),
-    `<div class="drawer-links">${developer ? link(developer.name, detailPath(locale, 'developer', developer.id)) : ''}${link(t.json, modelPath(model.id))}</div>`,
+    `<div class="drawer-links">${developer ? `<a href="${escapeHtml(detailPath(locale, 'developer', developer.id))}">${logo(developer.icon, developer.name)}<span>${escapeHtml(developer.name)}</span></a>` : ''}${link(t.json, modelPath(model.id))}</div>`,
     facts([
       [t.parameters, parametersText(model.parameters, locale)],
       [t.context, displayNumber(limits?.context, locale)],
@@ -297,7 +367,7 @@ export function renderModel(
         ? `<ul class="linked-entities">${model.providers
             .map((id) => {
               const provider = providers.get(id);
-              return `<li><a href="${escapeHtml(detailPath(locale, 'provider', id))}">${logo(provider?.icon)}<span>${escapeHtml(provider?.name ?? id)}</span></a></li>`;
+              return `<li><a href="${escapeHtml(detailPath(locale, 'provider', id))}">${logo(provider?.icon, provider?.name ?? id)}<span>${escapeHtml(provider?.name ?? id)}</span></a></li>`;
             })
             .join('')}</ul>`
         : `<p>${missing}</p>`,
@@ -467,10 +537,10 @@ export function renderDeveloper(
     models.length
       ? section(
           t.models,
-          `<ul class="resource-list">${models
+          `<ul class="linked-entities">${models
             .map(
               (model) =>
-                `<li>${link(model.name, detailPath(locale, 'model', model.id))} <code>${escapeHtml(model.id)}</code></li>`,
+                `<li><a href="${escapeHtml(detailPath(locale, 'model', model.id))}">${logo(model.icon, model.name)}<span>${escapeHtml(model.name)} <code class="entity-id">${escapeHtml(model.id)}</code></span></a></li>`,
             )
             .join('')}</ul>`,
         )

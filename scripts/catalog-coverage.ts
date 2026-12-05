@@ -6,6 +6,7 @@ import {
   hashText,
   isRecord,
   isSafePathSegment,
+  isUpstreamIconSlug,
   parseToml,
 } from '../packages/core/src/index';
 
@@ -15,6 +16,12 @@ const stateSchema = z.strictObject({
   schemaVersion: z.literal(2),
   modelsDevCommit: z.string().regex(/^[0-9a-f]{40}$/),
   lmspeedSpecHash: z.string().regex(/^[0-9a-f]{64}$/),
+  logos: z
+    .record(
+      z.string().refine(isUpstreamIconSlug),
+      z.string().regex(/^[0-9a-f]{64}$/),
+    )
+    .optional(),
   files: z.record(
     z
       .string()

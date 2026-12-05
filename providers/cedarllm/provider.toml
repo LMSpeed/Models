@@ -6,4 +6,5 @@ env = [ "CEDARLLM_API_KEY" ]
 name = "CedarLLM"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "cedarllm"
 schema = 2

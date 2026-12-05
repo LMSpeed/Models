@@ -6,4 +6,5 @@ env = [ "MALLARD_API_KEY" ]
 name = "Mallard AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "mallard"
 schema = 2

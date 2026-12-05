@@ -4,4 +4,5 @@ env = [ "NEURALWATT_API_KEY" ]
 name = "Neuralwatt"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "neuralwatt"
 schema = 2

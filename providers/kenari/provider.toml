@@ -12,4 +12,5 @@ env = [ "KENARI_API_KEY" ]
 name = "Kenari"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "kenari"
 schema = 2

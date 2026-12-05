@@ -39,4 +39,5 @@ env = [ "MELIOUS_API_KEY" ]
 name = "Melious"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "melious"
 schema = 2

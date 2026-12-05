@@ -1,3 +1,4 @@
 # Name: OVHcloud, the group that releases Olala through its OVHai LLM team (https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B, https://www.ovhcloud.com).
 name = "OVHcloud"
+icon = "ovhcloud"
 schema = 2

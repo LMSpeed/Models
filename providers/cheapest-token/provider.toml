@@ -7,4 +7,5 @@ env = [ "CHEAPEST_TOKEN_API_KEY" ]
 name = "CheapestToken"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "cheapest-token"
 schema = 2

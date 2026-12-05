@@ -4,4 +4,5 @@ env = [ "TOGETHER_API_KEY" ]
 name = "Together AI"
 npm = "@ai-sdk/togetherai"
 opencodeai = "@opencode/ai/providers/togetherai"
+icon = "together"
 schema = 2

@@ -13,4 +13,5 @@ env = [ "CROSSMODEL_API_KEY" ]
 name = "CrossModel"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "crossmodel"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "PARALONCLOUD_API_KEY" ]
 name = "ParalonCloud"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "paraloncloud"
 schema = 2

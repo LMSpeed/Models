@@ -4,4 +4,5 @@ env = [ "PERPLEXITY_API_KEY" ]
 name = "Perplexity Agent"
 npm = "@ai-sdk/openai"
 opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+icon = "perplexity"
 schema = 2

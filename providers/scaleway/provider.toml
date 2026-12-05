@@ -4,4 +4,5 @@ env = [ "SCALEWAY_API_KEY" ]
 name = "Scaleway"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "scaleway"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "TENCENT_CODING_PLAN_API_KEY" ]
 name = "Tencent Coding Plan (China)"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "tencentcloud"
 schema = 2

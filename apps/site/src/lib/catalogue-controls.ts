@@ -8,12 +8,13 @@ import {
 } from './catalogue';
 import {
   renderDeveloper,
+  renderLogoVariants,
   renderModel,
   renderProvider,
   setupProviderListings,
 } from './details';
 import { element } from './element';
-import { loadSearchIndex, logoImage, setupSearch } from './search-controls';
+import { loadSearchIndex, logoTile, setupSearch } from './search-controls';
 import { setupFilter, setupTable } from './table-controls';
 
 const locale = document.documentElement.lang as Locale;
@@ -24,6 +25,7 @@ const detailKind = element<HTMLElement>(document, '#detail-kind');
 const detailTitle = element<HTMLElement>(document, '#detail-title');
 const detailId = element<HTMLElement>(document, '#detail-id');
 const detailLogo = element<HTMLElement>(document, '#detail-logo');
+const detailLogos = element<HTMLElement>(document, '#detail-logos');
 const detailCopy = element<HTMLButtonElement>(document, '#detail-copy');
 const detailContent = element<HTMLElement>(document, '#detail-content');
 let detailRequest: AbortController | undefined;
@@ -72,18 +74,33 @@ async function openDrawer(kind: DetailKind, id: string) {
   detailCopy.textContent = t.copy;
   detailLogo.hidden = true;
   detailLogo.replaceChildren();
+  detailLogos.hidden = true;
+  detailLogos.replaceChildren();
   const progress = document.createElement('p');
   progress.setAttribute('role', 'status');
   progress.textContent = t.loading;
   detailContent.replaceChildren(progress);
   show(drawer);
-  drawer.querySelector('.drawer-body')?.scrollTo(0, 0);
+  const body = drawer.querySelector<HTMLElement>('.drawer-body');
+  body?.scrollTo(0, 0);
+  body?.focus({ preventScroll: true });
 
   function render(name: string, icon: string | undefined, html: string) {
     detailTitle.textContent = name;
-    detailLogo.replaceChildren(logoImage(icon, 28));
+    detailLogo.replaceChildren(logoTile(icon, name, 28));
     detailLogo.hidden = false;
     detailContent.innerHTML = html;
+    if (icon && icon !== 'default') {
+      void renderLogoVariants(icon, locale)
+        .then((variants) => {
+          if (request.signal.aborted || !variants) return;
+          detailLogos.innerHTML = variants;
+          detailLogos.hidden = false;
+        })
+        .catch(() => {
+          // Reopening the drawer retries the independent logo index request.
+        });
+    }
   }
 
   try {
@@ -164,6 +181,7 @@ const pills = Array.from(
   form.querySelectorAll<HTMLButtonElement>('button[data-type]'),
 );
 const type = form.querySelector<HTMLSelectElement>('select[name=type]');
+const clearButton = form.querySelector<HTMLButtonElement>('button.clear');
 const count = element<HTMLElement>(form, '#result-count');
 const empty = element<HTMLElement>(main, '#empty-state');
 const { rows, sort } = setupTable(table, locale, (key, direction) => {
@@ -194,6 +212,8 @@ const filter = setupFilter(
   (matches) => {
     count.textContent = matches.toLocaleString(locale);
     empty.hidden = matches > 0;
+    const hasFilter = fields.some((field) => Boolean(fieldValue(field)));
+    if (clearButton) clearButton.hidden = !hasFilter;
     for (const pill of pills)
       pill.setAttribute(
         'aria-pressed',
@@ -316,7 +336,8 @@ async function copy(button: HTMLButtonElement) {
     if (button.dataset.copy === value) button.textContent = t.copyFailed;
   }
   window.setTimeout(() => {
-    if (button.dataset.copy === value) button.textContent = t.copy;
+    if (button.dataset.copy === value)
+      button.textContent = button.dataset.copyLabel ?? t.copy;
   }, 1600);
 }
 

@@ -6,4 +6,5 @@ env = [ "INFER_API_KEY" ]
 name = "Infer by Flow7"
 npm = "@ai-sdk/openai"
 opencodeai = "@opencode/ai/providers/openai/responses"
+icon = "infer"
 schema = 2

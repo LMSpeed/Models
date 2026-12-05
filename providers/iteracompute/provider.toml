@@ -6,4 +6,5 @@ env = [ "ITERACOMPUTE_API_KEY" ]
 name = "IteraCompute"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "iteracompute"
 schema = 2

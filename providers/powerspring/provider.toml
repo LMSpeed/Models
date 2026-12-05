@@ -4,4 +4,5 @@ env = [ "POWERSPRING_API_KEY" ]
 name = "Powerspring"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "powerspring"
 schema = 2

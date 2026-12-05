@@ -8,6 +8,8 @@
   },
   "scripts": {
     "test": "vitest run --coverage",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "check": "biome check . && pnpm typecheck && pnpm test",
     "build": "pnpm --filter @lmspeed/models build && pnpm --filter @lmspeed/models-site build",

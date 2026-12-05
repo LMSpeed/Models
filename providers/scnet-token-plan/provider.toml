@@ -10,4 +10,5 @@ env = [ "SCNET_API_KEY" ]
 name = "SCNet Token Plan"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "scnet-token-plan"
 schema = 2

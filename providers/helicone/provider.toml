@@ -4,4 +4,5 @@ env = [ "HELICONE_API_KEY" ]
 name = "Helicone"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "helicone"
 schema = 2

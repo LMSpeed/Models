@@ -374,3 +374,157 @@ test('user searches other directories and follows an on-demand provider link @si
   );
   await expect(drawer.getByRole('table')).toBeVisible();
 });
+
+test('user sees loaded logos and readable directories at desktop and mobile widths @site', async ({
+  page,
+}) => {
+  // Given desktop and narrow mobile viewports.
+  for (const width of [1440, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    // When the user visits every directory.
+    for (const path of ['/', '/providers/', '/developers/']) {
+      await page.goto(path);
+      const names = page.locator('tbody tr th:first-child');
+      // Then the name column has logos, without default images or page overflow.
+      await expect(names.first().locator('.logo')).toBeVisible();
+      await expect(names.locator('.logo')).toHaveCount(await names.count());
+      if (path === '/') {
+        const overflowing = await page.locator('.developer-link').evaluateAll(
+          (links) =>
+            links.filter((link) => {
+              const cell = link.closest('td');
+              return (
+                cell &&
+                link.getBoundingClientRect().right >
+                  cell.getBoundingClientRect().right
+              );
+            }).length,
+        );
+        expect(overflowing).toBe(0);
+      }
+      await expect(
+        page.locator('main img[src="/v2/logos/default.svg"]'),
+      ).toHaveCount(0);
+      await expect
+        .poll(() =>
+          page.locator('.logo img:visible').evaluateAll(
+            (images) =>
+              images.filter((image) => {
+                const bounds = image.getBoundingClientRect();
+                return (
+                  bounds.bottom > 0 &&
+                  bounds.top < innerHeight &&
+                  (!(image instanceof HTMLImageElement) ||
+                    !image.complete ||
+                    image.naturalWidth === 0)
+                );
+              }).length,
+          ),
+        )
+        .toBe(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+  }
+});
+
+test('user inspects every LobeHub logo form and copies its SVG URL in either color scheme @site', async ({
+  page,
+  context,
+  request,
+}) => {
+  // Given Alibaba has square marks, localized wordmarks, and brand lockups.
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const { variants } = await (await request.get('/logos.json')).json();
+  const forms = variants.alibaba;
+  expect(Object.keys(forms).sort()).toEqual([
+    'brand',
+    'brand-color',
+    'color',
+    'mono',
+    'text',
+    'text-cn',
+  ]);
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    // When the user opens the developer detail drawer.
+    await page.goto('/developers/?developer=alibaba');
+    const drawer = page.getByRole('dialog', { name: 'Alibaba', exact: true });
+    await expect(drawer.getByRole('heading', { name: 'Logos' })).toBeVisible();
+    // Then all six images load, the lockups have wide proportions, and their URLs can be copied.
+    const previews = drawer.locator('#detail-logos img');
+    await expect(previews).toHaveCount(6);
+    expect(
+      (
+        await previews.evaluateAll((images) =>
+          images.map((image) => image.getAttribute('src')),
+        )
+      ).sort(),
+    ).toEqual(Object.values(forms).sort());
+    await expect
+      .poll(() =>
+        previews.evaluateAll((images) =>
+          images.every(
+            (image) =>
+              image instanceof HTMLImageElement &&
+              image.complete &&
+              image.naturalWidth > 0,
+          ),
+        ),
+      )
+      .toBe(true);
+    for (const variant of ['text', 'text-cn', 'brand', 'brand-color']) {
+      const bounds = await previews
+        .locator(`xpath=self::img[@src='${forms[variant]}']`)
+        .boundingBox();
+      expect(bounds && bounds.width / bounds.height).toBeGreaterThan(1.4);
+    }
+    const urls = drawer.getByRole('link', { name: 'Open SVG' });
+    await expect(urls).toHaveCount(6);
+    const copy = drawer.getByRole('button', { name: 'Copy URL' }).first();
+    await copy.click();
+    await expect(
+      drawer.getByRole('button', { name: 'Copied', exact: true }),
+    ).toBeVisible();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toBe(new URL(forms.color, page.url()).href);
+  }
+});
+
+test('user gets model-specific logos, attributed upstream assets, and monograms across search and drawers @site', async ({
+  page,
+}) => {
+  // Given a Claude model, a provider with an upstream image, and a provider without a logo.
+  await page.goto('/?model=anthropic/claude-sonnet-4-6');
+  const drawer = page.locator('#detail-dialog');
+  // When the user opens the model drawer.
+  // Then its own icon and variants are shown.
+  await expect(drawer.locator('#detail-logo img')).toHaveAttribute(
+    'src',
+    '/v2/logos/claude-color.svg',
+  );
+  await expect(
+    drawer.locator('#detail-logos img[src="/v2/logos/claude-text.svg"]'),
+  ).toBeVisible();
+  await page.goto('/providers/?provider=crossmodel');
+  await expect(
+    drawer.locator('#detail-logos').getByText('models.dev (MIT)'),
+  ).toBeVisible();
+  await expect(drawer.locator('#detail-logos img')).toHaveCount(1);
+  // When the user searches for an unbranded provider, then its initials appear in both views.
+  await page.goto('/providers/');
+  await page
+    .getByRole('button', { name: 'Search', exact: false })
+    .first()
+    .click();
+  await page.locator('#palette-query').fill('Requesty');
+  const result = page
+    .getByRole('option')
+    .filter({ hasText: 'Requesty' })
+    .first();
+  await expect(result.locator('.logo-monogram')).toHaveText('R');
+  await result.click();
+  await expect(drawer.locator('#detail-logo .logo-monogram')).toHaveText('R');
+  await expect(drawer.locator('#detail-logos')).toBeHidden();
+});

@@ -9,4 +9,5 @@ env = [ "TURION_API_TOKEN" ]
 name = "Turion"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "turion"
 schema = 2

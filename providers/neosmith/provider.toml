@@ -4,4 +4,5 @@ env = [ "NEOSMITH_API_KEY" ]
 name = "NeoSmith"
 npm = "@ai-sdk/openai"
 opencodeai = "@opencode/ai/providers/openai/responses"
+icon = "neosmith"
 schema = 2

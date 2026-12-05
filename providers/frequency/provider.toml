@@ -8,4 +8,5 @@ env = [ "FREQUENCY_API_KEY" ]
 name = "Frequency"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "frequency"
 schema = 2

@@ -4,4 +4,5 @@ env = [ "BERGET_API_KEY" ]
 name = "Berget.AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "berget"
 schema = 2

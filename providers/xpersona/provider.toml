@@ -4,4 +4,5 @@ env = [ "XPERSONA_API_KEY" ]
 name = "Xpersona"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "xpersona"
 schema = 2

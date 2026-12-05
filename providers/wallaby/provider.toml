@@ -8,4 +8,5 @@ env = [ "WALLABY_API_KEY" ]
 name = "Wallaby"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "wallaby"
 schema = 2

@@ -21,4 +21,5 @@ env = [ "OCI_GENAI_API_KEY" ]
 name = "OCI Generative AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "oci"
 schema = 2

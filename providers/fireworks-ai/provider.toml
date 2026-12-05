@@ -4,4 +4,5 @@ env = [ "FIREWORKS_API_KEY" ]
 name = "Fireworks AI"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/fireworks"
+icon = "fireworks"
 schema = 2

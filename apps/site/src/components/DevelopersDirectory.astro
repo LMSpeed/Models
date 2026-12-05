@@ -11,6 +11,10 @@ const t = messages[locale];
 const sorted = [...developers].sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
 ---
 <Directory locale={locale} section="developers" count={developers.length}>
+  <colgroup slot="columns" class="developer-columns">
+    <col class="col-dev-name" /><col class="col-dev-models" /><col class="col-dev-providers" />
+    <col class="col-dev-weights" /><col class="col-dev-released" /><col class="col-dev-desc" />
+  </colgroup>
   <TableHead initial="name" columns={[
     ['name', t.developer], ['models', t.models, 'number'], ['providers', t.providers, 'number'],
     ['weights', t.openWeights, 'number'], ['released', t.latestRelease, 'date'], ['description', t.descriptionLabel],
@@ -23,7 +27,7 @@ const sorted = [...developers].sort((a, b) => a.name.localeCompare(b.name, local
         <tr data-entry data-search={[name, id, description].join(' ')}>
           <th scope="row" data-value={name}>
             <a class="entity-link entity-with-logo" href={href} aria-label={name} data-detail="developer" data-id={id}>
-              <Logo icon={icon} size={20} />
+              <Logo icon={icon} name={name} size={20} />
               <span><span class="entity-name" title={name}>{name}</span><code class="entity-id">{id}</code></span>
             </a>
           </th>

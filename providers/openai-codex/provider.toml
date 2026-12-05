@@ -12,4 +12,5 @@ env = [ "CHATGPT_ACCESS_TOKEN" ]
 name = "OpenAI Codex (ChatGPT plan)"
 npm = "@ai-sdk/openai"
 opencodeai = "@opencode/ai/providers/openai/responses"
+icon = "openai"
 schema = 2

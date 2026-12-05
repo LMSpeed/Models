@@ -4,4 +4,5 @@ env = [ "EVROC_API_KEY" ]
 name = "evroc"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "evroc"
 schema = 2

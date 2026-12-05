@@ -4,4 +4,5 @@ env = [ "HYPER_API_KEY" ]
 name = "Charm Hyper"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "hyper"
 schema = 2

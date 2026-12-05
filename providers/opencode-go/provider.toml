@@ -4,4 +4,5 @@ env = [ "OPENCODE_API_KEY" ]
 name = "OpenCode Go"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "opencode"
 schema = 2

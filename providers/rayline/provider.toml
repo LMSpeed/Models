@@ -8,4 +8,5 @@ env = [ "RAYLINE_API_KEY" ]
 name = "Rayline"
 npm = "@ai-sdk/anthropic"
 opencodeai = "@opencode/ai/providers/anthropic-compatible"
+icon = "rayline"
 schema = 2

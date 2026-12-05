@@ -4,4 +4,5 @@ env = [ "OFOX_API_KEY" ]
 name = "Ofox"
 npm = "@ai-sdk/openai-compatible"
 opencodeai = "@opencode/ai/providers/openai-compatible"
+icon = "ofox"
 schema = 2
