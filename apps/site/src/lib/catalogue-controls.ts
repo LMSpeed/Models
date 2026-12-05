@@ -1,186 +1,375 @@
-const modelsTab = document.querySelector<HTMLAnchorElement>('#models-tab');
-const providersTab =
-  document.querySelector<HTMLAnchorElement>('#providers-tab');
-const modelsPanel = document.querySelector<HTMLElement>('#models');
-const providersPanel = document.querySelector<HTMLElement>('#providers');
+import {
+  type DetailKind,
+  detailKinds,
+  type Locale,
+  messages,
+  modelPath,
+  providerPath,
+} from './catalogue';
+import {
+  renderDeveloper,
+  renderModel,
+  renderProvider,
+  setupProviderListings,
+} from './details';
+import { element } from './element';
+import { loadSearchIndex, logoImage, setupSearch } from './search-controls';
+import { setupFilter, setupTable } from './table-controls';
 
-if (modelsTab && providersTab && modelsPanel && providersPanel) {
-  const tabs = [modelsTab, providersTab];
-  const panels = [modelsPanel, providersPanel];
-  let active = location.hash === '#providers' ? 1 : 0;
-  const selectTab = (index: number) => {
-    active = index;
-    for (const [position, tab] of tabs.entries()) {
-      const selected = index === position;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panels[position].hidden = !selected;
-    }
-  };
-  for (const [index, tab] of tabs.entries()) {
-    tab.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-        return;
-      event.preventDefault();
-      selectTab(index);
-      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
-    });
-    tab.addEventListener('keydown', (event) => {
-      const next = {
-        ArrowLeft: 1 - index,
-        ArrowRight: 1 - index,
-        Home: 0,
-        End: 1,
-      }[event.key];
-      if (next === undefined && event.key !== ' ') return;
-      event.preventDefault();
-      const target = tabs[next ?? index];
-      target.focus();
-      target.click();
-    });
+const locale = document.documentElement.lang as Locale;
+const t = messages[locale];
+const dialogs = Array.from(document.querySelectorAll('dialog'));
+const drawer = element<HTMLDialogElement>(document, '#detail-dialog');
+const detailKind = element<HTMLElement>(document, '#detail-kind');
+const detailTitle = element<HTMLElement>(document, '#detail-title');
+const detailId = element<HTMLElement>(document, '#detail-id');
+const detailLogo = element<HTMLElement>(document, '#detail-logo');
+const detailCopy = element<HTMLButtonElement>(document, '#detail-copy');
+const detailContent = element<HTMLElement>(document, '#detail-content');
+let detailRequest: AbortController | undefined;
+
+const localeLinks =
+  document.querySelectorAll<HTMLAnchorElement>('[data-locale-path]');
+function updateLocaleLinks() {
+  for (const link of localeLinks) {
+    link.href = `${link.dataset.localePath}${location.search}${location.hash}`;
   }
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#providers') selectTab(1);
-    else if (location.hash === '#models' || !location.hash) selectTab(0);
-    else selectTab(active);
-  });
-  selectTab(active);
 }
 
-const search = document.querySelector<HTMLInputElement>('#search');
-const body = document.querySelector<HTMLTableSectionElement>('#model-rows');
-const form = document.querySelector<HTMLFormElement>('#filters');
-if (search && body && form) {
-  const rows = Array.from(body.rows);
-  const fields = [search, ...form.querySelectorAll('select')];
-  const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-sort]'),
-  );
-  const params = new URLSearchParams(location.search);
-  const requestedSort = params.get('sort');
-  let sort =
-    buttons.some((button) => button.dataset.sort === requestedSort) &&
-    requestedSort
-      ? requestedSort
-      : 'released';
-  let descending = params.get('direction') !== 'asc';
-  const numericKeys = new Set(['context', 'parameters', 'providerCount']);
+function replaceUrl(update: (query: URLSearchParams) => void) {
+  const url = new URL(location.href);
+  update(url.searchParams);
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  updateLocaleLinks();
+}
 
-  for (const field of fields) {
-    field.value = params.get(field.name) ?? '';
-    if (field instanceof HTMLSelectElement && field.selectedIndex < 0)
-      field.value = '';
+function show(dialog: HTMLDialogElement) {
+  for (const other of dialogs) {
+    if (other !== dialog && other.open && other !== drawer) other.close();
+  }
+  if (!dialog.open) dialog.showModal();
+}
+
+function openDetail(kind: DetailKind, id: string) {
+  replaceUrl((query) => {
+    for (const key of detailKinds) query.delete(key);
+    query.set(kind, id);
+  });
+  void openDrawer(kind, id);
+}
+
+const palette = element<HTMLDialogElement>(document, '#search-dialog');
+const prepareSearch = setupSearch(palette, locale, openDetail);
+
+async function openDrawer(kind: DetailKind, id: string) {
+  detailRequest?.abort();
+  const request = new AbortController();
+  detailRequest = request;
+  detailKind.textContent = t[kind];
+  detailTitle.textContent = id;
+  detailId.textContent = id;
+  detailCopy.dataset.copy = id;
+  detailCopy.textContent = t.copy;
+  detailLogo.hidden = true;
+  detailLogo.replaceChildren();
+  const progress = document.createElement('p');
+  progress.setAttribute('role', 'status');
+  progress.textContent = t.loading;
+  detailContent.replaceChildren(progress);
+  show(drawer);
+  drawer.querySelector('.drawer-body')?.scrollTo(0, 0);
+
+  function render(name: string, icon: string | undefined, html: string) {
+    detailTitle.textContent = name;
+    detailLogo.replaceChildren(logoImage(icon, 28));
+    detailLogo.hidden = false;
+    detailContent.innerHTML = html;
   }
 
-  const refresh = () => {
-    const query = search.value.trim().toLowerCase();
-    let count = 0;
-    for (const row of rows) {
-      const matches =
-        (!query || row.dataset.search?.includes(query)) &&
-        fields.every(
-          (field) =>
-            field === search ||
-            !field.value ||
-            row.dataset[field.name]?.split(' ').includes(field.value),
-        );
-      row.hidden = !matches;
-      if (matches) count++;
+  try {
+    if (
+      !/^[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)?$/.test(id) ||
+      (kind === 'model') !== id.includes('/')
+    ) {
+      throw new Error('Invalid detail ID');
     }
-    const counter = document.querySelector('#result-count');
-    if (counter) counter.textContent = String(count);
-    const empty = document.querySelector<HTMLElement>('#empty-state');
-    if (empty) empty.hidden = count !== 0;
-    const url = new URL(location.href);
-    for (const field of fields) {
-      if (field.value) url.searchParams.set(field.name, field.value);
-      else url.searchParams.delete(field.name);
-    }
-    if (sort === 'released' && descending) {
-      url.searchParams.delete('sort');
-      url.searchParams.delete('direction');
-    } else {
-      url.searchParams.set('sort', sort);
-      url.searchParams.set('direction', descending ? 'desc' : 'asc');
-    }
-    history.replaceState(null, '', url);
-  };
-
-  const order = () => {
-    const sorted = [...rows].sort((a, b) => {
-      const left = a.dataset[sort] ?? '';
-      const right = b.dataset[sort] ?? '';
-      if (!left && right) return 1;
-      if (left && !right) return -1;
-      const result = numericKeys.has(sort)
-        ? Number(left) - Number(right)
-        : left.localeCompare(right, 'en', { numeric: true });
-      return (
-        (descending ? -result : result) ||
-        (a.dataset.model ?? '').localeCompare(b.dataset.model ?? '')
+    if (kind === 'developer') {
+      const index = await loadSearchIndex();
+      if (request.signal.aborted) return;
+      const developer = index.find(
+        (item) => item.kind === 'developer' && item.id === id,
       );
-    });
-    body.append(...sorted);
-    for (const button of buttons) {
-      const header = button.closest('th');
-      const selected = button.dataset.sort === sort;
-      if (selected)
-        header?.setAttribute(
-          'aria-sort',
-          descending ? 'descending' : 'ascending',
-        );
-      else header?.removeAttribute('aria-sort');
-      const icon = button.querySelector('.sort-icon');
-      if (icon) icon.textContent = selected ? (descending ? '↓' : '↑') : '↕';
+      if (!developer) throw new Error('Unknown developer');
+      render(
+        developer.name,
+        developer.icon,
+        renderDeveloper(developer, locale, index),
+      );
+    } else {
+      const path = kind === 'model' ? modelPath(id) : providerPath(id);
+      const response = await fetch(path, { signal: request.signal });
+      if (!response.ok) throw new Error('Entry unavailable');
+      if (kind === 'model') {
+        const [model, index] = await Promise.all([
+          response.json(),
+          loadSearchIndex().catch(() => []),
+        ]);
+        if (request.signal.aborted) return;
+        render(model.name, model.icon, renderModel(model, locale, index));
+      } else {
+        const provider = await response.json();
+        if (request.signal.aborted) return;
+        render(provider.name, provider.icon, renderProvider(provider, locale));
+        setupProviderListings(detailContent, locale);
+      }
     }
-  };
-
-  for (const field of fields)
-    field.addEventListener(field === search ? 'input' : 'change', refresh);
-  form.addEventListener('submit', (event) => event.preventDefault());
-  form.addEventListener('reset', (event) => {
-    event.preventDefault();
-    for (const field of fields) field.value = '';
-    refresh();
-    search.focus();
-  });
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const next = button.dataset.sort ?? 'name';
-      descending =
-        sort === next
-          ? !descending
-          : numericKeys.has(next) || next === 'released';
-      sort = next;
-      order();
-      refresh();
-    });
+  } catch {
+    if (request.signal.aborted) return;
+    progress.textContent = t.loadFailed;
+    const retry = document.createElement('button');
+    retry.className = 'button';
+    retry.textContent = t.retry;
+    retry.addEventListener('click', () => void openDrawer(kind, id));
+    detailContent.append(retry);
   }
-  document.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      if (modelsPanel?.hidden) modelsTab?.click();
-      search.focus();
-    }
-  });
-  if (requestedSort !== null || !descending) order();
-  refresh();
 }
 
-document
-  .querySelector<HTMLSelectElement>('#language')
-  ?.addEventListener('change', (event) => {
-    if (!(event.currentTarget instanceof HTMLSelectElement)) return;
-    const target = new URL(location.href);
-    target.pathname = event.currentTarget.value;
-    location.assign(target);
-  });
+function restoreDrawer() {
+  const query = new URLSearchParams(location.search);
+  for (const kind of detailKinds) {
+    const id = query.get(kind);
+    if (!id) continue;
+    void openDrawer(kind, id);
+    return;
+  }
+  if (drawer.open) drawer.close();
+}
 
-document.querySelector('#theme')?.addEventListener('click', () => {
-  const dark =
-    document.documentElement.classList.contains('dark') ||
-    (!document.documentElement.classList.contains('light') &&
-      matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', !dark);
-  document.documentElement.classList.toggle('light', dark);
+drawer.addEventListener('close', () => {
+  if (drawer.open) return;
+  detailRequest?.abort();
+  replaceUrl((query) => {
+    for (const key of detailKinds) query.delete(key);
+  });
 });
+
+const main = element<HTMLElement>(document, '.page-scroll');
+const form = element<HTMLFormElement>(main, '#filters');
+const input = element<HTMLInputElement>(form, 'input[type=search]');
+const table = element<HTMLTableElement>(main, 'table');
+const fields = Array.from(
+  form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'),
+);
+const pills = Array.from(
+  form.querySelectorAll<HTMLButtonElement>('button[data-type]'),
+);
+const type = form.querySelector<HTMLSelectElement>('select[name=type]');
+const count = element<HTMLElement>(form, '#result-count');
+const empty = element<HTMLElement>(main, '#empty-state');
+const { rows, sort } = setupTable(table, locale, (key, direction) => {
+  replaceUrl((query) => {
+    query.set('sort', key);
+    query.set('direction', direction);
+  });
+});
+
+const fieldValue = (field: HTMLInputElement | HTMLSelectElement) =>
+  field instanceof HTMLInputElement && field.type === 'checkbox'
+    ? field.checked
+      ? field.value
+      : ''
+    : field.value;
+const filter = setupFilter(
+  rows,
+  input,
+  (row) =>
+    fields.every((field) => {
+      const value = fieldValue(field);
+      return (
+        field === input ||
+        !value ||
+        Boolean(row.dataset[field.name]?.split(' ').includes(value))
+      );
+    }),
+  (matches) => {
+    count.textContent = matches.toLocaleString(locale);
+    empty.hidden = matches > 0;
+    for (const pill of pills)
+      pill.setAttribute(
+        'aria-pressed',
+        String(pill.dataset.type === type?.value),
+      );
+  },
+);
+
+function saveFilters() {
+  filter();
+  replaceUrl((query) => {
+    for (const field of fields) {
+      const value = fieldValue(field);
+      if (value) query.set(field.name, value);
+      else query.delete(field.name);
+    }
+  });
+}
+
+function restoreFilters() {
+  const query = new URLSearchParams(location.search);
+  for (const field of fields) {
+    const value = query.get(field.name) ?? '';
+    if (field instanceof HTMLInputElement && field.type === 'checkbox') {
+      field.checked = value === field.value;
+    } else {
+      field.value = value;
+      if (field instanceof HTMLSelectElement && field.selectedIndex < 0)
+        field.value = '';
+    }
+  }
+  const key = query.get('sort');
+  if (key) sort(key, query.get('direction') === 'desc');
+  filter();
+}
+
+form.addEventListener('submit', (event) => event.preventDefault());
+form.addEventListener('reset', (event) => {
+  event.preventDefault();
+  for (const field of fields) {
+    if (field instanceof HTMLInputElement && field.type === 'checkbox')
+      field.checked = false;
+    else field.value = '';
+  }
+  saveFilters();
+  input.focus();
+});
+form.addEventListener('change', saveFilters);
+input.addEventListener('input', saveFilters);
+for (const pill of pills) {
+  pill.addEventListener('click', () => {
+    if (type) type.value = pill.dataset.type ?? '';
+    saveFilters();
+  });
+}
+
+for (const shortcut of document.querySelectorAll('[data-shortcut]')) {
+  if (/Mac|iPhone|iPad/i.test(navigator.userAgent)) shortcut.textContent = '⌘K';
+}
+
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    show(palette);
+    prepareSearch();
+  }
+});
+
+for (const dialog of dialogs) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      dialog.close();
+  });
+}
+
+const sdkTabs = Array.from(
+  document.querySelectorAll<HTMLButtonElement>('.sdk-tabs [role=tab]'),
+);
+function selectTab(tab: HTMLButtonElement) {
+  for (const option of sdkTabs) {
+    const selected = option === tab;
+    option.setAttribute('aria-selected', String(selected));
+    option.tabIndex = selected ? 0 : -1;
+    const panel = document.getElementById(
+      option.getAttribute('aria-controls') ?? '',
+    );
+    if (panel) panel.hidden = !selected;
+  }
+}
+for (const [index, tab] of sdkTabs.entries()) {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    const length = sdkTabs.length;
+    const next = {
+      ArrowRight: (index + 1) % length,
+      ArrowLeft: (index + length - 1) % length,
+      Home: 0,
+      End: length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    sdkTabs[next].focus();
+    selectTab(sdkTabs[next]);
+  });
+}
+
+async function copy(button: HTMLButtonElement) {
+  const value = button.dataset.copy ?? '';
+  try {
+    await navigator.clipboard.writeText(value);
+    if (button.dataset.copy === value) button.textContent = t.copied;
+  } catch {
+    if (button.dataset.copy === value) button.textContent = t.copyFailed;
+  }
+  window.setTimeout(() => {
+    if (button.dataset.copy === value) button.textContent = t.copy;
+  }, 1600);
+}
+
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const target = event.target;
+  const trigger = target.closest<HTMLButtonElement>('[data-open]');
+  if (trigger) {
+    const dialog = dialogs.find((item) => item.id === trigger.dataset.open);
+    if (dialog) {
+      show(dialog);
+      if (dialog === palette) prepareSearch();
+    }
+    return;
+  }
+  if (target.closest('[data-close]')) {
+    target.closest('dialog')?.close();
+    return;
+  }
+  const copyButton = target.closest<HTMLButtonElement>('[data-copy]');
+  if (copyButton) {
+    void copy(copyButton);
+    return;
+  }
+  if (
+    event.defaultPrevented ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const anchor = target.closest<HTMLAnchorElement>('a');
+  const row = target.closest<HTMLTableRowElement>('tr[data-entry]');
+  const detail =
+    anchor ??
+    (getSelection()?.isCollapsed
+      ? row?.querySelector<HTMLAnchorElement>('a[data-detail]')
+      : undefined);
+  const kind = detail?.dataset.detail as DetailKind | undefined;
+  const id = detail?.dataset.id;
+  if (kind && id) {
+    event.preventDefault();
+    openDetail(kind, id);
+  }
+});
+
+window.addEventListener('hashchange', updateLocaleLinks);
+window.addEventListener('popstate', () => {
+  updateLocaleLinks();
+  restoreFilters();
+  restoreDrawer();
+});
+updateLocaleLinks();
+restoreFilters();
+restoreDrawer();

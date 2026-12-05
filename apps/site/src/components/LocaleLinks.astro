@@ -1,0 +1,11 @@
+---
+import { type Locale, localeLabels, localePath, locales, messages, type Section } from '../lib/catalogue';
+
+interface Props { locale: Locale; section: Section }
+const { locale, section } = Astro.props;
+---
+<nav class="locales" aria-label={messages[locale].language}>
+  {locales.map(language => (
+    <a href={localePath(language, section)} data-locale-path={localePath(language, section)} lang={language} hreflang={language} aria-current={language === locale ? 'true' : undefined}>{localeLabels[language]}</a>
+  ))}
+</nav>

@@ -1,131 +1,130 @@
 ---
 import '@fontsource-variable/noto-sans';
-import { catalog } from '@lmspeed/models-publish';
-import {
-  type Locale,
-  localePath,
-  locales,
-  messages,
-  siteUrl,
-} from '../lib/catalogue';
+import { type Locale, localePath, locales, markdownPath, messages, type Section, siteUrl } from '../lib/catalogue';
+import { glyphs } from '../lib/glyphs';
 import '../styles/catalogue.css';
+import DevelopersDirectory from './DevelopersDirectory.astro';
+import DirectoryLinks from './DirectoryLinks.astro';
+import HelpDialog from './HelpDialog.astro';
+import Icon from './Icon.astro';
+import LocaleLinks from './LocaleLinks.astro';
 import ModelsDirectory from './ModelsDirectory.astro';
 import ProvidersDirectory from './ProvidersDirectory.astro';
 
 interface Props {
-  locale?: Locale;
+  locale: Locale;
+  section: Section;
 }
-const { locale = 'en' } = Astro.props;
+const { locale, section } = Astro.props;
 const t = messages[locale];
-const canonical = `${siteUrl}${localePath(locale)}`;
-const counts = catalog.api.counts;
-const snippets = {
-  HTTP: `curl ${siteUrl}/v2/models/openai/gpt-5.json
-curl ${siteUrl}/v2/providers/openai.json
-curl ${siteUrl}/v2/api.json`,
-  'JavaScript / TypeScript': `import { Client } from '@lmspeed/models';
-
-const client = new Client();
-const model = await client.fetchModel('openai/gpt-5');
-const provider = await client.fetchProvider('openai');
-const catalog = await client.refresh();`,
-};
+const canonical = `${siteUrl}${localePath(locale, section)}`;
+const title = `${section === 'models' ? t.title : t[section]} · LMSpeed Models`;
+const description = section === 'models' ? t.description : `${t[section]} · ${t.description}`;
+const ogLocales = { en: 'en_US', zh: 'zh_CN', ru: 'ru_RU' };
+const github = 'https://github.com/LMSpeed/models';
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{t.title} · LMSpeed</title>
-    <meta name="description" content={t.description} />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LMSpeed Models" />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales.filter(language => language !== locale).map(language => <meta property="og:locale:alternate" content={ogLocales[language]} />)}
     <link rel="icon" href="/logo.png" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} />
-    {locales.map(language => <link rel="alternate" hreflang={language} href={`${siteUrl}${localePath(language)}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+    <link rel="alternate" type="text/markdown" href={`${siteUrl}${markdownPath(locale)}`} />
+    {locales.map(language => <link rel="alternate" hreflang={language} href={`${siteUrl}${localePath(language, section)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${localePath('en', section)}`} />
   </head>
   <body>
+    <svg width="0" height="0" class="glyph-library" aria-hidden="true">
+      {Object.entries(glyphs).map(([name, shape]) => <symbol id={`glyph-${name}`} viewBox="0 0 24 24" set:html={shape} />)}
+    </svg>
     <a class="skip" href="#directory">{t.skip}</a>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href={localePath(locale)} aria-label="LMSpeed Models">
-          <img src="/logo.png" alt="" width="32" height="32" />
-          <span>LMSpeed</span><span class="brand-section">Models</span>
-        </a>
-        <nav aria-label="LMSpeed Models">
-          <a href="#directory">{t.models} / {t.providers}</a>
-          <a href="#get-started">{t.docs}</a>
-          <a href="/coverage/models-dev.json">{t.coverage}</a>
-        </nav>
-        <div class="header-actions">
-          <label class="language">
-            <span class="sr-only">{t.language}</span>
-            <select id="language">
-              {locales.map(language => (
-                <option value={localePath(language)} selected={locale === language}>
-                  {{en: 'EN', zh: '简中', ru: 'RU'}[language]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="button" id="theme" class="icon-button" aria-label={t.theme}>◐</button>
-          <a class="github-link" href="https://github.com/LMSpeed/models">GitHub ↗</a>
-        </div>
+      <div class="identity">
+        <a class="brand" href={localePath(locale)}>LMSPEED <span>MODELS</span></a>
+        <span class="slash" aria-hidden="true"></span>
+        <span class="tagline">{t.tagline}</span>
+      </div>
+      <div class="header-actions">
+        <div class="desktop-nav"><DirectoryLinks locale={locale} section={section} /></div>
+        <a class="icon-button github-link" href={github} aria-label="GitHub" title="GitHub"><Icon name="github" size={20} /></a>
+        <button class="button search-trigger" type="button" data-open="search-dialog" aria-label={t.searchAction}>
+          <Icon name="search" size={17} /><span>{t.searchAction}</span><kbd data-shortcut aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <button class="button primary header-help" type="button" data-open="help-dialog">{t.docs}</button>
+        <div class="desktop-locales"><LocaleLinks locale={locale} section={section} /></div>
+        <button class="icon-button mobile-trigger" type="button" data-open="mobile-dialog" aria-label={t.menu}>
+          <Icon name="menu" size={20} />
+        </button>
       </div>
     </header>
-    <main>
-      <section class="page-heading">
-        <div>
-          <h1>{t.title}</h1>
-          <p>{t.description}</p>
-        </div>
-        <a class="primary-button" href="/v2/api.json" download="lmspeed-models-v2.json">↓ {t.download}</a>
-      </section>
-      <div class="data-meta">
-        <span>{counts.models.toLocaleString(locale)} {t.showing}</span>
-        <span>{counts.developers.toLocaleString(locale)} {t.developersCount}</span>
-        <a href="/deployment.json"><code>{catalog.api.buildHash.slice(0, 12)}</code></a>
+    {section === 'models' && <ModelsDirectory locale={locale} />}
+    {section === 'providers' && <ProvidersDirectory locale={locale} />}
+    {section === 'developers' && <DevelopersDirectory locale={locale} />}
+
+    <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+      <h2 class="sr-only" id="search-title">{t.searchAction}</h2>
+      <div class="palette-field">
+        <Icon name="search" size={22} />
+        <label class="sr-only" for="palette-query">{t.searchCatalog}</label>
+        <input id="palette-query" role="combobox" type="text" autocomplete="off" placeholder={t.searchCatalog} aria-controls="palette-results" aria-expanded="false" aria-autocomplete="list" />
+        <button class="escape-key" type="button" data-close aria-label={t.close}><kbd>Esc</kbd></button>
       </div>
-      <div id="directory">
-        <div class="catalogue-tabs" role="tablist" aria-label={`${t.models} / ${t.providers}`}>
-          <a href="#models" id="models-tab" role="tab" aria-controls="models" aria-selected="true">{t.models}</a>
-          <a href="#providers" id="providers-tab" role="tab" aria-controls="providers" aria-selected="false">{t.providers}</a>
-        </div>
-        <ModelsDirectory locale={locale} />
-        <ProvidersDirectory locale={locale} />
+      <div class="palette-scroll">
+        <p id="palette-status" role="status"></p>
+        <div id="palette-results" role="listbox" aria-label={t.matches}></div>
+        <button id="palette-retry" type="button" class="button" hidden>{t.retry}</button>
       </div>
-      <section id="get-started" class="docs-section">
-        <div>
-          <h2>{t.readDocs}</h2>
-          <p>{t.docsDescription}</p>
-          <div class="api-links">
-            <a href="/v2/api.json">API v2 ↗</a>
-            <a href="/v2/schema.json">JSON Schema ↗</a>
-            <a href="/logos.json">logos.json ↗</a>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> {t.navigate}</span>
+        <span><kbd>↵</kbd> {t.select}</span>
+        <span><kbd>Esc</kbd> {t.dismiss}</span>
+      </div>
+    </dialog>
+
+    <HelpDialog locale={locale} />
+
+    <dialog id="mobile-dialog" class="mobile-dialog" aria-labelledby="menu-title">
+      <div class="dialog-head">
+        <h2 id="menu-title">{t.menu}</h2>
+        <button class="icon-button" type="button" data-close aria-label={t.close}><Icon name="close" size={20} /></button>
+      </div>
+      <div class="mobile-content">
+        <DirectoryLinks locale={locale} section={section} />
+        <button class="button" type="button" data-open="search-dialog"><Icon name="search" />{t.searchAction}</button>
+        <button class="button" type="button" data-open="help-dialog">{t.docs}</button>
+        <a class="button" href={github}><Icon name="github" />GitHub</a>
+        <LocaleLinks locale={locale} section={section} />
+      </div>
+    </dialog>
+
+    <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+      <div class="drawer-bar">
+        <span class="drawer-kind" id="detail-kind"></span>
+        <LocaleLinks locale={locale} section={section} />
+        <button class="icon-button" type="button" data-close aria-label={t.close}><Icon name="close" size={20} /></button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-heading">
+          <span class="logo" id="detail-logo" hidden></span>
+          <div><h2 id="detail-title">{t.loading}</h2>
+            <div class="identity-line"><code id="detail-id"></code><button type="button" class="button copy" id="detail-copy" data-copy="">{t.copy}</button></div>
           </div>
         </div>
-        <div class="code-examples">
-          {Object.entries(snippets).map(([language, code]) => (
-            <details open={language === 'HTTP'}>
-              <summary>{language}</summary>
-              <pre><code>{code}</code></pre>
-            </details>
-          ))}
-        </div>
-      </section>
-    </main>
-    <footer>
-      <span>{t.maintained} · <a href="https://lmspeed.net">lmspeed.net ↗</a></span>
-      <div class="footer-links">
-        <a href="/licenses/models-dev.txt">{t.licenses}</a>
-        <a href="/llms.txt">For AI / llms.txt</a>
-        <a href="/v2/api.json">API v2</a>
+        <div id="detail-content"></div>
       </div>
-    </footer>
+    </dialog>
     <script src="../lib/catalogue-controls.ts"></script>
   </body>
 </html>

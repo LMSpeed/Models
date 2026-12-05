@@ -1,0 +1,48 @@
+---
+import { displayNumber, type Locale, messages, type Section } from '../lib/catalogue';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  section: Section;
+  count: number;
+}
+const { locale, section, count } = Astro.props;
+const t = messages[locale];
+const filter = { models: t.filterModels, providers: t.filterProviders, developers: t.filterDevelopers }[section];
+---
+<main class="page-scroll" id="directory" tabindex="-1">
+  <h1 class="sr-only">{t[section]}</h1>
+  <form id="filters" class="toolbar" aria-label={filter}>
+    <div class="toolbar-line">
+      <p class="directory-count" role="status">
+        <strong id="result-count">{displayNumber(count, locale)}</strong> {t[`${section}Label`]}
+      </p>
+      <label class="filter-search">
+        <Icon name="search" />
+        <span class="sr-only">{filter}</span>
+        <input type="search" name="q" placeholder={filter} autocomplete="off" />
+        <kbd data-shortcut aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <slot name="filters" />
+      <button class="quiet clear" type="reset">{t.clear}</button>
+    </div>
+    <slot name="quick" />
+  </form>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The table scroll region must be keyboard reachable. -->
+  <section id={section} class:list={['table-scroll', section]} tabindex="0" aria-label={t[section]}>
+    <table class="directory-table">
+      <caption class="sr-only">{t[section]}</caption>
+      <slot name="columns" />
+      <slot />
+    </table>
+    <p class="empty-state" id="empty-state" hidden>{t.noResults}</p>
+  </section>
+  <footer class="directory-footer">
+    <span class="scroll-hint">{t.tableScroll}</span>
+    {section === 'models' && <span class="price-hint" title={t.minimumPrice}>{t.price} · USD / 1M</span>}
+    <a href={section === 'models' ? '/v2/models.json' : section === 'providers' ? '/v2/index.json' : '/v2/models.json'}>{t.json} <Icon name="external" size={12} /></a>
+    <a href="/llms.txt">llms.txt <Icon name="external" size={12} /></a>
+    <a href="/licenses/models-dev.txt">{t.licenses}</a>
+  </footer>
+</main>

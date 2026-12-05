@@ -1,183 +1,116 @@
 ---
-import { catalog, logoPath } from '@lmspeed/models-publish';
-import {
-  catalogueRows,
-  displayNumber,
-  type Locale,
-  messages,
-  modelModalities,
-  modelPath,
-} from '../lib/catalogue';
+import { catalog } from '@lmspeed/models-publish';
+import { booleanText, detailPath, developerId, displayNumber, formatCost, type Locale, messages, missing, modelModalities, parametersText } from '../lib/catalogue';
+import { aliasesByModel, developers, modelPrices, models } from '../lib/directory-data';
+import Directory from './Directory.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import TableHead from './TableHead.astro';
 
-interface Props {
-  locale: Locale;
-}
+interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
-const models = catalogueRows(catalog.modelCards);
-const types = [...new Set(models.map(({ type }) => type))].sort();
-const modalities = [...new Set(models.flatMap(modelModalities))].sort();
-const developers = Object.entries(catalog.models.developers).sort(
-  ([, a], [, b]) => a.name.localeCompare(b.name, locale),
-);
-const columns = [
-  ['name', t.model],
-  ['developerName', t.developer],
-  ['type', t.type],
-  ['', t.modality],
-  ['context', t.limits],
-  ['parameters', t.parameters],
-  ['', t.benchmarks],
-  ['providerCount', t.providers],
-  ['released', t.released],
-] as const;
-const aliasesByModel = new Map<string, string[]>();
-for (const [alias, id] of Object.entries(catalog.models.aliases)) {
-  const aliases = aliasesByModel.get(id) ?? [];
-  aliases.push(alias);
-  aliasesByModel.set(id, aliases);
-}
+const types = [...new Set(models.map(({ type }) => type))].sort((a, b) => t.types[a].localeCompare(t.types[b], locale));
+const modalityLabels = { text: t.text, image: t.modalityImage, audio: t.modalityAudio, video: t.modalityVideo, pdf: t.pdf, embedding: t.types.embedding, reranking: t.types.reranking, decision: t.types.decision };
+type Modality = keyof typeof modalityLabels;
+const mainModalities = ['text', 'image', 'audio', 'video', 'pdf'] as const;
+const actualModalities = [...new Set(models.flatMap(modelModalities))].sort();
+const quickTypes = ['chat', 'image', 'video', 'audio', 'embedding'] as const;
+const orderedDevelopers = [...developers].sort((a, b) => a.name.localeCompare(b.name, locale));
 ---
-
-<section id="models" class="catalogue" role="tabpanel" aria-labelledby="models-tab">
-  <search>
-    <form class="toolbar" id="filters">
-    <div class="search-field">
-      <label for="search" class="sr-only">{t.searchLabel}</label>
-      <input type="search" id="search" name="q" placeholder={t.search} autocomplete="off" />
-      <kbd>⌘/Ctrl K</kbd>
-    </div>
-    <label class="filter">
+<Directory locale={locale} section="models" count={models.length}>
+  <div class="filter-selects" slot="filters">
+    <label>
       <span class="sr-only">{t.type}</span>
       <select name="type">
         <option value="">{t.allTypes}</option>
         {types.map(type => <option value={type}>{t.types[type]}</option>)}
       </select>
     </label>
-    <label class="filter">
+    <label>
       <span class="sr-only">{t.modality}</span>
       <select name="modality">
         <option value="">{t.allModalities}</option>
-        {modalities.map(modality => <option value={modality}>{modality}</option>)}
+        {actualModalities.map(modality => <option value={modality}>{modalityLabels[modality as Modality] ?? modality}</option>)}
       </select>
     </label>
-    <label class="filter">
+    <label>
       <span class="sr-only">{t.developer}</span>
-      <select name="developer">
+      <select name="by">
         <option value="">{t.allDevelopers}</option>
-        {developers.map(([id, developer]) => <option value={id}>{developer.name}</option>)}
+        {orderedDevelopers.map(({ id, name }) => <option value={id}>{name}</option>)}
       </select>
     </label>
-    <label class="filter">
-      <span class="sr-only">{t.weights}</span>
-      <select name="weights">
-        <option value="">{t.allWeights}</option>
-        <option value="open">{t.open}</option>
-        <option value="closed">{t.closed}</option>
-        <option value="unknown">{t.unknown}</option>
-      </select>
-    </label>
-    <button class="reset-button" type="reset">{t.reset}</button>
-    </form>
-  </search>
-  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll the table without tabbing through its links. -->
-  <section class="table-scroll" tabindex="0" aria-label={t.models}>
-    <table>
-      <caption class="sr-only">{t.models}</caption>
-      <thead>
-        <tr>
-          {columns.map(([key, title]) => (
-            <th scope="col" aria-sort={key === 'released' ? 'descending' : undefined}>
-              {key ? <button type="button" data-sort={key}>{title}<span class="sort-icon" aria-hidden="true">{key === 'released' ? '↓' : '↕'}</span></button> : title}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody id="model-rows">
-        {models.map(model => {
-          const developerId = model.id.split('/')[0];
-          const developer = catalog.models.developers[developerId];
-          const search = [model.id, model.name, developer.name, ...aliasesByModel.get(model.id) ?? []];
-          const limits = [
-            [t.context, model.limit?.context],
-            [t.input, model.limit?.input],
-            [t.output, model.limit?.output],
-          ] as const;
-          return (
-            <tr data-model={model.id}
-              data-search={search.join(' ').toLowerCase()}
-              data-developer={developerId}
-              data-developer-name={developer.name}
-              data-type={model.type}
-              data-modality={modelModalities(model).join(' ')}
-              data-weights={model.open_weights === undefined ? 'unknown' : model.open_weights ? 'open' : 'closed'}
-              data-name={model.name}
-              data-context={model.limit?.context}
-              data-parameters={model.parameters?.total_billions}
-              data-provider-count={model.providers.length}
-              data-released={model.release_date}>
-              <th scope="row">
-                <div class="model-cell">
-                  <img src={logoPath(model.icon)} width="24" height="24" alt="" loading="lazy" />
-                  <div>
-                    <a href={modelPath(model.id)} title={model.name}>{model.name}</a>
-                    <span class="model-id" title={model.id}>{model.id}</span>
-                  </div>
-                </div>
-              </th>
-              <td>{developer.website?.startsWith('https://') ? <a href={developer.website}>{developer.name}</a> : developer.name}</td>
-              <td>{t.types[model.type]}</td>
-              <td class="wrapping">
-                <span class="cell-line"><span>{t.input}:</span> {model.modalities.input.join(', ') || '—'}</span>
-                <span class="cell-line"><span>{t.output}:</span> {model.modalities.output.join(', ') || '—'}</span>
-              </td>
-              <td class="number">
-                {limits.some(([, value]) => value !== undefined)
-                  ? limits.filter(([, value]) => value !== undefined).map(([label, value]) => <span class="cell-line"><span>{label}:</span> {displayNumber(value, locale)}</span>)
-                  : '—'}
-              </td>
-              <td class="number">
-                {model.parameters ? (
-                  <>
-                    {model.parameters.total_billions !== undefined && <span class="cell-line"><span>{t.total}:</span> {displayNumber(model.parameters.total_billions, locale)}B</span>}
-                    {model.parameters.active_billions !== undefined && <span class="cell-line"><span>{t.active}:</span> {displayNumber(model.parameters.active_billions, locale)}B</span>}
-                    {model.parameters.architecture && <span class="cell-line">{model.parameters.architecture}</span>}
-                  </>
-                ) : '—'}
-              </td>
-              <td class="wrapping">
-                {model.benchmarks?.length ? (
-                  <>
-                    <span>{model.benchmarks[0].name} · {model.benchmarks[0].score}</span>
-                    <details>
-                      <summary>{t.benchmarks} ({model.benchmarks.length})</summary>
-                      <ul>
-                        {model.benchmarks.map(benchmark => (
-                          <li>
-                            {benchmark.source?.startsWith('https://') ? <a href={benchmark.source}>{benchmark.name}</a> : benchmark.name}
-                            {' · '}{benchmark.score}{benchmark.metric && ` (${benchmark.metric})`}
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  </>
-                ) : '—'}
-              </td>
-              <td class="number">{model.providers.length.toLocaleString(locale)}</td>
-              <td class="number">{model.release_date ?? '—'}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-    <div class="empty-state" id="empty-state" hidden>
-      <h2>{t.empty}</h2>
-      <p>{t.emptyHint}</p>
-    </div>
-  </section>
-  <div class="table-footer">
-    <span role="status"><span id="result-count">{models.length}</span> / {models.length} {t.showing}</span>
-    <span>{t.unit}</span>
-    <a href="/v2/models.json">models.json ↗</a>
   </div>
-</section>
+  <div class="quick-filters" slot="quick">
+    <button type="button" class="pill" data-type="" aria-pressed="true">{t.all}</button>
+    {quickTypes.map(type => <button type="button" class="pill" data-type={type} aria-pressed="false">{t.types[type]}</button>)}
+    <label class="pill weight-filter">
+      <input type="checkbox" name="weights" value="open" />
+      {t.openWeights}
+    </label>
+  </div>
+  <colgroup slot="columns" class="model-columns">
+    <col class="col-model" /><col class="col-developer" /><col class="col-providers" />
+    <col class="col-parameters" /><col class="col-context" /><col class="col-output" />
+    <col class="col-modalities" /><col class="col-tools" /><col class="col-reasoning" />
+    <col class="col-weights" /><col class="col-price" /><col class="col-released" />
+  </colgroup>
+  <TableHead initial="released" descending columns={[
+    ['name', t.model], ['developer', t.developer], ['providers', t.providers, 'number'],
+    ['parameters', t.parameters, 'number'], ['context', t.context, 'number'], ['output', t.output, 'number'],
+    ['modalities', t.modalities], ['tools', t.tools], ['reasoning', t.reasoning], ['weights', t.weights],
+    ['price', t.price, 'number', t.minimumPrice], ['released', t.released, 'date'],
+  ]} />
+  <tbody>
+    {models.map((model) => {
+      const id = developerId(model.id);
+      const developer = catalog.models.developers[id];
+      const modalities = modelModalities(model);
+      const weights = model.open_weights === undefined ? undefined : model.open_weights ? 'open' : 'closed';
+      const price = modelPrices.get(model.id);
+      const href = detailPath(locale, 'model', model.id);
+      const rate = price?.input === undefined && price?.output === undefined ? missing : `${formatCost(price.input)} / ${formatCost(price.output)}`;
+      const tools = booleanText(model.capabilities.tools?.supported, locale);
+      const reasoning = booleanText(model.capabilities.reasoning?.supported, locale);
+      return (
+        <tr data-entry data-search={[model.name, model.id, developer.name, ...(aliasesByModel.get(model.id) ?? [])].join(' ')} data-type={model.type} data-modality={modalities.join(' ')} data-by={id} data-weights={weights}>
+          <th scope="row" data-value={model.name}>
+            <a class="entity-link" href={href} aria-label={model.name} data-detail="model" data-id={model.id}>
+              <span class="entity-name" title={model.name}>{model.name}</span>
+              <code class="entity-id" title={model.id}>{model.id}</code>
+            </a>
+          </th>
+          <td data-value={developer.name}>
+            <a class="developer-link" href={detailPath(locale, 'developer', id)} data-detail="developer" data-id={id}>
+              <Logo icon={developer.icon} size={16} />
+              <span title={developer.name}>{developer.name}</span>
+            </a>
+          </td>
+          <td class="numeric" data-value={model.providers.length}>{displayNumber(model.providers.length, locale)}</td>
+          <td class="numeric" data-value={model.parameters?.total_billions ?? model.parameters?.active_billions}>{parametersText(model.parameters, locale)}</td>
+          <td class="numeric" data-value={model.limit?.context}>{displayNumber(model.limit?.context, locale)}</td>
+          <td class="numeric" data-value={model.limit?.output}>{displayNumber(model.limit?.output, locale)}</td>
+          <td data-value={modalities.map(value => modalityLabels[value as Modality] ?? value).sort().join(' ') || undefined}>
+            <div class="modalities">
+              {mainModalities.filter(modality => modalities.includes(modality)).map(modality => (
+                <span class="modality" role="img" aria-label={modalityLabels[modality]} title={modalityLabels[modality]}><Icon name={modality} size={13} /></span>
+              ))}
+              {modalities.filter(value => !mainModalities.some(modality => modality === value)).map(value => (
+                <span class="modality" role="img" aria-label={modalityLabels[value as Modality] ?? value} title={modalityLabels[value as Modality] ?? value}>{value.slice(0, 1).toUpperCase()}</span>
+              ))}
+              {modalities.length === 0 && missing}
+            </div>
+          </td>
+          <td data-value={tools === missing ? undefined : tools}>{tools}</td>
+          <td data-value={reasoning === missing ? undefined : reasoning}>{reasoning}</td>
+          <td data-value={weights && t[weights === 'open' ? 'openLabel' : 'closedLabel']}>
+            {weights === 'open' ? <span class="open-status">{t.openLabel}</span> : weights ? t.closedLabel : missing}
+          </td>
+          <td class="numeric rate" data-value={price?.input ?? price?.output} title={rate === missing ? undefined : rate}>{rate}</td>
+          <td class="date" data-value={model.release_date}>{model.release_date ?? missing}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</Directory>
