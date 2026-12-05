@@ -1,6 +1,10 @@
 import { appendFile, readdir, readFile } from 'node:fs/promises';
 import { api, run } from '../lib/process';
-import { recoverableEcosystems, stateFromBody } from './state';
+import {
+  recoverableEcosystems,
+  stateFromBody,
+  UnsupportedReleaseSchema,
+} from './state';
 
 const repo = process.env.GITHUB_REPOSITORY ?? 'LMSpeed/models';
 let mode = 'none';
@@ -13,7 +17,14 @@ const releases = api<Array<{ draft: boolean; body: string; tag_name: string }>>(
 );
 const pending = releases
   .filter((item) => item.draft && item.body.includes('lmspeed-release-state'))
-  .map((item) => stateFromBody(item.body))
+  .flatMap((item) => {
+    try {
+      return [stateFromBody(item.body)];
+    } catch (error) {
+      if (error instanceof UnsupportedReleaseSchema) return [];
+      throw error;
+    }
+  })
   .find(
     (state) =>
       recoverableEcosystems(state, process.env.SDK_PUBLISH_ECOSYSTEMS).length >
@@ -42,4 +53,4 @@ if (process.env.GITHUB_OUTPUT)
     process.env.GITHUB_OUTPUT,
     `mode=${mode}\ncommit=${commit}\n`,
   );
-process.stdout.write(JSON.stringify({ mode, commit }) + '\n');
+process.stdout.write(`${JSON.stringify({ mode, commit })}\n`);

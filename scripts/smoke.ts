@@ -1,65 +1,80 @@
-import { validateSnapshot } from '../packages/core/src/index';
+import { Client, type ClientOptions } from '../sdk/javascript/src';
 
-const base =
-  process.env.MODELS_URL ?? process.argv[2] ?? 'https://models.lmspeed.net';
-const response = await fetch(`${base}/v1/api.json`);
-if (!response.ok) throw new Error(`Catalogue HTTP ${response.status}`);
-if (response.headers.get('access-control-allow-origin') !== '*')
-  throw new Error('Missing public CORS');
-const snapshot = await validateSnapshot(await response.json());
-const model = Object.values(snapshot.data.models).find((m) =>
-  m.tasks.includes('text-generation'),
+const baseUrl = (
+  process.env.MODELS_URL ??
+  process.argv[2] ??
+  'https://models.lmspeed.net'
+).replace(/\/+$/, '');
+const checked = new Map<string, string>();
+const fetcher: ClientOptions['fetch'] = async (input, init) => {
+  const response = await fetch(input, init);
+  if (response.ok && response.url.endsWith('.json')) {
+    if (response.headers.get('access-control-allow-origin') !== '*')
+      throw new Error(`Missing public CORS for ${response.url}`);
+    const etag = response.headers.get('etag');
+    if (!etag) throw new Error(`Missing ETag for ${response.url}`);
+    checked.set(response.url, etag);
+  }
+  return response;
+};
+const client = new Client({ baseUrl, fetch: fetcher });
+const [catalog, models, index] = await Promise.all([
+  client.refresh(),
+  client.fetchModels(),
+  client.fetchIndex(),
+]);
+const chat = Object.entries(models.models).find(
+  ([, model]) => model.type === 'chat',
 );
-const image = Object.values(snapshot.data.models).find((m) =>
-  m.tasks.includes('image-generation'),
+const image = Object.entries(models.models).find(
+  ([, model]) => model.type === 'image',
 );
-if (!model || !image) throw new Error('Missing real model types');
-const alias = snapshot.data.aliases.models.find(
-  (a) => a.canonicalId === model.id,
+const providerId = Object.keys(index.providers).find(
+  (id) => index.providers[id].modelCount > 0,
 );
-if (!alias) throw new Error('Missing alias');
-for (const key of [model.id, image.id, alias.routeKey]) {
-  const json = await fetch(`${base}/v1/models/${key}.json`);
-  const svg = await fetch(`${base}/v1/models/${key}.svg`);
-  if (!json.ok || !svg.ok)
-    throw new Error(`Missing paired model resources: ${key}`);
-  const value = (await json.json()) as { id: string };
-  if (value.id !== (key === alias.routeKey ? alias.canonicalId : key))
-    throw new Error('Alias canonical identity mismatch');
-  if (!svg.headers.get('content-type')?.includes('image/svg+xml'))
-    throw new Error('Incorrect SVG content type');
-  const etag = json.headers.get('etag');
-  if (!etag) throw new Error('Missing ETag');
-  const conditional = await fetch(`${base}/v1/models/${key}.json`, {
-    headers: { 'if-none-match': etag },
+if (!chat || !image || !providerId)
+  throw new Error('Missing real catalog entries');
+const [provider, chatCard, imageCard] = await Promise.all([
+  client.fetchProvider(providerId),
+  client.fetchModel(chat[0]),
+  client.fetchModel(image[0]),
+]);
+if (
+  chatCard.name !== chat[1].name ||
+  imageCard.name !== image[1].name ||
+  Object.keys(provider.models).length !== index.providers[providerId].modelCount
+) {
+  throw new Error('Catalog and shard identities disagree');
+}
+for (const [url, etag] of checked) {
+  const response = await fetch(url, {
+    headers: { 'If-None-Match': etag },
+    signal: AbortSignal.timeout(30_000),
   });
-  if (conditional.status !== 304)
-    throw new Error('Conditional revalidation failed');
+  if (response.status !== 304)
+    throw new Error(`Conditional revalidation failed for ${url}`);
 }
-for (const extension of ['json', 'svg']) {
-  const unknown = await fetch(
-    `${base}/v1/models/unknown-model-${snapshot.sha256}.${extension}`,
-  );
-  if (unknown.status !== 404)
-    throw new Error('Unknown model did not return 404');
-}
-const html = await fetch(base);
+const alias = Object.keys(catalog.data.aliases)[0];
+if (!alias || catalog.resolveModelId(alias).status !== 'resolved')
+  throw new Error('Missing canonical alias resolution');
+const logo = await fetch(catalog.iconUrl(chatCard.icon ?? 'default'), {
+  signal: AbortSignal.timeout(30_000),
+});
+if (!logo.ok || !logo.headers.get('content-type')?.includes('image/svg+xml'))
+  throw new Error('SVG unavailable');
+const missing = await fetch(
+  `${baseUrl}/v2/models/unknown/${catalog.data.buildHash}.json`,
+  { signal: AbortSignal.timeout(30_000) },
+);
+if (missing.status !== 404) throw new Error('Unknown model did not return 404');
+const html = await fetch(baseUrl, { signal: AbortSignal.timeout(30_000) });
 if (!html.ok || !(await html.text()).includes('LMSpeed'))
   throw new Error('Static homepage unavailable');
 process.stdout.write(
-  JSON.stringify({
-    base,
-    revision: snapshot.revision,
-    sha256: snapshot.sha256,
-    models: snapshot.counts.models,
-    checks: [
-      'HTML',
-      'JSON',
-      'SVG',
-      'alias identity',
-      'CORS',
-      'ETag/304',
-      'unknown JSON/SVG 404',
-    ],
-  }) + '\n',
+  `${JSON.stringify({
+    baseUrl,
+    buildHash: catalog.data.buildHash,
+    models: catalog.data.counts.models,
+    schemaVersion: catalog.data.schemaVersion,
+  })}\n`,
 );

@@ -1,175 +1,169 @@
-import { readFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
+// @e2e sdk-http
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { server } from '../../scripts/http-fixture';
-import { Catalog, Client, ModelsError } from './src/index';
+import { startHttpFixture } from '../../scripts/http-fixture';
+import { Client } from './src';
 
-let base = '';
+let close: (() => Promise<void>) | undefined;
+let root = process.env.MODEL_TEST_BASE_URL ?? '';
 beforeAll(async () => {
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const address = server.address();
-  if (address && typeof address !== 'string')
-    base = `http://127.0.0.1:${address.port}`;
-});
+  if (!root) {
+    const fixture = await startHttpFixture();
+    root = fixture.baseUrl;
+    close = fixture.close;
+  }
+}, 15_000);
 afterAll(async () => {
-  await new Promise<void>((resolve, reject) =>
-    server.close((error) => (error ? reject(error) : resolve())),
-  );
+  await close?.();
 });
-describe('user can refresh real HTTP catalogue files without losing cached data', () => {
-  it('user distinguishes interrupted response bodies and retains the last usable catalogue', async () => {
-    // Given a real HTTP server that can flush headers and then stop sending its body.
-    const snapshot = await readFile(
-      new URL('../../fixtures/contracts/valid.json', import.meta.url),
-      'utf8',
+
+const id = 'openai/gpt-5.6-sol';
+const paths = [
+  `/v2/models/${id}.json`,
+  '/v2/providers/openai.json',
+  '/v2/index.json',
+  '/v2/models.json',
+  '/v2/api.json',
+];
+const control = (base: string, mode = '') =>
+  fetch(`${base}/__control?${mode}`, { method: 'POST' });
+const waitForRequests = (base: string, count: number) =>
+  fetch(`${base}/__wait?count=${count}`, { signal: AbortSignal.timeout(5000) });
+const stats = async (base: string) => (await fetch(`${base}/__stats`)).json();
+
+describe('user loads the real v2 catalog through HTTP', () => {
+  it('user loads five independent paths and reuses ETagged data', async () => {
+    // Given a fresh client and a server holding all five compiled resources.
+    const base = `${root}/js-endpoints`;
+    await control(base, 'hold');
+    const client = new Client({ baseUrl: base });
+    const load = () =>
+      Promise.all([
+        client.fetchModel(id),
+        client.fetchProvider('openai'),
+        client.fetchIndex(),
+        client.fetchModels(),
+        client.refresh(),
+      ]);
+    // When two callers load all resources before the server releases them.
+    const pending = [load(), load()];
+    await waitForRequests(base, 5);
+    await control(base);
+    const [[card, provider, index, models, catalog], repeated] =
+      await Promise.all(pending);
+    // Then each endpoint was requested once and the returned data is usable.
+    expect(await stats(base)).toEqual(
+      Object.fromEntries(
+        paths.map((path) => [path, { requests: 1, notModified: 0 }]),
+      ),
     );
-    let stall = false;
-    let partial = () => {};
-    const boundary = createServer((_request, response) => {
-      response.writeHead(200, { 'content-type': 'application/json' });
-      if (stall) {
-        response.write('{');
-        partial();
-      } else response.end(snapshot);
-    });
-    await new Promise<void>((resolve) =>
-      boundary.listen(0, '127.0.0.1', resolve),
+    expect(card.name).toBe('GPT-5.6 Sol');
+    expect(card.providers).toContain('openai');
+    expect(provider.models['gpt-5.6-sol']).toEqual(
+      catalog.getProviderModel('openai', 'gpt-5.6-sol'),
     );
-    const address = boundary.address();
-    if (!address || typeof address === 'string')
-      throw new Error('Missing test listener');
-    const client = new Client({
-      baseUrl: `http://127.0.0.1:${address.port}`,
-      timeoutMs: 100,
-    });
-    try {
-      const previous = await client.refresh();
-      stall = true;
-      // When a deadline or explicit cancellation interrupts a response after its headers arrived.
-      for (const read of [
-        () => client.refresh(),
-        () => client.logos(),
-        () => client.coverage(),
-      ])
-        await expect(read()).rejects.toMatchObject({
-          name: 'ModelsError',
-          code: 'timeout',
-        });
-      const controller = new AbortController();
-      const started = new Promise<void>((resolve) => {
-        partial = resolve;
-      });
-      const pending = client
-        .refresh(controller.signal)
-        .catch((error: unknown) => error);
-      await started;
-      controller.abort();
-      const cancelled = await pending;
-      // Then every body failure uses the documented error and the loaded offline revision survives.
-      expect(cancelled).toBeInstanceOf(ModelsError);
-      expect(cancelled).toMatchObject({ code: 'cancelled' });
-      expect(client.current).toBe(previous);
-    } finally {
-      boundary.closeAllConnections();
-      await new Promise<void>((resolve, reject) =>
-        boundary.close((error) => (error ? reject(error) : resolve())),
-      );
+    expect(index.providers.openai.modelCount).toBe(
+      Object.keys(provider.models).length,
+    );
+    expect(models.models[id].name).toBe(card.name);
+    expect(catalog.getModel(id)?.name).toBe(card.name);
+    const cached = await load();
+    for (const [i, value] of [
+      card,
+      provider,
+      index,
+      models,
+      catalog,
+    ].entries()) {
+      expect(repeated[i]).toBe(value);
+      expect(cached[i]).toBe(value);
     }
-  });
-  it('user revalidates a loaded revision and reads sources, logo metadata and coverage', async () => {
-    // Given an HTTP server whose success contract matches the verified static preview.
-    const client = new Client({ baseUrl: `${base}/valid` });
-    // When the caller refreshes, revalidates and requests metadata.
-    const first = await client.refresh();
-    const second = await client.refresh();
-    await client.logos();
-    const report = await client.coverage();
-    // Then 304 retains the loaded catalogue and all representations share one revision.
-    expect(second).toBe(first);
-    expect(client.current).toBe(first);
-    expect((await client.get('Example LLM')).id).toBe('fixture-llm');
-    expect(
-      first.sources('Example LLM', '/specs/text/contextWindowTokens'),
-    ).toHaveLength(1);
-    expect(first.sources('Example LLM', '/unknown')).toEqual([]);
-    expect(first.upstreamFacts('Example LLM')).toEqual([]);
-    expect(first.iconInfo('Example LLM')).toMatchObject({
-      fallback: true,
-      source: 'LMSpeed',
+    expect(await stats(base)).toEqual(
+      Object.fromEntries(
+        paths.map((path) => [path, { requests: 2, notModified: 1 }]),
+      ),
+    );
+    await client.fetchProvider('anthropic');
+    await client.fetchModel('openai/gpt-5-mini');
+    const end = await stats(base);
+    expect(end['/v2/providers/anthropic.json']).toEqual({
+      requests: 1,
+      notModified: 0,
     });
-    expect(report.revision).toBe(first.revision);
-    expect(first.dataUpdatedAt).toBe('2026-11-22T00:00:00Z');
-    expect(
-      first.filter({
-        input: 'image',
-        output: 'text',
-        developerId: 'fixture-lab',
-      }),
-    ).toHaveLength(1);
-    expect(first.filter({ developerId: 'missing' })).toEqual([]);
-  });
-  it('user receives distinct errors and retains the last valid catalogue after refresh failure', async () => {
-    // Given loaded data followed by a malformed response from an external boundary.
-    const client = new Client({ baseUrl: `${base}/flaky-js` });
-    const first = await client.refresh();
-    // When refresh fails and other boundary failures are exercised.
-    await expect(client.refresh()).rejects.toMatchObject({
-      code: 'invalid_json',
+    expect(end['/v2/models/openai/gpt-5-mini.json']).toEqual({
+      requests: 1,
+      notModified: 0,
     });
-    // Then the original revision survives and callers can distinguish each failure.
-    expect(client.current).toBe(first);
-    for (const [path, code] of [
-      ['missing', 'not_found'],
-      ['invalid', 'invalid_json'],
-      ['incompatible', 'schema_incompatible'],
-      ['bad-hash', 'invalid_contract'],
-    ] as const)
-      await expect(
-        new Client({ baseUrl: `${base}/${path}` }).refresh(),
-      ).rejects.toMatchObject({ code });
-    await expect(
-      new Client({ baseUrl: `${base}/slow`, timeoutMs: 5 }).refresh(),
-    ).rejects.toMatchObject({ code: 'timeout' });
-    const controller = new AbortController();
-    controller.abort();
-    await expect(
-      new Client({ baseUrl: `${base}/valid` }).refresh(controller.signal),
-    ).rejects.toMatchObject({ code: 'cancelled' });
-  });
-  it('user can accept additive fields and explicitly disable conditional request headers', async () => {
-    // Given an older consumer and a catalogue with new optional fields.
-    const client = new Client({
-      baseUrl: `${base}/extension`,
-      conditionalRequests: false,
-    });
-    // When ordinary GET requests reload a forward-compatible catalogue.
-    const first = await client.refresh();
-    const second = await client.refresh();
-    // Then the new data remains readable and the explicit refresh still works.
-    expect(second.revision).toBe(first.revision);
-    expect(second).not.toBe(first);
-    expect(() => first.get('missing')).toThrow(/not_found/);
-    expect(() => first.iconInfo('fixture-llm')).toThrow(/Load logo/);
-    expect(() =>
-      first.attachLogos({ schemaVersion: 2, revision: 1, models: {} }),
-    ).toThrow();
-    expect(() =>
-      first.attachLogos({ schemaVersion: 1, revision: 2, models: {} }),
-    ).toThrow();
-    expect(() => new Client({ timeoutMs: 0 })).toThrow();
-    await expect(Catalog.fromJson('invalid')).rejects.toMatchObject({
-      code: 'invalid_json',
-    });
-  });
-  it('user retains newer loaded specs when the source regresses its revision', async () => {
-    // Given a real HTTP boundary serving a newer valid snapshot before an older one.
-    const client = new Client({ baseUrl: `${base}/rewind-javascript` });
+  }, 15_000);
+
+  it('user recovers from failed or invalid refreshes with the previous catalog', async () => {
+    // Given a successfully loaded catalog.
+    const base = `${root}/js-retention`;
+    const client = new Client({ baseUrl: base });
     const previous = await client.refresh();
-    // When a user explicitly refreshes the same catalogue.
-    await expect(client.refresh()).rejects.toMatchObject({
-      code: 'revision_mismatch',
+    // When the server fails at HTTP, JSON, or version boundaries.
+    for (const [mode, error] of [
+      ['http', /HTTP 503/],
+      ['json', SyntaxError],
+      ['schema', /schemaVersion 2/],
+    ] as const) {
+      await control(base, `fault=${mode}`);
+      await expect(client.refresh()).rejects.toThrow(error);
+      // Then the last catalog remains usable and its ETag survives recovery.
+      expect(client.current).toBe(previous);
+    }
+    await control(base);
+    expect(await client.refresh()).toBe(previous);
+    expect((await stats(base))['/v2/api.json']).toEqual({
+      requests: 5,
+      notModified: 1,
     });
-    // Then the newer offline catalogue remains usable with its original revision.
-    expect(client.current).toBe(previous);
+    await expect(client.fetchModel('openai/nonexistent')).rejects.toThrow(
+      /404/,
+    );
+    await expect(client.fetchModel('noncanonical')).rejects.toThrow(
+      /canonical ID/,
+    );
+    await expect(client.fetchProvider('..')).rejects.toThrow(/path segment/);
+  }, 15_000);
+
+  it('user can cancel one subscriber or time out an unresponsive endpoint', async () => {
+    // Given an endpoint that is holding its HTTP response.
+    const base = `${root}/js-cancel`;
+    await control(base, 'hold');
+    const client = new Client({ baseUrl: base });
+    const controller = new AbortController();
+    const interrupted = expect(
+      client.fetchModel(id, controller.signal),
+    ).rejects.toMatchObject({ name: 'AbortError' });
+    const continuing = client.fetchModel(id);
+    // When the first subscriber cancels while the second still needs data.
+    await waitForRequests(base, 1);
+    controller.abort();
+    await interrupted;
+    await control(base);
+    // Then the other subscriber receives the one shared result.
+    expect((await continuing).id).toBe(id);
+    expect((await stats(base))[paths[0]]).toEqual({
+      requests: 1,
+      notModified: 0,
+    });
+
+    await control(base, 'hold');
+    const timeout = new Client({ baseUrl: base, timeoutMs: 25 });
+    await expect(timeout.fetchIndex()).rejects.toMatchObject({
+      name: 'TimeoutError',
+    });
+    const single = new AbortController();
+    const pending = expect(
+      client.fetchProvider('openai', single.signal),
+    ).rejects.toMatchObject({ name: 'AbortError' });
+    await waitForRequests(base, 1);
+    single.abort();
+    await pending;
+    await expect(client.fetchIndex(single.signal)).rejects.toMatchObject({
+      name: 'AbortError',
+    });
+    await control(base);
+    expect((await client.fetchProvider('openai')).id).toBe('openai');
   });
 });

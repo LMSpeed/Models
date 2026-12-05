@@ -1,0 +1,102 @@
+{
+  "main": {
+    "name": "Contract Chat",
+    "type": "chat",
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "limit": {
+      "context": 32768,
+      "output": 2048
+    },
+    "capabilities": {
+      "reasoning": {
+        "supported": false
+      },
+      "tools": {
+        "supported": true
+      }
+    },
+    "api": {
+      "responses": {
+        "compatibility": {
+          "reasoning_field": "reasoning_details"
+        },
+        "base_url": "https://example.org/api",
+        "sdk": {
+          "aisdk": "@example/adapter",
+          "opencodeai": "@example/plugin"
+        }
+      },
+      "chat-completions": {
+        "base_url": "https://example.org/api"
+      }
+    },
+    "model": "lab/chat",
+    "id": "main",
+    "recommended_api": "responses"
+  },
+  "second": {
+    "name": "Contract Chat",
+    "type": "chat",
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": {
+      "reasoning": {
+        "supported": true,
+        "effort": [
+          "high"
+        ]
+      },
+      "tools": {
+        "supported": true,
+        "choice": [
+          "auto"
+        ]
+      }
+    },
+    "limit": {
+      "context": 32768,
+      "output": 4096,
+      "image": {
+        "max_bytes": 4096
+      }
+    },
+    "api": {
+      "responses": {
+        "compatibility": {
+          "reasoning_field": "reasoning_details"
+        },
+        "base_url": "https://example.org/api",
+        "sdk": {
+          "aisdk": "@example/adapter",
+          "opencodeai": "@example/plugin"
+        }
+      },
+      "chat-completions": {
+        "base_url": "https://example.org/api"
+      }
+    },
+    "model": "lab/chat",
+    "id": "second",
+    "recommended_api": "responses"
+  },
+  "standalone": {
+    "id": "standalone",
+    "name": "standalone",
+    "type": "chat"
+  }
+}

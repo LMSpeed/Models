@@ -15,7 +15,7 @@ import {
 const initial: ReleaseState = {
   version: '1.2.3',
   commit: 'a'.repeat(40),
-  schemaVersion: 1,
+  schemaVersion: 2,
   artifacts: { 'package.tgz': 'b'.repeat(64) },
   ecosystems: {
     npm: { attempts: 0, status: 'pending' },

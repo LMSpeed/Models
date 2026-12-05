@@ -1,50 +1,51 @@
 [
   {
-    "input": "fixture-llm",
+    "input": "lab/chat",
     "status": "resolved",
-    "canonicalId": "fixture-llm",
-    "expectedNamespace": "canonical"
+    "canonicalId": "lab/chat"
   },
   {
-    "input": " Example llm ",
+    "input": "Alias Exact",
     "status": "resolved",
-    "canonicalId": "fixture-llm",
-    "expectedNamespace": "global"
+    "canonicalId": "lab/chat"
   },
   {
-    "input": "lab/LLM",
-    "namespace": "models.dev",
-    "status": "resolved",
-    "canonicalId": "fixture-llm"
+    "input": "alias exact",
+    "status": "not_found",
+    "candidates": []
   },
   {
-    "input": "lab/llm",
-    "namespace": "models.dev",
+    "input": "Shared",
+    "namespace": "example",
+    "status": "resolved",
+    "canonicalId": "lab/chat"
+  },
+  {
+    "input": "Shared",
+    "status": "ambiguous",
+    "candidates": [
+      "lab/chat",
+      "lab/image"
+    ]
+  },
+  {
+    "input": "Equal",
+    "status": "resolved",
+    "canonicalId": "lab/chat"
+  },
+  {
+    "input": "chat",
+    "status": "resolved",
+    "canonicalId": "lab/chat"
+  },
+  {
+    "input": "Shared",
+    "namespace": "missing",
     "status": "not_found",
     "candidates": []
   },
   {
     "input": "shared",
-    "status": "ambiguous",
-    "candidates": [
-      "fixture-image",
-      "fixture-llm"
-    ]
-  },
-  {
-    "input": "shared",
-    "namespace": "openrouter",
-    "status": "resolved",
-    "canonicalId": "fixture-image"
-  },
-  {
-    "input": "latest",
-    "namespace": "openrouter",
-    "status": "resolved",
-    "canonicalId": "fixture-llm"
-  },
-  {
-    "input": "fixture-llm-preview",
     "status": "not_found",
     "candidates": []
   }

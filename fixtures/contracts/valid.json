@@ -1,160 +1,157 @@
 {
-  "schemaVersion": 1,
-  "scope": "published-model-specs/all-types",
-  "revision": 1,
-  "dataUpdatedAt": "2026-11-22T00:00:00Z",
+  "schemaVersion": 2,
+  "buildHash": "32e356d4cf09f856dee6640bf16b51c37ed7d9c5383ce595c9de2979b691e4da",
   "counts": {
+    "developers": 1,
     "models": 2,
-    "developers": 1
+    "providers": 1,
+    "providerModels": 3
   },
-  "sha256": "c1e5058c274134ea1e919d05c6f4f9521ec67be6209ffa3f3a1f120c18546afd",
-  "data": {
-    "models": {
-      "fixture-llm": {
-        "id": "fixture-llm",
-        "name": "Contract LLM",
-        "developerId": "fixture-lab",
-        "tasks": [
-          "text-generation",
-          "future-task"
+  "developers": {
+    "lab": {
+      "name": "Contract Lab"
+    }
+  },
+  "models": {
+    "lab/chat": {
+      "name": "Contract Chat",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
         ],
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "knowledgeCutoff": "2026-01",
-        "specs": {
-          "text": {
-            "contextWindowTokens": 0,
-            "maxOutputTokens": null
-          }
-        },
-        "capabilities": {
-          "reasoning": false,
-          "toolCalling": null
-        },
-        "sources": [
-          {
-            "url": "https://example.org/fixture",
-            "fields": [
-              "/specs/text/contextWindowTokens"
-            ],
-            "scope": "model",
-            "checkedAt": "2026-11-22T00:00:00Z"
-          }
+        "output": [
+          "text"
         ]
       },
-      "fixture-image": {
-        "id": "fixture-image",
-        "name": "Contract Image",
-        "developerId": "fixture-lab",
-        "tasks": [
-          "image-generation"
-        ],
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "image"
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "high"
           ]
         },
-        "specs": {
-          "image": {
-            "editing": null,
-            "maxPixels": 1048576
-          }
-        },
-        "capabilities": {
-          "reasoning": null,
-          "toolCalling": false
-        },
-        "sources": []
-      }
-    },
-    "developers": {
-      "fixture-lab": {
-        "id": "fixture-lab",
-        "name": "Contract Lab",
-        "website": null
-      }
-    },
-    "aliases": {
-      "schemaVersion": 1,
-      "revision": 1,
-      "namespaces": {
-        "global": {
-          "caseSensitive": false
-        },
-        "models.dev": {
-          "caseSensitive": true
-        },
-        "openrouter": {
-          "caseSensitive": true
+        "tools": {
+          "supported": true,
+          "choice": [
+            "auto"
+          ]
         }
       },
-      "models": [
-        {
-          "namespace": "global",
-          "value": "Example LLM",
-          "canonicalId": "fixture-llm",
-          "routeKey": "example-llm",
-          "kind": "fixed",
-          "source": {
-            "url": "https://example.org/fixture"
-          }
-        },
-        {
-          "namespace": "models.dev",
-          "value": "lab/LLM",
-          "canonicalId": "fixture-llm",
-          "routeKey": "models.dev/lab/LLM",
-          "kind": "fixed",
-          "source": {
-            "url": "https://example.org/fixture"
-          }
-        },
-        {
-          "namespace": "models.dev",
-          "value": "shared",
-          "canonicalId": "fixture-llm",
-          "routeKey": "models.dev/shared",
-          "kind": "fixed",
-          "source": {
-            "url": "https://example.org/fixture"
-          }
-        },
-        {
-          "namespace": "openrouter",
-          "value": "shared",
-          "canonicalId": "fixture-image",
-          "routeKey": "openrouter/shared",
-          "kind": "fixed",
-          "source": {
-            "url": "https://example.org/fixture"
-          }
-        },
-        {
-          "namespace": "openrouter",
-          "value": "latest",
-          "canonicalId": "fixture-llm",
-          "routeKey": "openrouter/latest",
-          "kind": "moving",
-          "source": {
-            "url": "https://example.org/fixture"
-          },
-          "revision": 1
+      "limit": {
+        "context": 32768,
+        "output": 1024,
+        "image": {
+          "max_bytes": 4096
         }
-      ],
-      "developers": [],
-      "families": []
+      }
     },
-    "redirects": [],
-    "upstreams": []
+    "lab/image": {
+      "name": "Contract Image",
+      "type": "image",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "high"
+          ]
+        },
+        "tools": {
+          "supported": true,
+          "choice": [
+            "auto"
+          ]
+        }
+      },
+      "limit": {
+        "context": 32768,
+        "output": 1024,
+        "image": {
+          "max_bytes": 4096
+        }
+      }
+    }
+  },
+  "providers": {
+    "host": {
+      "name": "Contract Host",
+      "api": "https://example.org/api",
+      "npm": "@example/adapter",
+      "opencodeai": "@example/plugin",
+      "models": {
+        "main": {
+          "model": "lab/chat",
+          "omit": [
+            "limit.image.max_bytes",
+            "capabilities.tools.choice"
+          ],
+          "capabilities": {
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "output": 2048
+          },
+          "shared": [
+            0,
+            1,
+            2
+          ]
+        },
+        "second": {
+          "model": "lab/chat",
+          "shared": [
+            0,
+            1,
+            2
+          ]
+        },
+        "standalone": {}
+      },
+      "shared": [
+        {
+          "api": {
+            "responses": {
+              "compatibility": {
+                "reasoning_field": "reasoning_details"
+              }
+            },
+            "chat-completions": {
+              "sdk": {
+                "aisdk": "none"
+              }
+            }
+          }
+        },
+        {
+          "limit": {
+            "output": 8192,
+            "input": 2048
+          }
+        },
+        {
+          "limit": {
+            "output": 4096
+          }
+        }
+      ]
+    }
+  },
+  "aliases": {
+    "Alias Exact": "lab/chat",
+    "example/Equal": "lab/chat",
+    "example/Shared": "lab/chat",
+    "other/Equal": "lab/chat",
+    "other/Shared": "lab/image"
   }
 }
