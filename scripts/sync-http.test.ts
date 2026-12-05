@@ -1,110 +1,176 @@
-import { execFile } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFile, execFileSync } from 'node:child_process';
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { describe, expect, it } from 'vitest';
-import { readSnapshot } from './sync-lib';
+import { expect, it } from 'vitest';
+import { parseToml, serializeToml } from '../packages/core/src/index';
+import { serializeUpstreamState } from './catalog-coverage';
+import { importUpstreamCatalog } from './upstream-catalog';
 
-describe('user avoids empty data commits while source checks stay observable', () => {
-  it.each([
-    { daily: false, upstreamChanged: false },
-    { daily: true, upstreamChanged: false },
-    { daily: true, upstreamChanged: true },
-  ])(
-    'user checks unchanged data with daily=$daily and upstreamChanged=$upstreamChanged',
-    async ({ daily, upstreamChanged }) => {
-      // Given a real catalogue and the conditional HTTP contract verified against the static preview.
-      const root = process.cwd();
-      const directory = await mkdtemp(join(tmpdir(), 'models-304-'));
-      await cp(join(root, 'data'), join(directory, 'data'), {
-        recursive: true,
-      });
-      await mkdir(join(directory, 'coverage'));
-      const snapshot = await readSnapshot(directory);
-      const report = JSON.parse(
-        await readFile(join(root, 'coverage/models-dev.json'), 'utf8'),
-      ) as Record<string, unknown>;
-      const initial = {
-        ...report,
-        lastCheckedAt: '2026-11-22T00:00:00Z',
-        lastSuccessfulCheckAt: '2026-11-22T00:00:00Z',
-      };
-      const before = `${JSON.stringify(initial, null, 2)}\n`;
-      await writeFile(join(directory, 'coverage/models-dev.json'), before);
-      const updated = {
-        ...initial,
-        lastCheckedAt: '2026-11-22T01:00:00Z',
-        lastSuccessfulCheckAt: '2026-11-22T01:00:00Z',
-        ...(upstreamChanged
-          ? {
-              latestCheckedCommit: 'a'.repeat(40),
-              behindLatest: true,
-              supersetAchieved: false,
-            }
-          : {}),
-      };
-      const server = createServer((request, response) => {
-        response.setHeader('etag', `"${snapshot.sha256}"`);
-        if (request.url?.endsWith('/coverage')) {
-          response
-            .writeHead(200, { 'content-type': 'application/json' })
-            .end(JSON.stringify(updated));
-        } else if (
-          request.headers['if-none-match'] === `"${snapshot.sha256}"`
-        ) {
-          response.writeHead(304).end();
-        } else {
-          response
-            .writeHead(200, { 'content-type': 'application/json' })
-            .end(JSON.stringify(snapshot));
-        }
-      });
-      await new Promise<void>((resolve) =>
-        server.listen(0, '127.0.0.1', resolve),
-      );
-      const address = server.address();
-      if (!address || typeof address === 'string')
-        throw new Error('No source contract listener');
-      try {
-        // When the actual synchronization CLI checks data and optionally upstream coverage.
-        await promisify(execFile)(
-          process.execPath,
-          [
-            join(root, 'node_modules/tsx/dist/cli.mjs'),
-            join(root, 'scripts/sync.ts'),
-          ],
-          {
-            cwd: directory,
-            env: {
-              ...process.env,
-              MODEL_SPECS_SOURCE: `http://127.0.0.1:${address.port}/api/v1/model-specs`,
-              CHECK_UPSTREAM_COVERAGE: daily ? '1' : '0',
-            },
-            timeout: 30000,
-          },
-        );
-        // Then only a real coverage change updates Git content; every successful check gets a heartbeat.
-        const after = await readFile(
-          join(directory, 'coverage/models-dev.json'),
-          'utf8',
-        );
-        expect(after).toBe(
-          upstreamChanged ? `${JSON.stringify(updated, null, 2)}\n` : before,
-        );
-        expect((await readSnapshot(directory)).sha256).toBe(snapshot.sha256);
-        const heartbeat = JSON.parse(
-          await readFile(join(directory, '.sync/last-success.json'), 'utf8'),
-        ) as { revision: number; checkedAt: string };
-        expect(heartbeat.revision).toBe(snapshot.revision);
-        expect(Number.isFinite(Date.parse(heartbeat.checkedAt))).toBe(true);
-      } finally {
-        server.closeAllConnections();
-        await new Promise<void>((resolve) => server.close(() => resolve()));
-        await rm(directory, { recursive: true, force: true });
-      }
-    },
-    30000,
-  );
-});
+const cli = resolve('scripts/sync.ts');
+const tsx = resolve('node_modules/tsx/dist/cli.mjs');
+
+async function write(root: string, file: string, content: string) {
+  const path = join(root, file);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, content);
+}
+
+function git(root: string, ...args: string[]): string {
+  return execFileSync(
+    'git',
+    [
+      '-c',
+      'user.name=Catalog Tests',
+      '-c',
+      'user.email=tests@example.com',
+      ...args,
+    ],
+    { cwd: root, encoding: 'utf8' },
+  ).trim();
+}
+
+function commit(root: string) {
+  git(root, 'add', '.');
+  git(root, 'commit', '-qm', 'Catalog source');
+}
+
+it('user gets no timestamp churn and can apply a real upstream update as a patch', async () => {
+  // Given a pinned Git source, an HTTP model specs source, and a checked-in catalog.
+  const sandbox = await mkdtemp(join(tmpdir(), 'v2-sync-'));
+  const upstream = join(sandbox, 'upstream');
+  const catalog = join(sandbox, 'catalog');
+  let version = 'a';
+  const server = createServer((request, response) => {
+    if (request.url !== '/model-specs') {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(200, { 'content-type': 'application/json' }).end(
+      JSON.stringify({
+        sha256: version.repeat(64),
+        data: { developers: {}, models: {}, aliases: { models: [] } },
+      }),
+    );
+  });
+  await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
+  const address = server.address();
+  if (!address || typeof address === 'string')
+    throw new Error('Missing HTTP listener');
+  const url = `http://127.0.0.1:${address.port}/model-specs`;
+  const provider = 'providers/example/provider.toml';
+  const outputs = join(sandbox, 'github-output');
+  const runSync = (out: string) =>
+    promisify(execFile)(process.execPath, [tsx, cli, '--out', out], {
+      cwd: catalog,
+      env: {
+        ...process.env,
+        GITHUB_OUTPUT: outputs,
+        MODELS_DEV_SOURCE: upstream,
+        MODEL_SPECS_SOURCE: url,
+      },
+      timeout: 15_000,
+    });
+  try {
+    await write(upstream, 'LICENSE', 'MIT');
+    await write(
+      upstream,
+      'labs/example/lab.toml',
+      'schema = 2\nname = "Example"\n',
+    );
+    await write(
+      upstream,
+      'models/example/example.toml',
+      'schema = 2\nname = "Example"\ntype = "chat"\n[modalities]\ninput = ["text"]\noutput = ["text"]\n[capabilities]\n',
+    );
+    await write(upstream, provider, 'schema = 2\nname = "Before"\n');
+    await write(
+      upstream,
+      'packages/core/src/generate-v2.ts',
+      'const DEFAULT_NPM_BASE_URLS: Record<string, string> = {\n};\n',
+    );
+    git(upstream, 'init', '-q', '-b', 'dev');
+    commit(upstream);
+    const { state } = await importUpstreamCatalog(upstream, url);
+    for (const [file, { value }] of Object.entries(state.files)) {
+      const header = file === provider ? '# Maintainer notes\n\n' : '';
+      await write(catalog, file, header + serializeToml(value));
+    }
+    await write(
+      catalog,
+      '.sync/upstream-state.json',
+      serializeUpstreamState(state),
+    );
+    await write(catalog, 'coverage/models-dev.json', '{"schemaVersion":2}\n');
+    git(catalog, 'init', '-q', '-b', 'main');
+    commit(catalog);
+    const before = await readFile(join(catalog, provider), 'utf8');
+
+    // When metadata changes first and the provider name changes on a later run.
+    version = 'b';
+    await write(upstream, 'README.md', 'Only upstream prose changed');
+    commit(upstream);
+    const unchanged = join(sandbox, 'unchanged');
+    await runSync(unchanged);
+    expect(await readdir(unchanged)).toEqual([]);
+    await write(upstream, provider, 'schema = 2\nname = "After"\n');
+    commit(upstream);
+    const changed = join(sandbox, 'changed');
+    await runSync(changed);
+    const dir = join(changed, 'sync-catalog');
+
+    // Then only the semantic change produces a patch, and applying it preserves the comment.
+    expect(await readdir(changed)).toEqual(['sync-catalog']);
+    expect(await readFile(join(dir, 'safe'), 'utf8')).toBe('true\n');
+    expect(git(catalog, 'status', '--porcelain')).toBe('');
+    expect(await readFile(join(catalog, provider), 'utf8')).toBe(before);
+    git(catalog, 'apply', '--index', join(dir, 'changes.patch'));
+    const after = await readFile(join(catalog, provider), 'utf8');
+    expect(after).toMatch(/^# Maintainer notes\n\n/);
+    expect(parseToml(after).name).toBe('After');
+    expect(git(catalog, 'diff', '--cached', '--name-only').split('\n')).toEqual(
+      ['.sync/upstream-state.json', 'coverage/models-dev.json', provider],
+    );
+    commit(catalog);
+    const human = after.replace('"After"', '"Human correction"');
+    await write(catalog, provider, human);
+    commit(catalog);
+    const repeat = join(sandbox, 'repeat');
+    await runSync(repeat);
+    expect(await readdir(repeat)).toEqual([]);
+
+    // When upstream also changes the maintainer's field, the proposal is isolated.
+    await write(
+      upstream,
+      provider,
+      'schema = 2\nname = "Upstream correction"\n',
+    );
+    commit(upstream);
+    const review = join(sandbox, 'review');
+    await runSync(review);
+
+    // Then the worktree keeps the maintainer's correction and review shows all three values.
+    expect(await readdir(review)).toEqual(['sync-review-provider-example']);
+    const reviewDir = join(review, 'sync-review-provider-example');
+    expect(await readFile(join(reviewDir, 'safe'), 'utf8')).toBe('false\n');
+    expect(await readFile(join(reviewDir, 'report.md'), 'utf8')).toContain(
+      'Base: "After"\n  Current: "Human correction"\n  Incoming: "Upstream correction"',
+    );
+    expect(await readFile(join(catalog, provider), 'utf8')).toBe(human);
+    expect(await readFile(outputs, 'utf8')).toBe(
+      'changed=false\nchanged=true\nchanged=false\nchanged=true\n',
+    );
+  } finally {
+    await new Promise<void>((done) => server.close(() => done()));
+    await rm(sandbox, { recursive: true, force: true });
+  }
+}, 25_000);

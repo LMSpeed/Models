@@ -28,6 +28,25 @@ describe('user receives behavior evidence instead of mocked or empty tests', () 
     // Then source examples are not mistaken for mocks and valid acceptance evidence passes.
     expect(violations).toEqual([]);
   });
+  it('user catches fixed waits hidden by an import alias', () => {
+    // Given a catalog publication scenario with a fixed sleep.
+    const source = `import {setTimeout as delay} from 'node:timers/promises';
+    import {it} from 'vitest';
+    it('user sees the catalog publish', async () => {
+      // Given a pending publication.
+      const publication = publish();
+      // When the catalog is being published.
+      await delay(1000);
+      // Then the catalog is available.
+      expect(await publication).toEqual({schemaVersion: 2});
+    });`;
+    // When test governance inspects the acceptance test.
+    const rules = inspectTestSource(source, 'catalog.test.ts').map(
+      ({ rule }) => rule,
+    );
+    // Then the fixed wait is visible through the alias.
+    expect(rules).toEqual(['fixed-wait']);
+  });
   it('user checks parameterized acceptance titles and accepts explicit test steps', () => {
     // Given aliased parameterized tests and a real step-based browser scenario.
     const invalid =

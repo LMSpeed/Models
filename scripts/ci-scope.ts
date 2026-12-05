@@ -7,36 +7,46 @@ if (base && !/^[a-f0-9]{40}$/.test(base))
   throw new Error('Invalid comparison base');
 if (head !== 'HEAD' && !/^[a-f0-9]{40}$/.test(head))
   throw new Error('Invalid comparison head');
-const files = (
+const files = execFileSync(
+  'git',
   base && !/^0+$/.test(base)
-    ? execFileSync('git', ['diff', '--name-only', base, head], {
-        encoding: 'utf8',
-      })
-    : execFileSync('git', ['ls-tree', '-r', '--name-only', head], {
-        encoding: 'utf8',
-      })
+    ? [
+        'diff',
+        '--name-only',
+        '--no-renames',
+        '-z',
+        ...(process.env.CI_PULL_REQUEST === 'true' ? ['--merge-base'] : []),
+        base,
+        head,
+        '--',
+      ]
+    : ['ls-tree', '-r', '--name-only', '-z', head],
+  { encoding: 'utf8' },
 )
-  .trim()
-  .split('\n')
+  .split('\0')
   .filter(Boolean);
-const docsOnly =
-  files.length > 0 &&
-  files.every((file) =>
-    /^(README|CONTRIBUTING|LICENSE|docs\/)|\.md$/.test(file),
-  );
-const sdk = files.some((file) =>
-  /^(sdk\/|packages\/core\/|fixtures\/|scripts\/release\/|release.json|\.changes\/)/.test(
+const docs = (file: string) =>
+  /^(docs\/|LICENSE$)|\.md$/i.test(file) &&
+  !/^(?:\.github\/workflows\/|\.github\/sync-models\/)/.test(file);
+const data = (file: string) =>
+  /^(developers\/|models\/|providers\/|\.sync\/|coverage\/|aliases\.toml$)/.test(
     file,
-  ),
-);
-const build = !docsOnly || files.some((file) => file.startsWith('apps/site/'));
+  );
+const docsOnly = files.length > 0 && files.every(docs);
+const dataOnly = files.length > 0 && files.every(data);
+const code = !docsOnly && !dataOnly;
 const result = {
   docs_only: String(docsOnly),
-  sdk: String(sdk),
-  data: String(!docsOnly),
-  build: String(build),
+  data_only: String(dataOnly),
+  code: String(code),
+  sdk: String(code),
+  build: String(!docsOnly),
 };
 if (process.env.GITHUB_OUTPUT)
-  for (const [key, value] of Object.entries(result))
-    await appendFile(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
-process.stdout.write(JSON.stringify({ files: files.length, ...result }) + '\n');
+  await appendFile(
+    process.env.GITHUB_OUTPUT,
+    Object.entries(result)
+      .map(([key, value]) => `${key}=${value}\n`)
+      .join(''),
+  );
+console.log(JSON.stringify({ files: files.length, ...result }));

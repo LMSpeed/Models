@@ -71,7 +71,14 @@ function hasField(value: unknown, keys: string[]): boolean {
   return true;
 }
 
-export function measureModelsDevCoverage(root: string, state: UpstreamState) {
+export function measureModelsDevCoverage(
+  root: string,
+  state: UpstreamState,
+  read = (file: string) => {
+    const path = join(root, file);
+    return existsSync(path) ? parseToml(readFileSync(path, 'utf8')) : undefined;
+  },
+) {
   const counters = {
     developers: { upstream: 0, covered: 0 },
     models: { upstream: 0, covered: 0 },
@@ -95,10 +102,7 @@ export function measureModelsDevCoverage(root: string, state: UpstreamState) {
           ? 'providers'
           : 'providerModels';
     counters[group].upstream++;
-    const currentPath = join(root, file);
-    const current = existsSync(currentPath)
-      ? parseToml(readFileSync(currentPath, 'utf8'))
-      : undefined;
+    const current = read(file);
     if (current) counters[group].covered++;
     else missingFiles.push(file);
     const upstream =

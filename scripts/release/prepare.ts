@@ -94,7 +94,9 @@ try {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
 const notes = `## ${version}\n\n${changes.map((change) => `- ${change.summary}`).join('\n')}\n\n`;
-await writeFile('CHANGELOG.md', notes + previous);
+const existingNotes = previous.replace(/^# Changelog\r?\n(?:\r?\n)*/, '');
+if (!existingNotes.startsWith(`## ${version}\n`))
+  await writeFile('CHANGELOG.md', `# Changelog\n\n${notes}${existingNotes}`);
 await writeFile('release-notes.md', notes);
 for (const file of files) await unlink(`.changes/${file}`);
 run('git', [
@@ -130,11 +132,11 @@ if (!number) {
   number = pr.number;
 }
 run('gh', [
-  'workflow',
-  'run',
-  'validate.yml',
+  'pr',
+  'merge',
+  String(number),
   '--repo',
   repository,
-  '--ref',
-  branch,
+  '--auto',
+  '--squash',
 ]);

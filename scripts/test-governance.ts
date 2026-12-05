@@ -6,17 +6,32 @@ export function inspectTestSource(
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const bindings = new Map<string, string>();
   const namespaces = new Set<string>();
+  const clocks = new Set<string>();
   const findings: Array<{ line: number; rule: string }> = [];
   for (const statement of ast.statements) {
     if (
       !ts.isImportDeclaration(statement) ||
-      !ts.isStringLiteral(statement.moduleSpecifier) ||
+      !ts.isStringLiteral(statement.moduleSpecifier)
+    )
+      continue;
+    const module = statement.moduleSpecifier.text;
+    const named = statement.importClause?.namedBindings;
+    if (
+      module === 'node:timers/promises' &&
+      named &&
+      ts.isNamedImports(named)
+    ) {
+      for (const element of named.elements) {
+        if ((element.propertyName?.text ?? element.name.text) === 'setTimeout')
+          clocks.add(element.name.text);
+      }
+    }
+    if (
       !['vitest', '@playwright/test', 'node:test', 'jest', 'sinon'].includes(
-        statement.moduleSpecifier.text,
+        module,
       )
     )
       continue;
-    const named = statement.importClause?.namedBindings;
     if (named && ts.isNamedImports(named))
       for (const element of named.elements)
         bindings.set(
@@ -56,7 +71,9 @@ export function inspectTestSource(
         record(node, 'empty-assertion');
       if (
         method === 'waitForTimeout' ||
-        ['setTimeout', 'sleep'].includes(chain[0])
+        ['setTimeout', 'sleep'].includes(chain[0]) ||
+        clocks.has(chain[0]) ||
+        (chain[0] === 'globalThis' && method === 'setTimeout')
       )
         record(node, 'fixed-wait');
       const kind = namespaces.has(chain[0]) ? chain[1] : imported;

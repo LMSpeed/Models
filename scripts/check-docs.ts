@@ -17,12 +17,34 @@ for (const file of [
   'README.md',
   'CONTRIBUTING.md',
   'LICENSE',
-  'data/LICENSE',
-  'data/NOTICE.md',
+  'CHANGELOG.md',
+  'AGENTS.md',
+  'NOTICE.md',
   'logos/NOTICE.md',
 ]) {
   if ((await readFile(file, 'utf8')).length < 30)
     throw new Error(`Incomplete documentation: ${file}`);
+}
+const notice = await readFile('NOTICE.md', 'utf8');
+for (const [heading, attribution] of [
+  [
+    'models.dev',
+    /anomalyco\/models\.dev[\s\S]*MIT License[\s\S]*Copyright \(c\) \d{4} models\.dev/,
+  ],
+  [
+    'LobeHub Icons',
+    /@lobehub\/icons-static-svg[\s\S]*MIT License[\s\S]*Copyright \(c\) \d{4} LobeHub/,
+  ],
+] as const) {
+  const section = notice
+    .split(/^## /m)
+    .find((text) => text.startsWith(`${heading}\n`));
+  if (
+    !section ||
+    !attribution.test(section) ||
+    !section.includes('Permission is hereby granted')
+  )
+    throw new Error(`Missing MIT attribution for ${heading}`);
 }
 for (const file of [
   'sdk/javascript/README.md',

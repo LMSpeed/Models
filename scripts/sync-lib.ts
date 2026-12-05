@@ -1,169 +1,386 @@
 import {
-  mkdir,
-  mkdtemp,
-  readFile,
-  rename,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import {
   canonicalJson,
-  type Snapshot,
-  validateSnapshot,
+  hashText,
+  isRecord,
+  leadingTomlComments,
+  parseToml,
+  serializeToml,
 } from '../packages/core/src/index';
-export async function readSnapshot(root: string): Promise<Snapshot> {
-  const manifest = JSON.parse(
-    await readFile(join(root, 'data/manifest.json'), 'utf8'),
-  ) as Omit<Snapshot, 'data'> & { modelIds: string[]; developerIds: string[] };
-  const models = Object.fromEntries(
-    await Promise.all(
-      manifest.modelIds.map(async (id) => [
-        id,
-        JSON.parse(
-          await readFile(join(root, `data/models/${id}.json`), 'utf8'),
-        ),
-      ]),
-    ),
-  );
-  const developers = Object.fromEntries(
-    await Promise.all(
-      manifest.developerIds.map(async (id) => [
-        id,
-        JSON.parse(
-          await readFile(join(root, `data/developers/${id}.json`), 'utf8'),
-        ),
-      ]),
-    ),
-  );
-  const [aliases, redirects, upstreams] = await Promise.all(
-    ['aliases', 'redirects', 'upstreams'].map(async (name) =>
-      JSON.parse(await readFile(join(root, `data/${name}.json`), 'utf8')),
-    ),
-  );
-  const { modelIds: _models, developerIds: _developers, ...header } = manifest;
-  return validateSnapshot({
-    ...header,
-    data: { models, developers, aliases, redirects, upstreams },
-  });
+import type { UpstreamState } from './catalog-coverage';
+
+type Value = Record<string, unknown>;
+type BaselineFiles = UpstreamState['files'];
+
+interface Conflict {
+  field: string[];
+  base: unknown;
+  current: unknown;
+  incoming: unknown;
 }
-export async function writeSnapshot(
-  root: string,
-  input: unknown,
-  allowReviewChanges = false,
-): Promise<boolean> {
-  const snapshot = await validateSnapshot(input);
-  let previous: Snapshot | undefined;
-  try {
-    previous = await readSnapshot(root);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-  }
-  if (previous) {
-    if (snapshot.revision < previous.revision)
-      throw new Error('Snapshot revision regressed');
-    if (snapshot.revision === previous.revision) {
-      if (snapshot.sha256 !== previous.sha256)
-        throw new Error('Same revision has different contents');
-      return false;
-    }
-    const removed = Object.keys(previous.data.models).filter(
-      (id) => !Object.hasOwn(snapshot.data.models, id),
-    );
-    const withdrawn = Object.entries(snapshot.data.models).filter(
-      ([id, model]) =>
-        ['retired', 'deprecated'].includes(model.lifecycle ?? '') &&
-        previous.data.models[id]?.lifecycle !== model.lifecycle,
-    );
-    const lostAliases = previous.data.aliases.models.filter(
-      (alias) =>
-        !snapshot.data.aliases.models.some(
-          (next) =>
-            next.namespace === alias.namespace && next.value === alias.value,
-        ),
-    );
-    const previousAliases = new Map(
-      previous.data.aliases.models
-        .filter((a) => a.kind === 'fixed')
-        .map((a) => [`${a.namespace}:${a.value}`, a.canonicalId]),
-    );
-    const repointed = snapshot.data.aliases.models.filter(
-      (a) =>
-        previousAliases.has(`${a.namespace}:${a.value}`) &&
-        previousAliases.get(`${a.namespace}:${a.value}`) !== a.canonicalId,
-    );
-    if (
-      !allowReviewChanges &&
-      (removed.length ||
-        withdrawn.length ||
-        lostAliases.length ||
-        repointed.length ||
-        canonicalJson(previous.data.redirects) !==
-          canonicalJson(snapshot.data.redirects))
-    )
-      throw new Error(
-        `Review required for deletion, withdrawal, merge or identity change: ${removed.join(',')}`,
-      );
-  }
-  const stage = await mkdtemp(join(tmpdir(), 'models-sync-'));
-  try {
-    await Promise.all(
-      ['models', 'developers'].map((name) =>
-        mkdir(join(stage, name), { recursive: true }),
-      ),
-    );
-    const write = (path: string, value: unknown) =>
-      writeFile(join(stage, path), `${canonicalJson(value)}\n`);
-    await Promise.all([
-      ...Object.entries(snapshot.data.models).map(([id, model]) =>
-        write(`models/${id}.json`, model),
-      ),
-      ...Object.entries(snapshot.data.developers).map(([id, developer]) =>
-        write(`developers/${id}.json`, developer),
-      ),
-      ...['aliases', 'redirects', 'upstreams'].map((key) =>
-        write(`${key}.json`, snapshot.data[key as keyof typeof snapshot.data]),
-      ),
-    ]);
-    const { data, ...manifest } = snapshot;
-    await write('manifest.json', {
-      ...manifest,
-      modelIds: Object.keys(data.models).sort(),
-      developerIds: Object.keys(data.developers).sort(),
-    });
-    await mkdir(root, { recursive: true });
-    const destination = join(root, 'data');
-    const backup = join(root, '.data-previous');
-    // Keep LICENSE and attribution files through an atomic directory replacement.
-    for (const name of ['LICENSE', 'NOTICE.md']) {
-      try {
-        await writeFile(
-          join(stage, name),
-          await readFile(join(destination, name)),
+
+function same(left: unknown, right: unknown): boolean {
+  return canonicalJson(left) === canonicalJson(right);
+}
+
+function unionKeys(...records: Value[]): string[] {
+  return [...new Set(records.flatMap(Object.keys))].sort();
+}
+
+function own(value: Value, key: string): unknown {
+  return Object.hasOwn(value, key) ? value[key] : undefined;
+}
+
+function propose(
+  base: unknown,
+  current: unknown,
+  incoming: unknown,
+  field: string[],
+  conflicts: Conflict[],
+): unknown {
+  if (same(current, incoming) || same(base, incoming)) return current;
+  if (same(base, current)) return incoming;
+  if (isRecord(base) && isRecord(current) && isRecord(incoming)) {
+    return Object.fromEntries(
+      unionKeys(base, current, incoming).flatMap((key) => {
+        const merged = propose(
+          own(base, key),
+          own(current, key),
+          own(incoming, key),
+          [...field, key],
+          conflicts,
         );
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-      }
-    }
-    const localStage = join(root, '.data-candidate');
-    await rm(localStage, { recursive: true, force: true });
-    const { cp } = await import('node:fs/promises');
-    await cp(stage, localStage, { recursive: true });
-    try {
-      await rename(destination, backup);
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-    }
-    try {
-      await rename(localStage, destination);
-    } catch (error) {
-      await rename(backup, destination);
-      throw error;
-    }
-    await rm(backup, { recursive: true, force: true });
-    return true;
-  } finally {
-    await rm(stage, { recursive: true, force: true });
+        return merged === undefined ? [] : [[key, merged]];
+      }),
+    );
   }
+  conflicts.push({ field, base, current, incoming });
+  return incoming;
+}
+
+export function mergeCatalogFile(
+  base: Value | undefined,
+  text: string | undefined,
+  incoming: Value | undefined,
+  initialComments = '',
+): { text: string | undefined; conflicts: Conflict[] } {
+  const current = text === undefined ? undefined : parseToml(text);
+  const conflicts: Conflict[] = [];
+  const next = propose(base, current, incoming, [], conflicts) as
+    | Value
+    | undefined;
+  // File-level divergence always needs review, even if its fields can be combined.
+  if (
+    !conflicts.length &&
+    !same(base, incoming) &&
+    !same(base, current) &&
+    !same(current, incoming)
+  ) {
+    conflicts.push({ field: [], base, current, incoming });
+  }
+  if (same(next, current)) return { text, conflicts };
+  const header = leadingTomlComments(text ?? initialComments);
+  return {
+    text:
+      next === undefined
+        ? undefined
+        : `${header && !header.endsWith('\n') ? `${header}\n` : header}${serializeToml(next)}`,
+    conflicts,
+  };
+}
+
+function withoutCheckDates(value: Value): Value {
+  if (!Array.isArray(value.sources)) return value;
+  return {
+    ...value,
+    sources: value.sources.map((source) => {
+      if (!isRecord(source)) return source;
+      const { checked_at: _checkedAt, ...rest } = source;
+      return rest;
+    }),
+  };
+}
+
+function baselineChanged(
+  base: BaselineFiles[string] | undefined,
+  incoming: BaselineFiles[string] | undefined,
+): boolean {
+  if (same(base, incoming)) return false;
+  return (
+    !base ||
+    !incoming ||
+    !same(base.modelsDev, incoming.modelsDev) ||
+    !same(withoutCheckDates(base.value), withoutCheckDates(incoming.value))
+  );
+}
+
+interface Change {
+  path: string;
+  before: string | undefined;
+  after: string | undefined;
+  baseline: BaselineFiles[string] | undefined;
+  conflicts: Conflict[];
+}
+
+interface Target {
+  id: string;
+  changes: Change[];
+  reasons: string[];
+}
+
+export interface SyncPatch {
+  target: string;
+  safe: boolean;
+  changes: Change[];
+  complete: boolean;
+  body: string;
+  details?: string;
+}
+
+function targetId(path: string): string {
+  const [kind, id] = path.split('/');
+  if (kind === 'aliases.toml') return 'aliases';
+  const prefix = kind === 'providers' ? 'provider' : 'developer';
+  const slug = kind === 'developers' ? id.slice(0, -5) : id;
+  return slug.length <= 200
+    ? `${prefix}-${slug}`
+    : `${prefix}-${slug.slice(0, 175)}-${hashText(slug).slice(0, 24)}`;
+}
+
+function listing(path: string): boolean {
+  return /^providers\/[^/]+\/models\//.test(path);
+}
+
+function references(path: string, text: string): string[] {
+  if (path.startsWith('models/'))
+    return [`developers/${path.split('/')[1]}.toml`];
+  if (path === 'aliases.toml')
+    return Object.values(parseToml(text)).map((id) => `models/${id}.toml`);
+  if (!listing(path)) return [];
+  const { model } = parseToml(text);
+  return [
+    `providers/${path.split('/')[1]}/provider.toml`,
+    ...(typeof model === 'string' ? [`models/${model}.toml`] : []),
+  ];
+}
+
+function show(value: unknown): string {
+  const json = value === undefined ? '(absent)' : canonicalJson(value);
+  return json.length > 450 ? `${json.slice(0, 450)}…` : json;
+}
+
+function riskReasons(
+  target: Target,
+  providerTotals: Map<string, number>,
+): string[] {
+  const reasons: string[] = [];
+  let created = 0;
+  let deleted = 0;
+  for (const change of target.changes) {
+    if (
+      change.before === undefined &&
+      change.after !== undefined &&
+      listing(change.path)
+    )
+      created++;
+    if (change.after === undefined && change.before !== undefined) {
+      if (listing(change.path)) deleted++;
+      else reasons.push(`Deletes ${change.path}.`);
+    }
+    for (const { field, base, current, incoming } of change.conflicts) {
+      reasons.push(
+        `Three-way conflict in ${change.path}${field.length ? ` at ${field.join('.')}` : ''}.\n` +
+          `  Base: ${show(base)}\n  Current: ${show(current)}\n  Incoming: ${show(incoming)}`,
+      );
+    }
+  }
+  const total = providerTotals.get(target.id) ?? 0;
+  if (created > 10)
+    reasons.push(`Creates ${created} provider models (limit 10).`);
+  if (deleted > 5)
+    reasons.push(`Deletes ${deleted} provider models (limit 5).`);
+  if (deleted > 0 && deleted * 2 >= total)
+    reasons.push(
+      `Deletes ${deleted} of ${total} provider models (must be below 50%).`,
+    );
+  return reasons;
+}
+
+function makePatch(
+  target: string,
+  groups: Target[],
+  changeCount: number,
+): SyncPatch {
+  const safe = target === 'catalog';
+  const lines = [
+    safe
+      ? 'Routine catalog synchronization.'
+      : 'Manual review is required before merging this upstream proposal.',
+  ];
+  for (const group of groups) {
+    lines.push('', `### ${group.id}`, '');
+    const counts = { Added: 0, Updated: 0, Deleted: 0, 'Baseline only': 0 };
+    for (const { before, after } of group.changes) {
+      if (before === after) counts['Baseline only']++;
+      else if (before === undefined) counts.Added++;
+      else if (after === undefined) counts.Deleted++;
+      else counts.Updated++;
+    }
+    lines.push(
+      Object.entries(counts)
+        .map(([label, count]) => `${label} ${count}`)
+        .join(' · '),
+    );
+    for (const reason of group.reasons)
+      lines.push('', '~~~text', reason, '~~~');
+    if (!safe) {
+      lines.push(
+        '',
+        ...group.changes.slice(0, 20).map(({ path }) => `- \`${path}\``),
+      );
+      if (group.changes.length > 20)
+        lines.push('- See Files changed for the full list.');
+    }
+  }
+  const changes = groups.flatMap((group) => group.changes);
+  const body = lines.join('\n');
+  // GitHub limits PR bodies to 65,536 characters.
+  return {
+    target,
+    safe,
+    changes,
+    complete: changes.length === changeCount,
+    ...(body.length > 60_000
+      ? {
+          body: `${body.slice(0, 60_000)}\n~~~\n\nSee details.md in the workflow artifact for the full report.\n`,
+          details: `${body}\n`,
+        }
+      : { body: `${body}\n` }),
+  };
+}
+
+export function planSync(
+  base: BaselineFiles,
+  current: ReadonlyMap<string, string>,
+  incoming: BaselineFiles,
+  initialComments: ReadonlyMap<string, string | undefined> = new Map(),
+): SyncPatch[] {
+  const targets = new Map<string, Target>();
+  const changes = new Map<string, Change>();
+  for (const path of unionKeys(base, incoming)) {
+    if (!baselineChanged(base[path], incoming[path])) continue;
+    const before = current.get(path);
+    const result = mergeCatalogFile(
+      base[path]?.value,
+      before,
+      incoming[path]?.value,
+      initialComments.get(path),
+    );
+    const change = {
+      path,
+      before,
+      after: result.text,
+      baseline: incoming[path],
+      conflicts: result.conflicts,
+    };
+    changes.set(path, change);
+    const id = targetId(path);
+    const target = targets.get(id) ?? { id, changes: [], reasons: [] };
+    target.changes.push(change);
+    targets.set(id, target);
+  }
+
+  const providerTotals = new Map<string, number>();
+  for (const path of current.keys()) {
+    if (!listing(path)) continue;
+    const id = targetId(path);
+    providerTotals.set(id, (providerTotals.get(id) ?? 0) + 1);
+  }
+  for (const target of targets.values())
+    target.reasons = riskReasons(target, providerTotals);
+
+  // A changed reference can depend on an addition, and a deletion can
+  // depend on updates to its existing references. Keep each review branch
+  // self-contained while letting independent prerequisites ship routinely.
+  const dependencies = new Map<string, Set<string>>();
+  function require(from: string, to: string) {
+    const id = targetId(from);
+    const dependency = targetId(to);
+    if (id === dependency) return;
+    const required = dependencies.get(id) ?? new Set<string>();
+    required.add(dependency);
+    dependencies.set(id, required);
+  }
+  const hasDeletion = [...changes.values()].some(
+    ({ before, after }) => before !== undefined && after === undefined,
+  );
+  const paths = new Set([...current.keys(), ...changes.keys()]);
+  for (const path of paths) {
+    const change = changes.get(path);
+    const before = current.get(path);
+    const after = change ? change.after : before;
+    if (after === before && !hasDeletion) continue;
+    const beforeRefs = new Set(
+      before === undefined ? [] : references(path, before),
+    );
+    const afterRefs = new Set(
+      after === undefined ? [] : references(path, after),
+    );
+    for (const ref of afterRefs) {
+      if (beforeRefs.has(ref) || current.has(ref)) continue;
+      if (changes.get(ref)?.after !== undefined) require(path, ref);
+      else
+        targets
+          .get(targetId(path))
+          ?.reasons.push(
+            `New reference from ${path} to missing ${ref} needs manual resolution.`,
+          );
+    }
+    for (const ref of beforeRefs) {
+      const dependency = changes.get(ref);
+      if (
+        !dependency ||
+        dependency.after !== undefined ||
+        dependency.before === undefined
+      )
+        continue;
+      if (afterRefs.has(ref))
+        targets
+          .get(targetId(ref))
+          ?.reasons.push(
+            `Retained reference from ${path} to ${ref} needs manual resolution.`,
+          );
+      else require(ref, path);
+    }
+  }
+
+  const ordered = [...targets.values()].sort((a, b) =>
+    a.id.localeCompare(b.id),
+  );
+  function prerequisites(id: string): Set<string> {
+    const visited = new Set([id]);
+    for (const next of visited)
+      for (const dependency of dependencies.get(next) ?? [])
+        visited.add(dependency);
+    return visited;
+  }
+
+  const routine: Target[] = [];
+  const review: SyncPatch[] = [];
+  for (const target of ordered) {
+    const required = prerequisites(target.id);
+    if (target.reasons.length) {
+      review.push(
+        makePatch(
+          `review-${target.id}`,
+          ordered.filter(({ id }) => required.has(id)),
+          changes.size,
+        ),
+      );
+    } else if (![...required].some((id) => targets.get(id)?.reasons.length)) {
+      routine.push(target);
+    }
+  }
+  return routine.length
+    ? [makePatch('catalog', routine, changes.size), ...review]
+    : review;
 }
