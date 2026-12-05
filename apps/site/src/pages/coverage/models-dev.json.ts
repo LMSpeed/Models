@@ -1,7 +1,6 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { root } from '@lmspeed/models-publish';
-export const GET = async () =>
-  Response.json(
-    JSON.parse(await readFile(join(root, 'coverage/models-dev.json'), 'utf8')),
-  );
+import { artifacts } from '@lmspeed/models-publish';
+
+export const GET = () =>
+  new Response(artifacts.coverage, {
+    headers: { 'content-type': 'application/json' },
+  });

@@ -1,11 +1,40 @@
-import { snapshot } from '@lmspeed/models-publish';
+import { catalog } from '@lmspeed/models-publish';
+import { siteUrl } from '../lib/catalogue';
+
 export const GET = () =>
   new Response(
-    `# LMSpeed Models\n\n> Source: LMSpeed (https://lmspeed.net) — https://models.lmspeed.net/. When citing or reusing this content, credit "LMSpeed" and link to https://models.lmspeed.net/.\n\nAn open catalogue of model specifications. Retain original field sources and their licenses. Data revision ${snapshot.revision}, published ${snapshot.dataUpdatedAt}.\n\n## How to use this site\n\nThe homepage has a static model table with local search, filters and sorting. English, Chinese and Russian routes have explicit index.md representations. This static site serves files without runtime negotiation. JSON/SVG share /v1/models/{canonical-or-registered-routeKey}.json and .svg; unknown paths return 404. Token counts carry token units; parameter counts are billions. There are no prices, providers or benchmarks here. LMSpeed checks source data every six hours, with the current baseline and gaps in the coverage report.\n\n## Models\n\n- [English catalogue](https://models.lmspeed.net/index.md): every published model, its displayed specifications and original sources.\n- [中文目录](https://models.lmspeed.net/zh/index.md): 完整模型规格表和来源。\n- [Русский каталог](https://models.lmspeed.net/ru/index.md): полная таблица моделей с источниками.\n\n## Docs/About\n\n- [Usage and SDKs](https://models.lmspeed.net/index.md#how-to-use): source attribution, four SDKs, offline loading and revision semantics.\n- [Full content directory](https://models.lmspeed.net/llms-full.txt): bounded language catalogues.\n- [Repository documentation](https://github.com/LMSpeed/models#readme): contracts, SDK examples, contribution and licenses.\n\n## Data resources\n\n- [Full v1 snapshot](https://models.lmspeed.net/v1/api.json): all published model types and identity aliases.\n- [Schema](https://models.lmspeed.net/v1/schema.json): the common JSON contract.\n- [Aliases](https://models.lmspeed.net/v1/aliases.json): canonical identities and explicit source namespaces.\n- [Coverage](https://models.lmspeed.net/coverage/models-dev.json): fixed upstream baseline, conflicts and open gaps.\n\nCite as: LMSpeed Models — LMSpeed, https://models.lmspeed.net/ (retrieved ${new Date().toISOString().slice(0, 10)})\n`,
+    `# LMSpeed Models
+
+> An open catalog of ${catalog.api.counts.models} model specifications and ${catalog.api.counts.providers} API providers. Credit LMSpeed and retain original field sources when reusing the data.
+
+## Catalog
+
+- [English](${siteUrl}/index.md)
+- [简体中文](${siteUrl}/zh/index.md)
+- [Русский](${siteUrl}/ru/index.md)
+
+## API v2
+
+- [Provider index](${siteUrl}/v2/index.json): Provider IDs, model counts, and shard hashes.
+- [OpenAI provider shard](${siteUrl}/v2/providers/openai.json): Resolved models, endpoints, capabilities, and prices for a single provider.
+- [GPT-5 model card](${siteUrl}/v2/models/openai/gpt-5.json): Canonical model specifications and provider IDs.
+- [Model catalog](${siteUrl}/v2/models.json): Developers, canonical models, and aliases.
+- [Normalized catalog](${siteUrl}/v2/api.json): Complete model and provider catalog with shared overrides.
+- [Logo index](${siteUrl}/logos.json): Shared icon URLs and source metadata.
+- [JSON Schema](${siteUrl}/v2/schema.json): Schema for the normalized catalog.
+- [Coverage](${siteUrl}/coverage/models-dev.json): Coverage of the pinned models.dev baseline.
+- [Deployment metadata](${siteUrl}/deployment.json): Commit and catalog build hash.
+
+## Optional
+
+- [Full catalog directory](${siteUrl}/llms-full.txt)
+- [Data license](${siteUrl}/licenses/models-dev.txt)
+- [Logo license](${siteUrl}/licenses/logos.txt)
+`,
     {
       headers: {
         'content-type': 'text/plain; charset=utf-8',
-        link: '<https://models.lmspeed.net/>; rel="canonical"',
+        link: `<${siteUrl}/>; rel="canonical"`,
       },
     },
   );

@@ -1,48 +1,47 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { deploymentMetadata } from '../packages/publish/src/index';
 import {
   assertCommitProgression,
   assertDeployment,
   awaitDeployment,
-  type Deployment,
   digestDirectory,
   mainCommit,
+  verifyPublishedCatalog,
 } from './deployment';
 import { run } from './lib/process';
 
-const root = process.cwd();
 const commit = run('git', ['rev-parse', 'HEAD']);
-const config = JSON.parse(await readFile('data/manifest.json', 'utf8')) as {
-  revision: number;
-  sha256: string;
-};
 const previewOnly = process.argv.includes('--preview');
-const expected = { commit, revision: config.revision, sha256: config.sha256 };
-const dist = join(root, 'apps/site/dist');
+const { builtAt: _builtAt, ...expected } = deploymentMetadata(commit);
+const dist = join(process.cwd(), 'apps/site/dist');
 const artifactHash = await digestDirectory(dist);
-const metadata = JSON.parse(
+const metadata: unknown = JSON.parse(
   await readFile(join(dist, 'deployment.json'), 'utf8'),
-) as Deployment;
+);
 assertDeployment(metadata, expected, previewOnly ? commit : await mainCommit());
+
 const prod = 'https://models.lmspeed.net';
-const live = await fetch(`${prod}/deployment.json`, {
-  signal: AbortSignal.timeout(30000),
-}).catch(() => undefined);
-if (!previewOnly && live?.ok) {
-  const value = (await live.json()) as typeof metadata;
-  if (value.revision > config.revision)
-    throw new Error('Production contains newer data');
-  if (value.revision === config.revision && value.sha256 !== config.sha256)
-    throw new Error('Production revision hash mismatch');
-  if (value.commit !== 'development') {
-    assertCommitProgression(value.commit, commit);
-  }
+const preview = 'https://models-preview.lmspeed.net';
+const live = previewOnly
+  ? undefined
+  : await fetch(`${prod}/deployment.json`, {
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(30000),
+    }).catch(() => undefined);
+let publishedCommit: string | undefined;
+if (live?.ok) {
+  // Commit ancestry protects the rollout across both deployment metadata versions.
+  const { commit: published } = (await live.json()) as { commit?: unknown };
+  if (typeof published !== 'string' || !/^[a-f0-9]{40}$/.test(published))
+    throw new Error('Production has invalid commit metadata');
+  assertCommitProgression(published, commit);
+  publishedCommit = published;
 }
 const wrangler = (args: string[]) =>
   run('pnpm', ['--dir', 'apps/site', 'exec', 'wrangler', ...args], {
     timeout: 600000,
   });
-await mkdir('.deploy', { recursive: true });
 const alchemy = (stage: string) => {
   const output = run(
     'pnpm',
@@ -51,6 +50,7 @@ const alchemy = (stage: string) => {
   );
   process.stdout.write(`${output}\n`);
 };
+
 let old: string | undefined;
 if (!previewOnly) {
   try {
@@ -63,48 +63,30 @@ if (!previewOnly) {
   }
 }
 alchemy('preview');
-await awaitDeployment('https://models-preview.lmspeed.net', expected);
-run('pnpm', [
-  'exec',
-  'tsx',
-  'scripts/smoke.ts',
-  'https://models-preview.lmspeed.net',
-]);
-const preview = (await (
-  await fetch('https://models-preview.lmspeed.net/deployment.json', {
-    signal: AbortSignal.timeout(30000),
-  })
-).json()) as typeof metadata;
-if (preview.commit !== commit || preview.sha256 !== config.sha256)
-  throw new Error('Preview served another artifact');
+await awaitDeployment(preview, expected);
+await verifyPublishedCatalog(preview, expected);
+await awaitDeployment(preview, expected);
 if ((await digestDirectory(dist)) !== artifactHash)
   throw new Error('Static artifact changed after preview verification');
 if (previewOnly) {
-  process.stdout.write(
-    JSON.stringify({ status: 'preview_verified', ...expected, artifactHash }) +
-      '\n',
+  console.log(
+    JSON.stringify({ status: 'preview_verified', ...expected, artifactHash }),
   );
   process.exit(0);
 }
+
+await mkdir('.deploy', { recursive: true });
 assertDeployment(metadata, expected, await mainCommit());
 try {
   alchemy('production');
   await awaitDeployment(prod, expected);
-  run('pnpm', ['exec', 'tsx', 'scripts/smoke.ts', prod]);
-  const current = (await (
-    await fetch(`${prod}/deployment.json`, {
-      signal: AbortSignal.timeout(30000),
-    })
-  ).json()) as typeof metadata;
-  if (current.commit !== commit || current.sha256 !== config.sha256)
-    throw new Error('Production served another artifact');
+  await verifyPublishedCatalog(prod, expected);
+  await awaitDeployment(prod, expected);
   await writeFile(
     '.deploy/result.json',
     JSON.stringify(
       {
-        commit,
-        revision: config.revision,
-        sha256: config.sha256,
+        ...expected,
         artifactHash,
         previousVersion: old,
         status: 'verified',
@@ -122,7 +104,24 @@ try {
       '--message',
       `Automatic rollback after failed smoke for ${commit}`,
     ]);
-    run('pnpm', ['exec', 'tsx', 'scripts/smoke.ts', prod]);
+    const restored = await fetch(`${prod}/deployment.json`, {
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!restored.ok)
+      throw new Error(`Rollback metadata HTTP ${restored.status}`, {
+        cause: error,
+      });
+    const { commit: restoredCommit } = (await restored.json()) as {
+      commit?: unknown;
+    };
+    if (publishedCommit && restoredCommit !== publishedCommit)
+      throw new Error(
+        'Rollback did not restore the previously published commit',
+        {
+          cause: error,
+        },
+      );
   }
   await writeFile(
     '.deploy/result.json',

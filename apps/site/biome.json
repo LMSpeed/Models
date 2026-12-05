@@ -1,0 +1,6 @@
+{
+  "extends": "//",
+  "html": {
+    "experimentalFullSupportEnabled": true
+  }
+}
