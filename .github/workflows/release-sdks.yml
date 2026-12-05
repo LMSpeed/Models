@@ -2,7 +2,7 @@ name: Release four SDKs
 on:
   push:
     branches: [main]
-    paths: ['.changes/**', 'release.json']
+    paths: [".changes/**", "release.json"]
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -27,10 +27,10 @@ jobs:
       commit: ${{ steps.control.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version-file: .node-version, cache: pnpm}
+        with: { node-version-file: .node-version, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - id: control
         run: pnpm exec tsx scripts/release/control.ts
@@ -53,14 +53,15 @@ jobs:
           app-id: ${{ secrets.AUTOMATION_APP_ID }}
           private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {ref: main, token: '${{ steps.app.outputs.token }}', fetch-depth: 0}
+        with:
+          { ref: main, token: "${{ steps.app.outputs.token }}", fetch-depth: 0 }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version-file: .node-version, cache: pnpm}
+        with: { node-version-file: .node-version, cache: pnpm }
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
-        with: {version: '0.12.9'}
+        with: { version: "0.12.9" }
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
-        with: {toolchain: '1.99.1'}
+        with: { toolchain: "1.99.1" }
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsx scripts/release/prepare.ts
         env:
@@ -78,16 +79,26 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {ref: '${{ needs.plan.outputs.commit }}', token: '${{ github.token }}', fetch-depth: 0}
+        with:
+          {
+            ref: "${{ needs.plan.outputs.commit }}",
+            token: "${{ github.token }}",
+            fetch-depth: 0,
+          }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version: '24.15.0', registry-url: 'https://registry.npmjs.org', cache: pnpm}
+        with:
+          {
+            node-version: "24.15.0",
+            registry-url: "https://registry.npmjs.org",
+            cache: pnpm,
+          }
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
-        with: {version: '0.12.9'}
+        with: { version: "0.12.9" }
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
-        with: {toolchain: '1.99.1'}
+        with: { toolchain: "1.99.1" }
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
-        with: {go-version: '1.27.4', cache-dependency-path: sdk/go/go.mod}
+        with: { go-version: "1.27.4", cache-dependency-path: sdk/go/go.mod }
       - run: pnpm install --frozen-lockfile
       - run: pnpm validate
       - if: contains(env.SDK_PUBLISH_ECOSYSTEMS, 'crates')

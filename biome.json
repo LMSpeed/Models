@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
     "includes": [
       "**",
@@ -16,7 +16,11 @@
       "!**/.wrangler",
       "!.cache",
       "!playwright-report",
-      "!test-results"
+      "!test-results",
+      "!.sync",
+      "!developers",
+      "!models",
+      "!providers"
     ]
   },
   "formatter": {
@@ -30,7 +34,7 @@
   },
   "linter": {
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "assist": {

@@ -22,9 +22,9 @@ jobs:
       build: ${{ steps.scope.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version-file: .node-version}
+        with: { node-version-file: .node-version }
       - id: scope
         env:
           CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -38,10 +38,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
+        with: { persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version-file: .node-version, cache: pnpm}
+        with: { node-version-file: .node-version, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm validate && pnpm build && pnpm exec tsx scripts/validate-artifacts.ts
   data-and-build:
@@ -51,10 +51,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version: '22.23.5', cache: pnpm}
+        with: { node-version: "22.23.5", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsx scripts/check-docs.ts && pnpm exec tsx scripts/check-tests.ts
       - run: pnpm exec tsx scripts/check-changes.ts
@@ -93,35 +93,39 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {language: javascript, node: '22.23.5'}
-          - {language: javascript, node: '26.13.1'}
-          - {language: python, python: '3.10'}
-          - {language: python, python: '3.14.8'}
-          - {language: rust, rust: '1.89.0'}
-          - {language: rust, rust: '1.99.1'}
-          - {language: go, go: '1.23.12'}
-          - {language: go, go: '1.27.4'}
+          - { language: javascript, node: "22.23.5" }
+          - { language: javascript, node: "26.13.1" }
+          - { language: python, python: "3.10" }
+          - { language: python, python: "3.14.8" }
+          - { language: rust, rust: "1.89.0" }
+          - { language: rust, rust: "1.99.1" }
+          - { language: go, go: "1.23.12" }
+          - { language: go, go: "1.27.4" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
+        with: { persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version: '${{ matrix.node || ''22.23.5'' }}', cache: pnpm}
+        with: { node-version: "${{ matrix.node || '22.23.5' }}", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: matrix.language == 'python'
-        with: {python-version: '${{ matrix.python }}'}
+        with: { python-version: "${{ matrix.python }}" }
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
         if: matrix.language == 'python'
-        with: {version: '0.12.9', enable-cache: true}
+        with: { version: "0.12.9", enable-cache: true }
       - if: matrix.language == 'python'
         run: uv sync --project sdk/python --locked --python '${{ matrix.python }}'
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
         if: matrix.language == 'rust'
-        with: {toolchain: '${{ matrix.rust }}'}
+        with: { toolchain: "${{ matrix.rust }}" }
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         if: matrix.language == 'go'
-        with: {go-version: '${{ matrix.go }}', cache-dependency-path: sdk/go/go.mod}
+        with:
+          {
+            go-version: "${{ matrix.go }}",
+            cache-dependency-path: sdk/go/go.mod,
+          }
       - if: matrix.language == 'rust' && matrix.rust == '1.99.1'
         run: rustup toolchain install nightly-2026-11-21 --profile minimal --component llvm-tools-preview && cargo install cargo-llvm-cov --version 0.9.2 --locked
       - run: pnpm build
@@ -135,20 +139,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
+        with: { persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: {node-version: '22.23.5', cache: pnpm}
+        with: { node-version: "22.23.5", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
-        with: {toolchain: '1.89.0', components: rustfmt}
+        with: { toolchain: "1.89.0", components: rustfmt }
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
-        with: {go-version: '1.23.12'}
+        with: { go-version: "1.23.12" }
       - run: pnpm exec tsx scripts/generate-types.ts && pnpm exec tsx scripts/generate-fixtures.ts
       - run: git diff --exit-code -- fixtures sdk
   required:
     if: always()
-    needs: [scope, data-validate, data-and-build, sdk-contracts, generated-contract]
+    needs:
+      [scope, data-validate, data-and-build, sdk-contracts, generated-contract]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
