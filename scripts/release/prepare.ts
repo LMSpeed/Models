@@ -93,10 +93,17 @@ try {
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
-const notes = `## ${version}\n\n${changes.map((change) => `- ${change.summary}`).join('\n')}\n\n`;
-const existingNotes = previous.replace(/^# Changelog\r?\n(?:\r?\n)*/, '');
+const notes = `## ${version}\n\n${changes.map((change) => `- ${change.summary}`).join('\n')}\n`;
+const existingNotes = previous
+  .replace(/^# Changelog\r?\n(?:\r?\n)*/, '')
+  .trim();
 if (!existingNotes.startsWith(`## ${version}\n`))
-  await writeFile('CHANGELOG.md', `# Changelog\n\n${notes}${existingNotes}`);
+  await writeFile(
+    'CHANGELOG.md',
+    existingNotes
+      ? `# Changelog\n\n${notes}\n${existingNotes}\n`
+      : `# Changelog\n\n${notes}`,
+  );
 await writeFile('release-notes.md', notes);
 for (const file of files) await unlink(`.changes/${file}`);
 run('git', [
@@ -127,7 +134,7 @@ if (!number) {
     title: `Release SDK ${version}`,
     head: branch,
     base: 'main',
-    body: `${notes}All four packages share schema major ${config.schemaVersion}. Publishing is bound to this PR's merged commit and immutable artifact manifest.`,
+    body: `${notes}\nAll four packages share schema major ${config.schemaVersion}. Publishing is bound to this PR's merged commit and immutable artifact manifest.`,
   });
   number = pr.number;
 }

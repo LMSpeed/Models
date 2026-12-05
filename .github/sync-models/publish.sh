@@ -86,7 +86,11 @@ if [[ $safe == false && -n $pr ]]; then
   [[ $(auto_enabled "$pr") == false ]] || fail "Auto-merge is still enabled for #$pr"
 fi
 
-title="chore(sync): update $target catalog"
+if [[ $target == catalog ]]; then
+  title="chore(sync): update model catalog"
+else
+  title="chore(sync): update $target catalog"
+fi
 tree=$("${git[@]}" write-tree)
 # Reuse an identical remote commit to avoid restarting CI on every scheduled run.
 remote=$("${git[@]}" ls-remote origin "refs/heads/$branch")
