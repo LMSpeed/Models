@@ -429,8 +429,7 @@ test('user records itemized pricing and distinguishes endpoint templates from li
 });
 
 test('user gets the most specific family logo when a model uses a suffixed family', () => {
-  // Given an installed catalog with both product and developer logos.
-  const catalog = core.loadCatalogFromDisk(process.cwd());
+  // Given a catalog with both product-family and developer logos.
   const families = [
     'claude-sonnet',
     'gemini-flash',
@@ -438,22 +437,30 @@ test('user gets the most specific family logo when a model uses a suffixed famil
     'mimo-pro',
     'ling-flash',
   ];
-  for (const family of families) {
-    catalog.models[`openai/example-${family}`] = { ...model, family };
-  }
-  catalog.logoMapping = {
-    families: {
-      claude: 'claude',
-      'claude-sonnet-premium': 'anthropic',
-      gemini: 'gemini',
-      nova: 'nova',
-      mimo: 'xiaomimimo',
-      ling: 'ling',
+  const models: core.RepoCatalog['models'] = {
+    'openai/example-premium': {
+      ...model,
+      family: 'claude-sonnet-premium-2',
     },
   };
-  catalog.models['openai/example-premium'] = {
-    ...model,
-    family: 'claude-sonnet-premium-2',
+  for (const family of families) {
+    models[`openai/example-${family}`] = { ...model, family };
+  }
+  const catalog: core.RepoCatalog = {
+    developers: { openai: { schema: 2, name: 'OpenAI', icon: 'openai' } },
+    models,
+    providers: {},
+    aliases: {},
+    logoMapping: {
+      families: {
+        claude: 'claude',
+        'claude-sonnet-premium': 'anthropic',
+        gemini: 'gemini',
+        nova: 'nova',
+        mimo: 'xiaomimimo',
+        ling: 'ling',
+      },
+    },
   };
   // When the consumer reads the compiled model catalog.
   const { api } = core.compileCatalogV2(catalog);
