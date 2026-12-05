@@ -6,5 +6,6 @@
   "npm": "@lmspeed/models",
   "pypi": "lmspeed-models",
   "crates": "lmspeed-models",
-  "go": "github.com/lmspeed/models/sdk/go"
+  "go": "github.com/lmspeed/models/sdk/go",
+  "changeSet": "3a59a823c0b59ba6db00d6be1b6dac691634b8d0db272670dd2b4908412edbec"
 }

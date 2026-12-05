@@ -1,3 +1,4 @@
-## 0.1.1
+## 0.2.0
 
-- Recognize timeouts and cancellations while downloading model data, logo details or coverage, and keep the last usable catalogue.
+- The model catalog supports attributed models.dev logos, LobeHub logo variants, and model family marks across the directories and details.
+- The four SDKs now read the v2 catalog and can fetch individual models, provider catalogs, and indexes with conditional caching and concurrent request deduplication.
