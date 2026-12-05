@@ -1,0 +1,29 @@
+# Retired 2026-10-04 (rerouted to its replacement): https://docs.tensorx.ai/api-reference/model-deprecation (accessed 2026-10-21).
+# Toggle: chat_template_kwargs.enable_thinking = true|false (default on); no effort levels.
+# https://docs.tensorx.ai/api-reference/reasoning (accessed 2026-10-21)
+model = "zhipuai/glm-5-turbo"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.2
+
+  [cost.text.input.cache]
+  read = 0.3
+  write = 1.5
+
+[cost.text.output]
+price = 4
+
+[limit]
+context = 202_752

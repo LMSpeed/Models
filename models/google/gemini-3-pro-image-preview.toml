@@ -1,0 +1,38 @@
+# Image output formats: https://ai.google.dev/gemini-api/docs/image-generation (response_format mime_type image/png or image/jpeg).
+description = "Nano Banana Pro for higher-fidelity image generation and design-heavy edits"
+family = "nano-banana-pro"
+knowledge = "2025-01"
+name = "Nano Banana Pro Preview"
+open_weights = false
+release_date = "2025-11-20"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 65_536
+output = 32_768
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text", "image/png", "image/jpeg" ]
+
+[specs.image]
+generation = true

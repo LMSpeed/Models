@@ -1,0 +1,32 @@
+# https://docs.bigmodel.cn/cn/guide/models/embedding/embedding-3 (8K context window, dimensions 256-2048;
+#   array inputs are limited to 3,072 tokens per item and 64 items). Accessed 2026-11-08.
+# Release month is approximate: Zhipu publishes no release date; the official Python SDK added
+#   embedding-3 dimension support on 2024-08-08 (MetaGLM/zhipuai-sdk-python-v4 #47).
+description = "Zhipu third-generation text embedding model with 256 to 2,048 dimensions"
+family = "glm-embedding"
+name = "Embedding-3"
+open_weights = false
+release_date = "2024-08"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

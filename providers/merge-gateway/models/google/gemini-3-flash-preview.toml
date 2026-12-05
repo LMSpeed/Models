@@ -1,0 +1,43 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=google%2Fgemini-3-flash-preview (accessed 2026-07-21)
+# Cache: default route google is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "google/gemini-3-flash-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 1
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

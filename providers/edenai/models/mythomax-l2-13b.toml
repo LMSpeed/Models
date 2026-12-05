@@ -1,0 +1,17 @@
+model = "gryphe/mythomax-l2-13b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 0.4

@@ -1,0 +1,43 @@
+# Cache: default route xai is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "xai/grok-4.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+  [[cost.text.input.overrides]]
+  price = 2
+
+    [cost.text.input.overrides.cache]
+    read = 1
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 6
+
+  [[cost.text.output.overrides]]
+  price = 12
+
+[cost.text.output.overrides.when.context]
+gt = 200_000

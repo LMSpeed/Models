@@ -1,0 +1,43 @@
+# Host rate per /v1/models and /api/pricing (accessed 2026-10-21): 0.242/0.726,
+# cache read 0.0077 (10% above the V4 Flash line).
+# Peak hours (accessed 2026-10-21): https://api.orcarouter.ai/api/pricing lists
+# timed_pricing in UTC: 01:00-04:00 and 06:00-10:00 at 2x, on every day (the host
+# gives no weekday or holiday condition).
+model = "deepseek/deepseek-reasoner"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[[cost.multipliers]]
+factor = 2
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.input]
+price = 0.242
+
+  [cost.text.input.cache]
+  read = 0.0077
+
+[cost.text.output]
+price = 0.726

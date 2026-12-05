@@ -1,0 +1,18 @@
+# Cost: converted from GreenPT's EUR list price at 1.14 USD/EUR (rate captured 2026-07-24).
+# Sources: https://docs.greenpt.ai/pricing and https://docs.greenpt.ai/model-cards
+# Deprecated: end of life 24 September 2026; requests return 400 Unsupported model (https://docs.greenpt.ai/model-cards, accessed 2026-10-21).
+model = "mistral/pixtral-12b"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.285
+
+[cost.text.output]
+price = 0.285
+
+[limit]
+output = 4_096

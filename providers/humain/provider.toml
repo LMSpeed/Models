@@ -1,0 +1,7 @@
+api = "https://api.node.humainaic.com/v1"
+doc = "https://platform.node.humain.com"
+env = [ "HUMAIN_API_KEY" ]
+name = "HUMAIN"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,24 @@
+# Always-on thinking on this host: dedicated *-Thinking ID still emits
+# reasoning_content when chat_template_kwargs.thinking=false (live-checked 2026-08-17).
+# Pricing: Jalapeno Cloud USD per million tokens (marketplace / plugin catalog)
+# Limits: GET https://api.jalapeno-cloud.ai/v1/models id=Qwen3-Next-80B-A3B-Thinking (2026-08-17)
+# Deprecated: no longer in the public catalog GET https://www.jalapeno-cloud.ai/token-api/v1/models (2026-10-21)
+model = "alibaba/qwen3-next-80b-a3b-thinking"
+provider_model_id = "Qwen3-Next-80B-A3B-Thinking"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 1.5

@@ -1,0 +1,27 @@
+model = "deepseek/deepseek-r1-0528"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.35
+
+[cost.text.output]
+price = 2.15
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

@@ -1,0 +1,33 @@
+# Bumo Router (multi-model relay, OpenAI-compatible Chat Completions), billed in USD.
+# Prices: https://router.bumo.ai/api/v1/models (accessed 2026-11-02); flat rate, the catalog row has no tiers.
+# Docs: https://bumo.ai/docs/api
+# Effort: reasoning_effort = none|low|medium|high|xhigh|max (none = thinking off; request body is forwarded unchanged)
+model = "anthropic/claude-opus-4-8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 5.3
+
+  [cost.text.input.cache]
+  read = 0.53
+
+    [cost.text.input.cache.write]
+    1h = 10.6
+    5m = 6.625
+
+[cost.text.output]
+price = 26.5

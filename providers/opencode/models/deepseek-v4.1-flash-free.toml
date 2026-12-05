@@ -1,0 +1,43 @@
+# Serves DeepSeek-V4.1-Flash-1017 (Go and Free were updated to the October 17 build on 2026-10-20).
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Toggle as on the paid deepseek-v4.1-flash route (live: thinking.type = disabled -> 0 reasoning tokens) and DeepSeek's own API; the free tier itself only serves OpenCode clients, so it wasn't probed.
+# Toggle: thinking.type = enabled|disabled (not re-verified on Zen: the free tier only serves OpenCode clients)
+# Effort: reasoning_effort = low|high|max (not re-verified on Zen: the free tier only serves OpenCode clients)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/deepseek/models/deepseek-v4-flash.toml (Zen passes requests through).
+# Tools follow DeepSeek's API: https://api-docs.deepseek.com/api/create-chat-completion (tool_choice; strict needs DeepSeek's beta base URL, so it is left out); Zen passes requests through.
+family = "deepseek-flash-free"
+model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek V4.1 Flash Free"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 200_000
+output = 32_000

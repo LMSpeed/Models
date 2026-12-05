@@ -1,0 +1,27 @@
+# Prices: FreeModel's site price table (https://freemodel.dev, bundled cost table, checked 2026-10-21),
+# USD per 1M tokens, including the 5-minute and 1-hour cache-write rates.
+model = "anthropic/claude-opus-4-6"
+schema = 2
+
+[api]
+messages = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "max" ]
+supported = true
+
+  [capabilities.reasoning.budget]
+  min = 1_024
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+
+    [cost.text.input.cache.write]
+    1h = 10
+    5m = 6.25
+
+[cost.text.output]
+price = 25

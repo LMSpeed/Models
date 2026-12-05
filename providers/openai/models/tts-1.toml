@@ -1,0 +1,14 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/tts-1
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+model = "openai/tts-1"
+schema = 2
+status = "deprecated"
+
+[api.speech.sdk]
+opencodeai = "@opencode/ai/protocols/openai-speech"
+
+[cost.text.input]
+price = 15
+unit = "character"

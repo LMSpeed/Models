@@ -1,0 +1,66 @@
+# Toggle: reasoning.enabled = true|false
+# https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-19, default route): a mid-conversation system message is hoisted (the next request misses the cache). No per-turn effort or tool-change mechanism reaches this model on this API.
+model = "alibaba/qwen3.8-max-preview"
+name = "Qwen 3.8 Max"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+explicit = true
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "xhigh" ]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  max = 262_144
+  min = 0
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+  write = 2.5
+
+[cost.text.output]
+price = 6
+
+[limit]
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

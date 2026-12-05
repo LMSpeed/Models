@@ -1,0 +1,32 @@
+# Weights: https://huggingface.co/ibm-granite/granite-4.0-h-micro (Apache-2.0)
+# Sampling: open weights, so temperature, top_p and top_k all apply when self-hosted.
+description = "Compact open-weight hybrid Granite model for lightweight enterprise chat and tool calling"
+family = "granite-micro"
+name = "Granite-4.0-H-Micro"
+open_weights = true
+release_date = "2025-10-02"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/ibm-granite/granite-4.0-h-micro"

@@ -1,0 +1,26 @@
+# Prices: https://www.modular.com/pricing (Gemma 4 31B: 0.25 / 0.65 / 0.08 cache hit, accessed 2026-11-17)
+# Reasoning controls: providers/google/models/gemma-4-31b-it.toml, kept where this host honours them (probe, /v1/chat/completions).
+# Toggle: reasoning.enabled = true|false (true -> 1256 reasoning tokens, false -> 0; off by default here, 0 with no control)
+# Effort: not listed; this host does not validate reasoning.effort (an unknown value is accepted).
+model = "google/gemma-4-31b-it"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.default]
+  type = "toggle"
+  value = false
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.08
+
+[cost.text.output]
+price = 0.65

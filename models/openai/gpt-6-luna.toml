@@ -1,0 +1,46 @@
+# Sampling: live POST /v1/chat/completions 2026-11-13: temperature (0.3) and top_p (0.5) return 200 with
+# reasoning_effort = "none"; /v1/responses with reasoning.effort = "none" also returns 200 (checked on 5.5, 5.6 Luna, 6 Sol, 6.1 Terra).
+description = "OpenAI's most efficient model for focused, high-volume tasks"
+family = "gpt-luna"
+knowledge = "2026-05-18"
+name = "GPT-6 Luna"
+open_weights = false
+release_date = "2026-09-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-22"
+metric = "score"
+name = "DeepSWE"
+score = 66.6
+source = "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+variant = "max effort"
+version = "1.1"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,56 @@
+# https://mistral.ai/news/mistral-3
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+# Knowledge: Mistral's published system prompt says "Your knowledge base was last updated on 2023-10-01"
+#   (https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/main/SYSTEM_PROMPT.txt).
+description = "Mistral's largest general model for enterprise agents, coding, and multilingual reasoning"
+family = "mistral-large"
+knowledge = "2023-10"
+name = "Mistral Large 3"
+open_weights = true
+release_date = "2025-12-02"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 22.7
+source = "https://openrouter.ai/mistralai/mistral-large-2512/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "percent correct"
+name = "SciCode"
+score = 36.2
+source = "https://openrouter.ai/mistralai/mistral-large-2512/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-04"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 15.9
+source = "https://openrouter.ai/mistralai/mistral-large-2512/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512"

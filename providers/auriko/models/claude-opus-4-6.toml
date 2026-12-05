@@ -1,0 +1,23 @@
+# Claude 4.6 uses adaptive thinking; Auriko maps effort and "off" to its native
+# control. No caller-selected token budget is exposed.
+# https://docs.auriko.ai/guides/extensions-and-thinking
+model = "anthropic/claude-opus-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "max" ]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 6.25
+
+[cost.text.output]
+price = 25

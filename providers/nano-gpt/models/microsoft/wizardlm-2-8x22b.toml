@@ -1,0 +1,27 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+model = "microsoft/wizardlm-2-8x22b"
+name = "WizardLM-2 8x22B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.493
+
+  [cost.text.input.cache]
+  read = 0.2465
+
+[cost.text.output]
+price = 0.493
+
+[limit]
+input = 65_536
+output = 8_192
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

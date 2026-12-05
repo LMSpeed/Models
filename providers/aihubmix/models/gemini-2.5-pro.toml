@@ -1,0 +1,46 @@
+# Native Gemini uses $.generationConfig.thinkingConfig.thinkingBudget: -1 is dynamic and manual budgets are 128..32768; 0/off is unsupported. https://cloud.google.com/vertex-ai/generative-ai/docs/thinking (accessed 2026-06-25)
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+description = "Advanced Gemini model for complex reasoning, coding, and multimodal analysis"
+model = "google/gemini-2.5-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.125
+  storage = 4.5
+
+  [[cost.text.input.overrides]]
+  price = 2.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.25
+    storage = 4.5
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 200_000

@@ -1,0 +1,23 @@
+# Limit: max_input_tokens 196608, max_tokens 8192 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "minimax/x--encoded-minimax-m2.1-2af5226b680997a825e0822a"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.3
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 196_608
+output = 8_192
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

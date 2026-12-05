@@ -1,0 +1,26 @@
+# Modalities: text only, Vercel's catalog lists typesafe-ai/jev input as text with no vision tag, unlike jev-1.13.0 and jev-1.14.0 (https://ai-gateway.vercel.sh/v1/models)
+model = "typesafe/jev-latest"
+schema = 2
+
+[api.decisions]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.decisions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/decisions"
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.042
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "decision" ]

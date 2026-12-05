@@ -1,0 +1,7 @@
+api = "https://api.auriko.ai/v1"
+doc = "https://docs.auriko.ai"
+env = [ "AURIKO_API_KEY" ]
+name = "Auriko"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

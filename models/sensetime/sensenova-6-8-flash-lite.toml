@@ -1,0 +1,13 @@
+capabilities = { }
+name = "SenseNova 6.8 Flash Lite"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-03"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://platform.sensenova.cn/docs#model-flash"

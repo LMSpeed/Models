@@ -1,0 +1,48 @@
+# Retired: requests using this name are served by MiniMax-M3.1-Flash
+# (https://platform.minimaxi.com/docs/m-plan/intro, checked 2026-10-19).
+# Effort: output_config.effort = low|medium|high|xhigh|max, default max.
+# Tools: tool_choice supports only auto (ToolChoice schema); no strict tool mode documented
+#   (https://platform.minimaxi.com/docs/api-reference/text-chat-anthropic).
+model = "minimax/x--encoded-minimax-m3.1-flash-preview-35f7ab51bb8a5019ac11ed9c"
+provider_model_id = "MiniMax-M3.1-Flash-Preview"
+recommended_api = "messages"
+schema = 2
+status = "deprecated"
+
+[api]
+messages = { }
+
+  [api.chat-completions]
+  base_url = "https://api.minimax.cn/v1"
+
+    [api.chat-completions.compatibility]
+    reasoning_field = "reasoning_content"
+
+    [api.chat-completions.sdk]
+    aisdk = "@ai-sdk/openai-compatible"
+    opencodeai = "@opencode/ai/providers/minimax/chat"
+
+  [api.responses]
+  base_url = "https://api.minimax.cn/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/minimax/responses"
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto" ]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+  write = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,23 @@
+model = "sao10k/l3.1-euryale-70b"
+provider_model_id = "Sao10K/L3.1-70B-Euryale-v2.2"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.85
+
+[cost.text.output]
+price = 0.85

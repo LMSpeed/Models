@@ -1,0 +1,4 @@
+# Name: deep-reinforce.com, maker of Ornith
+description = "DeepReinforce builds self-scaffolding Ornith models for coding agents, spanning small dense checkpoints and frontier-scale MoE releases."
+name = "DeepReinforce"
+schema = 2

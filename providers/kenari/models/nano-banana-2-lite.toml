@@ -1,0 +1,20 @@
+# Synced from kenari's public API by the kenari sync module.
+# Catalog: GET https://kenari.id/docs/models
+# Pricing: GET https://kenari.id/api/public/pricing (usd_idr_rate = 17500, re-read on every sync)
+# IDR prices were converted to USD by dividing by that rate: per 1M tokens, or per unit for pricing_lines.
+model = "google/gemini-3.1-flash-lite-image"
+schema = 2
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/openai-compatible/images"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "high" ]
+  supported = true
+
+[cost.image.output]
+price = 0.00857143
+unit = "image"

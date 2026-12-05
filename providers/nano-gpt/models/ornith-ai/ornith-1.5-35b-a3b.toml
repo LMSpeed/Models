@@ -1,0 +1,41 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+# Modalities (image: NanoGPT Chat Completions accepts png, jpeg, webp): https://docs.nano-gpt.com/api-reference/endpoint/chat-completion#image-input
+description = "Ornith 1.5 35B A3B is an open-weight mixture-of-experts model for agentic coding, tool use, image understanding, and long-context work. This variant disables thinking for faster direct responses."
+family = "ornith"
+last_updated = "2026-08-20"
+name = "Ornith 1.5 35B"
+open_weights = true
+release_date = "2026-07-29"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 262_144
+input = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

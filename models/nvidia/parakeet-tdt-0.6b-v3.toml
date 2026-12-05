@@ -1,0 +1,39 @@
+# Published August 2025 (CC-BY-4.0): https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+# Input formats: the common list in OpenRouter's speech-to-text docs (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/stt
+description = "Open multilingual speech-to-text model with automatic language detection across 25 European languages"
+family = "parakeet"
+license = "CC-BY-4.0"
+limit = { }
+name = "Parakeet TDT 0.6B v3"
+open_weights = true
+release_date = "2025-08"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/webm",
+  "audio/aac"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"

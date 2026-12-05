@@ -1,0 +1,33 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Modalities: Kilo documents no formats; assumed to relay Meta's Muse Wonder on the Model API (meta/muse-wonder-1.0). Meta image formats https://dev.meta.ai/docs/image-understanding; video and audio formats https://dev.meta.ai/docs/video-understanding#supported-formats
+description = "Muse Wonder is a frontier reasoning model from Meta, designed for complex personal and professional agentic tasks. It accepts text, images, video, audio, and PDF documents and returns text, with..."
+model = "meta/muse-wonder-1.0"
+name = "Meta: Muse Wonder"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20
+
+[limit]
+output = 943_718

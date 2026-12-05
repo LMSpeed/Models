@@ -1,0 +1,51 @@
+# Effort: reasoning_effort = low|medium|high|xhigh|max|ultracode (catalog enum represents through max)
+# Sources: https://api.bee.heossi.com/openapi.json and https://api.bee.heossi.com/bee/openrouter/models
+# Input MIME types from https://api.bee.heossi.com/bee/openrouter/models (checked 2026-10-21).
+description = "Stronger local/workstation AI for coding, architecture, security reasoning, larger RAG, and domain-specific workflows. The default workhorse for engineers and dev teams."
+last_updated = "2026-09-28"
+name = "Bee Comb 2.0"
+open_weights = false
+release_date = "2026-07-10"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.125
+  write = 1.5
+
+[cost.text.output]
+price = 5
+
+[limit]
+context = 262_144
+output = 16_384
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "video/mp4",
+  "video/webm",
+  "audio/wav",
+  "audio/mpeg"
+]
+output = [ "text" ]

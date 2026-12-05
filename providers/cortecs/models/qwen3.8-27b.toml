@@ -1,0 +1,45 @@
+# Sources (accessed 2026-08-17):
+# https://huggingface.co/Qwen/Qwen3.8-27B
+# Lab reasoning_effort is low|medium|xhigh (not high). Cortecs cost/limits retained.
+# Mid-conversation: Cortecs serves this model on POST https://api.cortecs.ai/v1/chat/completions; reasoning_effort and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.cortecs.ai/api/chat-completions
+# Input MIME types: the lab's types for each kind the Cortecs catalog lists (https://api.cortecs.ai/v1/models input_modalities).
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_000_000
+output = 500_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

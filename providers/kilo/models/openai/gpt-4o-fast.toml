@@ -1,0 +1,24 @@
+description = "GPT-4o from OpenAI has broad general knowledge and domain expertise allowing it to follow complex instructions in natural language and solve difficult problems accurately. It matches GPT-4 Turbo performance with a faster and cheaper API."
+model = "openai/gpt-4o"
+name = "OpenAI: GPT-4o (Fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 4.25
+
+  [cost.text.input.cache]
+  read = 2.125
+  write = 0
+
+[cost.text.output]
+price = 17
+reasoning = 0
+
+[cost.web_search]
+price = 10

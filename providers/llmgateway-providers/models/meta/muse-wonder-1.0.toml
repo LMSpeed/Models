@@ -1,0 +1,25 @@
+model = "meta/muse-wonder-1.0"
+name = "Muse Wonder 1.0 (Meta)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20
+
+[limit]
+output = 1_048_576

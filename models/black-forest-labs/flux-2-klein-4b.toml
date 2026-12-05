@@ -1,0 +1,59 @@
+# Released 2026-01-15 under Apache 2.0: https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence
+#   Inputs PNG, JPEG or WebP: https://docs.bfl.ml/llms-full.txt ("Images can be PNG, JPEG, or WebP")
+#   Output: output_format jpeg (default), png or webp (OutputFormat in https://api.bfl.ai/openapi.json)
+description = "Fast 4B open-weight image generation and editing model"
+family = "flux-klein"
+license = "apache-2.0"
+limit = { }
+name = "FLUX.2 [klein] 4B"
+open_weights = true
+release_date = "2026-01-15"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[parameters]
+architecture = "rectified flow transformer"
+total_billions = 4
+
+[[sources]]
+checked_at = "2026-11-22"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/parameters/architecture",
+  "/parameters/total_billions",
+  "/specs/image/documented_sizes",
+  "/specs/image/editing",
+  "/specs/image/generation",
+  "/specs/image/multi_reference",
+  "/type"
+]
+url = "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/raw/e7b7dc27f91deacad38e78976d1f2b499d76a294/README.md"
+
+[specs.image]
+editing = true
+generation = true
+multi_reference = true
+
+  [[specs.image.documented_sizes]]
+  height = 1_024
+  width = 1_024
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"

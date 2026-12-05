@@ -1,0 +1,17 @@
+# Catalog and endpoint support: https://agentrouter.org/api/pricing
+# AgentRouter publishes relative token ratios, not USD prices, so cost is intentionally omitted.
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|high|max
+model = "deepseek/deepseek-v4-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true

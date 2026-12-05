@@ -1,0 +1,49 @@
+# Synced from CrossModel's catalog, https://www.crossmodel.ai/api/models (accessed 2026-10-21):
+# prices (USD micro/1M, threshold tiers -> context overrides), limits, modalities,
+# reasoning controls, structured_output.json_schema, context.caching, release_stage.
+# Toggle: thinking.type = enabled|disabled on /v1/messages
+# (https://www.crossmodel.ai/docs/api-reference/messages.md)
+# Mid-conversation flags unset: CrossModel documents none and nothing was tested live.
+# APIs: /v1/chat/completions, /v1/responses, /v1/messages (https://www.crossmodel.ai/docs/models-and-capabilities.md).
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.33
+
+  [cost.text.input.cache]
+  read = 0.066
+  write = 0.33
+
+  [[cost.text.input.overrides]]
+  price = 0.66
+
+    [cost.text.input.overrides.cache]
+    read = 0.132
+    write = 0.66
+
+[cost.text.input.overrides.when.context]
+gt = 512_000
+
+[cost.text.output]
+price = 1.32
+
+  [[cost.text.output.overrides]]
+  price = 2.63
+
+[cost.text.output.overrides.when.context]
+gt = 512_000
+
+[limit]
+context = 1_024_000
+output = 512_000

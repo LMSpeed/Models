@@ -1,0 +1,37 @@
+# Sources (accessed 2026-12-02):
+# - https://console.nace.ai/docs/drex/reference/models (Drex Max Finance, API id drex-max-finance, released 2026-11-01,
+#   262,144-token limit for the whole request)
+# - https://console.nace.ai/docs/drex/guides/drex-max ("a multimodal decision model for finance", text and PNG, JPEG or
+#   WebP images, same request as Drex Max)
+# No published weights: Nace's open-weights repo (https://github.com/nace-ai/drex-decision-models) doesn't list it.
+# Output: decision probabilities, not generated text. Sampling: no tokens are sampled.
+description = "Multimodal System One decision model for finance that returns typed, calibrated probabilities over text, JSON or images without generating text"
+family = "drex"
+name = "Drex Max Finance"
+open_weights = false
+release_date = "2026-11-01"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 262_144
+
+[[links]]
+label = "Documentation"
+type = "docs"
+url = "https://console.nace.ai/docs/drex/guides/drex-max"
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "decision" ]

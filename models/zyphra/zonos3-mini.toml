@@ -1,0 +1,28 @@
+capabilities = { }
+license = "Apache 2.0"
+name = "ZONOS3-Mini"
+open_weights = true
+release_date = "2026-11-09"
+schema = 2
+type = "speech"
+
+[modalities]
+input = [ ]
+output = [ ]
+
+[parameters]
+active_billions = 0.1
+total_billions = 0.8
+
+[[sources]]
+checked_at = "2026-11-10"
+fields = [
+  "/license",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://www.zyphra.com/our-work/zonos3-mini"

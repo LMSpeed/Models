@@ -1,0 +1,36 @@
+# attachment = false: https://lucidquery.com/docs (accessed 2026-10-21) documents text-only message content and the file lists text input only; v1 had attachment = true.
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+family = "nova"
+knowledge = "2025-09-16"
+last_updated = "2025-09-10"
+name = "LucidNova RF1 100B"
+open_weights = false
+release_date = "2024-12-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 5
+
+[limit]
+context = 120_000
+output = 8_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

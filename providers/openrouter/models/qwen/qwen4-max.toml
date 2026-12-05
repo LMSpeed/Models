@@ -1,0 +1,44 @@
+# Capabilities the catalog doesn't state (api.chat-completions.capabilities.system_updates) come from qwen/qwen3.8-max-prime, this host's previous model in the family.
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen4-max"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 1.425
+
+  [cost.text.input.cache]
+  read = 0.07125
+  write = 1.78125
+
+[cost.text.output]
+price = 4.275
+
+[limit]
+output = 131_072
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

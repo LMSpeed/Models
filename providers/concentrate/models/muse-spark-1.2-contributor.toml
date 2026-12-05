@@ -1,0 +1,38 @@
+model = "meta/muse-spark-1.2"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.002
+
+[cost.text.output]
+price = 0.2
+
+[cost.web_search]
+price = 2.5
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,26 @@
+# Released 2026-10-01: https://microsoft.ai/news/our-first-streaming-transcription-model/
+# Output formats: mp3 and pcm, as documented for OpenRouter's speech API (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/tts
+description = "Highest-fidelity MAI text-to-speech model across 23 languages"
+family = "mai-voice"
+limit = { }
+name = "MAI-Voice-2.1"
+open_weights = false
+release_date = "2026-10-01"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/pcm" ]

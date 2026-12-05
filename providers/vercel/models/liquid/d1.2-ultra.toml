@@ -1,0 +1,33 @@
+description = "Liquid d1.2-ultra is Liquid AI's most accurate decision model for classification, routing, and scoring across text and images. It answers typed yes/no, multiple-choice, and scale questions in a single forward pass and returns calibrated probabilities without generating output tokens, for demanding tasks such as document review and visual inspection."
+family = "liquid"
+name = "Liquid d1.2 Ultra"
+open_weights = false
+release_date = "2026-11-16"
+schema = 2
+type = "decision"
+
+[api.decisions]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.decisions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/decisions"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.042
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,37 @@
+description = "Chimera X Heretic is a Gemma 4 26B A4B multimodal mixture-of-experts fine-tune for creative writing, expressive dialogue, and roleplay."
+family = "gemma"
+name = "Gemma 4 26B A4B Chimera X Heretic"
+open_weights = true
+release_date = "2026-10-08"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.12
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 0.38
+
+[limit]
+context = 262_144
+input = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

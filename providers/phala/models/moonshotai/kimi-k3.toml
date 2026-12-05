@@ -1,0 +1,30 @@
+# Source (accessed 2026-10-25): https://inference.phala.com/v1/models
+# Toggle: reasoning.enabled = true|false; off returned 0 reasoning tokens (2026-10-25).
+# Effort: reasoning_effort = low|high|max (accepted 2026-10-25)
+# Effort baseline: providers/nearai/models/moonshotai/kimi-k3.toml; effect non-monotonic.
+# Cache: catalog pricing.input_cache_read
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+
+[cost.text.output]
+price = 15

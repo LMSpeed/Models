@@ -1,0 +1,29 @@
+# Limit: max_input_tokens 1000000, max_tokens 64000 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "tencent/hy4"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.417
+
+  [cost.text.input.cache]
+  read = 0.021
+
+[cost.text.output]
+price = 1.2505
+
+[limit]
+context = 1_000_000
+output = 64_000

@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache-2.0 for research and educational use; not for safety-critical, high-stakes, money, personal-information, or health decisions"
+name = "BotPsy-0.8B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 0.8
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/blog/qvac/botpsy"

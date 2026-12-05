@@ -1,0 +1,29 @@
+# Toggle: reasoning.effort = none (off) | omitted (on); reasoning_effort on Chat Completions
+# Limit: max_input_tokens 1048576, max_tokens 65536 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "nvidia/nemotron-3.5-lightning"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.24
+
+[limit]
+output = 65_536

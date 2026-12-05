@@ -1,0 +1,21 @@
+model = "openai/gpt-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.125
+
+[cost.text.output]
+price = 10

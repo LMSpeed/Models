@@ -1,0 +1,39 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# Modalities (image: NanoGPT Chat Completions accepts png, jpeg, webp): https://docs.nano-gpt.com/api-reference/endpoint/chat-completion#image-input
+description = "Abliteration.ai's multimodal reasoning model supports text and image input, structured output, automatic prompt caching, and a 262K-token context window."
+name = "Abliterated Model"
+open_weights = false
+release_date = "2026-08-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 262_144
+input = 262_144
+output = 262_134
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

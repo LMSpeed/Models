@@ -1,0 +1,37 @@
+# Released 2026-03-23 (API IDs voxtral-mini-tts-2603, voxtral-mini-tts-latest): https://docs.mistral.ai/models/voxtral-tts-26-03
+# Output formats (response_format pcm, wav, mp3, flac, opus): https://docs.mistral.ai/studio/audio/text_to_speech/speech
+# Weights (CC BY-NC 4.0): https://huggingface.co/mistralai/Voxtral-4B-TTS-2603
+description = "Multilingual text-to-speech model with zero-shot voice cloning"
+family = "voxtral-tts"
+license = "CC-BY-NC-4.0"
+limit = { }
+name = "Voxtral Mini TTS"
+open_weights = true
+release_date = "2026-03-23"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [
+  "audio/pcm",
+  "audio/wav",
+  "audio/mpeg",
+  "audio/flac",
+  "audio/opus"
+]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"

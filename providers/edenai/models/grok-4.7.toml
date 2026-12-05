@@ -1,0 +1,47 @@
+# Modalities: Eden AI's catalog (https://api.edenai.run/v3/models) lists input_modalities text, image, file for xai/grok-4.7 (2026-11-25);
+# listed media kinds use the lab's MIME types.
+model = "xai/grok-4.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 1.99998
+
+  [[cost.text.input.overrides]]
+  price = 4.00002
+
+    [cost.text.input.overrides.cache]
+    read = 0.99999
+    write = 4.00002
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 6
+
+  [[cost.text.output.overrides]]
+  price = 12.00002
+
+[cost.text.output.overrides.when.context]
+gt = 200_000
+
+[limit]
+context = 524_288
+
+[modalities]
+input = [ "text", "application/pdf", "image/jpeg", "image/png" ]
+output = [ "text" ]

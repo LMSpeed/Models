@@ -1,0 +1,23 @@
+# Toggle: reasoning_effort = none turns thinking off; any other level leaves it on (POST /ai/v1/chat/completions; Xiaomi maps none -> off only, so no graded effort).
+# Sources: providers/xiaomi/models/mimo-v2.6-pro.toml ; providers/aihubmix/models/mimo-v2.6-pro.toml
+model = "xiaomi/mimo-v2.6-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.036
+
+[cost.text.output]
+price = 8
+
+[limit]
+context = 1_048_576

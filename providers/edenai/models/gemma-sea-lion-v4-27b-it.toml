@@ -1,0 +1,20 @@
+# Modalities: text only on Eden AI; its catalog (https://api.edenai.run/v3/models) lists
+# cloudflare/@cf/aisingapore/gemma-sea-lion-v4-27b-it with input_modalities ["text"].
+model = "aisingapore/gemma-sea-lion-v4-27b-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.351
+
+[cost.text.output]
+price = 0.555
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

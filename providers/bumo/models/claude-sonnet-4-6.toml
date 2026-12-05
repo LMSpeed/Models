@@ -1,0 +1,38 @@
+# Bumo Router (multi-model relay, OpenAI-compatible Chat Completions), billed in USD.
+# Prices: https://router.bumo.ai/api/v1/models (accessed 2026-11-02); flat rate, the catalog row has no tiers.
+# Docs: https://bumo.ai/docs/api
+# Effort: reasoning_effort = none|low|medium|high|max (none = thinking off)
+# Budget: thinking.budget_tokens in the Chat Completions body (LiteLLM Anthropic param, https://docs.litellm.ai/docs/reasoning_content; Anthropic minimum 1024)
+# Wire: the Chat Completions body is forwarded unchanged to a LiteLLM Anthropic adapter. Live probe 2026-11-04 on claude-sonnet-4-6: thinking = {type = enabled, budget_tokens = 1024} returned reasoning_content (39 reasoning tokens).
+model = "anthropic/claude-sonnet-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    min = 1_024
+
+[cost.text.input]
+price = 3.18
+
+  [cost.text.input.cache]
+  read = 0.318
+
+    [cost.text.input.cache.write]
+    1h = 6.36
+    5m = 3.975
+
+[cost.text.output]
+price = 15.9

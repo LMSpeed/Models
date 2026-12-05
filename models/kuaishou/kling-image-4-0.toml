@@ -1,0 +1,19 @@
+capabilities = { }
+name = "Kling Image 4.0"
+release_date = "2026-11-17"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://kling.ai/document-api/pricing/base/image"
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [ "/release_date" ]
+url = "https://kling.ai/document-api/updates/api"

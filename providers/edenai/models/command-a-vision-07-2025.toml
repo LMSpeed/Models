@@ -1,0 +1,17 @@
+model = "cohere/command-a-vision-07-2025"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

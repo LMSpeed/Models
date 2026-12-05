@@ -1,0 +1,7 @@
+api = "${NEON_AI_GATEWAY_BASE_URL}/v1"
+doc = "https://neon.com/docs"
+env = [ "NEON_AI_GATEWAY_BASE_URL", "NEON_AI_GATEWAY_TOKEN" ]
+name = "Neon"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,25 @@
+model = "xai/grok-4.20-0309-non-reasoning"
+name = "Grok 4.20 Non-Reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 2_000_000
+output = 1_999_000

@@ -1,0 +1,21 @@
+model = "alibaba/qwen3.8-max"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "medium" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6

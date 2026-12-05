@@ -1,0 +1,22 @@
+capabilities = { }
+license = "MiniMax H3 Community License"
+name = "HyperFlow H3 Flash"
+open_weights = true
+schema = 2
+type = "video"
+
+[modalities]
+input = [ "text", "image", "audio" ]
+output = [ "video", "audio" ]
+
+[[sources]]
+checked_at = "2026-11-15"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash"

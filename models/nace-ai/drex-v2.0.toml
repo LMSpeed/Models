@@ -1,0 +1,49 @@
+# Sources:
+# - https://huggingface.co/nace-ai/drex-v2.0
+# - https://github.com/nace-ai/drex-decision-models/blob/main/docs/context-length.md
+# - https://console.nace.ai/docs/drex/reference/models
+# Context is the model's maximum state-plus-one-question length, not the
+# first-party API's smaller Drex 2.0 limit before fallback to Drex 1.5.
+# Output: decision probabilities, not generated text. Sampling: no tokens are sampled, so the
+#   generation_config.json temperature/top_p/top_k values have no effect (https://huggingface.co/nace-ai/drex-v2.0).
+description = "35B mixture-of-experts System One decision model with 3B active parameters, returning typed, calibrated probabilities over text or structured state without generating text"
+family = "drex"
+last_updated = "2026-10-12"
+license = "Nace.AI Open RAIL-M"
+name = "Drex 2.0"
+open_weights = true
+release_date = "2026-10-06"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 131_072
+
+[[links]]
+label = "Documentation"
+type = "docs"
+url = "https://github.com/nace-ai/drex-decision-models"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://huggingface.co/nace-ai/drex-v2.0/blob/main/LICENSE"
+
+[modalities]
+input = [ "text" ]
+output = [ "decision" ]
+
+[[weights]]
+format = "safetensors"
+url = "https://huggingface.co/nace-ai/drex-v2.0"

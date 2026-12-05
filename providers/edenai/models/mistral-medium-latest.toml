@@ -1,0 +1,29 @@
+# Modalities: Eden AI's catalog (https://api.edenai.run/v3/models, read 2026-11-24) lists mistral/mistral-medium-latest@eu with
+#   input_modalities ["text", "image"], no "file", so PDF input isn't offered on this ID here. The same model under
+#   mistral/mistral-medium-3-5 and mistral/mistral-medium-3.5 lists ["text", "image", "file"] and keeps the lab's PDF input.
+#   Image types are the lab's (https://docs.mistral.ai/studio/conversations/vision); the Eden AI sync keeps them.
+model = "mistral/mistral-medium-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 7.5
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]

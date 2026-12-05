@@ -1,0 +1,28 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "MolmoWeb 2 27B"
+open_weights = true
+release_date = "2026-12-02"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "image", "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 27
+
+[[sources]]
+checked_at = "2026-12-03"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://allenai.org/blog/molmoweb2"

@@ -1,0 +1,11 @@
+model = "mistral/mistral-small-2506"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.2

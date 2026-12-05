@@ -1,0 +1,15 @@
+model = "subquadratic/subq-snap-1.2"
+schema = 2
+
+[api.decisions]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.decisions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/decisions"
+
+[cost.text.input]
+price = 0.04
+
+[cost.text.output]
+price = 0

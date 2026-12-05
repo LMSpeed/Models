@@ -1,0 +1,40 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=anthropic%2Fclaude-sonnet-4-5-20250929 (accessed 2026-07-21)
+# Cache: default route anthropic is in the explicit caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "anthropic/claude-sonnet-4-5-20250929"
+name = "Claude Sonnet 4.5 (20250929)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 63_999
+    min = 1_024
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+  write = 3.75
+
+[cost.text.output]
+price = 15

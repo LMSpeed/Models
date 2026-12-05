@@ -1,0 +1,7 @@
+api = "https://api.aiand.com/v1"
+doc = "https://docs.aiand.com/"
+env = [ "AIAND_API_KEY" ]
+name = "ai&"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,24 @@
+description = "MiniMax 2.1 is MiniMax's latest model, optimized specifically for robustness in coding, tool use, instruction following, and long-horizon planning."
+model = "minimax/x--encoded-minimax-m2.1-2af5226b680997a825e0822a"
+name = "MiniMax: MiniMax M2.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 1.2
+reasoning = 0

@@ -1,0 +1,23 @@
+# 302.AI prices one flat output rate for this image model: https://302.ai/product/detail/gemini-3-pro-image-preview
+knowledge = "2025-06"
+model = "google/gemini-3-pro-image-preview"
+name = "gemini-3-pro-image-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.image.output]
+price = 120
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 120
+
+[limit]
+context = 32_768

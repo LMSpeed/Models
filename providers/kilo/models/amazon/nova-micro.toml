@@ -1,0 +1,38 @@
+description = "A text-only model that delivers the lowest latency responses at very low cost."
+family = "nova-micro"
+name = "Amazon: Nova Micro"
+open_weights = false
+release_date = "2024-12-03"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.035
+
+  [cost.text.input.cache]
+  read = 0.0087
+
+[cost.text.output]
+price = 0.14
+reasoning = 0
+
+[limit]
+context = 128_000
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

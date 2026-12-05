@@ -1,0 +1,47 @@
+# https://novita.ai/models/model-detail/moonshotai-kimi-k3.1-pro-highspeed
+# Toggle: thinking.type = enabled|disabled (live 2026-10-25: disabled returns no reasoning; reasoning_effort = none still reasons)
+# Effort: reasoning_effort = low|high|max
+model = "moonshotai/kimi-k3.1-pro-highspeed"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 4
+
+[cost.text.output]
+price = 20

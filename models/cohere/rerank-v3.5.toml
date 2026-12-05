@@ -1,0 +1,29 @@
+# Sources:
+# - Models: https://docs.cohere.com/docs/rerank (text-only, context length)
+# - Release: https://docs.cohere.com/docs/deprecations ("On December 2nd, 2024, we announced the release of Rerank-v3.5")
+# Reranking returns relevance scores, not generated tokens (limit.output = 0).
+description = "Multilingual reranker for documents and semi-structured data"
+family = "cohere-rerank"
+name = "Rerank 3.5"
+open_weights = false
+release_date = "2024-12-02"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]

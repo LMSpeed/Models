@@ -1,0 +1,55 @@
+# Pricing and endpoint (Chat Completions, Anthropic Messages): https://opencode.ai/v2/docs/console/go/ (accessed 2026-12-03).
+# Effort: reasoning_effort (Chat Completions) and output_config.effort (Messages) = low|medium|high|xhigh|max, default
+#   max; thinking cannot be disabled. Checked live on Go 2026-12-03.
+# Cache: implicit prefix cache from 512 input tokens (https://platform.minimax.io/docs/api-reference/text-prompt-caching);
+#   cache reads reported on both endpoints (checked live on Go 2026-12-03).
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/minimax/models/MiniMax-M3.1-Flash.toml (Go is a passthrough: opencode.ai/inference/go/... proxies the same upstreams, https://opencode.ai/v2/docs/console/go/). The late system message is kept on Messages only, so system_updates sits there.
+# Tools follow MiniMax's API: https://platform.minimax.io/docs/api-reference/text-chat-anthropic (ToolChoice: only auto); Go passes requests through.
+# No structured_output: response_format is not part of MiniMax's OpenAI-compatible request schema
+#   (https://platform.minimax.io/docs/api-reference/text/api/openapi-chat-openai.json), and a strict json_schema request
+#   was answered with prose (Go, 2026-12-03).
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+name = "MiniMax M4"
+recommended_api = "chat-completions"
+release_date = "2026-12-03"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://opencode.ai/inference/go/anthropic/v1"
+
+  [api.messages.capabilities]
+  system_updates = true
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic"
+
+[capabilities.cache.implicit]
+min_tokens = 512
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+  [capabilities.reasoning.default]
+  type = "effort"
+  value = "max"
+
+[capabilities.tools]
+choice = [ "auto" ]
+supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3.1

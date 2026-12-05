@@ -1,0 +1,25 @@
+model = "deepseek/deepseek-v3.2"
+name = "DeepSeek V3.2 (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.26
+
+  [cost.text.input.cache]
+  read = 0.13
+
+[cost.text.output]
+price = 0.38
+
+[limit]
+context = 160_000
+output = 65_536

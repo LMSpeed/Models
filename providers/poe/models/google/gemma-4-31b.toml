@@ -1,0 +1,21 @@
+model = "google/gemma-4-31b-it"
+name = "Gemma-4-31B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 8_192

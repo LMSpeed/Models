@@ -1,0 +1,8 @@
+api = "https://inference.poolside.ai/v1"
+doc = "https://platform.poolside.ai"
+env = [ "POOLSIDE_API_KEY" ]
+icon = "poolside"
+name = "Poolside"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

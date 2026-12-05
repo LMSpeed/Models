@@ -1,0 +1,30 @@
+knowledge = "2024-11"
+model = "google/gemini-2.0-flash-lite"
+name = "gemini-2.0-flash-lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+context = 2_000_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

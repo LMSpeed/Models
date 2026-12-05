@@ -1,0 +1,25 @@
+model = "alibaba/qwen4-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "low", "high", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 4.5
+
+[limit]
+output = 128_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

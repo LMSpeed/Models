@@ -1,0 +1,44 @@
+# Sources (accessed 2026-10-27): https://huggingface.co/vllm-sr/d3-mini (Apache-2.0; Hub createdAt 2026-10-10).
+# The model card documents PNG/JPEG/WebP images and MP4/WebM/MOV/MKV videos. Decision models generate no text.
+# Context: decision_config.json sets max_length = null and config.json sets text_config.max_position_embeddings = 262144:
+# https://huggingface.co/vllm-sr/d3-mini/raw/main/decision_config.json
+# https://huggingface.co/vllm-sr/d3-mini/raw/main/config.json
+description = "vLLM Semantic Router 4B decision model that answers typed choice, yes/no and score questions about text, images or video with probabilities"
+family = "d3-mini"
+license = "Apache-2.0"
+name = "d3-mini"
+open_weights = true
+release_date = "2026-10-10"
+schema = 2
+type = "decision"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+  "video/x-matroska"
+]
+output = [ "decision" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/vllm-sr/d3-mini"

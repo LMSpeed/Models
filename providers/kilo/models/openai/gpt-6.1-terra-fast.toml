@@ -1,0 +1,28 @@
+description = "GPT-6.1 Terra is OpenAI’s model for visual reasoning, precise computer use, and natural writing. It accepts text and images and generates text, with configurable reasoning effort, structured outputs, tool calling through the Responses API, and implicit and explicit prompt caching."
+model = "openai/gpt-6.1-terra"
+name = "OpenAI: GPT-6.1 Terra (Fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 2.5
+
+[cost.text.output]
+price = 10
+reasoning = 0
+
+[cost.web_search]
+price = 10

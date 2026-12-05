@@ -1,0 +1,35 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type speech)
+# https://vercel.com/docs/ai-gateway/modalities/text-to-speech
+description = "Speech generation model for controllable voice, narration, and audio delivery"
+family = "elevenlabs"
+limit = { }
+name = "Eleven v3"
+open_weights = false
+release_date = "2026-10-27"
+schema = 2
+type = "speech"
+
+[api.speech]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.speech.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 80
+unit = "character"
+
+[modalities]
+input = [ "text" ]
+output = [ "audio" ]

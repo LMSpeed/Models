@@ -1,0 +1,19 @@
+family = "gemma-free"
+model = "google/gemma-4-31b-it"
+provider_model_id = "gemma-4-31b-it:free"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

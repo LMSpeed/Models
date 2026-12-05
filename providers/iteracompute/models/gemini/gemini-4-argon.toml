@@ -1,0 +1,37 @@
+# Sources (accessed 2026-10-22):
+# https://api.iteracompute.com/v1/models (served ID, retail USD/MTok prices, limits and reasoning)
+# https://iteracompute.com/models/gemini-4-argon/ (host capabilities and pricing)
+# Effort wire path: reasoning_effort = low|medium|high; reasoning.effort is also accepted.
+# The host advertises mandatory reasoning and no enable/disable control.
+model = "google/gemini-4-argon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.6
+
+  [cost.text.input.cache]
+  read = 0.08
+
+[cost.text.output]
+price = 8
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

@@ -1,0 +1,39 @@
+# Released 2026-03-10: https://ai.google.dev/gemini-api/docs/changelog
+# Modalities and context as in gemini-embedding-2: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/embedding-2
+description = "Preview of Gemini Embedding 2, a multimodal embedding model for text, images, video, audio, and PDFs"
+family = "gemini-embedding"
+name = "Gemini Embedding 2 Preview"
+open_weights = false
+release_date = "2026-03-10"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "audio/mp3",
+  "audio/wav",
+  "video/mp4",
+  "video/mov",
+  "application/pdf"
+]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

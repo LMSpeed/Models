@@ -1,0 +1,36 @@
+# Prices and context tiers: https://api.orcarouter.ai/v1/models (accessed 2026-10-21).
+model = "alibaba/qwen3-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.359
+
+  [[cost.text.input.overrides]]
+  price = 0.574
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 1.004
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+[cost.text.output]
+price = 1.434
+
+  [[cost.text.output.overrides]]
+  price = 2.294
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 4.014
+
+[cost.text.output.overrides.when.context]
+gt = 128_000

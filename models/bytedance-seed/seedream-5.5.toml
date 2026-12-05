@@ -1,0 +1,49 @@
+# Released 2026-11-09: https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/
+# BytePlus ModelArk tutorial (model id dola-seedream-5-5-261028): https://docs.byteplus.com/docs/en/modelark/seedream-5-5.md
+#   Text-to-image, single-image-to-image and multi-reference-to-image (up to 10 reference images).
+#   Image generation input formats jpeg, png, webp, bmp, tiff, gif, heic, heif; output_format png (default) or jpeg.
+description = "Image generation and multi-turn editing model with native RGBA output and layer decomposition"
+family = "seedream"
+limit = { }
+name = "Seedream 5.5"
+open_weights = false
+release_date = "2026-11-09"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[[links]]
+type = "docs"
+url = "https://docs.byteplus.com/docs/en/modelark/seedream-5-5"
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/gif",
+  "image/heic",
+  "image/heif"
+]
+output = [ "image/png", "image/jpeg" ]
+
+[[sources]]
+checked_at = "2026-11-09"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://seed.bytedance.com/zh/blog/%E7%94%9F%E6%88%90%E6%9B%B4%E7%9C%9F%E5%AE%9E-%E7%99%BE%E8%BD%AE%E7%BC%96%E8%BE%91%E6%9B%B4%E7%A8%B3%E5%AE%9A-seedream-5-5-%E5%8F%91%E5%B8%83"
+
+[specs.image]
+generation = true

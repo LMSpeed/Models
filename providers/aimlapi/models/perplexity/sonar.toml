@@ -1,0 +1,14 @@
+model = "perplexity/sonar"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 1
+
+[cost.text.output]
+price = 1
+
+[limit]
+output = 100_000

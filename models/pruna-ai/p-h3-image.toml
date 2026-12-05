@@ -1,0 +1,28 @@
+capabilities = { }
+license = "MiniMax H3 Community License"
+name = "P-H3-Image"
+open_weights = true
+release_date = "2026-11-03"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[parameters]
+total_billions = 20
+
+[[sources]]
+checked_at = "2026-11-10"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://www.pruna.ai/blog/oss-p-h3-image-launch"

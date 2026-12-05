@@ -1,0 +1,42 @@
+# https://developers.cloudflare.com/workers-ai/models/clef-flash/
+# Images: embedded PNG, JPEG or WebP (model page).
+# API: POST /accounts/{ACCOUNT_ID}/ai/run/@cf/cloudflare/clef-flash (https://developers.cloudflare.com/workers-ai/models/clef-flash/).
+description = "Fast multimodal decision model for typed questions over text, structured state, and images"
+family = "clef-flash"
+name = "Clef Flash"
+open_weights = true
+provider_model_id = "@cf/cloudflare/clef-flash"
+release_date = "2026-09-29"
+schema = 2
+type = "decision"
+
+[api.workers-ai-run]
+base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/run"
+
+  [api.workers-ai-run.sdk]
+  aisdk = "none"
+  opencodeai = "@opencode/ai/providers/cloudflare-workers-ai/decisions"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.038
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 24_576
+output = 24_576
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

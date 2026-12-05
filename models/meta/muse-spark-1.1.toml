@@ -1,0 +1,122 @@
+# Sampling (temperature, top_p; no top_k): https://dev.meta.ai/docs/protocols/chat-completions, https://dev.meta.ai/docs/protocols/messages
+# Image MIME types: https://dev.meta.ai/docs/image-understanding
+# Video and audio MIME types: https://dev.meta.ai/docs/video-understanding#supported-formats (video/mp4, audio/mpeg, audio/wav)
+# Audio input: all Muse Spark versions take text, image, video, audio and PDF (https://dev.meta.ai/docs/muse-spark#versions).
+description = "Muse Spark is a natively multimodal reasoning model with support for tool-use, visual chain of thought, and multi-agent orchestration."
+family = "muse-spark"
+last_updated = "2026-07-09"
+name = "Muse Spark 1.1"
+open_weights = false
+release_date = "2026-04-08"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 61.5
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 80
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 53.3
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "success rate"
+name = "MCP Atlas"
+score = 88.1
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "success rate"
+name = "JobBench"
+score = 54.7
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "success rate"
+name = "Toolathlon-Verified"
+score = 75.6
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 62.1
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 80.8
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "accuracy"
+name = "Finance Agent"
+score = 57.2
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+version = "v2"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 88.4
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[[benchmarks]]
+date = "2026-07-09"
+metric = "accuracy"
+name = "BabyVision"
+score = 76.3
+source = "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf",
+  "video/mp4",
+  "audio/mpeg",
+  "audio/wav"
+]
+output = [ "text" ]

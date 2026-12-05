@@ -1,0 +1,7 @@
+api = "https://api.typesafe.ai/v1"
+doc = "https://decisionmodels.io/models"
+env = [ "DECISIONMODELS_API_KEY" ]
+name = "Decision Models"
+npm = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+schema = 2

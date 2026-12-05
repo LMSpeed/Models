@@ -1,0 +1,7 @@
+api = "https://api.tensorx.ai/v1"
+doc = "https://docs.tensorx.ai/"
+env = [ "TENSORX_API_KEY" ]
+name = "TensorX"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

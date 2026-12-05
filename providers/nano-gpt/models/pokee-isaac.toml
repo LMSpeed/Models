@@ -1,0 +1,38 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# tools.updates = false: NanoGPT's Chat Completions API has no mid-conversation tool-change message (https://docs.nano-gpt.com/api-reference/endpoint/chat-completion)
+description = "Pokee-Isaac is a 28B agentic model with a roughly 10-million-token context window, function calling, and OpenAI-compatible structured output. Pokee bills in $0.01 increments, rounding each non-zero request up to the next cent."
+name = "Pokee-Isaac 28B"
+open_weights = false
+release_date = "2026-08-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 250_000
+input = 250_000
+output = 60_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

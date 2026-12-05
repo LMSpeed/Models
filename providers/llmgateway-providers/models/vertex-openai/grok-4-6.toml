@@ -1,0 +1,22 @@
+model = "xai/grok-4.6"
+name = "Grok 4.6 (Vertex AI (OpenAI-compatible))"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 6

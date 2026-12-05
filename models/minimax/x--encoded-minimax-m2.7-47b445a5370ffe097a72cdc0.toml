@@ -1,0 +1,56 @@
+# Sampling: top_p defaults to 0.9 on M2.x and top_k is ignored
+# (https://platform.minimax.io/docs/api-reference/text-anthropic-api).
+description = "Open MiniMax flagship for coding agents, office automation, and complex environments"
+family = "minimax-m"
+name = "MiniMax-M2.7"
+open_weights = true
+release_date = "2026-03-18"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-01"
+harness = "Claude Code"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 79.9
+source = "https://www.minimax.io/blog/minimax-m3"
+
+[[benchmarks]]
+date = "2026-06-01"
+harness = "Claude Code"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 56.2
+source = "https://www.minimax.io/blog/minimax-m3"
+
+[[benchmarks]]
+date = "2026-06-01"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 51.1
+source = "https://www.minimax.io/blog/minimax-m3"
+version = "2.1"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-M2.7"

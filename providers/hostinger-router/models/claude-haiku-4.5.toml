@@ -1,0 +1,31 @@
+# Pricing: catalog credit rates x 0.01 USD/credit, expressed per million tokens
+# Source: https://router.hostinger.com/v1/models (public catalog: supported_parameters, pricing, limits)
+# Toggle: reasoning = {"enabled": true|false} (catalog: reasoning; no reasoning_effort listed for this model)
+model = "anthropic/claude-haiku-4-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.32
+
+  [cost.text.input.cache]
+  read = 0.132
+
+    [cost.text.input.cache.write]
+    1h = 2.64
+    5m = 1.65
+
+[cost.text.output]
+price = 6.6

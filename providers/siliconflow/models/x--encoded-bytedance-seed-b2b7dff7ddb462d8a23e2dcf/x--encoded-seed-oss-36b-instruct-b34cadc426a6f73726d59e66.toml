@@ -1,0 +1,36 @@
+description = "Tool-capable chat model for instruction following and agentic application workflows"
+family = "seed-oss"
+last_updated = "2025-11-25"
+name = "ByteDance-Seed/Seed-OSS-36B-Instruct"
+open_weights = true
+provider_model_id = "ByteDance-Seed/Seed-OSS-36B-Instruct"
+release_date = "2025-09-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.21
+
+[cost.text.output]
+price = 0.57
+
+[limit]
+context = 262_000
+output = 262_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

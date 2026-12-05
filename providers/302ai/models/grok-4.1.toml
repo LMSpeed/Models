@@ -1,0 +1,33 @@
+description = "Grok model for agentic tool use, reasoning, coding, and live assistance"
+knowledge = "2025-06"
+name = "grok-4.1"
+open_weights = false
+release_date = "2025-11-18"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 10
+
+[limit]
+context = 200_000
+output = 64_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

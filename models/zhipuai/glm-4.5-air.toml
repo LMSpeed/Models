@@ -1,0 +1,52 @@
+description = "Lighter GLM-4.5 variant for fast coding assistance and cheaper agents"
+family = "glm-air"
+knowledge = "2025-04"
+name = "GLM-4.5-Air"
+open_weights = true
+release_date = "2025-07-28"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-30"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 23.8
+source = "https://openrouter.ai/z-ai/glm-4.5-air/benchmarks"
+
+[[benchmarks]]
+date = "2026-05-30"
+metric = "percent correct"
+name = "SciCode"
+score = 30.6
+source = "https://openrouter.ai/z-ai/glm-4.5-air/benchmarks"
+
+[[benchmarks]]
+date = "2026-05-30"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 20.5
+source = "https://openrouter.ai/z-ai/glm-4.5-air/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 98_304
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-4.5-Air"

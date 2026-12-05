@@ -1,0 +1,18 @@
+# Modalities: Vercel's catalog (https://ai-gateway.vercel.sh/v1/models) lists input ["text"] only for this route, so the
+#   lab's image inputs are not inherited; v2 modalities replace the base as a whole, so output restates the lab's embedding.
+model = "cohere/embed-v5.0-fast"
+schema = 2
+
+[api.embeddings]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/embeddings"
+
+[cost.text.input]
+price = 0.08
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]

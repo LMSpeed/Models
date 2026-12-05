@@ -1,0 +1,18 @@
+# Source: https://api.lowrouter.ai/v1/models (auto_routing, read 2026-10-09)
+# Routes: Mistral La Plateforme, eu and global endpoints.
+# Cost: highest EUR price across those routes (EUR 0.4675 input / 1.4025 output
+# / 0.0467 cached input per MTok), converted at 1.1186 USD/EUR (ECB reference rate, 2026-10-08).
+model = "mistral/mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.5229
+
+  [cost.text.input.cache]
+  read = 0.0523
+
+[cost.text.output]
+price = 1.5688

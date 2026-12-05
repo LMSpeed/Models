@@ -1,0 +1,40 @@
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+family = "inkling"
+name = "Inkling 2 Small"
+open_weights = true
+provider_model_id = "@cf/thinkingmachines/inkling-2-small"
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 1_048_576
+output = 1_048_576
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

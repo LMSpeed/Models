@@ -1,0 +1,40 @@
+description = "SVG generation model with agentic refinement and tool calling."
+family = "arrow"
+name = "Arrow 2"
+open_weights = false
+release_date = "2026-09-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.4
+  write = 5
+
+[cost.text.output]
+price = 20
+reasoning = 0
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text", "image" ]

@@ -1,0 +1,38 @@
+# https://huggingface.co/sentence-transformers/all-mpnet-base-v2
+# Released 2021-08-30: initial commit of the model repository (https://huggingface.co/sentence-transformers/all-mpnet-base-v2/commits/main)
+# Trained during Hugging Face's Community week using JAX/Flax for NLP & CV (model card)
+# Context: max_seq_length 384 (https://huggingface.co/sentence-transformers/all-mpnet-base-v2/blob/main/sentence_bert_config.json);
+#   768-dimensional output.
+description = "Sentence and short-paragraph embedding model for clustering and semantic search"
+family = "mpnet"
+license = "Apache-2.0"
+name = "all-mpnet-base-v2"
+open_weights = true
+release_date = "2021-08-30"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 384
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 384
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/sentence-transformers/all-mpnet-base-v2"

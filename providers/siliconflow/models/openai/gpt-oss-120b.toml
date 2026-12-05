@@ -1,0 +1,33 @@
+# Tools: the model page lists "Tools: Not supported" (https://www.siliconflow.com/models/gpt-oss-120b, 2026-10-21).
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+model = "openai/gpt-oss-120b"
+name = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0.45
+
+[limit]
+context = 131_000
+output = 8_000

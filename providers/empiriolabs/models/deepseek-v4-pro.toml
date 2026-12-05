@@ -1,0 +1,35 @@
+# Synced from https://api.empiriolabs.ai/v1/models (accessed 2026-10-21); model page https://docs.empiriolabs.ai/models/deepseek-v4-pro.md
+# Effort: reasoning_effort = none|low|medium|high|max
+#   (model page: each level sets a bounded thinking budget, "translated into enable_thinking and thinking_budget for the model service")
+# Budget: thinking_budget (integer reasoning tokens)
+# Mid-conversation flags unset: EmpirioLabs forwards multiple system messages to the upstream as-is
+# (https://docs.empiriolabs.ai/compatibility.md) but documents no cache or effort/tool update behavior; not tested live.
+# APIs: /v1/chat/completions, /v1/responses, /v1/messages, /v1beta/models/deepseek-v4-pro:generateContent
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 393_216
+    min = 1
+
+[cost.text.input]
+price = 1.65
+
+  [cost.text.input.cache]
+  read = 1.65
+
+[cost.text.output]
+price = 3.3
+
+[limit]
+output = 393_216

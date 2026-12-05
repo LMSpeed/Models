@@ -1,0 +1,40 @@
+# Released 2025-12-03: https://www.byteplus.com/en/blog/seedream4-5
+#   Input formats jpeg, png, webp, bmp, tiff, gif, heic, heif:
+#   https://ai.byteplus.com/resources/seedream-5-0-overview-what-we-know-about-this-version
+#   Output is JPEG and can't be changed for 4.5 (output_format applies to 5.0 only).
+description = "Unified image generation and editing model with multi-image references"
+family = "seedream"
+limit = { }
+name = "Seedream 4.5"
+open_weights = false
+release_date = "2025-12-03"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/gif",
+  "image/heic",
+  "image/heif"
+]
+output = [ "image/jpeg" ]
+
+[specs.image]
+generation = true

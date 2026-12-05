@@ -1,0 +1,26 @@
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "ray"
+name = "Ray2"
+open_weights = false
+release_date = "2025-02-20"
+schema = 2
+type = "video"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 5_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "video" ]

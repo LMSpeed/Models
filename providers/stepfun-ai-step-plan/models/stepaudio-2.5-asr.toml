@@ -1,0 +1,39 @@
+# Copied from providers/stepfun-ai/models/stepaudio-2.5-asr.toml (sources there), without [cost].
+# - Step Plan models include stepaudio-2.5-asr: https://platform.stepfun.ai/docs/en/step-plan/overview (accessed 2026-11-24)
+# - Plan endpoint POST /step_plan/v1/audio/asr/sse: https://platform.stepfun.ai/docs/en/api-reference/audio/asr-sse
+# - Step Plan is a credit subscription with no per-token price, so no [cost].
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+family = "step-asr"
+last_updated = "2026-07-02"
+limit = { }
+name = "StepAudio 2.5 ASR"
+open_weights = false
+release_date = "2026-04-24"
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+path = "/audio/asr/sse"
+
+  [api.transcriptions.sdk]
+  aisdk = "none"
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/ogg",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/pcm",
+  "audio/mp4"
+]
+output = [ "text" ]

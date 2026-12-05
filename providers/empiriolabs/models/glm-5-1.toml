@@ -1,0 +1,56 @@
+# Synced from https://api.empiriolabs.ai/v1/models (accessed 2026-10-21); model page https://docs.empiriolabs.ai/models/glm-5-1.md
+# Effort: reasoning_effort = none|low|medium|high|max
+#   (model page: each level sets a bounded thinking budget, "translated into enable_thinking and thinking_budget for the model service")
+# Budget: thinking_budget (integer reasoning tokens)
+# Cache: model page prices an "Implicit cache read" row.
+# Mid-conversation flags unset: EmpirioLabs forwards multiple system messages to the upstream as-is
+# (https://docs.empiriolabs.ai/compatibility.md) but documents no cache or effort/tool update behavior; not tested live.
+# APIs: /v1/chat/completions, /v1/responses, /v1/messages, /v1beta/models/glm-5-1:generateContent
+model = "zhipuai/glm-5.1"
+name = "GLM 5.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 38_912
+    min = 1
+
+[cost.text.input]
+price = 0.825
+
+  [cost.text.input.cache]
+  read = 0.165
+
+  [[cost.text.input.overrides]]
+  price = 1.1
+
+    [cost.text.input.overrides.cache]
+    read = 0.22
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+[cost.text.output]
+price = 3.301
+
+  [[cost.text.output.overrides]]
+  price = 3.851
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+[limit]
+context = 202_745
+output = 128_000

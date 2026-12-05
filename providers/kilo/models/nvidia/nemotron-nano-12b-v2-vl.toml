@@ -1,0 +1,29 @@
+description = "The model is an auto-regressive vision language model that uses an optimized transformer architecture. The model enables multi-image reasoning and video understanding, along with strong document intelligence, visual Q&A and summarization capabilities."
+model = "nvidia/nemotron-nano-12b-v2-vl"
+name = "NVIDIA: Nvidia Nemotron Nano 12B V2 VL"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.6
+reasoning = 0
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

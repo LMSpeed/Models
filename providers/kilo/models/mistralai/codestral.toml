@@ -1,0 +1,38 @@
+description = "Mistral's cutting-edge language model for coding released end of July 2025, Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation."
+family = "codestral"
+name = "Mistral: Mistral Codestral"
+open_weights = false
+release_date = "2024-05-29"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.9
+reasoning = 0
+
+[limit]
+context = 128_000
+output = 4_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

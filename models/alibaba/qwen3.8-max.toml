@@ -1,0 +1,290 @@
+# These are the Qwen3.8-Max column of the official model card, not a claim about a separately evaluated local checkpoint.
+# Sources (accessed 2026-08-06):
+# https://www.qwencloud.com/models/qwen3.8-max
+# https://www.qianwenai.com/models/qwen3.8-max
+# https://help.aliyun.com/zh/model-studio/qwen3-8-max
+# https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max
+# https://help.aliyun.com/zh/model-studio/pdf-understanding
+# https://platform.qianwenai.com/docs/developer-guides/tool-calling/pdf-understanding
+# https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview
+# https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+# https://help.aliyun.com/en/model-studio/token-plan-personal-overview
+# https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models
+# https://docs.qwencloud.com/developer-guides/text-generation/thinking
+# https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/opencode
+# https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/opencode
+# https://qwen.ai/blog?id=qwen3.8
+# PDF input: Model Studio / 千问AI docs list only qwen3.8-max under PDF理解
+# (type:file / file_url|file_data). Model pages list Image/Text/Video badges
+# and separately list PDF理解 as a Completions built-in tool. Beijing-region
+# availability note on help.aliyun.com; lab capability still includes pdf.
+# Input MIME types: images and video per https://www.alibabacloud.com/help/en/model-studio/vision (Image limits, Video limits; video lists extensions, registered MIME types used)
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows"
+family = "qwen-max"
+name = "Qwen3.8 Max"
+open_weights = false
+release_date = "2026-08-03"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "avg@10"
+name = "Terminal-Bench"
+score = 86.6
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "5h timeout"
+version = "2.1"
+
+[[benchmarks]]
+dataset = "Qwen refined and corrected task set"
+harness = "Claude Code"
+metric = "resolved"
+name = "SWE-Bench Pro"
+score = 67.7
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "DeepSWE"
+score = 56.6
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+version = "1.1"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "NL2Repo"
+score = 55.9
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "dominance score"
+name = "FrontierSWE"
+score = 73.5
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "MLS-Bench-Lite"
+score = 41
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "5h timeout"
+
+[[benchmarks]]
+harness = "BasicAgent"
+metric = "score"
+name = "PaperBench"
+score = 93
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "Code-Dev; 3 runs; 12h timeout; Opus 4.6 judge"
+
+[[benchmarks]]
+dataset = "95 public tasks"
+metric = "avg@3"
+name = "AndroidBench"
+score = 75.1
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "internal"
+harness = "Claude Code"
+metric = "avg@3"
+name = "QwenSWEBench"
+score = 80.7
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "internal"
+harness = "Claude Code"
+metric = "avg@5"
+name = "QwenQoderBench"
+score = 58.4
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "Elo"
+name = "QwenReactBench"
+score = 1_724
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "Elo"
+name = "QwenSVGBench"
+score = 1_713
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "CoWorkBench"
+score = 74.8
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "WorkSpaceBench"
+score = 67.7
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "JobBench"
+score = 53.4
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "87 tasks"
+harness = "OpenCode"
+metric = "avg@3"
+name = "SkillsBench"
+score = 70.2
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+version = "1.1"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Agents' Last Exam"
+score = 27
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 52.4
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+dataset = "600 public tasks"
+metric = "pass@1"
+name = "AutomationBench"
+score = 27.3
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Toolathlon-Verified"
+score = 72.5
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+harness = "Qwen-Agent"
+metric = "average item F1"
+name = "WideSearch"
+score = 81.9
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "Humanity's Last Exam"
+score = 56.2
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "with tools"
+
+[[benchmarks]]
+metric = "score"
+name = "Humanity's Last Exam"
+score = 43.6
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "without tools"
+
+[[benchmarks]]
+metric = "score"
+name = "GPQA Diamond"
+score = 92.6
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "IFBench"
+score = 82.8
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "expert score"
+name = "$OneMillion-Bench"
+score = 52.5
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "gemini-3.1-pro-preview judge"
+
+[[benchmarks]]
+metric = "score"
+name = "HealthBench"
+score = 60.2
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+
+[[benchmarks]]
+metric = "score"
+name = "PLawBench"
+score = 73.2
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "gemini-3.1-pro-preview judge"
+
+[[benchmarks]]
+metric = "score"
+name = "PRBench"
+score = 57.6
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "legal"
+
+[[benchmarks]]
+metric = "score"
+name = "PRBench"
+score = 58.3
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+variant = "finance"
+
+[[benchmarks]]
+dataset = "256K; 8-needle"
+metric = "score"
+name = "MRCR"
+score = 92.9
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+version = "2"
+
+[[benchmarks]]
+metric = "score"
+name = "LongBench"
+score = 66.3
+source = "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+version = "2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv",
+  "application/pdf"
+]
+output = [ "text" ]

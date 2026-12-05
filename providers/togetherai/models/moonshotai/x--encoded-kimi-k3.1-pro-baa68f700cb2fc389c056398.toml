@@ -1,0 +1,35 @@
+model = "moonshotai/kimi-k3.1-pro"
+provider_model_id = "moonshotai/Kimi-K3.1-Pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+prompt_cache_key = true
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+  updates = [ "add" ]
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 10
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

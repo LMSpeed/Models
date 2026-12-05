@@ -1,0 +1,101 @@
+description = "Claude model for creative writing, analysis, and controlled agent workflows"
+family = "claude-fable"
+knowledge = "2026-01-31"
+name = "Claude Fable 5"
+open_weights = false
+release_date = "2026-06-09"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 80.3
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 95
+source = "https://benchlm.ai/benchmarks/sweVerified"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 88
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 59
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 64.5
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 85
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+
+[[benchmarks]]
+dataset = "Diamond"
+date = "2026-06-09"
+metric = "pass rate"
+name = "FrontierCode"
+score = 29.3
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+variant = "high effort"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_932
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+
+[[benchmarks]]
+date = "2026-06-09"
+metric = "success rate"
+name = "AutomationBench"
+score = 17.4
+source = "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

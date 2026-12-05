@@ -1,0 +1,48 @@
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+family = "solar-pro"
+name = "Solar Pro 4 Contributor"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-11-24"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.09
+
+  [cost.text.input.cache]
+  read = 0.018
+
+[cost.text.output]
+price = 0.36
+
+[limit]
+context = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

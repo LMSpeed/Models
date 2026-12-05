@@ -1,0 +1,22 @@
+model = "minimax/x--encoded-minimax-m2.1-2af5226b680997a825e0822a"
+name = "MiniMax M2.1 (MiniMax)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.27
+
+[cost.text.output]
+price = 1.1
+
+[limit]
+context = 196_608

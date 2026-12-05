@@ -1,0 +1,7 @@
+api = "https://api.kilo.ai/api/gateway"
+doc = "https://kilo.ai"
+env = [ "KILO_API_KEY" ]
+name = "Kilo Gateway"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,33 @@
+# Sources (accessed 2026-11-17):
+# - https://inference.tinfoil.sh/v1/models (id inkling-2-small; context 524288; pricing input 0.3 / output 1 / cache_read 0.03 per 1M;
+#   supported_efforts none|minimal|low|medium|high|xhigh|max; tool_calling, multimodal; /v1/chat/completions and /v1/responses)
+# Effort: reasoning_effort = none|minimal|low|medium|high|xhigh|max on Tinfoil, as the catalog lists; none turns thinking off, so no toggle.
+# - https://docs.tinfoil.sh/models/chat.md (Inkling 2 Small: structured outputs, effort none to max). The catalog no longer lists `auto`.
+# Cache: the inference router reuses matching prompt prefixes automatically (https://docs.tinfoil.sh/sdk/prompt-caching).
+model = "thinkingmachines/inkling-2-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 524_288

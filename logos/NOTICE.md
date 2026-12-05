@@ -1,9 +1,9 @@
 # Logo attribution
 
-Pinned dependency: @lobehub/icons-static-svg 1.105.0, source commit 4c3783f951738710c2c1b8808edb5c8e1d2b91b6.
+Pinned dependency: @lobehub/icons-static-svg 1.106.0.
 Source: https://github.com/lobehub/lobe-icons
 
-No LobeHub SVG or source is vendored in this repository. Required SVG files are extracted from the locked dependency at build time. Brand marks do not imply official endorsement. Supplementary assets must list their source and redistribution license in sources.json. The default icon is LMSpeed original work under MIT.
+No LobeHub SVG or source is vendored in this repository. Required SVG files are extracted from the locked dependency at build time. Brand marks do not imply official endorsement. The default icon is LMSpeed original work under MIT.
 
 MIT License
 

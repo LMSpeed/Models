@@ -1,0 +1,31 @@
+# Probed live endpoint 2026-08-13 (POST /v1/chat/completions, temperature 0):
+# reasoning is always on. reasoning_effort low/medium/high/none/max are all
+# accepted but inert (identical reasoning length on every value; "none"
+# does not disable). No working caller-side control was found, so no
+# options are advertised. Reasoning text arrives interleaved with
+# tool_calls, in the message field named "reasoning".
+# Pricing: https://www.crusoe.ai/cloud/pricing (accessed 2026-08-13)
+# Deprecated on 2026-09-12: https://docs.crusoecloud.com/serverless-inference/available-models
+# (accessed 2026-10-21).
+model = "zhipuai/glm-5.1"
+provider_model_id = "zai/GLM-5.1"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1.2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 4.4

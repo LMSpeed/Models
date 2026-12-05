@@ -1,0 +1,50 @@
+# Source: https://huggingface.co/arcee-ai/Trinity-Large-Preview
+# Sampling: open weights; generation_config.json sets temperature 0.8 and top_p 0.8; top_k is a standard sampling control for this checkpoint.
+description = "Lightly post-trained 398B MoE chat model for creative work, long-context prompts, and tool-using agents"
+family = "trinity-large"
+last_updated = "2026-05-28"
+license = "OpenMDW-1.1"
+name = "Trinity Large Preview"
+open_weights = true
+release_date = "2026-01-27"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 524_288
+output = 262_144
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/arcee-ai/Trinity-Large-Preview"
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://www.arcee.ai/blog/trinity-large"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://huggingface.co/arcee-ai/Trinity-Large-Preview/blob/main/LICENSE"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+format = "safetensors"
+label = "Hugging Face"
+url = "https://huggingface.co/arcee-ai/Trinity-Large-Preview"

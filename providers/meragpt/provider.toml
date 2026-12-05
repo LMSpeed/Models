@@ -1,0 +1,7 @@
+api = "https://meragpt.com/v1"
+doc = "https://meragpt.com/docs/models"
+env = [ "MERAGPT_API_KEY" ]
+name = "meraGPT"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

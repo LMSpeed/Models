@@ -1,0 +1,25 @@
+model = "stepfun/step-3.7-flash"
+omit = [ "limit.input" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 1.15
+
+[limit]
+context = 262_144

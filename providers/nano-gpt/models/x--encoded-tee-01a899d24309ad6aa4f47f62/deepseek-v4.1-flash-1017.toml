@@ -1,0 +1,28 @@
+model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek V4.1 Flash 1017 TEE"
+provider_model_id = "TEE/deepseek-v4.1-flash-1017"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 1.07
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 393_216

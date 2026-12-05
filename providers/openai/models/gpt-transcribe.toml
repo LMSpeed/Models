@@ -1,0 +1,17 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-transcribe
+# https://developers.openai.com/api/docs/pricing
+model = "openai/gpt-transcribe"
+recommended_api = "transcriptions"
+schema = 2
+
+[api.realtime.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[api.transcriptions.sdk]
+opencodeai = "@opencode/ai/protocols/openai-transcription"
+
+[cost.audio.input]
+price = 0.0045
+unit = "minute"

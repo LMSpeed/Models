@@ -1,0 +1,42 @@
+# https://ofox.ai/en/models/google/gemini-2.5-flash-lite
+# Toggle/budget (Gemini native): generationConfig.thinkingConfig.thinkingBudget
+# 0 disables; enabled manual budgets 512..24576
+# https://ai.google.dev/gemini-api/docs/thinking
+# Mid-conversation (Ofox Chat Completions, https://ofox.ai/docs/api/openai/chat-completions): reasoning and tools are per-request fields with no per-turn change mechanism (effort_updates = false, tools.updates = false).
+# system_updates unset: Ofox relays to the upstream cloud and doesn't document where a later system message goes.
+# Cache: implicit (https://ofox.ai/docs/develop/models/gemini#caching); explicit cachedContents is on the Gemini native API only.
+model = "google/gemini-2.5-flash-lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 24_576
+    min = 512
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 0.3
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 1
+
+[cost.text.output]
+price = 0.4

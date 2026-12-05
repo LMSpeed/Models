@@ -1,0 +1,26 @@
+model = "google/gemma-4-31b-it"
+name = "Gemma 4 31B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.144
+
+  [cost.text.input.cache]
+  read = 0.0144
+
+[cost.text.output]
+price = 0.42
+
+[limit]
+context = 262_128
+output = 16_384

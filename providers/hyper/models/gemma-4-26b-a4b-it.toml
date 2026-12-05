@@ -1,0 +1,32 @@
+# Mid-conversation: Hyper serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://hyper.charm.land/v1/models
+model = "google/gemma-4-26b-a4b-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.098
+
+  [cost.text.input.cache]
+  read = 0.049
+
+[cost.text.output]
+price = 0.334
+
+[limit]
+context = 256_000
+output = 25_600
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

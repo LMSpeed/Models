@@ -1,0 +1,42 @@
+description = "Cybersecurity model for finding and validating exploitable vulnerabilities in authorized security research"
+family = "gpt"
+name = "GPT-6 Cyber"
+open_weights = false
+release_date = "2026-11-05"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-06"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output"
+]
+url = "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+
+[[sources]]
+checked_at = "2026-11-06"
+fields = [ "/release_date" ]
+url = "https://openai.com/index/introducing-gpt-6-cyber/"

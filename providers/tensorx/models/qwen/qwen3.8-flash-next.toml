@@ -1,0 +1,26 @@
+# Qwen3.8 always reasons; effort xhigh (default) | medium | low.
+# https://docs.tensorx.ai/api-reference/reasoning
+model = "alibaba/qwen3.8-flash-next"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+output = 64_000

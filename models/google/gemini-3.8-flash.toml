@@ -1,0 +1,174 @@
+# Evaluation settings and benchmark-specific methodology are linked from the launch post.
+# Methodology: https://deepmind.google/models/evals-methodology/gemini-3-8-flash
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
+# - https://ai.google.dev/gemini-api/docs/latest-model
+description = "Google's most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows"
+family = "gemini-flash"
+name = "Gemini 3.8 Flash"
+open_weights = false
+release_date = "2026-09-02"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "mini-swe-agent"
+metric = "pass@1"
+name = "DeepSWE"
+score = 73.7
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "high thinking"
+version = "1.1"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_545
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+version = "2"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Finance Agent"
+score = 61.4
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+version = "2"
+
+[[benchmarks]]
+metric = "all-pass rate"
+name = "Harvey Legal Agent Benchmark"
+score = 10
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+
+[[benchmarks]]
+harness = "Terminus 2"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 89.4
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+version = "2.1"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 19.1
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+version = "4.0"
+
+[[benchmarks]]
+metric = "all-pass rate"
+name = "GDP.PDF"
+score = 35
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "CharXiv Reasoning"
+score = 86.2
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "without tools"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "LVBench"
+score = 87.8
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "agentic"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "LVBench"
+score = 87.1
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "static; 1024 frames; without tools"
+
+[[benchmarks]]
+dataset = "1811 verified and revised items"
+metric = "accuracy"
+name = "HLE-Verified"
+score = 54.9
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+
+[[benchmarks]]
+dataset = "before 2026-08-08 patch"
+harness = "Gemini CUA"
+metric = "partial score"
+name = "OSWorld"
+score = 59
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "batched tool calls; best of 3 runs; 500 steps"
+version = "2.0"
+
+[[benchmarks]]
+dataset = "human-solvable"
+metric = "pass@1"
+name = "BioMysteryBench"
+score = 88.8
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "with tools"
+
+[[benchmarks]]
+dataset = "human-difficult"
+metric = "pass@1"
+name = "BioMysteryBench"
+score = 56.5
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "with tools"
+
+[[benchmarks]]
+dataset = "11 subtasks"
+metric = "macro-average"
+name = "LAB-Bench"
+score = 86.2
+source = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+variant = "with tools"
+version = "2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

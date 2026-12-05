@@ -1,0 +1,7 @@
+api = "https://app.frogbot.ai/api/v1"
+doc = "https://docs.frogbot.ai"
+env = [ "FROGBOT_API_KEY" ]
+name = "FrogBot"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

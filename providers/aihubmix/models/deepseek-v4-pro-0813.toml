@@ -1,0 +1,52 @@
+# Toggle: enable_thinking = true|false
+# Effort: reasoning_effort = high|max
+# AIHubMix effort levels returned HTTP 200 (validated 2026-08-31T04:17:24Z).
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# peak hours 01:00-04:00, 06:00-10:00 UTC bill 2.02x (catalog time_condition lines).
+model = "deepseek/deepseek-v4-pro-0813"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+[[cost.multipliers]]
+factor = 2.02
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.input]
+price = 0.6918
+
+  [cost.text.input.cache]
+  read = 0.023057694
+
+[cost.text.output]
+price = 2.0754

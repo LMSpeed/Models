@@ -1,0 +1,33 @@
+# FX: Hubris bills in RUB. USD/MTok below = public RUB price (https://hubris.pw/models, read 2026-11-11) / Bank of Russia official rate 82.5486 RUB/USD (2026-11-11), rounded to 4 decimals.
+# RUB/MTok: input 1262.36, output 6311.82, cache read 31.56, cache write 1577.96 (5m) / 2524.73 (1h).
+# Reasoning controls: as providers/openrouter/models/anthropic/claude-fable-5.1.toml; Hubris takes the OpenRouter-style reasoning object (https://hubris.pw/docs/features/reasoning).
+# Effort: reasoning.effort (or top-level reasoning_effort) = low|medium|high|xhigh|max; always reasons, no off switch
+# Cache: explicit cache_control markers, ttl "5m" (default) or "1h" (https://hubris.pw/docs/features/prompt-caching).
+model = "anthropic/claude-fable-5-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 15.2923
+
+  [cost.text.input.cache]
+  read = 0.3823
+
+    [cost.text.input.cache.write]
+    1h = 30.5848
+    5m = 19.1155
+
+[cost.text.output]
+price = 76.4619

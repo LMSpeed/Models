@@ -1,0 +1,27 @@
+model = "anthropic/claude-sonnet-4-6"
+name = "Claude Sonnet 4.6 (US)"
+provider_model_id = "claude-sonnet-4-6@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 3.3
+
+  [cost.text.input.cache]
+  read = 0.33
+  write = 4.125
+
+[cost.text.output]
+price = 16.5
+
+[limit]
+output = 64_000

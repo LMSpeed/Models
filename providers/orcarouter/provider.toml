@@ -1,0 +1,7 @@
+api = "https://api.orcarouter.ai/v1"
+doc = "https://docs.orcarouter.ai"
+env = [ "ORCAROUTER_API_KEY" ]
+name = "OrcaRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

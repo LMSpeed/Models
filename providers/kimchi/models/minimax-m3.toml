@@ -1,0 +1,32 @@
+# Sync: https://api.cast.ai/ai-optimizer/v1beta/model-prices; prices are USD per million tokens.
+# Feed owns roster, cap bounds, tool/reasoning support and image input kinds.
+# Toggle: thinking.type = adaptive|disabled.
+# Status: deprecated in the feed above (deprecated 2026-11-17 14:00 UTC; shutdown 2026-12-17 14:00 UTC; replacement minimax-m3.1-flash).
+# Model-specific controls verified 2026-11-25.
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+name = "MiniMax M3"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 1.2
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

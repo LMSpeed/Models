@@ -1,0 +1,26 @@
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "topazlabs"
+name = "TopazLabs"
+open_weights = false
+release_date = "2024-12-03"
+schema = 2
+type = "image"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 204
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]

@@ -1,0 +1,33 @@
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen3.5-9b"
+name = "Qwen 3.5 9B (Q4_K_M)"
+provider_model_id = "Qwen3_5-9B-Q4_K_M"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+output = 8_192
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

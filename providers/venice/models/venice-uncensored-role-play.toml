@@ -1,0 +1,49 @@
+# Mid-conversation (Venice /api/v1/chat/completions, live probes 2026-10-20): system_updates = false. Venice hoists a later system message into the
+# leading system block: with W = [system, user, assistant, system, user], W + [assistant, user] read W from cache but W + [assistant, system, user] read 0,
+# on 12 models across Anthropic, OpenAI, Google, xAI, Moonshot, MiniMax, Z.AI, Qwen, DeepSeek, Xiaomi and NVIDIA routes (anonymized and private).
+# tools.updates = false: `tools` is request-level, with no tool addition/removal message.
+description = "Multimodal model for analyzing text, images, documents, and rich media"
+family = "venice"
+last_updated = "2026-06-11"
+name = "Venice Role Play Uncensored"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-02-20"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 2
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

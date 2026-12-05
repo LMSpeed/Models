@@ -1,0 +1,23 @@
+# AI SDK auto-discovers native IDs via /v1/models — field values map those IDs
+# Reasoning is always on: Kimi models "cannot be toggled off" on TensorX and take no reasoning_effort.
+# https://docs.tensorx.ai/api-reference/reasoning (accessed 2026-10-21)
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.75
+
+[cost.text.output]
+price = 15

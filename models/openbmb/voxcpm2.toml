@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "VoxCPM2"
+open_weights = true
+schema = 2
+type = "speech"
+
+[modalities]
+input = [ "text", "audio" ]
+output = [ "audio" ]
+
+[parameters]
+total_billions = 2
+
+[[sources]]
+checked_at = "2026-11-29"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/openbmb/VoxCPM2"

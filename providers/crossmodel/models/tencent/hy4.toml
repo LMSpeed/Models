@@ -1,0 +1,25 @@
+model = "tencent/hy4"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.96
+
+  [cost.text.input.cache]
+  read = 0.048
+  write = 0.96
+
+[cost.text.output]
+price = 2.88

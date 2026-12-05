@@ -1,0 +1,29 @@
+# Toggle: reasoning.effort = none (off) | omitted (on); reasoning_effort on Chat Completions
+model = "zhipuai/glm-5.1"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.4
+
+  [cost.text.input.cache]
+  read = 0.26
+
+[cost.text.output]
+price = 4.4
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

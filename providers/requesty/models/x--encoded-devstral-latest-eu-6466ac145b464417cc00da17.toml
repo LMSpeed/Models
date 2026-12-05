@@ -1,0 +1,41 @@
+# system_updates = true: supports_system_mid_conversation on https://router.requesty.ai/v1/models/managed
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.requesty.ai/features/reasoning)
+description = "An enterprise grade text model, that excels at using tools to explore codebases, editing multiple files and power software engineering agents."
+family = "devstral"
+name = "devstral-latest@eu"
+open_weights = false
+provider_model_id = "devstral-latest@eu"
+release_date = "2026-05-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.44
+
+  [cost.text.input.cache]
+  read = 0.44
+
+[cost.text.output]
+price = 2.2
+
+[limit]
+context = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

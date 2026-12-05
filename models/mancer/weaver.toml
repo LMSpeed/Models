@@ -1,0 +1,31 @@
+# Lab metadata carried over from providers/openrouter/models/mancer/weaver.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# https://mancer.tech/models.html (Weaver Alpha: LLaMA 2 13B, 8000 context tokens, 6000 max output)
+# Sampling: Mancer's API takes temperature, top_p and top_k (https://mancer.tech/resources/api-docs-webui.yml).
+description = "General-purpose chat model for instruction following, writing, and analysis"
+family = "weaver"
+knowledge = "2023-06-30"
+name = "Weaver (alpha)"
+open_weights = false
+release_date = "2023-08-02"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_000
+output = 6_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

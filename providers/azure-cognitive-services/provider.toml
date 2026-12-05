@@ -1,0 +1,13 @@
+# Legacy v1 provider id for Azure. It has no model files of its own: v1 serves
+# providers/azure's models here with this provider's env vars, and the v2 output
+# leaves it out. Add or change models in providers/azure.
+api = "https://${AZURE_RESOURCE_NAME}.openai.azure.com/openai/v1"
+doc = "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models"
+env = [
+  "AZURE_COGNITIVE_SERVICES_RESOURCE_NAME",
+  "AZURE_COGNITIVE_SERVICES_API_KEY"
+]
+icon = "azure"
+name = "Azure Cognitive Services"
+npm = "@ai-sdk/azure"
+schema = 2

@@ -1,0 +1,24 @@
+model = "alibaba/qwen3.8-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.16
+
+  [cost.text.input.cache]
+  read = 0.016
+
+[cost.text.output]
+price = 0.47

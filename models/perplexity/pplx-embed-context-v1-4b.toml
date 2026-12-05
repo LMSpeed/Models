@@ -1,0 +1,35 @@
+# Released 2026-02-26 with pplx-embed-v1: https://www.perplexity.ai/hub/blog/pplx-embed-state-of-the-art-embedding-models-for-web-scale-retrieval
+# https://huggingface.co/perplexity-ai/pplx-embed-context-v1-4b (MIT, 32K context)
+description = "Open contextual text embedding model for document chunks that share surrounding context"
+family = "pplx-embed-context"
+license = "MIT"
+name = "pplx-embed-context-v1-4b"
+open_weights = true
+release_date = "2026-02-26"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_000
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-4b"

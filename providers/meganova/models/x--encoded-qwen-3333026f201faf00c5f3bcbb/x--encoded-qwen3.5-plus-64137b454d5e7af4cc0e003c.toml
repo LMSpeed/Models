@@ -1,0 +1,16 @@
+model = "alibaba/qwen3.5-plus"
+provider_model_id = "Qwen/Qwen3.5-Plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 2.4
+reasoning = 2.4

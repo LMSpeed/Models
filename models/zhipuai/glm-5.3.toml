@@ -1,0 +1,169 @@
+# Benchmark settings and caveats: https://huggingface.co/zai-org/GLM-5.3#footnotes
+description = "Flagship GLM model for long-horizon coding, agents, and complex project delivery"
+family = "glm"
+name = "GLM-5.3"
+open_weights = true
+release_date = "2026-08-14"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 88.2
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "avg@3"
+name = "Terminal-Bench"
+score = 28.3
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+version = "3.0"
+
+[[benchmarks]]
+harness = "mini-swe-agent"
+metric = "resolved"
+name = "DeepSWE"
+score = 66.9
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; 6h timeout; 400K context"
+version = "1.1"
+
+[[benchmarks]]
+metric = "score"
+name = "NL2Repo"
+score = 58
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+
+[[benchmarks]]
+metric = "almost solved"
+name = "ProgramBench"
+score = 19
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-08-14"
+metric = "dominance score"
+name = "FrontierSWE"
+score = 78.1
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "score"
+name = "SWE-Marathon"
+score = 42.5
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; modified anti-cheat checks"
+version = "1.1"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "weighted average"
+name = "PostTrainBench"
+score = 39.8
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; 3 runs; modified external-API checks"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "pass@1"
+name = "CyberGym"
+score = 84.5
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "869 tasks"
+harness = "Claude Code 2.1.207"
+metric = "tasks solved"
+name = "ExploitGym"
+score = 105
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; 2h rescaled timeout"
+
+[[benchmarks]]
+dataset = "869 tasks"
+harness = "Claude Code 2.1.207"
+metric = "tasks solved"
+name = "ExploitGym"
+score = 130
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; 6h rescaled timeout"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "average coverage"
+name = "ExploitBench"
+score = 54.4
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; union over 3 revisions"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Toolathlon-Verified"
+score = 73
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "AutomationBench"
+score = 48.2
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+version = "1.0.6"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "score"
+name = "Agents' Last Exam"
+score = 28.5
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; CLI"
+
+[[benchmarks]]
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 62.5
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort; with tools"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_769
+source = "https://huggingface.co/zai-org/GLM-5.3"
+variant = "max effort"
+version = "2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-5.3"

@@ -1,0 +1,90 @@
+---
+import { catalog, logoPath } from '@lmspeed/models-publish';
+import {
+  type Locale,
+  messages,
+  providerEndpoints,
+  providerPath,
+  providerPrice,
+} from '../lib/catalogue';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+const providers = Object.values(catalog.providerShards).sort(
+  (a, b) => a.name.localeCompare(b.name, locale) || a.id.localeCompare(b.id),
+);
+const priceNumber = new Intl.NumberFormat(locale, {
+  style: 'currency',
+  currency: 'USD',
+  currencyDisplay: 'narrowSymbol',
+  maximumSignificantDigits: 10,
+});
+type Unit = 'token' | 'character' | 'image' | 'megapixel' | 'second' | 'minute';
+function rate(price: number, unit: Unit = 'token') {
+  const scale = unit === 'token' || unit === 'character' ? '1M ' : '';
+  return `${priceNumber.format(price)} / ${scale}${t[unit]}`;
+}
+---
+
+<section id="providers" class="catalogue" role="tabpanel" aria-labelledby="providers-tab">
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll the table without tabbing through its links. -->
+  <section class="table-scroll" tabindex="0" aria-label={t.providers}>
+    <table>
+      <caption class="sr-only">{t.providers}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.providers}</th>
+          <th scope="col">{t.models}</th>
+          <th scope="col">{t.endpoints}</th>
+          <th scope="col">{t.pricing}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {providers.map(provider => {
+          const endpoints = providerEndpoints(provider);
+          const price = providerPrice(provider);
+          const count = catalog.index.providers[provider.id].modelCount;
+          return (
+            <tr>
+              <th scope="row">
+                <div class="model-cell">
+                  <img src={logoPath(provider.icon)} width="24" height="24" alt="" loading="lazy" />
+                  <div>
+                    <a href={providerPath(provider.id)} title={provider.name}>{provider.name}</a>
+                    <span class="model-id" title={provider.id}>{provider.id}</span>
+                  </div>
+                </div>
+              </th>
+              <td class="number">{count.toLocaleString(locale)}</td>
+              <td class="wrapping">
+                {endpoints.length ? endpoints.map(endpoint => <code class="cell-line">{endpoint}</code>) : '—'}
+                {provider.doc?.startsWith('https://') && <a class="cell-line" href={provider.doc}>{t.docs} ↗</a>}
+              </td>
+              <td class="wrapping">
+                {price ? (
+                  <>
+                    <strong class="cell-line" title={price.id}>{price.name}{price.kind === 'modality' && ` · ${price.modality}`}</strong>
+                    {price.kind === 'search'
+                      ? <span>{priceNumber.format(price.search)} / 1,000 {t.searches}</span>
+                      : <>
+                          {price.input && <span class="cell-line"><span>{t.input}:</span> {rate(price.input.price, price.input.unit)}</span>}
+                          {price.output && <span class="cell-line"><span>{t.output}:</span> {rate(price.output.price, price.output.unit)}</span>}
+                        </>}
+                  </>
+                ) : '—'}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </section>
+  <div class="table-footer">
+    <span>{providers.length} {t.providers}</span>
+    <span>{t.priceNote}</span>
+    <a href="/v2/index.json">index.json ↗</a>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=anthropic%2Fclaude-opus-4-1-20250805 (accessed 2026-07-21)
+# Cache: default route bedrock is in the explicit caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "anthropic/claude-opus-4-1-20250805"
+name = "Claude Opus 4.1 (20250805)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 31_999
+    min = 1_024
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 15
+
+  [cost.text.input.cache]
+  read = 1.5
+  write = 18.75
+
+[cost.text.output]
+price = 75

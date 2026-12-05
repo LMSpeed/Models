@@ -1,0 +1,42 @@
+# Relay of the Zhipu GLM-5.3-Flash endpoint: reasoning_effort and reasoning_content pass through
+# unchanged; reasoning tokens billed at the output rate.
+# Effort: reasoning_effort = low|high|max (default max; always thinks upstream, no off toggle)
+# max_tokens: the upstream accepts only the legacy `max_tokens` output-cap field.
+# Cost (retrieved 2026-11-13): https://proxystacks.com/public/model-rates ,
+# https://proxystacks.com/en/pricing (input $0.0975, output $0.33, cache read $0.0195 per MTok).
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[capabilities]
+stream_usage = true
+structured_output = true
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  supported = true
+
+[cost.text.input]
+price = 0.0975
+
+  [cost.text.input.cache]
+  read = 0.0195
+
+[cost.text.output]
+price = 0.33
+reasoning = 0.33

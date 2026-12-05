@@ -1,0 +1,59 @@
+# Status: deprecated, shutdown 2028-05-14 (replacement gemini-embedding-2): https://ai.google.dev/gemini-api/docs/deprecations
+# v2 capabilities and prices:
+# - https://generativelanguage.googleapis.com/v1beta/models (topP/topK per model)
+# APIs: embedContent, and /embeddings on the OpenAI-compatible endpoint (https://ai.google.dev/gemini-api/docs/openai#embeddings, confirmed live 2026-10-22).
+# Release date: 2025-07-14, the GA release of gemini-embedding-001 (https://ai.google.dev/gemini-api/docs/deprecations, Release date column).
+# Batch: https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding (Batch tab, accessed 2026-12-02): $0.075 input, half of Standard. The Models API lists asyncBatchEmbedContent for gemini-embedding-001 (https://generativelanguage.googleapis.com/v1beta/models, checked 2026-12-02).
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "gemini-embedding"
+knowledge = "2025-05"
+name = "Gemini Embedding 001"
+open_weights = false
+recommended_api = "embed-content"
+release_date = "2025-07-14"
+schema = 2
+status = "deprecated"
+type = "embedding"
+
+[api.embed-content.sdk]
+opencodeai = "@opencode/ai/providers/google/embeddings"
+
+[api.embeddings]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+
+  [api.embeddings.sdk]
+  aisdk = "@ai-sdk/openai-compatible"
+  opencodeai = "@opencode/ai/providers/openai-compatible/embeddings"
+
+[capabilities]
+batch = true
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 2_048
+output = 1
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

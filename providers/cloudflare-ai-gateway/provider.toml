@@ -1,0 +1,12 @@
+api = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+doc = "https://developers.cloudflare.com/ai-gateway/"
+env = [
+  "CLOUDFLARE_API_TOKEN",
+  "CLOUDFLARE_ACCOUNT_ID",
+  "CLOUDFLARE_GATEWAY_ID"
+]
+icon = "cloudflare"
+name = "Cloudflare AI Gateway"
+npm = "ai-gateway-provider"
+opencodeai = "@opencode/ai/providers/cloudflare-ai-gateway"
+schema = 2

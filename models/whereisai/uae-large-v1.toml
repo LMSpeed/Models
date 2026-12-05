@@ -1,0 +1,35 @@
+# https://huggingface.co/WhereIsAI/UAE-Large-V1 (MIT; AnglE-optimized BERT-large, 512-token input, 1024 dimensions)
+# Repository created 2023-12-04 (Hugging Face API createdAt). Paper: https://arxiv.org/abs/2309.12871
+description = "English text embedding model trained with angle-optimized contrastive learning"
+family = "uae"
+license = "MIT"
+name = "UAE Large V1"
+open_weights = true
+release_date = "2023-12-04"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/WhereIsAI/UAE-Large-V1"

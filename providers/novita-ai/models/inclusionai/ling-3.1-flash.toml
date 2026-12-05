@@ -1,0 +1,45 @@
+# https://novita.ai/models/model-detail/inclusionai-ling-3.1-flash
+# Toggle: thinking.type = enabled|disabled (Ling peer baseline; live checks returned server_overload).
+# The public model page and /models both list zero input/output prices on 2026-10-09.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+# max_tokens_field: this route ignores max_completion_tokens while max_tokens caps output (live probe 2026-10-24)
+model = "inclusionai/ling-3.1-flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 0.9
+
+[limit]
+context = 1_000_000
+output = 262_144

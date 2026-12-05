@@ -1,0 +1,7 @@
+api = "https://api.scaleway.ai/v1"
+doc = "https://www.scaleway.com/en/docs/generative-apis/"
+env = [ "SCALEWAY_API_KEY" ]
+name = "Scaleway"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

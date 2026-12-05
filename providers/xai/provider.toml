@@ -1,0 +1,8 @@
+api = "https://api.x.ai/v1"
+doc = "https://docs.x.ai/docs/models"
+env = [ "XAI_API_KEY" ]
+icon = "xai"
+name = "xAI"
+npm = "@ai-sdk/xai"
+opencodeai = "@opencode/ai/providers/xai"
+schema = 2

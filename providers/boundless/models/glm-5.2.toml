@@ -1,0 +1,26 @@
+# Deprecated: marked "Going away soon" on https://inference.boundless.network/models (accessed 2026-10-21).
+model = "zhipuai/glm-5.2"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.34
+
+  [cost.text.input.cache]
+  read = 0.17
+
+[cost.text.output]
+price = 2.3
+
+[limit]
+context = 1_048_576

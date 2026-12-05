@@ -1,0 +1,25 @@
+# Cost: Anthropic list price (https://docs.anthropic.com/en/docs/about-claude/pricing), used as a USD proxy.
+#   SAP AI Core bills capacity units (CU): per-model GenAI-token rates (SAP Note 3437766; public calculator
+#   https://ai-core-calculator.cfapps.eu10.hana.ondemand.com/) x 1.90385 CU per GenAI token, at a CU price set by the SAP contract. There is no public USD rate.
+model = "anthropic/claude-haiku-4-5"
+name = "anthropic--claude-4.5-haiku"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  min = 1_024
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 1.25
+
+[cost.text.output]
+price = 5

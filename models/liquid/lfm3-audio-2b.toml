@@ -1,0 +1,36 @@
+capabilities = { }
+license = "LFM Open License v1.0"
+name = "LFM3-Audio-2B"
+open_weights = true
+release_date = "2026-10-27"
+schema = 2
+type = "audio"
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text", "audio" ]
+output = [ "text", "audio" ]
+
+[parameters]
+total_billions = 2
+
+[[sources]]
+checked_at = "2026-10-28"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/LiquidAI/LFM3-Audio-2B"
+
+[[sources]]
+checked_at = "2026-10-28"
+fields = [ "/release_date" ]
+url = "https://www.liquid.ai/blog/lfm3"

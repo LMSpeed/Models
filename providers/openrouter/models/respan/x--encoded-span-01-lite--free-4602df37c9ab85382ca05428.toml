@@ -1,0 +1,33 @@
+description = "Decision model for typed evaluation of shared state"
+family = "span"
+limit = { }
+name = "Span-01 Lite (free)"
+open_weights = false
+provider_model_id = "respan/span-01-lite:free"
+release_date = "2026-09-26"
+schema = 2
+type = "decision"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,15 @@
+limit = { }
+model = "alibaba/qwen3-32b"
+name = "qwen3-32b-cs"
+omit = [ "limit.context", "limit.output" ]
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true

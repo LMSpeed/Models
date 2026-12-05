@@ -1,0 +1,58 @@
+model = "google/gemini-3.1-flash-image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "minimal", "high" ]
+supported = true
+toggle = true
+
+[cost.image.output]
+price = 0.067
+unit = "image"
+
+  [[cost.image.output.overrides]]
+  price = 0.045
+
+[cost.image.output.overrides.when.resolution]
+equals = "512"
+
+  [[cost.image.output.overrides]]
+  price = 0.101
+
+[cost.image.output.overrides.when.resolution]
+equals = "2K"
+
+  [[cost.image.output.overrides]]
+  price = 0.151
+
+[cost.image.output.overrides.when.resolution]
+equals = "4K"
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text", "image/png", "image/jpeg" ]

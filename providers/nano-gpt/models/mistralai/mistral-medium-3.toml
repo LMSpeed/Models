@@ -1,0 +1,30 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+# Modalities (image: the lab's formats that NanoGPT Chat Completions accepts): https://docs.nano-gpt.com/api-reference/endpoint/chat-completion#image-input
+model = "mistral/mistral-medium-3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.44
+
+  [cost.text.input.cache]
+  read = 0.044
+
+[cost.text.output]
+price = 2.2
+
+[limit]
+input = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

@@ -1,0 +1,22 @@
+model = "google/gemma-3-27b-it"
+name = "Gemma 3 27B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.1587
+
+  [cost.text.input.cache]
+  read = 0.07935
+
+[cost.text.output]
+price = 0.48668
+
+[limit]
+context = 128_000
+output = 117_964

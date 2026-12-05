@@ -1,0 +1,32 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+description = "Flagship DeepSeek model for coding, reasoning, and agentic work"
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.43278
+
+  [cost.text.input.cache]
+  read = 0.23
+
+[cost.text.output]
+price = 1.5356
+
+[limit]
+context = 1_048_576
+output = 393_216

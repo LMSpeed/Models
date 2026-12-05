@@ -1,0 +1,37 @@
+# Prices from https://www.ruapi.ai/pricing (standard rate), checked 2026-10-23. USD per 1M tokens.
+# 1-hour cache writes are billed at 2x input: https://docs.ruapi.ai/en/prompt-caching
+# Served over the native Anthropic Messages API (POST https://www.ruapi.ai/v1/messages);
+# cache_control markers (ttl included) and output_config are forwarded unchanged.
+# Effort: output_config.effort = low|medium|high|xhigh|max
+model = "anthropic/claude-opus-5-5"
+schema = 2
+
+[api.messages]
+base_url = "https://www.ruapi.ai/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 4.8
+
+  [cost.text.input.cache]
+  read = 0.24
+
+    [cost.text.input.cache.write]
+    1h = 9.6
+    5m = 6
+
+[cost.text.output]
+price = 24

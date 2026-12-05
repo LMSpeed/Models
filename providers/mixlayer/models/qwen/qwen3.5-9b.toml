@@ -1,0 +1,24 @@
+# Qwen 3.5 supports the provider's binary $.thinking = true|false mapping.
+# https://docs.mixlayer.com/reasoning (accessed 2026-06-25)
+model = "alibaba/qwen3.5-9b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

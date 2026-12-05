@@ -1,0 +1,34 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Deprecated: Amazon Nova Premier reached end of life on Bedrock (2026-09-14). Kilo serves it through OpenRouter (Vercel AI Gateway doesn't list it), where it is deprecated.
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+model = "amazon/nova-premier"
+name = "Amazon: Nova Premier 1.0"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.625
+
+[cost.text.output]
+price = 12.5
+
+[limit]
+output = 32_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/gif", "image/webp" ]
+output = [ "text" ]

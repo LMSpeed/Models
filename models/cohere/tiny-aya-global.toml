@@ -1,0 +1,33 @@
+# https://docs.cohere.com/docs/tiny-aya
+# https://cohere.com/blog/cohere-labs-tiny-aya (February 17, 2026)
+description = "Compact multilingual model balanced across 70 languages and regions"
+family = "aya-tiny"
+license = "CC-BY-NC-4.0"
+name = "Tiny Aya Global"
+open_weights = true
+release_date = "2026-02-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 8_000
+output = 8_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/tiny-aya-global"

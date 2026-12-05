@@ -1,0 +1,30 @@
+# Sources (accessed 2026-10-21): https://huggingface.co/k2-fsa/OmniVoice (Hub createdAt 2026-03-30): massively multilingual
+#   zero-shot text-to-speech (600+ languages) with voice cloning from reference audio; built on Qwen3-0.6B.
+# Weights: CC-BY-NC, non-commercial use only (AMD Token Factory listing). Output format is not documented, so it stays generic.
+description = "Massively multilingual zero-shot text-to-speech model with preset, described or cloned voices"
+family = "omnivoice"
+limit = { }
+name = "OmniVoice"
+open_weights = true
+release_date = "2026-03-30"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/k2-fsa/OmniVoice"

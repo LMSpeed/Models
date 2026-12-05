@@ -1,0 +1,99 @@
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-19): Gemini takes system text only as systemInstruction, and a mid-conversation system message is hoisted there (cache miss). No per-turn effort or tool-change mechanism is forwarded.
+model = "google/gemini-3.1-flash-lite"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities]
+batch = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text.input]
+price = 1.8
+
+  [cost.multipliers.factor.text.input.cache]
+  read = 1.5
+
+[cost.multipliers.factor.text.output]
+price = 1.8
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text.input]
+price = 0.5
+
+  [cost.multipliers.factor.text.input.cache]
+  read = 0.4166666667
+
+[cost.multipliers.factor.text.output]
+price = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.5
+
+[cost.web_search]
+price = 14
+
+[limit]
+context = 1_000_000
+output = 65_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "application/pdf"
+]
+output = [ "text" ]

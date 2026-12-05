@@ -1,0 +1,22 @@
+# knowledge: Meganova's value, unsourced and different from the lab's. Kept so v1 doesn't change.
+knowledge = "2024-10"
+model = "mistral/mistral-small-2506"
+name = "Mistral Small 3.2 24B Instruct"
+provider_model_id = "mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+output = 8_192

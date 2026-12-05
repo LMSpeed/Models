@@ -1,0 +1,27 @@
+# Sources (accessed 2026-09-20):
+# https://aihubmix.com/api/v1/models?type=llm (USD per million tokens)
+# https://platform.minimaxi.com/docs/api-reference/text-chat-openai.md
+# Toggle: enable_thinking = true|false on /v1/chat/completions.
+# https://docs.aihubmix.com/cn/api/unified-inference
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.288
+
+[cost.text.output]
+price = 1.152
+
+[limit]
+context = 1_000_000

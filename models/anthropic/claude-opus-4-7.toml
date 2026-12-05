@@ -1,0 +1,189 @@
+description = "Stronger Opus tier for advanced software work and high-stakes reasoning"
+family = "claude-opus"
+knowledge = "2026-01-31"
+name = "Claude Opus 4.7"
+open_weights = false
+release_date = "2026-04-16"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-28"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 64.3
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+
+[[benchmarks]]
+date = "2026-05-28"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 66.1
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "SWE-Atlas Refactoring"
+score = 48.57
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 66.6
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "max"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 81
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "max"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 44.9
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "max"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 73.8
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "max"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Cursor CLI"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 61.2
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Cursor CLI"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 78.4
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Cursor CLI"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 34.4
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Cursor CLI"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 70.6
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 59.9
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 71.7
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 36.4
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 71.4
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 94.2
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 46.9
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 54.7
+source = "https://openai.com/index/introducing-gpt-5-5/"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 78
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

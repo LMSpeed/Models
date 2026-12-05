@@ -1,0 +1,28 @@
+# Pricing: https://wallabytoken.com/pricing.json (accessed 2026-11-05), USD per 1M tokens.
+# Same weights as kimi-k3.1-pro, served at 2-3x the speed; cached reads are
+# priced the same, fresh input and output cost 2x.
+model = "moonshotai/kimi-k3.1-pro-highspeed"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 3.6
+
+  [cost.text.input.cache]
+  read = 0.18
+
+[cost.text.output]
+price = 18

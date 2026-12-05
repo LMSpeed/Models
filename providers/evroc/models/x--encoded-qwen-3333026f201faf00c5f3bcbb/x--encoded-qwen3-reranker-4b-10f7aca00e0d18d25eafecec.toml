@@ -1,0 +1,34 @@
+# API: POST /v1/rerank exists (401 without a key; unknown routes return 404, 2026-10-21).
+# evroc catalogue: https://docs.evroc.com/products/think/supported-models.html (2026-10-21) lists this under reranking.
+description = "Reranking model for improving retrieval quality in search and recommendation systems"
+family = "qwen-reranker"
+name = "Qwen3 Reranker 4B"
+open_weights = true
+provider_model_id = "Qwen/Qwen3-Reranker-4B"
+release_date = "2025-07-30"
+schema = 2
+type = "reranking"
+
+[api.rerank.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.0575
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_000
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

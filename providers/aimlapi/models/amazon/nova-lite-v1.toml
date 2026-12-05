@@ -1,0 +1,17 @@
+model = "amazon/nova-lite-v1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.06348
+
+[cost.text.output]
+price = 0.25392

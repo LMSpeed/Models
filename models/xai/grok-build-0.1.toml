@@ -1,0 +1,26 @@
+description = "Fast Grok coding model tuned for agentic engineering and iterative edits"
+family = "grok-build"
+name = "Grok Build 0.1"
+open_weights = false
+release_date = "2026-04-16"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
+output = [ "text" ]

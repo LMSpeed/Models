@@ -1,0 +1,31 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Cache: default route fireworks is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "deepseek/deepseek-v4-pro-0813"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.74
+
+  [cost.text.input.cache]
+  read = 0.003625
+
+[cost.text.output]
+price = 3.48

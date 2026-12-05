@@ -1,8 +1,9 @@
-## 0.1.1
+# Changelog
 
-- Recognize timeouts and cancellations while downloading model data, logo details or coverage, and keep the last usable catalogue.
+## 0.2.0
 
-## 0.1.0
-
-- Read source-attributed model specifications, resolve registered aliases offline, and use the same model identity for JSON and SVG in JavaScript, Python, Rust and Go.
-
+- Catalog v2 makes developers, canonical models and provider offerings editable as TOML, with model specifications inherited by provider listings.
+- The static API adds a provider index, self-contained provider shards, canonical model cards and shared LobeHub icons. The full API carries normalized model and provider records.
+- The JavaScript, Python, Rust and Go SDKs support on-demand model and provider lookup, with client-side caching and support for new fields and catalog types.
+- Catalog synchronization imports models.dev and LMSpeed specifications, preserves human-only edits and routes competing changes to review. Routine updates share a single PR.
+- Data-only PRs validate the catalog and static artifacts. Code changes run the browser and cross-language SDK contracts.

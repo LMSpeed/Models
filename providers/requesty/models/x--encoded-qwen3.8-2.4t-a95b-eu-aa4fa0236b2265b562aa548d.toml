@@ -1,0 +1,33 @@
+# system_updates = false: supports_system_mid_conversation on https://router.requesty.ai/v1/models/managed
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.requesty.ai/features/reasoning)
+model = "alibaba/qwen3.8-2.4t-a95b"
+name = "Qwen3.8 2.4T A95B (EU)"
+provider_model_id = "qwen3.8-2.4T-A95B@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.63
+  write = 2.5
+
+[cost.text.output]
+price = 6
+
+[limit]
+context = 1_000_000
+output = 262_144

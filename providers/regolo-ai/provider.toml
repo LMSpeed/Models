@@ -1,0 +1,7 @@
+api = "https://api.regolo.ai/v1"
+doc = "https://docs.regolo.ai/"
+env = [ "REGOLO_API_KEY" ]
+name = "Regolo AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

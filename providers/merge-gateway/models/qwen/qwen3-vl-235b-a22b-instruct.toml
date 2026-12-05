@@ -1,0 +1,21 @@
+model = "alibaba/qwen3-vl-235b-a22b-instruct"
+name = "Qwen3-VL 235B A22B Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.21
+
+  [cost.text.input.cache]
+  read = 0.105
+
+[cost.text.output]
+price = 1.9

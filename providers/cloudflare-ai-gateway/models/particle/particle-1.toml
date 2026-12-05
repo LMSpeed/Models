@@ -1,0 +1,23 @@
+# Off: reasoning_effort = none; effort: low|high|max (POST /ai/v1/chat/completions; default high; minimal -> low, medium/xhigh -> high, ultra -> max; not checked live).
+# Source: https://docs.particle.ai/reasoning
+model = "particle-ai/particle-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "low", "high", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 1_048_576

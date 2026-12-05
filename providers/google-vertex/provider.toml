@@ -1,0 +1,12 @@
+api = "https://${GOOGLE_VERTEX_ENDPOINT}/v1beta1/projects/${GOOGLE_VERTEX_PROJECT}/locations/${GOOGLE_VERTEX_LOCATION}/publishers/google"
+doc = "https://cloud.google.com/vertex-ai/generative-ai/docs/models"
+env = [
+  "GOOGLE_VERTEX_PROJECT",
+  "GOOGLE_VERTEX_LOCATION",
+  "GOOGLE_APPLICATION_CREDENTIALS"
+]
+icon = "vertexai"
+name = "Vertex"
+npm = "@ai-sdk/google-vertex"
+opencodeai = "@opencode/ai/providers/google-vertex/gemini"
+schema = 2

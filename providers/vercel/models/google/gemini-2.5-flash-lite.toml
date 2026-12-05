@@ -1,0 +1,98 @@
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-19): Gemini takes system text only as systemInstruction, and a mid-conversation system message is hoisted there (cache miss). No per-turn effort or tool-change mechanism is forwarded.
+model = "google/gemini-2.5-flash-lite"
+name = "Gemini 2.5 Flash Lite"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities]
+batch = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    min = 512
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 1.8
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text.input]
+price = 0.5
+
+[cost.multipliers.factor.text.output]
+price = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text]
+output = 0.5
+
+  [cost.multipliers.factor.text.input]
+  price = 0.5
+
+    [cost.multipliers.factor.text.input.cache]
+    read = 1
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.4
+
+[cost.web_search]
+price = 35
+
+[limit]
+output = 65_535
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,24 @@
+description = "GPT 4.1 is OpenAI's flagship model for complex tasks. It is well suited for problem solving across domains."
+model = "openai/gpt-4.1"
+name = "OpenAI: GPT-4.1 (Fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 3.5
+
+  [cost.text.input.cache]
+  read = 0.875
+  write = 0
+
+[cost.text.output]
+price = 14
+reasoning = 0
+
+[cost.web_search]
+price = 10

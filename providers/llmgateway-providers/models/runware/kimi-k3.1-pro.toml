@@ -1,0 +1,27 @@
+# Output limit: no host-specific cap is documented, so output is capped at the context served here (the lab's raised cap would exceed it).
+model = "moonshotai/kimi-k3.1-pro"
+name = "Kimi K3.1 Pro (runware)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 10
+
+[limit]
+context = 950_000
+output = 950_000

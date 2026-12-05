@@ -1,0 +1,25 @@
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+name = "MiniMax M3.1 Flash (MiniMax)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 1_048_576

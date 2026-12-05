@@ -1,0 +1,61 @@
+# https://novita.ai/models/model-detail/zai-org-glm-5.3-flash
+# Effort: reasoning_effort = low|high|max; thinking.type=disabled does not suppress reasoning on this route.
+# Modalities: Novita lists ["text","image","video"]; exact types are the lab's (zhipuai/glm-5.3-flash).
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "zhipuai/glm-5.3-flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

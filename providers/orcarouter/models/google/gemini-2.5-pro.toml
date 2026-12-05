@@ -1,0 +1,24 @@
+# Prices (accessed 2026-10-21): OrcaRouter lists one flat rate with no context tiers
+# (https://api.orcarouter.ai/v1/models and https://api.orcarouter.ai/api/pricing,
+# tiered_pricing off), equal to Google's above-200K rate.
+model = "google/gemini-2.5-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 15

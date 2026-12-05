@@ -1,0 +1,32 @@
+capabilities = { }
+license = "Tencent Hy License 1.0"
+name = "Hy4 base"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 49
+total_billions = 770
+
+[[sources]]
+checked_at = "2026-11-20"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/tencent/Hy4-base"

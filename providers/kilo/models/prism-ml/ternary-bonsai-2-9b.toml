@@ -1,0 +1,37 @@
+description = "Ternary Bonsai 2 9B is PrismML’s compact, open-weight language model for conversational AI, reasoning, and tool use. Built on Qwen3.5, it uses ternary weights packed into 2 bits for efficient..."
+name = "PrismML: Ternary Bonsai 2 9B"
+open_weights = false
+release_date = "2026-10-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.13
+
+[limit]
+context = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

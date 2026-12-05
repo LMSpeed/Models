@@ -1,0 +1,41 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Sarvam-105B-1711"
+open_weights = true
+release_date = "2026-11-22"
+schema = 2
+type = "chat"
+
+[limit]
+context = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 10.3
+total_billions = 105
+
+[[sources]]
+checked_at = "2026-11-23"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://docs.sarvam.ai/api/token-factory/models/sarvam-105b"
+
+[[sources]]
+checked_at = "2026-11-23"
+fields = [ "/parameters/active_billions", "/parameters/total_billions" ]
+url = "https://huggingface.co/sarvamai/sarvam-105b-1711/raw/main/README.md"
+
+[[sources]]
+checked_at = "2026-11-23"
+fields = [ "/release_date" ]
+url = "https://www.sarvam.ai/blogs/sarvam-105b-1711"

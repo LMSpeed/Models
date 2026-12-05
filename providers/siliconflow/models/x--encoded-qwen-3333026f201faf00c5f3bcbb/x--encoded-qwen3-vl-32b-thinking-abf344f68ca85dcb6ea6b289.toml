@@ -1,0 +1,53 @@
+# Budget: thinking_budget = 128..32768 (top-level request field); the reasoning guide says the Qwen3 series
+# natively enforces it (https://docs.siliconflow.com/en/userguide/capabilities/reasoning).
+# Input MIME types: this file serves Qwen's open-weight Qwen3-VL-32B-Thinking; formats are the lab's, per
+#   https://www.alibabacloud.com/help/en/model-studio/vision (Image limits; open-source Qwen3-VL included,
+#   registered MIME types used). The host lists no formats, so it is assumed to relay the lab's.
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+family = "qwen-vl"
+last_updated = "2025-11-25"
+name = "Qwen/Qwen3-VL-32B-Thinking"
+open_weights = true
+provider_model_id = "Qwen/Qwen3-VL-32B-Thinking"
+release_date = "2025-10-21"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 262_000
+output = 262_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

@@ -1,0 +1,25 @@
+model = "google/gemini-4-hydrogen"
+name = "Gemini 4 Hydrogen (US)"
+provider_model_id = "gemini-4-hydrogen@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.65
+
+  [cost.text.input.cache]
+  read = 0.0825
+  write = 1.65
+
+[cost.text.output]
+price = 8.25

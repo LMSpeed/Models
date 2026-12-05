@@ -1,0 +1,21 @@
+# Toggle: reasoning.enabled = true|false
+# Effort: reasoning_effort = low|medium|xhigh
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 1

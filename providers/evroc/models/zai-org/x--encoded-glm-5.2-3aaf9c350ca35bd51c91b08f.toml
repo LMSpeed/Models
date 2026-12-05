@@ -1,0 +1,25 @@
+# Toggle: chat_template_kwargs: enable_thinking true|false
+# Effort: reasoning_effort = high|max
+model = "zhipuai/glm-5.2"
+provider_model_id = "zai-org/GLM-5.2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.4375
+
+[cost.text.output]
+price = 5.75
+
+[limit]
+context = 524_288

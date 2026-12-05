@@ -1,0 +1,16 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-4o-mini-tts
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+model = "openai/gpt-4o-mini-tts"
+schema = 2
+status = "deprecated"
+
+[api.speech.sdk]
+opencodeai = "@opencode/ai/protocols/openai-speech"
+
+[cost.audio.output]
+price = 12
+
+[cost.text.input]
+price = 0.6

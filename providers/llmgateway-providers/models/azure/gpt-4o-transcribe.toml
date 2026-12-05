@@ -1,0 +1,18 @@
+model = "openai/gpt-4o-transcribe"
+name = "GPT-4o Transcribe (Azure)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.audio.input]
+price = 6
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10

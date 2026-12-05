@@ -1,0 +1,30 @@
+capabilities = { }
+license = "apache-2.0"
+name = "Spark-X2.6-4B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 4
+
+[[sources]]
+checked_at = "2026-10-23"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/XHToken/Spark-X2.6-4B"

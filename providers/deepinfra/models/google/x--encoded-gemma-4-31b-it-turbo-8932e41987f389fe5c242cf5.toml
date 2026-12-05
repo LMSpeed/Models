@@ -1,0 +1,50 @@
+# Reasoning controls copied from google/gemma-4-31B-it, the same model on Deep Infra.
+# Toggle: reasoning.enabled = true|false (reasoning_effort = "none" also disables); https://docs.deepinfra.com/chat/reasoning
+# Image formats: jpg, png, webp (https://docs.deepinfra.com/chat/vision, Limitations).
+# Output cap: max_output_tokens = 16384 on https://api.deepinfra.com/models/google/gemma-4-31B-it-turbo (checked 2026-11-24).
+model = "google/gemma-4-31b-it"
+provider_model_id = "google/gemma-4-31B-it-turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.09
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.34
+
+[limit]
+output = 16_384
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp", "video" ]
+output = [ "text" ]

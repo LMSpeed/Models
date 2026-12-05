@@ -1,0 +1,30 @@
+# Not open weights: offered as an API endpoint on build.nvidia.com; self-hosting needs a license from Mistral AI
+#   (https://build.nvidia.com/mistralai/mistral-nemotron/modelcard). No public checkpoint exists.
+# Sampling: the endpoint's API samples pass temperature and top_p; no top_k.
+description = "Mistral model for multilingual chat, reasoning, and tool-assisted workflows"
+family = "nemotron"
+last_updated = "2025-06-12"
+name = "Mistral Nemotron"
+open_weights = false
+release_date = "2025-06-11"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

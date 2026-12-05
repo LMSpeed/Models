@@ -1,2 +1,1 @@
-import { snapshot } from '@lmspeed/models-publish';
-export const GET = () => Response.json(snapshot);
+export { GET } from './v2/api.json';

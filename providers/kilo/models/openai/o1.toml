@@ -1,0 +1,28 @@
+description = "o1 is OpenAI's flagship reasoning model, designed for complex problems that require deep thinking. It provides strong reasoning capabilities with improved accuracy for complex multi-step tasks."
+model = "openai/o1"
+name = "OpenAI: o1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 15
+
+  [cost.text.input.cache]
+  read = 7.5
+  write = 0
+
+[cost.text.output]
+price = 60
+reasoning = 0
+
+[cost.web_search]
+price = 14

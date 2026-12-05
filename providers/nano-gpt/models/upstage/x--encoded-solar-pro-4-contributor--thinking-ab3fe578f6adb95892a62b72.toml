@@ -1,0 +1,39 @@
+description = "Solar Pro 4 Contributor with reasoning enabled, for agentic tasks and harder analysis across a 524K-token context window. Prompts and outputs sent to this Contributor model may be used by Upstage to improve its models; use the standard Solar Pro 4 Thinking if you do not want your data used for training."
+family = "solar-pro"
+name = "Solar Pro 4 Contributor Thinking"
+open_weights = false
+provider_model_id = "upstage/solar-pro-4-contributor:thinking"
+release_date = "2026-11-25"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.09
+
+  [cost.text.input.cache]
+  read = 0.018
+
+[cost.text.output]
+price = 0.36
+
+[limit]
+context = 524_288
+input = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

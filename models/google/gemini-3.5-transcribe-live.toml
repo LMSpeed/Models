@@ -1,0 +1,28 @@
+# Source: https://vercel.com/ai-gateway/models/gemini-3.5-transcribe-live
+# Live transcription has no token context/output window; zero denotes not applicable.
+# temperature = true: Google's own entry (providers/google/models/gemini-3.5-transcribe-live.toml)
+# reads topP/topK from https://generativelanguage.googleapis.com/v1beta/models.
+# Audio input is raw PCM, like every Live API model (https://ai.google.dev/gemini-api/docs/live-api/capabilities).
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+family = "gemini-transcribe"
+limit = { }
+name = "Gemini 3.5 Transcribe Live"
+open_weights = false
+release_date = "2026-08-26"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "audio/pcm" ]
+output = [ "text" ]

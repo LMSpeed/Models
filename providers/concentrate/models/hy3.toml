@@ -1,0 +1,28 @@
+model = "tencent/hy3"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.035
+
+[cost.text.output]
+price = 0.58
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

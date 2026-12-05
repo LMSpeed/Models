@@ -1,427 +1,448 @@
-// Package models reads the versioned LMSpeed model catalogue without background network activity.
+// Package models provides on-demand access to the LMSpeed v2 model catalog.
 package models
 
 import (
 	"bytes"
-	"context"
-	"crypto/sha256"
-	_ "embed"
-	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"fmt"
-	"io"
-	"net/http"
-	"net/url"
-	"sort"
-	"strings"
-	"sync"
-	"time"
+	"maps"
 
-	"github.com/cyberphone/json-canonicalization/go/src/webpki.org/jsoncanonicalizer"
-	"github.com/santhosh-tekuri/jsonschema/v6"
+	"slices"
+	"strconv"
+	"strings"
 )
 
-const Version = "0.1.1"
+const Version = "0.2.0"
+const SchemaVersion = 2
 const DefaultURL = "https://models.lmspeed.net"
 
-//go:embed schema.json
-var schemaBytes []byte
-var compiledSchema *jsonschema.Schema
-var schemaError error
-var schemaOnce sync.Once
-
-type Error struct {
-	Code       string
-	Message    string
-	Candidates []string
-}
-
-func (e *Error) Error() string { return e.Code + ": " + e.Message }
-
-type ResolutionResult struct {
-	Status      string   `json:"status"`
-	CanonicalID string   `json:"canonicalId,omitempty"`
-	Namespace   string   `json:"namespace,omitempty"`
-	Candidates  []string `json:"candidates,omitempty"`
-}
-type Filter struct {
-	Task        string
-	Input       string
-	Output      string
-	DeveloperID string
-}
-type LogoInfo struct {
-	ModelID  string  `json:"modelId"`
-	Key      *string `json:"key"`
-	Level    string  `json:"level"`
-	Fallback bool    `json:"fallback"`
-	Source   string  `json:"source"`
-	Version  string  `json:"version"`
-	SHA256   string  `json:"sha256"`
-}
-type LogoIndex struct {
-	SchemaVersion int                 `json:"schemaVersion"`
-	Revision      int64               `json:"revision"`
-	Models        map[string]LogoInfo `json:"models"`
-}
 type Catalog struct {
-	Snapshot Snapshot
-	BaseURL  string
-	logos    *LogoIndex
+	ModelsDocument
+	Providers map[string]*Provider
+	baseURL   string
+	names     map[string]Resolution
 }
 
-func relax(value interface{}) {
-	switch item := value.(type) {
-	case map[string]interface{}:
-		for key, value := range item {
-			if key == "additionalProperties" && value == false {
-				item[key] = true
-			} else {
-				relax(value)
-			}
-		}
-	case []interface{}:
-		for _, value := range item {
-			relax(value)
-		}
-	}
+// wireModel remembers the protocol order for recommended_api. Go maps do not
+// retain it, but the compiler uses the first protocol in JSON object order.
+type wireModel struct {
+	fields    Record
+	protocols []string
 }
-func validateJSON(raw []byte) error {
-	schemaOnce.Do(func() {
-		var schema interface{}
-		schemaError = json.Unmarshal(schemaBytes, &schema)
-		if schemaError != nil {
-			return
-		}
-		relax(schema)
-		compiler := jsonschema.NewCompiler()
-		if schemaError = compiler.AddResource("schema.json", schema); schemaError == nil {
-			compiledSchema, schemaError = compiler.Compile("schema.json")
-		}
-	})
-	if schemaError != nil {
-		return schemaError
-	}
-	value, err := jsonschema.UnmarshalJSON(bytes.NewReader(raw))
-	if err != nil {
+
+func (m *wireModel) UnmarshalJSON(raw []byte) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
 		return err
 	}
-	return compiledSchema.Validate(value)
-}
-func LoadJSON(raw []byte) (*Catalog, error) {
-	var header struct {
-		SchemaVersion float64         `json:"schemaVersion"`
-		Data          json.RawMessage `json:"data"`
-		SHA256        string          `json:"sha256"`
+	if fields == nil {
+		return fmt.Errorf("expected model object")
 	}
-	if err := json.Unmarshal(raw, &header); err != nil {
-		return nil, &Error{Code: "invalid_json", Message: err.Error()}
-	}
-	if header.SchemaVersion != 1 {
-		return nil, &Error{Code: "schema_incompatible", Message: "Unsupported schema major version"}
-	}
-	if err := validateJSON(raw); err != nil {
-		return nil, &Error{Code: "invalid_contract", Message: err.Error()}
-	}
-	canonical, err := jsoncanonicalizer.Transform(header.Data)
-	if err != nil {
-		return nil, &Error{Code: "invalid_contract", Message: err.Error()}
-	}
-	digest := sha256.Sum256(canonical)
-	if hex.EncodeToString(digest[:]) != header.SHA256 {
-		return nil, &Error{Code: "invalid_contract", Message: "Snapshot hash mismatch"}
-	}
-	var snapshot Snapshot
-	if err = json.Unmarshal(raw, &snapshot); err != nil {
-		return nil, &Error{Code: "invalid_contract", Message: err.Error()}
-	}
-	if snapshot.Revision != snapshot.Data.Aliases.Revision || snapshot.Counts.Models != int64(len(snapshot.Data.Models)) || snapshot.Counts.Developers != int64(len(snapshot.Data.Developers)) {
-		return nil, &Error{Code: "invalid_contract", Message: "Snapshot count or alias revision mismatch"}
-	}
-	for key, model := range snapshot.Data.Models {
-		if key != model.ID {
-			return nil, &Error{Code: "invalid_contract", Message: "Canonical ID mismatch"}
-		}
-		if _, ok := snapshot.Data.Developers[model.DeveloperID]; !ok {
-			return nil, &Error{Code: "invalid_contract", Message: "Missing developer"}
-		}
-	}
-	for _, alias := range snapshot.Data.Aliases.Models {
-		if _, ok := snapshot.Data.Models[alias.CanonicalID]; !ok {
-			return nil, &Error{Code: "invalid_contract", Message: "Missing alias target"}
-		}
-	}
-	return &Catalog{Snapshot: snapshot, BaseURL: DefaultURL}, nil
-}
-func normalize(value string, sensitive bool) string {
-	value = strings.Trim(value, " \t\r\n")
-	if sensitive {
-		return value
-	}
-	return strings.Map(func(c rune) rune {
-		if c >= 'A' && c <= 'Z' {
-			return c + 32
-		}
-		return c
-	}, value)
-}
-func (c *Catalog) ResolveModelID(value, namespace string) ResolutionResult {
-	value = normalize(value, true)
-	if namespace == "" {
-		if _, ok := c.Snapshot.Data.Models[value]; ok {
-			return ResolutionResult{Status: "resolved", CanonicalID: value, Namespace: "canonical"}
-		}
-	}
-	matches := []ModelElement{}
-	globals := []ModelElement{}
-	for _, alias := range c.Snapshot.Data.Aliases.Models {
-		if namespace != "" && alias.Namespace != namespace {
-			continue
-		}
-		rule, ok := c.Snapshot.Data.Aliases.Namespaces[alias.Namespace]
-		sensitive := true
-		if ok {
-			sensitive = rule.CaseSensitive
-		}
-		if normalize(alias.Value, sensitive) == normalize(value, sensitive) {
-			matches = append(matches, alias)
-			if alias.Namespace == "global" {
-				globals = append(globals, alias)
+	m.fields = make(Record, len(fields))
+	for key, field := range fields {
+		var value any
+		if key == "api" && len(field) != 0 && field[0] == '{' {
+			decoder := json.NewDecoder(bytes.NewReader(field))
+			if _, err := decoder.Token(); err != nil {
+				return err
 			}
+			api := Record{}
+			for decoder.More() {
+				token, err := decoder.Token()
+				if err != nil {
+					return err
+				}
+				protocol := token.(string)
+				var config any
+				if err := decoder.Decode(&config); err != nil {
+					return err
+				}
+				if _, exists := api[protocol]; !exists {
+					m.protocols = append(m.protocols, protocol)
+				}
+				api[protocol] = config
+			}
+			value = api
+		} else if err := json.Unmarshal(field, &value); err != nil {
+			return err
+		}
+		m.fields[key] = value
+	}
+	return nil
+}
+
+type wireProvider struct {
+	fields Record
+	shared []wireModel
+	models map[string]wireModel
+}
+
+func (p *wireProvider) UnmarshalJSON(raw []byte) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return err
+	}
+	if err := json.Unmarshal(fields["models"], &p.models); err != nil {
+		return err
+	}
+	if p.models == nil {
+		return fmt.Errorf("expected provider models object")
+	}
+	if shared, ok := fields["shared"]; ok {
+		if err := json.Unmarshal(shared, &p.shared); err != nil {
+			return err
 		}
 	}
-	if namespace == "" && len(globals) > 0 {
-		matches = globals
-	}
-	unique := map[string]bool{}
-	for _, alias := range matches {
-		unique[alias.CanonicalID] = true
-	}
-	candidates := []string{}
-	for id := range unique {
-		candidates = append(candidates, id)
-	}
-	sort.Strings(candidates)
-	if len(candidates) != 1 {
-		result := "not_found"
-		if len(candidates) > 0 {
-			result = "ambiguous"
+	delete(fields, "shared")
+	delete(fields, "models")
+	p.fields = make(Record, len(fields))
+	for key, field := range fields {
+		var value any
+		if err := json.Unmarshal(field, &value); err != nil {
+			return err
 		}
-		return ResolutionResult{Status: result, Candidates: candidates}
+		p.fields[key] = value
 	}
-	sort.Slice(matches, func(i, j int) bool { return matches[i].Namespace < matches[j].Namespace })
-	return ResolutionResult{Status: "resolved", CanonicalID: candidates[0], Namespace: matches[0].Namespace}
+	return nil
 }
-func (c *Catalog) Get(value, namespace string) (ModelValue, error) {
-	resolved := c.ResolveModelID(value, namespace)
-	if resolved.Status != "resolved" {
-		return ModelValue{}, &Error{Code: resolved.Status, Message: value, Candidates: resolved.Candidates}
+
+type modelsDocument[M any] struct {
+	SchemaVersion int               `json:"schemaVersion"`
+	BuildHash     string            `json:"buildHash"`
+	Counts        Record            `json:"counts"`
+	Developers    map[string]Record `json:"developers"`
+	Models        map[string]M      `json:"models"`
+	Aliases       map[string]string `json:"aliases"`
+}
+
+func (doc modelsDocument[M]) validate() error {
+	if doc.SchemaVersion != SchemaVersion {
+		return fmt.Errorf("expected schemaVersion 2")
 	}
-	return c.Snapshot.Data.Models[resolved.CanonicalID], nil
+	if doc.Counts == nil || doc.Developers == nil || doc.Models == nil || doc.Aliases == nil {
+		return fmt.Errorf("expected counts, developers, models, and aliases objects")
+	}
+	return nil
 }
-func contains(values []string, value string) bool {
-	for _, entry := range values {
-		if entry == value {
-			return true
+
+func (doc modelsDocument[M]) view(models map[string]Record) ModelsDocument {
+	return ModelsDocument{doc.SchemaVersion, doc.BuildHash, doc.Counts, doc.Developers, models, doc.Aliases}
+}
+
+// LoadJSON reads a full normalized v2 catalog. An optional base URL sets the
+// prefix for IconURL.
+func LoadJSON(raw []byte, baseURL ...string) (*Catalog, error) {
+	var doc struct {
+		modelsDocument[wireModel]
+		Providers map[string]wireProvider `json:"providers"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return nil, err
+	}
+	if err := doc.validate(); err != nil {
+		return nil, err
+	}
+	if doc.Providers == nil {
+		return nil, fmt.Errorf("expected providers object")
+	}
+	base := DefaultURL
+	if len(baseURL) > 0 {
+		base = strings.TrimRight(baseURL[0], "/")
+	}
+	models := make(map[string]Record, len(doc.Models))
+	for id, model := range doc.Models {
+		models[id] = model.fields
+	}
+	c := &Catalog{
+		ModelsDocument: doc.view(models), baseURL: base,
+		Providers: make(map[string]*Provider, len(doc.Providers)),
+		names:     indexNames(models, doc.Aliases),
+	}
+	for id, wire := range doc.Providers {
+		provider := &Provider{ID: id, Fields: wire.fields, Models: make(map[string]Record, len(wire.models))}
+		for key, entry := range wire.models {
+			model, err := resolveProviderModel(doc.Models, wire, id, key, entry)
+			if err != nil {
+				return nil, err
+			}
+			provider.Models[key] = model
+		}
+		c.Providers[id] = provider
+	}
+	return c, nil
+}
+
+func indexNames(models map[string]Record, aliases map[string]string) map[string]Resolution {
+	candidates := make(map[string]map[string]struct{})
+	add := func(key, id string) {
+		if _, name, ok := strings.Cut(key, "/"); ok {
+			if candidates[name] == nil {
+				candidates[name] = make(map[string]struct{})
+			}
+			candidates[name][id] = struct{}{}
 		}
 	}
-	return false
-}
-func (c *Catalog) Filter(filter Filter) []ModelValue {
-	result := []ModelValue{}
-	for _, model := range c.Snapshot.Data.Models {
-		if filter.Task != "" && !contains(model.Tasks, filter.Task) || filter.Input != "" && !contains(model.Modalities.Input, filter.Input) || filter.Output != "" && !contains(model.Modalities.Output, filter.Output) || filter.DeveloperID != "" && model.DeveloperID != filter.DeveloperID {
-			continue
-		}
-		result = append(result, model)
+	for id := range models {
+		add(id, id)
 	}
-	sort.Slice(result, func(i, j int) bool { return result[i].ID < result[j].ID })
-	return result
+	for key, id := range aliases {
+		add(key, id)
+	}
+	names := make(map[string]Resolution, len(candidates))
+	for name, ids := range candidates {
+		list := slices.Sorted(maps.Keys(ids))
+		if len(list) == 1 {
+			names[name] = Resolution{Status: "resolved", CanonicalID: list[0]}
+		} else {
+			names[name] = Resolution{Status: "ambiguous", Candidates: list}
+		}
+	}
+	return names
 }
-func (c *Catalog) IconURL(value, namespace string) (string, error) {
-	model, err := c.Get(value, namespace)
+
+func (c *Catalog) ResolveModelID(value, namespace string) Resolution {
+	if _, exists := c.Models[value]; exists {
+		return Resolution{Status: "resolved", CanonicalID: value}
+	}
+	if namespace != "" {
+		value = namespace + "/" + value
+	}
+	if _, exists := c.Models[value]; exists {
+		return Resolution{Status: "resolved", CanonicalID: value}
+	}
+	if id, exists := c.Aliases[value]; exists {
+		return Resolution{Status: "resolved", CanonicalID: id}
+	}
+	if namespace == "" {
+		if result, ok := c.names[value]; ok {
+			result.Candidates = slices.Clone(result.Candidates)
+			return result
+		}
+	}
+	return Resolution{Status: "not_found"}
+}
+
+func (c *Catalog) GetModel(value, namespace string) Record {
+	return c.Models[c.ResolveModelID(value, namespace).CanonicalID]
+}
+
+func (c *Catalog) GetProvider(id string) *Provider { return c.Providers[id] }
+
+func (c *Catalog) GetProviderModel(providerID, modelID string) Record {
+	if provider := c.GetProvider(providerID); provider != nil {
+		return provider.Models[modelID]
+	}
+	return nil
+}
+
+func matches(value any, expected string) bool { return expected == "" || value == expected }
+
+func contains(value any, expected string) bool {
+	if expected == "" {
+		return true
+	}
+	items, _ := value.([]any)
+	return slices.Contains(items, any(expected))
+}
+
+func (c *Catalog) FilterModels(filter Filter) []Record {
+	results := []Record{}
+	for id, model := range c.Models {
+		modalities, _ := model["modalities"].(map[string]any)
+		if matches(model["type"], filter.Type) && matches(model["status"], filter.Status) &&
+			contains(modalities["input"], filter.Input) && contains(modalities["output"], filter.Output) &&
+			(filter.DeveloperID == "" || strings.HasPrefix(id, filter.DeveloperID+"/")) {
+			results = append(results, model)
+		}
+	}
+	return results
+}
+
+func (c *Catalog) IconURL(icon string) (string, error) {
+	segment, err := pathSegment(icon)
 	if err != nil {
 		return "", err
 	}
-	return strings.TrimRight(c.BaseURL, "/") + "/v1/models/" + url.PathEscape(model.ID) + ".svg", nil
+	return c.baseURL + "/v2/logos/" + segment + ".svg", nil
 }
-func (c *Catalog) Sources(value, field, namespace string) ([]SourceElement, error) {
-	model, err := c.Get(value, namespace)
-	if err != nil {
-		return nil, err
+
+func object(value any) (Record, bool) {
+	switch value := value.(type) {
+	case Record:
+		return value, true
+	case map[string]any:
+		return Record(value), true
+	default:
+		return nil, false
 	}
-	if field == "" {
-		return model.Sources, nil
+}
+
+func omitAtPath(base Record, path []string) Record {
+	key := path[0]
+	value, ok := base[key]
+	if key == "" || !ok {
+		return base
 	}
-	result := []SourceElement{}
-	for _, source := range model.Sources {
-		for _, path := range source.Fields {
-			if field == path || strings.HasPrefix(field, path+"/") {
-				result = append(result, source)
-				break
+	result := maps.Clone(base)
+	if len(path) == 1 {
+		delete(result, key)
+	} else if fields, ok := object(value); ok {
+		if child := omitAtPath(fields, path[1:]); len(child) != 0 {
+			result[key] = child
+		} else {
+			delete(result, key)
+		}
+	}
+	return result
+}
+
+func equalTag(value, prior any) bool {
+	switch value.(type) {
+	case nil, string, bool, float64:
+		return value == prior
+	default:
+		return false
+	}
+}
+
+func matchingTags(previous, value Record) bool {
+	for _, tag := range []string{"supported", "type"} {
+		if next, exists := value[tag]; exists {
+			if prior, found := previous[tag]; !found || !equalTag(next, prior) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func merge(base, overrides Record) Record {
+	result := make(Record, len(base))
+	maps.Copy(result, base)
+	for key, value := range overrides {
+		previous, oldObject := object(base[key])
+		next, newObject := object(value)
+		if oldObject && newObject && matchingTags(previous, next) {
+			value = merge(previous, next)
+		}
+		result[key] = value
+	}
+	return result
+}
+
+func coalesce(values ...any) any {
+	for _, value := range values {
+		if value != nil {
+			return value
+		}
+	}
+	return nil
+}
+
+func resolveProviderModel(models map[string]wireModel, provider wireProvider, providerID, id string, entry wireModel) (Record, error) {
+	canonicalID, _ := entry.fields["model"].(string)
+	base := models[canonicalID]
+	inherited := maps.Clone(base.fields)
+	delete(inherited, "schema")
+	overrides := Record{}
+	var protocolOrder []string
+	copyOverride := func(value wireModel) {
+		maps.Copy(overrides, value.fields)
+		if _, ok := value.fields["api"]; ok {
+			protocolOrder = value.protocols
+		}
+	}
+	if refs, ok := entry.fields["shared"].([]any); ok {
+		for _, value := range refs {
+			ref, ok := value.(float64)
+			if !ok || ref < 0 || ref >= float64(len(provider.shared)) || float64(int(ref)) != ref {
+				return nil, fmt.Errorf("invalid shared override %v for %s/%s", value, providerID, id)
+			}
+			copyOverride(provider.shared[int(ref)])
+		}
+	}
+	local := maps.Clone(entry.fields)
+	for _, key := range []string{"schema", "provider_model_id", "omit", "shared"} {
+		delete(local, key)
+	}
+	copyOverride(wireModel{fields: local, protocols: entry.protocols})
+	if paths, ok := entry.fields["omit"].([]any); ok {
+		for _, path := range paths {
+			if path, ok := path.(string); ok {
+				inherited = omitAtPath(inherited, strings.Split(path, "."))
+			}
+		}
+	}
+	result := merge(inherited, overrides)
+	result["id"] = id
+	result["name"] = coalesce(overrides["name"], base.fields["name"], id)
+	result["type"] = coalesce(overrides["type"], base.fields["type"], "chat")
+	if api, ok := object(result["api"]); ok {
+		protocols := make(Record, len(api))
+		for protocol, value := range api {
+			fields, ok := object(value)
+			if !ok {
+				return nil, fmt.Errorf("expected API object for %s/%s", providerID, id)
+			}
+			protocols[protocol] = protocolDefaults(provider.fields, fields)
+		}
+		result["api"] = protocols
+		if result["recommended_api"] == nil {
+			order := protocolOrder
+			if inheritedAPI, ok := object(inherited["api"]); ok {
+				overrideAPI, hasOverride := object(overrides["api"])
+				if !hasOverride || matchingTags(inheritedAPI, overrideAPI) {
+					order = append(slices.Clone(base.protocols), protocolOrder...)
+				}
+			}
+			if first := firstProtocol(order, api); first != "" {
+				result["recommended_api"] = first
 			}
 		}
 	}
 	return result, nil
 }
-func (c *Catalog) UpstreamFacts(value, namespace string) ([]ModelsDev, error) {
-	model, err := c.Get(value, namespace)
-	if err != nil {
-		return nil, err
+
+func firstProtocol(order []string, api Record) string {
+	first := ""
+	minimum := uint64(1<<32 - 1)
+	for _, name := range order {
+		if _, exists := api[name]; !exists {
+			continue
+		}
+		if first == "" {
+			first = name
+		}
+		if index, err := strconv.ParseUint(name, 10, 32); err == nil &&
+			index < minimum && strconv.FormatUint(index, 10) == name {
+			first, minimum = name, index
+		}
 	}
-	if model.UpstreamFacts == nil {
-		return []ModelsDev{}, nil
-	}
-	return model.UpstreamFacts.ModelsDev, nil
-}
-func (c *Catalog) AttachLogos(logos *LogoIndex) error {
-	if logos.SchemaVersion != 1 {
-		return &Error{Code: "schema_incompatible", Message: "Unsupported logo schema"}
-	}
-	if logos.Revision != c.Snapshot.Revision {
-		return &Error{Code: "revision_mismatch", Message: "Logo metadata belongs to another revision"}
-	}
-	c.logos = logos
-	return nil
-}
-func (c *Catalog) IconInfo(value, namespace string) (LogoInfo, error) {
-	if c.logos == nil {
-		return LogoInfo{}, &Error{Code: "not_loaded", Message: "Load logo metadata first"}
-	}
-	model, err := c.Get(value, namespace)
-	if err != nil {
-		return LogoInfo{}, err
-	}
-	info, ok := c.logos.Models[model.ID]
-	if !ok {
-		return LogoInfo{}, &Error{Code: "invalid_contract", Message: "Missing logo metadata"}
-	}
-	return info, nil
+	return first
 }
 
-type Client struct {
-	BaseURL    string
-	HTTPClient *http.Client
-	mu         sync.Mutex
-	etag       string
-	current    *Catalog
-}
-
-func NewClient(baseURL string) *Client {
-	if baseURL == "" {
-		baseURL = DefaultURL
+func protocolDefaults(provider, api Record) Record {
+	hints, _ := object(api["sdk"])
+	aisdk, _ := coalesce(hints["aisdk"], provider["npm"]).(string)
+	providerSDK, _ := provider["npm"].(string)
+	opencode := hints["opencodeai"]
+	if aisdk == providerSDK {
+		opencode = coalesce(opencode, provider["opencodeai"])
 	}
-	return &Client{BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: &http.Client{Timeout: 30 * time.Second}}
-}
-func (c *Client) Current() *Catalog { c.mu.Lock(); defer c.mu.Unlock(); return c.current }
-func (c *Client) request(ctx context.Context, path, etag string) (*http.Response, error) {
-	request, err := http.NewRequestWithContext(ctx, "GET", c.BaseURL+path, nil)
-	if err != nil {
-		return nil, &Error{Code: "network", Message: err.Error()}
+	fields := maps.Clone(api)
+	delete(fields, "sdk")
+	if baseURL := coalesce(api["base_url"], provider["api"]); baseURL != nil {
+		fields["base_url"] = baseURL
 	}
-	if etag != "" {
-		request.Header.Set("If-None-Match", etag)
+	sdk := Record{}
+	if aisdk != "" && aisdk != "none" {
+		sdk["aisdk"] = aisdk
 	}
-	response, err := c.HTTPClient.Do(request)
-	if err != nil {
-		code := "network"
-		if errors.Is(err, context.Canceled) {
-			code = "cancelled"
-		} else if errors.Is(err, context.DeadlineExceeded) {
-			code = "timeout"
-		}
-		return nil, &Error{Code: code, Message: err.Error()}
+	if name, _ := opencode.(string); name != "" && name != "none" {
+		sdk["opencodeai"] = name
 	}
-	if response.StatusCode != 304 && (response.StatusCode < 200 || response.StatusCode >= 300) {
-		response.Body.Close()
-		code := "network"
-		if response.StatusCode == 404 {
-			code = "not_found"
-		}
-		return nil, &Error{Code: code, Message: fmt.Sprintf("HTTP %d", response.StatusCode)}
+	if len(sdk) != 0 {
+		fields["sdk"] = sdk
 	}
-	return response, nil
-}
-func (c *Client) Refresh(ctx context.Context) (*Catalog, error) {
-	c.mu.Lock()
-	etag := c.etag
-	c.mu.Unlock()
-	response, err := c.request(ctx, "/v1/api.json", etag)
-	if err != nil {
-		return nil, err
-	}
-	defer response.Body.Close()
-	if response.StatusCode == 304 {
-		if current := c.Current(); current != nil {
-			return current, nil
-		}
-		return nil, &Error{Code: "invalid_contract", Message: "304 without loaded catalogue"}
-	}
-	raw, err := io.ReadAll(io.LimitReader(response.Body, 64<<20))
-	if err != nil {
-		return nil, &Error{Code: "network", Message: err.Error()}
-	}
-	catalog, err := LoadJSON(raw)
-	if err != nil {
-		return nil, err
-	}
-	catalog.BaseURL = c.BaseURL
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.current != nil && (c.current.Snapshot.Revision > catalog.Snapshot.Revision || c.current.Snapshot.Revision == catalog.Snapshot.Revision && c.current.Snapshot.Sha256 != catalog.Snapshot.Sha256) {
-		return nil, &Error{Code: "revision_mismatch", Message: "Source revision regressed or changed without a new revision"}
-	}
-	c.current = catalog
-	c.etag = response.Header.Get("ETag")
-	return catalog, nil
-}
-func (c *Client) Get(ctx context.Context, value, namespace string) (ModelValue, error) {
-	catalog := c.Current()
-	if catalog == nil {
-		var err error
-		catalog, err = c.Refresh(ctx)
-		if err != nil {
-			return ModelValue{}, err
-		}
-	}
-	return catalog.Get(value, namespace)
-}
-func (c *Client) Logos(ctx context.Context) (*LogoIndex, error) {
-	catalog := c.Current()
-	if catalog == nil {
-		var err error
-		catalog, err = c.Refresh(ctx)
-		if err != nil {
-			return nil, err
-		}
-	}
-	response, err := c.request(ctx, "/logos.json", "")
-	if err != nil {
-		return nil, err
-	}
-	defer response.Body.Close()
-	var logos LogoIndex
-	if err = json.NewDecoder(response.Body).Decode(&logos); err != nil {
-		return nil, &Error{Code: "invalid_json", Message: err.Error()}
-	}
-	if err = catalog.AttachLogos(&logos); err != nil {
-		return nil, err
-	}
-	return &logos, nil
-}
-func (c *Client) Coverage(ctx context.Context) (map[string]interface{}, error) {
-	response, err := c.request(ctx, "/coverage/models-dev.json", "")
-	if err != nil {
-		return nil, err
-	}
-	defer response.Body.Close()
-	var result map[string]interface{}
-	if err = json.NewDecoder(response.Body).Decode(&result); err != nil {
-		return nil, &Error{Code: "invalid_json", Message: err.Error()}
-	}
-	if current := c.Current(); current != nil && result["revision"] != float64(current.Snapshot.Revision) {
-		return nil, &Error{Code: "revision_mismatch", Message: "Coverage belongs to another revision"}
-	}
-	return result, nil
+	return fields
 }

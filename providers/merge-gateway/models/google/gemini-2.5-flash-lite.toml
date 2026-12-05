@@ -1,0 +1,66 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Source: https://api-gateway.merge.dev/v1/models?model=google%2Fgemini-2.5-flash-lite (accessed 2026-07-21)
+# Cache: default route vertexai is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "google/gemini-2.5-flash-lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 24_576
+    min = 512
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 0.3
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

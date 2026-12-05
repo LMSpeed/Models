@@ -1,0 +1,34 @@
+# Catalog and pricing: https://api.llmgateway.io/v1/models (gpt-6.1-terra, served by openai; reasoning_efforts none|low|medium|high|xhigh|max)
+# system_updates = true: the gateway keeps later system messages in place on openai (theopenco/llmgateway@1a1791f packages/actions/src/prepare-request-body.ts: OpenAI forwarded)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+# Cache: automatic, plus prompt_cache_options explicit mode with prompt_cache_breakpoint and optional 30m TTL on GPT-5.6+ (https://docs.llmgateway.io/features/caching/provider-cache-control)
+# Capabilities the catalog doesn't state (capabilities.structured_output) come from gpt-5.6-terra, this host's previous model in the family.
+model = "openai/gpt-6.1-terra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    ttl = [ "30m" ]
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.05
+  write = 1.25
+
+[cost.text.output]
+price = 5

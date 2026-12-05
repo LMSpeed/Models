@@ -1,0 +1,35 @@
+description = "Compact GPT model for low-latency assistance and high-volume workloads"
+family = "gpt"
+knowledge = "2021-09-01"
+last_updated = "2023-11-06"
+name = "GPT-3.5-turbo"
+open_weights = false
+release_date = "2023-03-01"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 10.7
+source = "https://openrouter.ai/openai/gpt-3.5-turbo/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 16_385
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

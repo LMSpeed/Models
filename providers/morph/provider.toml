@@ -1,0 +1,8 @@
+api = "https://api.morphllm.com/v1"
+doc = "https://docs.morphllm.com/introduction"
+env = [ "MORPH_API_KEY" ]
+icon = "morph"
+name = "Morph"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

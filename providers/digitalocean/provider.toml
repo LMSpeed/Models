@@ -1,0 +1,8 @@
+api = "https://inference.do-ai.run/v1"
+doc = "https://docs.digitalocean.com/products/gradient-ai-platform/details/models/"
+env = [ "DIGITALOCEAN_ACCESS_TOKEN" ]
+icon = "digitalocean"
+name = "DigitalOcean"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/digitalocean"
+schema = 2

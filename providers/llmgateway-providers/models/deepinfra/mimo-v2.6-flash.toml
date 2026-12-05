@@ -1,0 +1,25 @@
+model = "xiaomi/mimo-v2.6-flash"
+name = "MiMo V2.6 Flash (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.0028
+
+[cost.text.output]
+price = 0.28
+
+[limit]
+output = 65_536

@@ -1,0 +1,38 @@
+# Infersia serves this as `minimax/minimax-m3.1-flash`, brokered to OpenRouter with a pinned
+# provider order (Parasail, Together, DigitalOcean, Fireworks, MiniMax, GMICloud), so the control
+# surface is OpenRouter's for this model.
+# Effort: reasoning_effort (or reasoning.effort) = low|medium|high|xhigh|max
+# Reasoning side channel: message.reasoning. reasoning_field = "reasoning" is valid in v2 but v1's
+#   interleaved.field only allows reasoning_content|reasoning_details, so no reasoning_field is set
+#   rather than a wrong one (same as providers/nebius for this field).
+# structured_output left out: /v1/models does not list `structured_outputs` for this model (response_format only).
+# Limits and pricing (accessed 2026-11-04): https://api.infersia.com/v1/models
+# Model page: https://infersia.com/models/minimax/minimax-m3.1-flash
+model = "minimax/x--encoded-minimax-m3.1-flash-bb32a1038b60c841c3ce5c58"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 0.8
+
+[limit]
+context = 1_048_576

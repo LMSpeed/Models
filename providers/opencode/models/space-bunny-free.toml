@@ -1,0 +1,40 @@
+# Effort: reasoning_effort = low|medium|high|xhigh|max (deprecated; not re-verified on Zen)
+description = "Anonymous preview reasoning model for coding, agentic tasks, tool use, and multimodal input"
+name = "Space Bunny Free"
+open_weights = false
+release_date = "2026-09-23"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+  write = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_048_576
+input = 524_288
+output = 524_288
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

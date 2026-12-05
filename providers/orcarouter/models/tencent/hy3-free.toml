@@ -1,0 +1,17 @@
+family = "hy-free"
+model = "tencent/hy3"
+name = "Hy3 (free)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "low", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

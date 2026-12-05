@@ -1,0 +1,25 @@
+model = "google/gemini-4-carbon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20
+
+[limit]
+input = 1_048_576
+output = 32_768

@@ -1,0 +1,15 @@
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "high" ]
+supported = true
+
+[cost.text.input]
+price = 1.96
+
+[cost.text.output]
+price = 6.16

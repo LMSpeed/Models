@@ -1,0 +1,12 @@
+model = "meta/llama-3.3-70b-instruct"
+provider_model_id = "nvidia/Llama-3.3-70B-Instruct-FP8"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 1.15
+
+[cost.text.output]
+price = 1.15

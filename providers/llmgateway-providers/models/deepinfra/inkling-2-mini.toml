@@ -1,0 +1,25 @@
+model = "thinkingmachines/inkling-2-mini"
+name = "Inkling 2 Mini (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+output = 1_048_576

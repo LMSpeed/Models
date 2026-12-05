@@ -1,0 +1,28 @@
+# Released 2025-05-29: https://bfl.ai/announcements/flux-1-kontext
+# Output formats (output_format jpeg or png) and input image encoding (JPEG or PNG): https://docs.bfl.ml/kontext/kontext_image_editing
+description = "Image generation and in-context editing model that edits images from simple text instructions"
+family = "flux-kontext-pro"
+limit = { }
+name = "FLUX.1 Kontext [pro]"
+open_weights = false
+release_date = "2025-05-29"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "image/jpeg", "image/png" ]
+
+[specs.image]
+generation = true

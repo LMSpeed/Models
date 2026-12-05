@@ -1,0 +1,30 @@
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+description = "DeepSeek reasoning model for multi-step analysis, math, coding, and tools"
+model = "deepseek/deepseek-r1-0528"
+name = "deepseek-ai/DeepSeek-R1"
+provider_model_id = "deepseek-ai/DeepSeek-R1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 2.18
+
+[limit]
+context = 164_000
+output = 164_000

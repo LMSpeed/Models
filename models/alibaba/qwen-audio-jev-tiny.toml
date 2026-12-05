@@ -1,0 +1,23 @@
+capabilities = { }
+license = "CC BY-NC-SA 4.0"
+name = "Qwen-Audio-Jev-Tiny"
+open_weights = true
+release_date = "2026-11-29"
+schema = 2
+type = "audio"
+
+[modalities]
+input = [ "audio" ]
+output = [ ]
+
+[[sources]]
+checked_at = "2026-11-30"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/release_date",
+  "/type"
+]
+url = "https://huggingface.co/goodwin71/Qwen-Audio-Jev-Tiny"

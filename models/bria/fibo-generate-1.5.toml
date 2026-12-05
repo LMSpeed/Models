@@ -1,0 +1,28 @@
+# Fibo 1.5 released 2026-08-24 (open weights): https://huggingface.co/briaai/Fibo-1.5
+# Reference image formats (JPEG, JPG, PNG, WEBP) and PNG/JPEG results: https://docs.bria.ai/image-generation/generation/image-generate
+description = "Text-to-image model driven by structured JSON prompts, trained on licensed data"
+family = "fibo"
+limit = { }
+name = "FIBO Generate 1.5"
+open_weights = true
+release_date = "2026-08-24"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/png", "image/jpeg" ]
+
+[specs.image]
+generation = true

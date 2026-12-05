@@ -1,0 +1,25 @@
+# Cost: converted from GreenPT's EUR list price at 1.14 USD/EUR (rate captured 2026-07-24).
+# Sources: https://docs.greenpt.ai/pricing and https://docs.greenpt.ai/model-cards
+# Deprecated: end of life 2 August 2026; requests return 400 Unsupported model (https://docs.greenpt.ai/model-cards, accessed 2026-10-21).
+# knowledge: unsourced value kept from the previous standalone file (differs from the lab).
+description = "Mistral Voxtral audio-understanding model for speech and transcription tasks"
+knowledge = "2025-07"
+model = "mistral/voxtral-small-24b-2507"
+name = "Voxtral Small 24B"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.228
+
+[cost.text.output]
+price = 0.513
+
+[limit]
+output = 16_384

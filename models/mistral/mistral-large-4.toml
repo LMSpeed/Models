@@ -1,0 +1,57 @@
+# Model: https://docs.mistral.ai/models/mistral-large-4 (released 2026-10-05; weights linked under the Mistral Ecosystem
+#   Open Weight License, accessed 2026-11-24).
+# Weights: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B (public, not gated).
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+# Sampling: temperature and top_p only; Mistral's chat API has no top_k (https://docs.mistral.ai/api/endpoint/chat; 400 "top_k sampling is not enabled for this model", 2026-10-19)
+description = "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work"
+family = "mistral-large"
+license = "Mistral Ecosystem Open Weight License"
+name = "Mistral Large 4"
+open_weights = true
+release_date = "2026-10-05"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 52
+total_billions = 1_050
+
+[[sources]]
+checked_at = "2026-10-30"
+fields = [ "/parameters/active_billions", "/parameters/total_billions" ]
+url = "https://docs.mistral.ai/models/mistral-large"
+
+[[sources]]
+checked_at = "2026-10-30"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/open_weights",
+  "/release_date"
+]
+url = "https://mistral.ai/news/mistral-large-4-oss/"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"

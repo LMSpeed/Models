@@ -1,0 +1,19 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type transcription)
+# https://vercel.com/docs/ai-gateway/modalities/speech-to-text
+# Status: deprecated_at 2027-02-26 in https://ai-gateway.vercel.sh/v1/models (accessed 2026-11-24)
+model = "openai/whisper-1"
+schema = 2
+status = "deprecated"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+[cost.audio.input]
+price = 0.0001
+unit = "second"

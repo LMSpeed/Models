@@ -1,0 +1,39 @@
+description = "A lower-refusal finetune of DeepSeek V4.1 Flash with text and image input, optional reasoning, and tool calling. Supports a context window of up to 1M tokens."
+family = "deepseek"
+name = "DeepSeek V4.1 Flash Uncensored Thinking"
+open_weights = true
+provider_model_id = "deepseek/deepseek-v4.1-flash-uncensored:thinking"
+release_date = "2026-10-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.33
+
+  [cost.text.input.cache]
+  read = 0.009
+
+[cost.text.output]
+price = 1.32
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

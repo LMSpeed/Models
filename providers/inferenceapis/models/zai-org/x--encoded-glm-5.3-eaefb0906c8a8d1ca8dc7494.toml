@@ -1,0 +1,22 @@
+# Prices and limits: https://inferenceapis.com/pricing and https://inferenceapis.com/models (accessed 2026-10-21)
+# Thinking cannot be disabled on this model; reasoning_effort = "low" is the minimum.
+# Effort (measured 2026-09-17): low < high < max in reasoning tokens; max is the default.
+model = "zhipuai/glm-5.3"
+provider_model_id = "zai-org/GLM-5.3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+
+[cost.text.input]
+price = 1.82
+
+  [cost.text.input.cache]
+  read = 0.34
+
+[cost.text.output]
+price = 5.72

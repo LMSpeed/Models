@@ -1,0 +1,38 @@
+description = "DeepSeek V4.1 Flash 1017 Abliterated served by Lyber.ai."
+family = "deepseek"
+name = "DeepSeek V4.1 Flash 1017 Abliterated (Lyber)"
+open_weights = false
+release_date = "2026-11-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.29
+
+  [cost.text.input.cache]
+  read = 0.029
+
+[cost.text.output]
+price = 0.99
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 126_976
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

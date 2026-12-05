@@ -1,0 +1,41 @@
+# Sources: https://opencode.ai/docs/go/#endpoints and https://opencode.ai/docs/go/#usage-limits
+# Contributor tier: prompts and completions may be used to train future Google models,
+# so Go requires the workspace's consent to paid endpoints that train on request data.
+# Pricing and endpoint (Gemini generateContent): https://opencode.ai/v2/docs/console/go/ (accessed 2026-10-21).
+# Effort: generationConfig.thinkingConfig.thinkingLevel = low|medium|high (not verified on Go: no Go subscription key was available)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/google/models/gemini-4-argon.toml (Go is a passthrough: opencode.ai/inference/go/... proxies the same upstreams, https://opencode.ai/v2/docs/console/go/).
+# Tools follow Google's Gemini API: https://ai.google.dev/gemini-api/docs/function-calling#function-calling-modes (auto/any/none, allowed function names); Go passes requests through.
+model = "google/gemini-4-argon"
+name = "Gemini 4 Argon Contributor"
+schema = 2
+status = "deprecated"
+
+[api.generate-content]
+base_url = "https://opencode.ai/inference/go/google/v1beta"
+
+  [api.generate-content.sdk]
+  aisdk = "@ai-sdk/google"
+  opencodeai = "@opencode/ai/providers/google"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.audio.input]
+price = 4
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20

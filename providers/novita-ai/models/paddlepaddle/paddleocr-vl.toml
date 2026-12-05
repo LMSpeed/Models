@@ -1,0 +1,15 @@
+# https://novita.ai/models/model-detail/paddlepaddle-paddleocr-vl
+model = "paddlepaddle/paddleocr-vl"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.02
+
+[cost.text.output]
+price = 0.02
+
+[limit]
+context = 16_384

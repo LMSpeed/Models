@@ -1,0 +1,39 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type transcription)
+# https://vercel.com/docs/ai-gateway/modalities/speech-to-text
+# Status: deprecated_at 2027-02-26 in https://ai-gateway.vercel.sh/v1/models (accessed 2026-11-24)
+model = "openai/gpt-4o-mini-transcribe"
+name = "GPT-4o mini Transcribe"
+schema = 2
+status = "deprecated"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+[cost.audio.input]
+price = 1.25
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 5
+
+[modalities]
+input = [
+  "audio/flac",
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/wav",
+  "audio/webm",
+  "audio/pcm",
+  "audio/pcmu",
+  "audio/pcma"
+]
+output = [ "text" ]

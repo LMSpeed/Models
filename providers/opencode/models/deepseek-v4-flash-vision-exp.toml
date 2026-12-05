@@ -1,0 +1,36 @@
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|high|max
+# Deprecated: absent from the docs and GET https://opencode.ai/inference/v1/models; requests return 403 "Model access is disabled" (live 2026-10-21) (https://opencode.ai/v2/docs/console/models/#deprecated-models, accessed 2026-10-21).
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/deepseek/models/deepseek-v4-flash-vision-exp.toml (Zen passes requests through).
+# Tools follow DeepSeek's API: https://api-docs.deepseek.com/api/create-chat-completion (tool_choice; strict needs DeepSeek's beta base URL, so it is left out); Zen passes requests through.
+model = "deepseek/deepseek-v4-flash-vision-exp"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.028
+
+[cost.text.output]
+price = 0.28

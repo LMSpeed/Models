@@ -1,0 +1,27 @@
+# Released 2026-09-30: https://blog.voyageai.com/2026/09/30/rerank-3/
+# Context length: https://docs.voyageai.com/docs/reranker
+description = "Reranker optimized for retrieval quality, successor to rerank-2.5"
+family = "voyage-rerank"
+name = "rerank-3"
+open_weights = false
+release_date = "2026-09-30"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]

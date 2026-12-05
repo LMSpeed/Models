@@ -1,0 +1,23 @@
+# knowledge: unsourced host value kept from the v1 file so v1 doesn't change.
+description = "Compact GPT model for low-latency assistance and high-volume workloads"
+knowledge = "2024-09-30"
+model = "openai/gpt-5-mini"
+name = "GPT-5-Mini"
+omit = [ "limit.input" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.04
+
+[cost.text.output]
+price = 0.29
+
+[limit]
+context = 200_000
+output = 64_000

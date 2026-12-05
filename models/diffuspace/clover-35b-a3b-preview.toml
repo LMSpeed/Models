@@ -1,0 +1,32 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Clover-35B-A3B-Preview"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 3
+total_billions = 35
+
+[[sources]]
+checked_at = "2026-10-30"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://diffuspace.ai/blog/clover-35b/"

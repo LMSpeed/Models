@@ -1,0 +1,31 @@
+# Cache: on Chat Completions Eden AI marks the system prompt and trailing turn with
+# 5-minute ephemeral boundaries; your own cache_control markers replace them
+# (https://www.edenai.co/docs/v3/llms/prompt-caching).
+model = "anthropic/claude-sonnet-5-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+
+    [capabilities.cache.implicit]
+    ttl = [ "5m" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 2.5
+
+[cost.text.output]
+price = 10

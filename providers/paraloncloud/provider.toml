@@ -1,0 +1,7 @@
+api = "https://paraloncloud.com/v1"
+doc = "https://paraloncloud.com/docs/inference-api"
+env = [ "PARALONCLOUD_API_KEY" ]
+name = "ParalonCloud"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

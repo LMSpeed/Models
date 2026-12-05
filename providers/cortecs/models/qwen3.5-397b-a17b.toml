@@ -1,0 +1,31 @@
+# Mid-conversation: Cortecs serves this model on POST https://api.cortecs.ai/v1/chat/completions; reasoning_effort and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.cortecs.ai/api/chat-completions
+# Cache: not supported by the routed providers (scaleway, ovh, ionos). https://docs.cortecs.ai/routing/prompt-caching
+model = "alibaba/qwen3.5-397b-a17b"
+omit = [ "capabilities.structured_output" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+cache = false
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.668
+
+[cost.text.output]
+price = 4.01
+
+[limit]
+context = 262_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

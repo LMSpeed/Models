@@ -1,0 +1,136 @@
+# Scores transcribed from the model card coding and multimodal benchmark charts.
+# Formats (Xiaomi MiMo API, lists this model as supported):
+#   images JPEG, PNG, GIF, WebP, BMP: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/image-understanding
+#   audio MP3, WAV, FLAC, M4A, OGG: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/audio-understanding
+#   video MP4, MOV, AVI, WMV: https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/video-understanding
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host. The checkpoint's
+#   generation_config.json sets temperature 1.0 and top_p 0.95; the MiMo API pins both in thinking mode
+#   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
+description = "Open MiMo model for multimodal coding agents and long-context automation"
+family = "mimo"
+knowledge = "2024-12"
+name = "MiMo-V2.5"
+open_weights = true
+release_date = "2026-04-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "score"
+name = "MiMo Coding Bench"
+score = 71.8
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "Claw-Eval"
+score = 62.3
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+variant = "text"
+
+[[benchmarks]]
+metric = "score"
+name = "Terminal-Bench"
+score = 65.8
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+version = "2.0"
+
+[[benchmarks]]
+metric = "score"
+name = "SWE-Bench Pro"
+score = 56.1
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "CharXiv Reasoning"
+score = 81
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "MMMU-Pro"
+score = 77.9
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "HR-Bench"
+score = 88.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+variant = "4K"
+
+[[benchmarks]]
+metric = "score"
+name = "OmniDocBench"
+score = 87.2
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "Claw-Eval"
+score = 23.8
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+variant = "multimodal"
+
+[[benchmarks]]
+metric = "score"
+name = "Video-MME"
+score = 87.7
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "DailyOmni"
+score = 83.5
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[benchmarks]]
+metric = "score"
+name = "VideoHolmes"
+score = 64
+source = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "video/mp4",
+  "video/quicktime",
+  "video/x-msvideo",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-17"
+fields = [ "/license", "/open_weights" ]
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"

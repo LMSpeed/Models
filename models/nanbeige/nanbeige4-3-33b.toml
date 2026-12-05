@@ -1,0 +1,31 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Nanbeige4.3-33B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 524_288
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 33.118977024
+
+[[sources]]
+checked_at = "2026-10-26"
+fields = [ "/license", "/limit/context", "/open_weights" ]
+url = "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
+
+[[sources]]
+checked_at = "2026-11-22"
+fields = [ "/modalities/input", "/modalities/output", "/type" ]
+url = "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/raw/df919e1e2cf077a22204c78b6c826bf3db18bc08/README.md"
+
+[[sources]]
+checked_at = "2026-11-22"
+fields = [ "/parameters/total_billions" ]
+url = "https://huggingface.co/api/models/Nanbeige/Nanbeige4.3-33B"

@@ -1,0 +1,22 @@
+# Token limits (input 8,192, output 16,384): https://docs.cloud.google.com/text-to-speech/docs/gemini-tts
+# v2 capabilities and prices:
+# - https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview
+model = "google/gemini-2.5-flash-tts"
+schema = 2
+
+[api.speech.sdk]
+opencodeai = "@opencode/ai/protocols/google-speech"
+
+[capabilities]
+cache = false
+temperature = false
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 10
+
+[limit]
+input = 8_192

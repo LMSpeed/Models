@@ -1,0 +1,71 @@
+# Sources (accessed 2026-11-12):
+# - https://platform.minimax.io/docs/pricing/overview#models/image (MiniMax-H3-Image-Highspeed, "Highspeed" tier)
+# - https://platform.minimax.io/docs/guides/image-generation
+# - https://www.minimax.io/blog/minimax-h3-image ("Highspeed mode reaches 3-4x the speed" of mainstream alternatives)
+# Same endpoints and modalities as MiniMax-H3-Image (POST /v1/images/generations and /v1/images/edits);
+# only the model id and price tier differ. MiniMax's announcement describes Highspeed as a "mode" of H3 Image, not a
+# separate model, so this entry treats it as the same published checkpoint served faster and shares its weights and
+# license, like the MiniMax M2.x highspeed variants. The H3 video tiers (Highspeed, Lite) are listed as separate
+# hosted models with no published checkpoint, so they stay open_weights = false.
+description = "Faster tier of MiniMax H3 Image for text-to-image and image editing"
+family = "minimax-h-image"
+license = "MiniMax H3 Image Community License Agreement"
+limit = { }
+name = "MiniMax H3 Image Highspeed"
+open_weights = true
+release_date = "2026-11-10"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[[links]]
+type = "announcement"
+url = "https://www.minimax.io/blog/minimax-h3-image"
+
+[[links]]
+type = "model_card"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"
+
+[[links]]
+type = "license"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE"
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/open_weights",
+  "/release_date"
+]
+url = "https://www.minimax.io/blog/minimax-h3-image"
+
+[specs.image]
+generation = true
+
+[[weights]]
+format = "safetensors"
+label = "Hugging Face: MiniMax-H3-Image"
+url = "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"

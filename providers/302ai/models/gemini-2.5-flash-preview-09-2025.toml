@@ -1,0 +1,40 @@
+description = "Fast Gemini model balancing multimodal reasoning, tool use, and cost"
+knowledge = "2025-01"
+name = "gemini-2.5-flash-preview-09-2025"
+open_weights = false
+release_date = "2025-09-26"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 1_000_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

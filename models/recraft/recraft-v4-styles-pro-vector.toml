@@ -1,0 +1,29 @@
+# Released 2026-08-26: https://www.recraft.ai/blog/meet-recraft-v4-styles, https://www.recraft.ai/docs/api-reference/models/recraft-v4-styles
+#   Inputs PNG, JPG or WEBP; raster output lossless WebP (default) or PNG, vector output SVG:
+#   https://www.recraft.ai/docs/api-reference/endpoints
+description = "Higher-detail style-consistent SVG image model driven by reference images"
+family = "recraft-pro"
+limit = { }
+name = "Recraft V4 Styles Pro Vector"
+open_weights = false
+release_date = "2026-08-26"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/svg+xml" ]
+
+[specs.image]
+generation = true

@@ -1,0 +1,36 @@
+capabilities = { }
+license = "Not stated"
+name = "ZoomGain-9B"
+schema = 2
+type = "chat"
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 9.409813744
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [ "/parameters/total_billions" ]
+url = "https://huggingface.co/api/models/inclusionAI/ZoomGain-9B"
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [ "/license" ]
+url = "https://huggingface.co/inclusionAI/ZoomGain-9B/raw/main/README.md"
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/type"
+]
+url = "https://huggingface.co/inclusionAI/ZoomGain-9B/resolve/main/config.json"

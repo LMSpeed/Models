@@ -1,0 +1,42 @@
+# Limit: max_input_tokens 1000000, max_tokens 131072 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "alibaba/qwen4-max"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.413
+
+  [cost.text.input.cache]
+  read = 0.071
+
+[cost.text.output]
+price = 4.24
+
+[cost.web_search]
+price = 0.573411
+
+[limit]
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

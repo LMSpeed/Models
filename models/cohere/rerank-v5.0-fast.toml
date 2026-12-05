@@ -1,0 +1,29 @@
+# Sources:
+# - Models: https://docs.cohere.com/docs/rerank (text-only, 32,768-token context)
+# - Release: https://docs.cohere.com/changelog/rerank-v5 ("Announcing Cohere's Rerank 5 Models", October 21, 2026)
+# Reranking returns relevance scores, not generated tokens (limit.output = 0).
+description = "Low-latency multilingual reranker for high-volume search and agent loops"
+family = "cohere-rerank-fast"
+name = "Rerank 5 Fast"
+open_weights = false
+release_date = "2026-10-21"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]

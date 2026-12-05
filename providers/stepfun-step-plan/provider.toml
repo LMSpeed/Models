@@ -1,0 +1,7 @@
+api = "https://api.stepfun.com/step_plan/v1"
+doc = "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api"
+env = [ "STEPFUN_API_KEY" ]
+name = "StepFun Step Plan (China)"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

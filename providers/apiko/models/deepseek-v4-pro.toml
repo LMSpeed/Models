@@ -1,0 +1,31 @@
+# Effort: reasoning_effort = none|low|high|max; reasoning is off with effort=none (thinking.type = disabled is also passed through).
+# Probed 2026-10-28 on POST https://api.apiko.app/v1/chat/completions: none returned no reasoning_content,
+# low/high/max returned reasoning_content; a tool call came back as tool_calls.
+# Price: https://apiko.app/api/public/models (2026-10-28), model page https://apiko.app/models/deepseek-v4-pro
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "low", "high", "max" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.405
+
+  [cost.text.input.cache]
+  read = 0.0135
+
+[cost.text.output]
+price = 1.2149
+
+[limit]
+output = 32_000

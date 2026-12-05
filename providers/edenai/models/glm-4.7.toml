@@ -1,0 +1,23 @@
+model = "zhipuai/glm-4.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.08
+
+[cost.text.output]
+price = 1.75
+
+[limit]
+context = 203_000

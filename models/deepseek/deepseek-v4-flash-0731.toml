@@ -1,0 +1,112 @@
+description = "Official DeepSeek V4 Flash release with enhanced agentic capabilities and integrated DSpark speculative decoding"
+family = "deepseek-flash"
+knowledge = "2025-05"
+license = "MIT"
+name = "DeepSeek V4 Flash 0731"
+open_weights = true
+release_date = "2026-07-31"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 82.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+variant = "max"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-07-31"
+harness = "DeepSeek Harness minimal mode"
+metric = "resolve rate"
+name = "NL2Repo"
+score = 54.2
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-31"
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "CyberGym"
+score = 76.7
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-31"
+harness = "DeepSeek Harness minimal mode"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 54.4
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-31"
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "Toolathlon-Verified"
+score = 70.3
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+date = "2026-07-31"
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "Agents' Last Exam"
+score = 25.2
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "public"
+date = "2026-07-31"
+metric = "success rate"
+name = "AutomationBench"
+score = 25.1
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "internal"
+date = "2026-07-31"
+metric = "score"
+name = "DSBench-FullStack"
+score = 68.7
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "internal"
+date = "2026-07-31"
+metric = "score"
+name = "DSBench-Hard"
+score = 59.6
+source = "https://api-docs.deepseek.com/updates/"
+variant = "max effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"

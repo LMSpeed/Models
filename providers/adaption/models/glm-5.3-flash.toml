@@ -1,0 +1,35 @@
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "text" ]

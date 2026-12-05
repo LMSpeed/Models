@@ -1,0 +1,34 @@
+description = "Fast o-series model for compact reasoning, coding, and tool use"
+family = "o-mini"
+knowledge = "2024-05"
+name = "o4-mini"
+open_weights = false
+release_date = "2025-04-16"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-04-16"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 72
+source = "https://aider.chat/docs/leaderboards/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 100_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

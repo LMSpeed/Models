@@ -1,0 +1,34 @@
+# Sources (accessed 2026-08-16):
+#   https://developers.upstage.ai/docs/apis/chat
+#   https://developers.upstage.ai/docs/capabilities/generate/reasoning
+# Field values mirror Upstage's own first-party host entry in this repo
+# (providers/upstage/models/solar-pro4.toml); host-scoped keys (cost,
+# reasoning_options) are intentionally left to the provider files.
+# Sampling: the chat API reference (https://console.upstage.ai/api/chat) documents temperature and top_p; no top_k.
+description = "Upstage's flagship model, specialized for agentic use"
+family = "solar-pro"
+knowledge = "2026-02"
+name = "Solar Pro 4"
+open_weights = false
+release_date = "2026-08-06"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

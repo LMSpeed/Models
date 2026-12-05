@@ -1,7 +1,7 @@
 import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { api, run } from '../lib/process';
-import { preparedConfig } from './prepared';
-import { goModulePath, nextVersion, pythonVersion } from './state';
+import { preparedConfig, versionForRelease } from './prepared';
+import { goModulePath, pythonVersion } from './state';
 
 const repository = process.env.GITHUB_REPOSITORY ?? 'LMSpeed/models';
 const config = JSON.parse(await readFile('release.json', 'utf8')) as {
@@ -25,9 +25,7 @@ const changes = await Promise.all(
 const releases = api<Array<{ tag_name: string }>>(
   `repos/${repository}/releases?per_page=100`,
 );
-const version = releases.some((release) => release.tag_name.startsWith('sdk-v'))
-  ? nextVersion(config.version, changes)
-  : config.version;
+const version = versionForRelease(config.version, releases, changes);
 const branch = 'automation/sdk-version';
 run('git', ['switch', '-C', branch]);
 await writeFile(
@@ -42,7 +40,7 @@ const edits: [string, (text: string) => string][] = [
   ],
   [
     'sdk/javascript/package.json',
-    (text) => JSON.stringify({ ...JSON.parse(text), version }, null, 2) + '\n',
+    (text) => `${JSON.stringify({ ...JSON.parse(text), version }, null, 2)}\n`,
   ],
   [
     'sdk/javascript/src/index.ts',
@@ -96,7 +94,9 @@ try {
   if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
 }
 const notes = `## ${version}\n\n${changes.map((change) => `- ${change.summary}`).join('\n')}\n\n`;
-await writeFile('CHANGELOG.md', notes + previous);
+const existingNotes = previous.replace(/^# Changelog\r?\n(?:\r?\n)*/, '');
+if (!existingNotes.startsWith(`## ${version}\n`))
+  await writeFile('CHANGELOG.md', `# Changelog\n\n${notes}${existingNotes}`);
 await writeFile('release-notes.md', notes);
 for (const file of files) await unlink(`.changes/${file}`);
 run('git', [
@@ -132,11 +132,11 @@ if (!number) {
   number = pr.number;
 }
 run('gh', [
-  'workflow',
-  'run',
-  'validate.yml',
+  'pr',
+  'merge',
+  String(number),
   '--repo',
   repository,
-  '--ref',
-  branch,
+  '--auto',
+  '--squash',
 ]);

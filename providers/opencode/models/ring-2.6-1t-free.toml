@@ -1,0 +1,38 @@
+description = "Legacy model retained for compatibility with older integrations"
+family = "ring-free"
+knowledge = "2025-06"
+name = "Ring 2.6 1T Free"
+open_weights = true
+release_date = "2026-05-08"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_000
+output = 66_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

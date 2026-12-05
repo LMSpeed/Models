@@ -1,0 +1,7 @@
+api = "https://api.stepfun.ai/v1"
+doc = "https://platform.stepfun.ai/docs/en/overview/concept"
+env = [ "STEPFUN_API_KEY" ]
+name = "StepFun (Global)"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

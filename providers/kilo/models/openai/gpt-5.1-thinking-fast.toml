@@ -1,0 +1,42 @@
+description = "An upgraded version of GPT-5 that adapts thinking time more precisely to the question to spend more time on complex questions and respond more quickly to simpler tasks."
+family = "gpt"
+name = "OpenAI: GPT 5.1 Thinking (Fast)"
+open_weights = false
+release_date = "2025-11-12"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 20
+reasoning = 0
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 400_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

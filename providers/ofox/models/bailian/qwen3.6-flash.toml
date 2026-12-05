@@ -1,0 +1,37 @@
+# Sources:
+# - https://ofox.ai/models/bailian/qwen3.6-flash (pricing, context, capabilities)
+# - https://ofox.ai/models/bailian (catalog listing)
+# Toggle: enable_thinking true|false (Alibaba/DashScope hybrid; Ofox OpenAI-compatible path)
+# Budget: thinking_budget
+# Mid-conversation (Ofox Chat Completions, https://ofox.ai/docs/api/openai/chat-completions): reasoning and tools are per-request fields with no per-turn change mechanism (effort_updates = false, tools.updates = false).
+# system_updates unset: Ofox relays to the upstream cloud and doesn't document where a later system message goes.
+# Cache: automatic prefix caching (https://ofox.ai/docs/develop/models/qwen).
+model = "alibaba/qwen3.6-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.025
+  write = 0.31
+
+[cost.text.output]
+price = 1.5

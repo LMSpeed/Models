@@ -1,0 +1,41 @@
+# https://huggingface.co/openai/whisper-tiny
+# https://openai.com/index/whisper/
+# Modalities and limits match the other Whisper checkpoints (whisper-large-v3-turbo).
+description = "Smallest multilingual Whisper checkpoint for fast, low-cost speech transcription"
+family = "whisper"
+license = "Apache-2.0"
+name = "Whisper Tiny"
+open_weights = true
+release_date = "2022-09-21"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 448
+output = 448
+
+[modalities]
+input = [
+  "audio/flac",
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/wav",
+  "audio/webm"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openai/whisper-tiny"

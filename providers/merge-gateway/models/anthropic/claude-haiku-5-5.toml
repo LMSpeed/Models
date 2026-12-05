@@ -1,0 +1,50 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Cache: default route anthropic is in the explicit caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "anthropic/claude-haiku-5-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.5
+
+    [cost.text.input.overrides.cache]
+    read = 0.05
+    write = 0.625
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 2.5
+
+[cost.text.output.overrides.when.context]
+gt = 100_000

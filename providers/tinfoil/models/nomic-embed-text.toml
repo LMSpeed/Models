@@ -1,0 +1,33 @@
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+name = "Nomic Embed Text v1.5"
+open_weights = true
+release_date = "2024-02"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.016
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_192
+output = 768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

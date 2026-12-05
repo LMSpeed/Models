@@ -1,0 +1,19 @@
+# Synced from https://openrouter.ai/api/v1/models?output_modalities=embeddings (prices per token)
+# https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request
+# Limit: OpenRouter's catalog reports 8,194, the encoder's max_position_embeddings
+#   (https://huggingface.co/BAAI/bge-m3/blob/main/config.json); BAAI documents 8,192 tokens.
+model = "baai/bge-m3"
+schema = 2
+
+[api.embeddings]
+base_url = "https://openrouter.ai/api/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@openrouter/ai-sdk-provider"
+  opencodeai = "@opencode/ai/providers/openrouter/embeddings"
+
+[cost.text.input]
+price = 0.01
+
+[limit]
+context = 8_194

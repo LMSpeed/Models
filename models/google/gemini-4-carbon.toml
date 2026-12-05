@@ -1,0 +1,69 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon
+# - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon (knowledge cutoff March 2026)
+# Input, thinking, and output share one 1,048,576-token window. A single
+# request returns at most 65,536 output tokens; longer outputs (up to 1M) need
+# long decode.
+description = "Google's most capable reasoning model for complex software engineering, deep math and science, high factual accuracy, and long-horizon autonomous agents"
+family = "gemini"
+knowledge = "2026-03"
+name = "Gemini 4 Carbon"
+open_weights = false
+release_date = "2026-11-10"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [ "/release_date" ]
+url = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"

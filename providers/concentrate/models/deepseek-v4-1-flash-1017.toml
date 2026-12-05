@@ -1,0 +1,24 @@
+model = "deepseek/deepseek-v4.1-flash-1017"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.375
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 1.5

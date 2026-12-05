@@ -1,0 +1,33 @@
+description = "Multimodal model for analyzing text, images, documents, and rich media"
+name = "qwen3-vl-30b-a3b"
+open_weights = false
+release_date = "2026-11-17"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.58
+
+[limit]
+context = 32_768
+output = 16_384
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

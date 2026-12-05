@@ -1,0 +1,29 @@
+capabilities = { }
+license = "Tencent Hy License"
+name = "Hy4 flash-base"
+open_weights = true
+release_date = "2026-11-18"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 12
+total_billions = 220
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/license",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://github.com/Tencent-Hunyuan/Hy4-flash"

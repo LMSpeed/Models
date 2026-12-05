@@ -1,0 +1,43 @@
+# Catalog: GET https://api.jiekou.ai/openai/models (2026-10-21): USD per 1M tokens (price_per_m_decimal, after Jiekou's listed discount), context_size, max_output_tokens, features, input_modalities.
+# Cache: explicit cache_control {"type":"ephemeral"} on chat/completions and /anthropic/v1/messages; minimums per https://docs.jiekou.ai/docs/feature/prompt-caching (2026-10-21).
+# Budget: thinking.type = "enabled" + thinking.budget_tokens on /anthropic/v1/messages, the only route with thinking control (https://docs.jiekou.ai/docs/providers/anthropic); minimum 1024, as providers/anthropic.
+# Effort: output_config.effort on the same native route, as providers/anthropic.
+model = "anthropic/claude-opus-4-5-20251101"
+name = "claude-opus-4-5-20251101"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    min = 1_024
+
+[cost.text.input]
+price = 4.75
+
+  [cost.text.input.cache]
+  read = 0.475
+
+    [cost.text.input.cache.write]
+    1h = 9.5
+    5m = 5.9375
+
+[cost.text.output]
+price = 23.75
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

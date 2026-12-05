@@ -1,0 +1,27 @@
+model = "zhipuai/glm-5.3"
+name = "GLM 5.3 Fast (SCX.ai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 2.8
+
+  [cost.text.input.cache]
+  read = 0.56
+
+[cost.text.output]
+price = 8.8
+
+[limit]
+output = 128_000

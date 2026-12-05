@@ -1,0 +1,34 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# Toggle: see provider.toml (Chat `reasoning_effort = none`, Messages `thinking.type = disabled`).
+model = "alibaba/qwen3.7-max"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+
+[cost.text.input]
+price = 1.69
+
+  [cost.text.input.cache]
+  read = 0.169
+  write = 2.1125
+
+[cost.text.output]
+price = 5.07
+
+[limit]
+context = 991_000

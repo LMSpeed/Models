@@ -1,0 +1,38 @@
+# Modalities: xAI documents jpg/jpeg and png image input (https://docs.x.ai/developers/models, "Image input models")
+description = "Grok model for agentic tool use, reasoning, coding, and live assistance"
+family = "grok"
+name = "Grok 4 (xAI)"
+open_weights = false
+release_date = "2025-07-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.75
+
+[cost.text.output]
+price = 15
+
+[limit]
+context = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

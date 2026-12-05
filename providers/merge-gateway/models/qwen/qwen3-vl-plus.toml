@@ -1,0 +1,36 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=qwen%2Fqwen3-vl-plus (accessed 2026-07-21)
+# Cache: default route alibaba is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "alibaba/qwen3-vl-plus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.143
+
+  [cost.text.input.cache]
+  read = 0.0286
+  write = 0.17875
+
+[cost.text.output]
+price = 1.434
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

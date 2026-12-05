@@ -1,0 +1,50 @@
+# Toggle: reasoning.enabled = true|false
+# https://zenmux.ai/docs/api/openai/openai-list-models.html
+# https://zenmux.ai/docs/guide/advanced/reasoning.html
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+# catalog prices also vary by output length (completion_tokens); file keeps the cheapest band as base.
+model = "zhipuai/glm-4.5"
+name = "GLM 4.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.2911
+
+  [cost.text.input.cache]
+  read = 0.0582
+
+  [[cost.text.input.overrides]]
+  price = 0.5823
+
+    [cost.text.input.overrides.cache]
+    read = 0.1165
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+[cost.text.output]
+price = 1.1645
+
+  [[cost.text.output.overrides]]
+  price = 2.3291
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+[limit]
+context = 128_000
+output = 96_000

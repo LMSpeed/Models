@@ -1,0 +1,18 @@
+model = "openai/gpt-4.1-nano"
+name = "GPT-4.1 Nano"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_000_000

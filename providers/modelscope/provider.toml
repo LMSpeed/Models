@@ -1,0 +1,8 @@
+api = "https://api-inference.modelscope.cn/v1"
+doc = "https://modelscope.cn/docs/model-service/API-Inference/intro"
+env = [ "MODELSCOPE_API_KEY" ]
+icon = "modelscope"
+name = "ModelScope"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

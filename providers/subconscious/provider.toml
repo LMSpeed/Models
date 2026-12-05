@@ -1,0 +1,7 @@
+api = "https://api.subconscious.dev/v1"
+doc = "https://docs.subconscious.dev"
+env = [ "SUBCONSCIOUS_API_KEY" ]
+name = "Subconscious"
+npm = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+schema = 2

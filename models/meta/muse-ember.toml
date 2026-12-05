@@ -1,0 +1,26 @@
+capabilities = { }
+name = "Muse Ember"
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_048_576
+output = 524_288
+
+[modalities]
+input = [ "text", "image", "audio", "video" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-10"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/release_date",
+  "/type"
+]
+url = "https://research.meta.ai/blog/muse-ember"

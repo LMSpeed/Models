@@ -1,0 +1,15 @@
+limit = { }
+model = "alibaba/qwen3-235b-a22b-instruct-2507"
+name = "qwen3-235b-2507-cs"
+omit = [ "limit.context", "limit.output" ]
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true

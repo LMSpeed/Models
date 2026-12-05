@@ -1,0 +1,33 @@
+# Sources:
+#   https://docs.mistral.ai/models/codestral-embed-25-05 (Codestral Embed, released 2025-05-28, 8k context, no open weights)
+#   https://docs.mistral.ai/studio/knowledge-rag/embeddings/code_embeddings (output_dimension defaults to 1536, max 3072)
+#   GET https://api.mistral.ai/v1/models (codestral-embed, alias codestral-embed-2505, max_context_length 8192)
+description = "Embedding model for code search, retrieval, and code-aware RAG pipelines"
+family = "codestral-embed"
+name = "Codestral Embed"
+open_weights = false
+release_date = "2025-05-28"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 3_072
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

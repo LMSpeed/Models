@@ -1,0 +1,33 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-10-21); prices are USD per token there, per MTok here.
+# API: wss://api.fastrouter.ai/v1/realtime (https://docs.fastrouter.ai/api-reference/realtime.md).
+model = "openai/gpt-realtime-1.5"
+name = "GPT Realtime 1.5"
+schema = 2
+
+[api.realtime]
+base_url = "wss://api.fastrouter.ai/v1"
+
+  [api.realtime.sdk]
+  aisdk = "none"
+  opencodeai = "none"
+
+[cost.audio.input]
+price = 32
+
+  [cost.audio.input.cache]
+  read = 0.4
+
+[cost.audio.output]
+price = 64
+
+[cost.image.input]
+price = 5
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 16

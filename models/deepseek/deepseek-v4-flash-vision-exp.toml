@@ -1,0 +1,118 @@
+# Text-agent results use DeepSeek Harness minimal mode, max effort, temperature=1.0, top_p=0.95.
+# Open weights (MIT): https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+# Image formats (JPEG, PNG, GIF, WebP): https://api-docs.deepseek.com/guides/vision (accessed 2026-10-19)
+description = "Experimental multimodal DeepSeek V4 Flash model for image understanding, coding, and agentic work"
+family = "deepseek-flash"
+last_updated = "2026-09-01"
+license = "MIT"
+name = "DeepSeek V4 Flash Vision Exp"
+open_weights = true
+release_date = "2026-08-21"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "Terminal-Bench"
+score = 83.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "NL2Repo"
+score = 57.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "CyberGym"
+score = 75.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "DeepSWE"
+score = 59.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "Toolathlon-Verified"
+score = 75.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "internal"
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "DSBench-Hard"
+score = 63.6
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+dataset = "public"
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "AutomationBench"
+score = 25.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+variant = "max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "ApexBench"
+score = 36.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 27.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+
+[[benchmarks]]
+metric = "score"
+name = "Chartography"
+score = 64.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+
+[[benchmarks]]
+metric = "pass@5"
+name = "ZeroBench"
+score = 35
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"

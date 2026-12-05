@@ -1,0 +1,17 @@
+model = "cohere/command-r7b-12-2024"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.0375
+
+[cost.text.output]
+price = 0.15
+
+[limit]
+context = 132_000

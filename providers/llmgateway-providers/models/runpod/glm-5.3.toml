@@ -1,0 +1,25 @@
+model = "zhipuai/glm-5.3"
+name = "GLM-5.3 (Runpod)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.77
+
+  [cost.text.input.cache]
+  read = 0.143
+
+[cost.text.output]
+price = 2.42
+
+[limit]
+context = 262_144

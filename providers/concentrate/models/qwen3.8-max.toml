@@ -1,0 +1,38 @@
+model = "alibaba/qwen3.8-max"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6
+
+[cost.web_search]
+price = 0.573411
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

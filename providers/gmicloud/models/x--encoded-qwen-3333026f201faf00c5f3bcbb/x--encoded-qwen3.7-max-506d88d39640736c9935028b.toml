@@ -1,0 +1,19 @@
+model = "alibaba/qwen3.7-max"
+provider_model_id = "Qwen/Qwen3.7-Max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.25
+  write = 3.125
+
+[cost.text.output]
+price = 7.5

@@ -1,0 +1,44 @@
+# system_updates = true: supports_system_mid_conversation on https://router.requesty.ai/v1/models/managed
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.requesty.ai/features/reasoning)
+model = "openai/gpt-5.6-terra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 12
+
+  [[cost.text.output.overrides]]
+  price = 18
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

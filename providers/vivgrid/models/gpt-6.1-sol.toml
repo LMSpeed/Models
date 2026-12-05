@@ -1,0 +1,46 @@
+# Pricing, context window and max output:
+# https://docs.vivgrid.com/models/gpt-6.1-sol (accessed 2026-09-30)
+# APIs: Responses and Chat Completions. https://docs.vivgrid.com/models/gpt-6.1-sol (accessed 2026-10-23)
+model = "openai/gpt-6.1-sol"
+recommended_api = "responses"
+schema = 2
+
+[api]
+responses = { }
+
+[api.chat-completions.sdk]
+aisdk = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

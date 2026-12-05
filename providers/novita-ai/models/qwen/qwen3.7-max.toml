@@ -1,0 +1,38 @@
+# https://novita.ai/models/model-detail/qwen-qwen3.7-max
+# Toggle: thinking.type = enabled|disabled
+# Budget: thinking_budget (reasoning tokens)
+# Public pricing does not advertise a cache-write charge.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "alibaba/qwen3.7-max"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.65
+
+  [cost.text.input.cache]
+  read = 0.33
+  write = 2.063
+
+[cost.text.output]
+price = 4.951
+
+[limit]
+output = 65_536

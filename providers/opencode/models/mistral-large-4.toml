@@ -1,0 +1,44 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# The docs list Mistral Large 4 at 50% off ($0.68/$2.09/$0.07, struck-through $1.36/$4.18/$0.14) with no end date; the discounted price is used.
+# Effort: reasoning_effort = none|high
+# Cache (live): implicit (cached tokens reported without cache markers).
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/mistral/models/mistral-large-4.toml (Zen passes requests through).
+#   effort_updates left out: there's no in-history effort message, and changing reasoning_effort on the next request wouldn't count anyway (it also dropped the cache on Zen, live 2026-10-23: 0/0 each way, control 7148/7660).
+# Tools follow providers/mistral/models/mistral-large-4.toml; Zen passes requests through.
+model = "mistral/mistral-large-4"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.sdk]
+  aisdk = "@ai-sdk/mistral"
+  opencodeai = "@opencode/ai/providers/mistral"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 0.68
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 2.09
+
+[limit]
+context = 524_288

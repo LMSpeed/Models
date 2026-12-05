@@ -1,0 +1,41 @@
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+model = "google/gemini-3.1-flash-lite-image"
+name = "Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "high" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.image.output]
+price = 0.034
+unit = "image"
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.5
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text", "image" ]

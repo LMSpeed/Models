@@ -1,0 +1,8 @@
+api = "https://api.empiriolabs.ai/v1"
+doc = "https://docs.empiriolabs.ai"
+env = [ "EMPIRIOLABS_API_KEY" ]
+icon = "empiriolabs"
+name = "EmpirioLabs AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

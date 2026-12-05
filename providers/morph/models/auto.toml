@@ -1,0 +1,33 @@
+description = "Automatic model router for matching prompts to suitable backends and budgets"
+family = "auto"
+name = "Auto"
+open_weights = false
+release_date = "2024-06-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.85
+
+[cost.text.output]
+price = 1.55
+
+[limit]
+context = 32_000
+output = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

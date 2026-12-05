@@ -1,0 +1,9 @@
+# API: OpenAI-compatible chat completions at https://console.tenstorrent.com/v1 (/chat/completions, /models)
+# Catalog: https://console.tenstorrent.com/v1/openrouter/models (public OpenRouter provider feed; context, output limits and USD prices)
+api = "https://console.tenstorrent.com/v1"
+doc = "https://console.tenstorrent.com"
+env = [ "TENSTORRENT_API_KEY" ]
+name = "Tenstorrent"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

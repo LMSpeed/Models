@@ -1,0 +1,38 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+# Deprecated: Kilo's catalog names it "Google: Gemini 2.5 Flash Lite (retires Oct 20)" (GET https://api.kilo.ai/api/gateway/models, 2026-10-20)
+description = "Low-latency Gemini model for high-volume multimodal and agent workloads"
+model = "google/gemini-2.5-flash-lite"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  write = 0.041667
+
+[cost.text.output]
+price = 0.4
+reasoning = 0.2
+
+[cost.web_search]
+price = 35
+
+[limit]
+output = 65_535

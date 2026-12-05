@@ -1,0 +1,27 @@
+# Status: https://poe.com/Grok-4-Fast-Reasoning is titled "Grok-4-Fast-Reasoning_DEPRECATED" (2026-10-21).
+family = "grok"
+model = "xai/grok-4-fast-reasoning"
+name = "Grok-4-Fast-Reasoning"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+output = 128_000

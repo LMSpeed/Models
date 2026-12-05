@@ -1,0 +1,52 @@
+description = "Hybrid-reasoning GLM release that made the 4.5 line broadly useful"
+family = "glm"
+knowledge = "2025-04"
+name = "GLM-4.5"
+open_weights = true
+release_date = "2025-07-28"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 26.3
+source = "https://openrouter.ai/z-ai/glm-4.5/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 34.8
+source = "https://openrouter.ai/z-ai/glm-4.5/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 22
+source = "https://openrouter.ai/z-ai/glm-4.5/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 98_304
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-4.5"

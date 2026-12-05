@@ -1,0 +1,47 @@
+# Mid-conversation (@ai-sdk/gateway): no per-turn effort or tool-change mechanism reaches this model on this API. system_updates left unset: live cache results on the default route were inconclusive.
+# Interleaved: on Chat Completions every prior assistant message must include reasoning_content; without it the request fails with 400 "Missing required parameter: 'messages[N].reasoning_content'" (live probe through the gateway, 2026-11-02). Same as the first-party Reflection entry.
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+model = "reflection/beam-1.0-501b-a23b"
+name = "Beam 1.0"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+[api.responses]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/open-responses"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.125
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.4

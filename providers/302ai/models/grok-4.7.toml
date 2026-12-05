@@ -1,0 +1,23 @@
+# Effort: reasoning_effort = low|medium|high|xhigh
+model = "xai/grok-4.7"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 0.5
+
+[cost.text.output]
+price = 6

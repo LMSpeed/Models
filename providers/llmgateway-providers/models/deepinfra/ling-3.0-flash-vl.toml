@@ -1,0 +1,25 @@
+model = "inclusionai/ling-3.0-flash-vl"
+name = "Ling 3.0 Flash VL (DeepInfra)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.012
+
+[cost.text.output]
+price = 0.18
+
+[limit]
+context = 131_072

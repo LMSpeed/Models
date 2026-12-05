@@ -1,0 +1,28 @@
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Qwen reasoning model for deliberate problem solving, math, and coding"
+family = "qwq"
+knowledge = "2024-04"
+name = "QwQ Plus"
+open_weights = false
+release_date = "2025-03-05"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

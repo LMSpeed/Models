@@ -1,0 +1,18 @@
+# Pricing (Singapore, International, USD, accessed 2026-11-25): https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Billed per output image.
+# Also listed with these prices in the Model Studio catalog API (GET https://dashscope-intl.aliyuncs.com/api/v1/models, read 2026-11-25).
+# The free trial quota (10 images) is not recorded.
+# API: POST /api/v1/services/aigc/multimodal-generation/generation (https://www.alibabacloud.com/help/en/model-studio/qwen-image-api)
+model = "alibaba/qwen-image-2.1-turbo"
+schema = 2
+
+[api.images]
+base_url = "https://dashscope-intl.aliyuncs.com/api/v1"
+
+  [api.images.sdk]
+  aisdk = "none"
+  opencodeai = "@opencode/ai/providers/alibaba/images"
+
+[cost.image.output]
+price = 0.016
+unit = "image"

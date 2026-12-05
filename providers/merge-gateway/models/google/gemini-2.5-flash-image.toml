@@ -1,0 +1,18 @@
+model = "google/gemini-2.5-flash-image"
+name = "Gemini 2.5 Flash Image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.3
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 32_768

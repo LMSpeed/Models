@@ -1,0 +1,28 @@
+model = "mistral/mistral-large-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 1.5
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

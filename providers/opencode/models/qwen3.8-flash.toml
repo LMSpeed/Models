@@ -1,0 +1,48 @@
+# https://opencode.ai/docs/go/#endpoints
+# https://help.aliyun.com/en/model-studio/anthropic-api-messages
+# Toggle (Messages): thinking.type = enabled|disabled
+# Effort (Messages): output_config.effort = low|medium|xhigh
+# Pricing and endpoint (Anthropic Messages): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Budget: thinking.budget_tokens with thinking.type = enabled
+# Cache (live): implicit read without markers, and explicit cache_control; a 1h ttl is written as 5m.
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/alibaba/models/qwen3.8-flash.toml (Zen passes requests through).
+# Tools follow Alibaba's API: https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling (Qwen models reject tool_choice required); Zen passes requests through.
+model = "alibaba/qwen3.8-flash"
+schema = 2
+
+[api.messages]
+base_url = "https://opencode.ai/inference/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    ttl = [ "5m" ]
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.016
+  write = 0.2
+
+[cost.text.output]
+price = 0.47

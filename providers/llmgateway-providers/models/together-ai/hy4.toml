@@ -1,0 +1,25 @@
+model = "tencent/hy4"
+name = "Hy4 (Together AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.834
+
+  [cost.text.input.cache]
+  read = 0.042
+
+[cost.text.output]
+price = 2.501
+
+[limit]
+output = 1_000_000

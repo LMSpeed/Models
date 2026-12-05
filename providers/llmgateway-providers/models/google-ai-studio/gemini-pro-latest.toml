@@ -1,0 +1,59 @@
+# Modalities: image and audio formats from models/google/gemini-3.1-pro-preview.toml (same model)
+description = "Advanced Gemini model for complex reasoning, coding, and multimodal analysis"
+family = "gemini-pro"
+name = "Gemini Pro Latest (Google AI Studio)"
+open_weights = false
+release_date = "2026-02-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 12
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm"
+]
+output = [ "text" ]

@@ -1,0 +1,42 @@
+description = "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity..."
+family = "claude-mythos"
+name = "Anthropic: Claude Mythos 5.2"
+open_weights = false
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 10
+
+[cost.text.output]
+price = 40
+
+[cost.web_search]
+price = 10
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

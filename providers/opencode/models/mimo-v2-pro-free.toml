@@ -1,0 +1,28 @@
+# Mid-conversation flags left out: xiaomi has no provider file for xiaomi/mimo-v2-pro to follow (Zen passes requests through).
+description = "Legacy model retained for compatibility with older integrations"
+family = "mimo-pro-free"
+model = "xiaomi/mimo-v2-pro"
+name = "MiMo V2 Pro Free"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 64_000

@@ -1,0 +1,57 @@
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+model = "anthropic/claude-sonnet-4-5"
+name = "Claude Sonnet 4.5"
+schema = 2
+
+[api.messages]
+base_url = "https://zenmux.ai/api/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+
+    [cost.text.input.cache.write]
+    1h = 6
+    5m = 3.75
+
+  [[cost.text.input.overrides]]
+  price = 6
+
+    [cost.text.input.overrides.cache]
+    read = 0.6
+
+      [cost.text.input.overrides.cache.write]
+      1h = 12
+      5m = 7.5
+
+[cost.text.input.overrides.when.context]
+gte = 200_000
+
+[cost.text.output]
+price = 15
+
+  [[cost.text.output.overrides]]
+  price = 22.5
+
+[cost.text.output.overrides.when.context]
+gte = 200_000
+
+[limit]
+context = 1_000_000

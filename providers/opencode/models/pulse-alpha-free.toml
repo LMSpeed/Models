@@ -1,0 +1,39 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/.
+# Modalities, capabilities, effort levels and limits supplied by the operator on 2026-11-02.
+description = "Stealth reasoning model with text and image input and tool use"
+name = "Pulse Alpha Free"
+open_weights = false
+release_date = "2026-11-02"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

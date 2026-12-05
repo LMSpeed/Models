@@ -1,0 +1,41 @@
+# Sources (accessed 2026-11-12):
+# - API: POST https://api.minimax.cn/v2/video_generation (https://platform.minimax.io/docs/api-reference/video-generation-v2-create)
+# - Pricing (CNY): https://platform.minimaxi.com/docs/pricing/overview#models/video
+#   output per second: 2K ¥0.8, 768P ¥0.5; input video per second: 2K ¥0.8, 768P ¥0.5; input image ¥0.2 each after the first 5 per task
+# CNY→USD rate: 6.685797, 2026-11-12, source: https://open.er-api.com/v6/latest/USD
+# Not modeled: the free quota of 5 input images per task; audio input is free.
+model = "minimax/x--encoded-minimax-h3-1a9d7e3bd0692264c2cf7c17"
+provider_model_id = "MiniMax-H3"
+schema = 2
+
+[api.videos]
+base_url = "https://api.minimax.cn"
+path = "/v2/video_generation"
+
+  [api.videos.sdk]
+  aisdk = "none"
+  opencodeai = "@opencode/ai/providers/minimax/videos"
+
+[cost.image.input]
+price = 0.0299
+unit = "image"
+
+[cost.video.input]
+price = 0.1197
+unit = "second"
+
+  [[cost.video.input.overrides]]
+  price = 0.0748
+
+[cost.video.input.overrides.when.resolution]
+equals = "768P"
+
+[cost.video.output]
+price = 0.1197
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.0748
+
+[cost.video.output.overrides.when.resolution]
+equals = "768P"

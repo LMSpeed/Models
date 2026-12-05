@@ -1,11 +1,10 @@
 {
-  "version": "0.1.1",
-  "schemaVersion": 1,
+  "version": "0.2.0",
+  "schemaVersion": 2,
   "repository": "LMSpeed/models",
   "workflow": "release-sdks.yml",
   "npm": "@lmspeed/models",
   "pypi": "lmspeed-models",
   "crates": "lmspeed-models",
-  "go": "github.com/lmspeed/models/sdk/go",
-  "changeSet": "0a561a3228af6da2423093779750f3dc295b85781af90f62a316c876a6ba5475"
+  "go": "github.com/lmspeed/models/sdk/go"
 }

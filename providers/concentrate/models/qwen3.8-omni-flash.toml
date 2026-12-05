@@ -1,0 +1,28 @@
+model = "alibaba/qwen3.8-omni-flash"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 0.113
+
+  [cost.text.input.cache]
+  read = 0.014
+
+[cost.text.output]
+price = 0.382
+
+[cost.web_search]
+price = 0.573411
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]

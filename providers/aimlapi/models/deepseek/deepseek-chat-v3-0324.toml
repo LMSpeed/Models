@@ -1,0 +1,25 @@
+model = "deepseek/deepseek-chat-v3-0324"
+name = "DeepSeek V3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2645
+
+  [cost.text.input.cache]
+  read = 0.14812
+
+[cost.text.output]
+price = 1.058
+
+[limit]
+context = 128_000
+output = 124_000

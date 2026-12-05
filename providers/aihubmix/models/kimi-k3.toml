@@ -1,0 +1,33 @@
+# AIHubMix model page documents Kimi K3 pricing, supported input modalities
+# (text, vision, video), and a 1M-token context window.
+# Source accessed 2026-07-27:
+# https://aihubmix.com/model/kimi-k3
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# Toggle: see provider.toml (Chat `reasoning_effort = none`, Messages `thinking.type = disabled`).
+last_updated = "2026-07-27"
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.3
+
+[cost.text.output]
+price = 15

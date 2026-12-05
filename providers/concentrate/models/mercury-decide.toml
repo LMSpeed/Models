@@ -1,0 +1,15 @@
+model = "inception/mercury-decide"
+schema = 2
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.02
+
+[cost.text.output]
+price = 0

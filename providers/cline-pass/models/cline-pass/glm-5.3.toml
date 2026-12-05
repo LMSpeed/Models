@@ -1,0 +1,23 @@
+# https://docs.cline.bot/getting-started/clinepass (accessed 2026-08-24)
+# Model ID cline-pass/glm-5.3; reference pricing matches glm-5.2 at $1.4 / $4.4 / $0.26 per 1M tokens (input/output/cache read).
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.4
+
+  [cost.text.input.cache]
+  read = 0.26
+
+[cost.text.output]
+price = 4.4

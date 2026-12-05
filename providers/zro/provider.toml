@@ -1,0 +1,7 @@
+api = "https://zro.moonmath.ai/v1"
+doc = "https://zro.moonmath.ai/"
+env = [ "ZRO_API_KEY" ]
+name = "Zro"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

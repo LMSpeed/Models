@@ -1,0 +1,18 @@
+model = "sakana/sakana-namazu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 1.9
+
+  [cost.text.input.cache]
+  read = 0.3
+
+[cost.text.output]
+price = 6

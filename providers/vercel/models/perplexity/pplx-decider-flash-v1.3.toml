@@ -1,0 +1,36 @@
+description = "Perplexity Decider Flash V1.3 is a multimodal decision model for high-volume classification, routing, labeling, and filtering. It evaluates text, structured JSON, and images against yes/no questions, custom choices, and ordered rubrics, returning typed answers with probabilities. It supports a 256K context window."
+family = "pplx-decider-flash"
+name = "Decider Flash V1.3"
+open_weights = false
+release_date = "2026-11-12"
+schema = 2
+type = "decision"
+
+[api.decisions]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.decisions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/decisions"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.01
+
+[cost.text.output]
+price = 0
+
+[cost.web_search]
+price = 1
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

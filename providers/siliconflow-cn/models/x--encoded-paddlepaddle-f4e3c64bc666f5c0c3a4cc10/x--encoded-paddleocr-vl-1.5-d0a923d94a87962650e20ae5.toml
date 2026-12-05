@@ -1,0 +1,37 @@
+# Prices: China pricing page https://siliconflow.cn/pricing (CNY per 1M tokens, accessed 2026-10-21),
+# converted to USD and rounded to 8 decimals. CNY→USD rate: 6.691314, 2026-10-21,
+# source: https://open.er-api.com/v6/latest/USD
+# CNY: input 0, output 0
+description = "Multimodal model for analyzing text, images, documents, and rich media"
+name = "PaddlePaddle/PaddleOCR-VL-1.5"
+open_weights = true
+provider_model_id = "PaddlePaddle/PaddleOCR-VL-1.5"
+release_date = "2026-01-29"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 16_384
+output = 16_384
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

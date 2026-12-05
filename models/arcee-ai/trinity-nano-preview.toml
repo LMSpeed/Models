@@ -1,0 +1,50 @@
+# Source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview
+# Sampling: open weights; the model card samples with temperature=0.5, top_k=50, top_p=0.95.
+description = "Experimental chat-tuned 6B MoE model with 1B active parameters for low-resource chat and instruction following"
+family = "trinity-nano"
+last_updated = "2026-05-28"
+license = "OpenMDW-1.1"
+name = "Trinity Nano Preview"
+open_weights = true
+release_date = "2025-12-01"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/arcee-ai/Trinity-Nano-Preview"
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://www.arcee.ai/blog/the-trinity-manifesto"
+
+[[links]]
+label = "License"
+type = "license"
+url = "https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/LICENSE"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+format = "safetensors"
+label = "Hugging Face"
+url = "https://huggingface.co/arcee-ai/Trinity-Nano-Preview"

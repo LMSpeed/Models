@@ -1,0 +1,23 @@
+# Effort: generationConfig.thinkingConfig.thinkingLevel = low|medium|high
+model = "google/gemini-4-argon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 0.375
+
+[cost.text.output]
+price = 10

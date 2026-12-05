@@ -1,0 +1,7 @@
+api = "https://inference.runanywhere.ai/v1"
+doc = "https://docs.runanywhere.ai/wally-cloud/api"
+env = [ "WALLY_API_KEY" ]
+name = "Wally"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

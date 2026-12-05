@@ -1,0 +1,33 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type image)
+# https://vercel.com/docs/ai-gateway/modalities/image-generation
+model = "openai/gpt-image-2.6-sunburst"
+schema = 2
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[capabilities.cache]
+implicit = true
+
+[cost.image.output]
+price = 30
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 1.25
+
+[modalities]
+input = [ "text" ]
+output = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/svg+xml",
+  "image/gif"
+]

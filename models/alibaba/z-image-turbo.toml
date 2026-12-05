@@ -1,0 +1,36 @@
+# Tongyi-MAI (Alibaba Group) model card: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo (license apache-2.0,
+#   pipeline text-to-image): 6B single-stream diffusion transformer, distilled from Z-Image to 8 NFEs.
+# Released 2025-11-26: https://github.com/Tongyi-MAI/Z-Image ("[2025-11-26] Z-Image-Turbo is released!")
+# Output stays generic `image`: the open weights produce pixels and the format is chosen by the host.
+description = "Distilled 6B text-to-image model with 8-step generation and bilingual English and Chinese text rendering"
+family = "z-image-turbo"
+license = "Apache 2.0"
+limit = { }
+name = "Z-Image-Turbo"
+open_weights = true
+release_date = "2025-11-26"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[[links]]
+type = "docs"
+url = "https://tongyi-mai.github.io/Z-Image-blog/"
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"

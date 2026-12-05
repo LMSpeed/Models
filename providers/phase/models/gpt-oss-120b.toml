@@ -1,0 +1,24 @@
+# Source: https://router.phase.xyz/v1/models (2026-11-12). Plus $0.001 fixed fee per call.
+# Reasoning control: the router forwards the OpenAI `reasoning_effort` request field to the upstream unchanged
+# (low | medium | high); other reasoning fields (`thinking`, `reasoning`) are not forwarded.
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.0385
+
+[cost.text.output]
+price = 0.1768
+
+[limit]
+output = 4_096

@@ -1,0 +1,17 @@
+# Reasoning controls verified against https://modelishub.com/v1 on 2026-08-02.
+#   Effort:        {"reasoning_effort": "<value>"}
+model = "anthropic/claude-fable-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 10
+
+[cost.text.output]
+price = 50

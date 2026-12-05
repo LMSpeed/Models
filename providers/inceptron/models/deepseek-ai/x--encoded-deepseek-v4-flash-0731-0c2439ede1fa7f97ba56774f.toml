@@ -1,0 +1,31 @@
+# Mid-conversation: Inceptron serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.inceptron.io
+model = "deepseek/deepseek-v4-flash-0731"
+provider_model_id = "deepseek-ai/DeepSeek-V4-Flash-0731"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.13
+
+  [cost.text.input.cache]
+  read = 0.027
+  write = 0
+
+[cost.text.output]
+price = 0.495
+
+[limit]
+context = 1_048_576
+output = 1_048_576

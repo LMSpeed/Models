@@ -1,0 +1,37 @@
+# Was a symlink to providers/llama/models/llama-3.3-70b-instruct.toml; replaced with a regular file
+# when the Llama API entries were deprecated. Text-only, so attachment is false (Vercel's catalog
+# lists input ["text"]: https://ai-gateway.vercel.sh/v1/models, checked 2026-10-21).
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+model = "meta/llama-3.3-70b-instruct"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.72
+
+[cost.text.output]
+price = 0.72
+
+[limit]
+output = 8_192

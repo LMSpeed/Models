@@ -1,0 +1,29 @@
+# Released 2025-11-25: https://bfl.ai/blog/flux-2, https://docs.bfl.ml/release-notes
+#   Inputs PNG, JPEG or WebP: https://docs.bfl.ml/llms-full.txt ("Images can be PNG, JPEG, or WebP")
+#   Output: output_format jpeg (default), png or webp (OutputFormat in https://api.bfl.ai/openapi.json)
+description = "Image generation and editing model with adjustable steps and guidance, tuned for typography"
+family = "flux-flex"
+limit = { }
+name = "FLUX.2 [flex]"
+open_weights = false
+release_date = "2025-11-25"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true

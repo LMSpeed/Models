@@ -1,0 +1,36 @@
+# Model card: https://ai.google.dev/gemma/docs/core/model_card_2 (mirrored at https://build.nvidia.com/google/gemma-2-2b-it:
+# text in, text out, "Context Length: 8,192 tokens", "Function Calling: Not supported"). Gemma 2 2B was released on
+# 2024-07-31 (https://developers.googleblog.com/en/smaller-safer-more-transparent-advancing-responsible-ai-with-gemma/).
+# No separate output cap is published, so output = context.
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Small open Gemma 2 instruction model for lightweight chat and on-device use"
+family = "gemma"
+license = "Gemma Terms of Use"
+name = "Gemma 2 2B IT"
+open_weights = true
+release_date = "2024-07-31"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/google/gemma-2-2b-it"

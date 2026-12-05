@@ -1,0 +1,7 @@
+api = "https://api.anyapi.ai/v1"
+doc = "https://docs.anyapi.ai"
+env = [ "ANYAPI_API_KEY" ]
+name = "AnyAPI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,35 @@
+model = "moonshotai/kimi-k3"
+name = "Kimi K3 (kimi-k3-fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 4.5
+
+  [cost.text.input.cache]
+  read = 0.45
+
+[cost.text.output]
+price = 22.5
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

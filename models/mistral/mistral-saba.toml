@@ -1,0 +1,30 @@
+# Lab metadata carried over from providers/openrouter/models/mistralai/mistral-saba.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# Sampling: temperature and top_p only; Mistral's chat API has no top_k (https://docs.mistral.ai/api/endpoint/chat; 400 "top_k sampling is not enabled for this model", 2026-10-19)
+description = "Mistral model for multilingual chat, reasoning, and tool-assisted workflows"
+family = "mistral"
+knowledge = "2024-09-30"
+name = "Saba"
+open_weights = false
+release_date = "2025-02-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 32_768
+output = 26_214
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

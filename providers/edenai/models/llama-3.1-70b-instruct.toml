@@ -1,0 +1,17 @@
+model = "meta/llama-3.1-70b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 131_072

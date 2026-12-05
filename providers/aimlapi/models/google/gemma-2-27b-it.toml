@@ -1,0 +1,14 @@
+model = "google/gemma-2-27b-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.6877
+
+[cost.text.output]
+price = 0.6877

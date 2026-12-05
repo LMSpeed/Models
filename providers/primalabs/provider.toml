@@ -1,0 +1,7 @@
+api = "https://api.primalabs.ai/v1"
+doc = "https://docs.primalabs.ai/inference/models"
+env = [ "PRIMALABS_API_KEY" ]
+name = "PrimaLabs"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

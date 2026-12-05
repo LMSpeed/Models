@@ -1,0 +1,49 @@
+# Toggle: reasoning.enabled = true|false
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+name = "Ternary Bonsai 2 9B"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-10-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.13
+
+[limit]
+context = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

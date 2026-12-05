@@ -1,0 +1,31 @@
+# https://cloud.tencent.com/document/product/1823/133515 (1,024 dimensions, 32K context, 30+ languages;
+#   doc first published with the TokenHub embedding launch, last updated 2026-07-07). Accessed 2026-11-08.
+# Weights are not published (no Hugging Face repository). Release month taken from the launch doc.
+description = "Lightweight Tencent text embedding model producing 1,024-dimensional vectors for large-scale retrieval"
+family = "kinfra-embedding"
+name = "Kinfra Text Embedding 0.6B"
+open_weights = false
+release_date = "2026-07"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_768

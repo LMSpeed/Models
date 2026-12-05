@@ -1,0 +1,39 @@
+# Modalities: image input but no video, per the model page ("Support image input: Supported",
+# https://www.siliconflow.com/models/qwen3-6-35b-a3b, 2026-10-21); image formats from the lab.
+# Prices: https://www.siliconflow.com/models/qwen3-6-35b-a3b and https://www.siliconflow.com/pricing (USD, 2026-10-21).
+model = "alibaba/qwen3.6-35b-a3b"
+provider_model_id = "Qwen/Qwen3.6-35B-A3B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.24
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+output = 262_144
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

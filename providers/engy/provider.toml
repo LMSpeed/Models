@@ -1,0 +1,7 @@
+api = "https://api.engy.ai/v1"
+doc = "https://engy.ai/pricing"
+env = [ "ENGY_API_KEY" ]
+name = "engy"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

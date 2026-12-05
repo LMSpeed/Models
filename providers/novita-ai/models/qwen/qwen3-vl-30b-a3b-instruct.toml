@@ -1,0 +1,23 @@
+# https://novita.ai/models/model-detail/qwen-qwen3-vl-30b-a3b-instruct
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20: mid turn 9,760 of 9,770 prompt tokens cached; usage.prompt_tokens_details.cached_tokens, reported here although no cache-read price is listed).
+model = "alibaba/qwen3-vl-30b-a3b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.7
+
+[limit]
+context = 131_072

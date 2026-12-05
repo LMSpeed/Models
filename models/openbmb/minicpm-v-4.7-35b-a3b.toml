@@ -1,0 +1,35 @@
+# Sources (accessed 2026-10-21): https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (Apache-2.0; image-text-to-text; Hub createdAt
+#   2026-10-07): single-image, multi-image and video understanding. The card lists no exact image or video formats.
+# Context 262,144: the AMD Token Factory deployment (the only host); tools and reasoning as that catalog reports.
+# Sampling: open weights, so temperature, top_p and top_k are runtime sampler settings on any host.
+description = "First MoE MiniCPM-V model for single-image, multi-image and video understanding"
+family = "minicpm-v"
+license = "Apache-2.0"
+name = "MiniCPM-V 4.7 35B-A3B"
+open_weights = true
+release_date = "2026-10-07"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B"

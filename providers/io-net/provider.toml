@@ -1,0 +1,8 @@
+api = "https://api.intelligence.io.solutions/api/v1"
+doc = "https://io.net/docs/guides/intelligence/io-intelligence"
+env = [ "IOINTELLIGENCE_API_KEY" ]
+icon = "ionet"
+name = "IO.NET"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

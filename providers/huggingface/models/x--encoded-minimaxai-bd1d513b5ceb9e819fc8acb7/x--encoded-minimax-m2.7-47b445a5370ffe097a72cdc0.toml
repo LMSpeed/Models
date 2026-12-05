@@ -1,0 +1,34 @@
+# Lab identity: https://huggingface.co/MiniMaxAI/MiniMax-M2.7
+# max_tokens_field: the router's Chat Completion API documents max_tokens and not max_completion_tokens (https://huggingface.co/docs/inference-providers/tasks/chat-completion, accessed 2026-10-24)
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+description = "MiniMax model for chat, coding, office work, and agentic tasks"
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+provider_model_id = "MiniMaxAI/MiniMax-M2.7"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+context = 196_608

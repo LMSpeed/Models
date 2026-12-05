@@ -1,0 +1,49 @@
+# Toggle: reasoning.enabled = true|false
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+name = "Mi:dm K 3.0 Pro"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-11-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.8
+
+[limit]
+context = 261_795
+output = 235_615
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,29 @@
+# Image input: GMI's model page shows an image_url Chat Completions example; PDF input isn't documented. https://docs.gmicloud.ai/model-quickstarts/text/anthropic-claude-opus-4-6 (2026-10-21)
+model = "anthropic/claude-opus-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 127_999
+  min = 1_024
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 25
+
+[limit]
+context = 409_600
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

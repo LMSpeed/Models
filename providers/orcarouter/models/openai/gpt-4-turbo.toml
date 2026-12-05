@@ -1,0 +1,14 @@
+model = "openai/gpt-4-turbo"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 10
+
+[cost.text.output]
+price = 30

@@ -1,0 +1,27 @@
+model = "sakana/fugu-ultra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 5.29
+
+  [cost.text.input.cache]
+  read = 0.529
+
+[cost.text.output]
+price = 31.74
+
+[limit]
+output = 128_000

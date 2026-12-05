@@ -1,0 +1,64 @@
+# Limit: max_input_tokens 600000 at https://api.concentrate.ai/v1/models, capped at the lab's
+# Decision model: Concentrate lists the chat model on OpenAI's Decisions API as a model of its own
+#   (https://concentrate.ai/docs/api-reference/endpoint/decisions). Decisions generates no text and bills no output
+#   tokens, and caches a shared prefix of 1,024+ tokens implicitly (https://developers.openai.com/api/docs/guides/decisions).
+model = "openai/gpt-6-luna"
+name = "GPT-6 Luna Decisions"
+omit = [ "limit.input", "limit.output" ]
+schema = 2
+type = "decision"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+
+[capabilities]
+structured_output = true
+temperature = false
+top_p = false
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+    [cost.text.input.cache.write]
+    30m = 0.125
+
+  [[cost.text.input.overrides]]
+  price = 0.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.02
+
+      [cost.text.input.overrides.cache.write]
+      30m = 0.25
+
+[cost.text.input.overrides.when.context]
+gte = 272_000
+
+[cost.text.output]
+price = 0
+
+  [[cost.text.output.overrides]]
+  price = 0
+
+[cost.text.output.overrides.when.context]
+gte = 272_000
+
+[limit]
+context = 600_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "decision" ]

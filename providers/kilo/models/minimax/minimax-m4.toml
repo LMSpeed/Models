@@ -1,0 +1,31 @@
+description = "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon..."
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+name = "MiniMax: MiniMax M4"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3.1
+
+[limit]
+output = 524_288
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

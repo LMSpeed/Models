@@ -1,0 +1,22 @@
+model = "moonshotai/kimi-k3"
+name = "Kimi K3 (SCX.ai)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 3.135
+
+  [cost.text.input.cache]
+  read = 0.319
+
+[cost.text.output]
+price = 15.675

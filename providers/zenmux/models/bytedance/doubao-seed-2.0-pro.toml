@@ -1,0 +1,62 @@
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+# Effort: Chat reasoning_effort = minimal|low|medium|high (https://docs.zenmux.ai/guide/advanced/reasoning.html).
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+model = "bytedance-seed/seed-2.0-pro"
+name = "Doubao-Seed-2.0-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "minimal", "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.09
+  storage = 0.0024
+
+  [[cost.text.input.overrides]]
+  price = 0.67
+
+    [cost.text.input.overrides.cache]
+    read = 0.14
+    storage = 0.0024
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 1.34
+
+    [cost.text.input.overrides.cache]
+    read = 0.27
+    storage = 0.0024
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+[cost.text.output]
+price = 2.24
+
+  [[cost.text.output.overrides]]
+  price = 3.36
+
+[cost.text.output.overrides.when.context]
+gt = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 6.71
+
+[cost.text.output.overrides.when.context]
+gt = 128_000
+
+[limit]
+output = 32_000

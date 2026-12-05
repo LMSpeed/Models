@@ -1,0 +1,7 @@
+api = "https://agentrouter.org/v1"
+doc = "https://agentrouter.org/docs/opencode.html"
+env = [ "AGENTROUTER_API_KEY" ]
+name = "AgentRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

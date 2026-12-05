@@ -1,0 +1,53 @@
+# Modalities: AI Gateway KlingAI video results are MP4 (https://vercel.com/docs/ai-gateway/modalities/video-generation/text-to-video)
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "kling"
+last_updated = "2025-12-21"
+limit = { }
+name = "Kling v2.6 Text-to-Video"
+open_weights = false
+release_date = "2025-12-03"
+schema = 2
+type = "video"
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.video.output]
+price = 0.042
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.07
+
+[cost.video.output.overrides.when.generate_audio]
+equals = false
+
+[cost.video.output.overrides.when.mode]
+equals = "pro"
+
+  [[cost.video.output.overrides]]
+  price = 0.14
+
+[cost.video.output.overrides.when.generate_audio]
+equals = true
+
+[cost.video.output.overrides.when.mode]
+equals = "pro"
+
+[modalities]
+input = [ "text" ]
+output = [ "video/mp4" ]

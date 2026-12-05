@@ -1,0 +1,40 @@
+# Prices: China pricing page https://siliconflow.cn/pricing (CNY per 1M tokens, accessed 2026-10-21),
+# converted to USD and rounded to 8 decimals. CNY→USD rate: 6.691314, 2026-10-21,
+# source: https://open.er-api.com/v6/latest/USD
+# CNY: input 1.5, output 4
+description = "Tool-capable chat model for instruction following and agentic application workflows"
+family = "seed-oss"
+last_updated = "2025-11-25"
+name = "ByteDance-Seed/Seed-OSS-36B-Instruct"
+open_weights = true
+provider_model_id = "ByteDance-Seed/Seed-OSS-36B-Instruct"
+release_date = "2025-09-04"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.22417122
+
+[cost.text.output]
+price = 0.59778991
+
+[limit]
+context = 262_000
+output = 262_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

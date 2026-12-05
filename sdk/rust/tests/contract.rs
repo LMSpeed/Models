@@ -1,185 +1,345 @@
-use lmspeed_models::Catalog;
+// @e2e sdk-http
+use lmspeed_models::{Catalog, Client, Filter, Resolution};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::sync::Arc;
+use std::time::Duration;
+
+const VALID: &str = include_str!("../../../fixtures/contracts/valid.json");
+const FUTURE: &str = include_str!("../../../fixtures/contracts/future-compatible.json");
+const RESOLVED: &str = include_str!("../../../fixtures/contracts/resolved.json");
+const RESOLUTION: &str = include_str!("../../../fixtures/contracts/resolution.json");
+const MODEL: &str = "openai/gpt-5.6-sol";
+const PATHS: [&str; 5] = [
+    "/v2/models/openai/gpt-5.6-sol.json",
+    "/v2/providers/openai.json",
+    "/v2/index.json",
+    "/v2/models.json",
+    "/v2/api.json",
+];
+
 #[test]
-fn user_loads_the_shared_catalogue_before_resolving_model_identity() {
-    // Given the exact same cross-language catalogue used by every SDK.
-    let raw = include_str!("../testdata/valid.json");
-    // When a consumer loads it without a network connection.
-    let result = Catalog::from_json(raw);
-    // Then the valid model catalogue is available for offline reads.
-    assert!(result.is_ok(), "valid shared contract was rejected");
-}
-#[test]
-fn user_resolves_every_shared_alias_case_without_network_access() {
-    // Given the shared model directory, nulls and source-specific alias cases.
-    let catalog = Catalog::from_json(include_str!("../testdata/valid.json")).unwrap();
-    let cases: serde_json::Value =
-        serde_json::from_str(include_str!("../testdata/resolution.json")).unwrap();
-    // When each registered or ambiguous name is resolved offline.
-    for case in cases.as_array().unwrap() {
-        let result =
-            catalog.resolve_model_id(case["input"].as_str().unwrap(), case["namespace"].as_str());
-        // Then every language sees the same canonical model or candidate set.
-        assert_eq!(result.status, case["status"].as_str().unwrap());
-        if let Some(id) = case["canonicalId"].as_str() {
-            assert_eq!(result.canonical_id.as_deref(), Some(id));
-        }
-        if case["candidates"].is_array() {
-            assert_eq!(
-                serde_json::to_value(result.candidates).unwrap(),
-                case["candidates"]
-            );
+fn user_resolves_exact_and_scoped_names_offline() {
+    // Given a v2 catalog and case-sensitive alias names across namespaces.
+    let catalog = Catalog::from_json_with_base(VALID, "https://example.org/catalog/").unwrap();
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct Case {
+        input: String,
+        namespace: Option<String>,
+        status: String,
+        canonical_id: Option<String>,
+        #[serde(default)]
+        candidates: Vec<String>,
+    }
+    for case in serde_json::from_str::<Vec<Case>>(RESOLUTION).unwrap() {
+        // When the user resolves each name.
+        let result = catalog.resolve_model_id(&case.input, case.namespace.as_deref());
+        // Then the resolved ID, ambiguity, or missing status matches the case.
+        match case.status.as_str() {
+            "resolved" => assert_eq!(
+                result,
+                Resolution::Resolved(case.canonical_id.as_deref().unwrap())
+            ),
+            "ambiguous" => assert_eq!(result, Resolution::Ambiguous(&case.candidates)),
+            "not_found" => assert_eq!(result, Resolution::NotFound),
+            _ => panic!("Unknown fixture status"),
         }
     }
-    let model = catalog.get("Example LLM", None).unwrap();
+    assert_eq!(catalog.get_model("Shared", None), None);
     assert_eq!(
-        model.specs.text.as_ref().unwrap().context_window_tokens,
-        Some(0.0)
-    );
-    assert_eq!(model.specs.text.as_ref().unwrap().max_output_tokens, None);
-    assert_eq!(model.capabilities.reasoning, Some(false));
-    assert_eq!(model.knowledge_cutoff.as_deref(), Some("2026-01"));
-}
-#[tokio::test]
-async fn user_revalidates_real_http_and_keeps_the_loaded_revision_after_failure() {
-    use lmspeed_models::{Client, Filter};
-    use std::time::Duration;
-    // Given an HTTP success boundary verified against the static preview.
-    let base = match std::env::var("MODEL_TEST_BASE_URL") {
-        Ok(value) => value,
-        Err(_) => return,
-    };
-    let mut client = Client::new(format!("{base}/valid"), Duration::from_secs(30)).unwrap();
-    // When the caller explicitly refreshes, revalidates and loads metadata.
-    assert_eq!(client.refresh().await.unwrap().revision(), 1);
-    assert_eq!(client.refresh().await.unwrap().revision(), 1);
-    assert_eq!(
-        client.get("Example LLM", None).await.unwrap().id,
-        "fixture-llm"
-    );
-    client.logos().await.unwrap();
-    assert_eq!(client.coverage().await.unwrap()["revision"], 1);
-    // Then nulls, source references, icon fallbacks and offline filters remain consistent.
-    let catalog = client.current().unwrap();
-    assert_eq!(
-        catalog.icon_info("Example LLM", None).unwrap()["fallback"],
-        true
+        catalog.get_model("Shared", Some("example")).unwrap()["name"],
+        "Contract Chat"
     );
     assert_eq!(
-        catalog
-            .sources("Example LLM", Some("/specs/text/contextWindowTokens"), None)
-            .unwrap()
-            .len(),
-        1
+        catalog.icon_url("default").unwrap(),
+        "https://example.org/catalog/v2/logos/default.svg"
+    );
+    assert_eq!(
+        catalog.filter_models(Filter {
+            model_type: Some("image"),
+            input: Some("text"),
+            output: Some("image"),
+            developer_id: Some("lab"),
+            ..Filter::default()
+        })[0]["name"],
+        "Contract Image"
     );
     assert!(catalog
-        .sources("Example LLM", Some("/missing"), None)
-        .unwrap()
-        .is_empty());
-    assert!(catalog
-        .upstream_facts("Example LLM", None)
-        .unwrap()
-        .is_empty());
-    assert_eq!(
-        catalog
-            .filter(Filter {
-                task: Some("text-generation"),
-                input: Some("image"),
-                output: Some("text"),
-                developer_id: Some("fixture-lab")
-            })
-            .len(),
-        1
-    );
-    assert!(catalog
-        .filter(Filter {
-            task: Some("missing"),
-            ..Default::default()
+        .filter_models(Filter {
+            status: Some("missing"),
+            ..Filter::default()
         })
         .is_empty());
-    assert!(catalog
-        .filter(Filter {
-            input: Some("missing"),
-            ..Default::default()
-        })
-        .is_empty());
-    assert!(catalog
-        .filter(Filter {
-            output: Some("missing"),
-            ..Default::default()
-        })
-        .is_empty());
-    assert!(catalog
-        .filter(Filter {
-            developer_id: Some("missing"),
-            ..Default::default()
-        })
-        .is_empty());
-    assert_eq!(
-        catalog.icon_url("Example LLM", None).unwrap(),
-        format!("{base}/valid/v1/models/fixture-llm.svg")
-    );
-    assert_eq!(catalog.get("shared", None).unwrap_err().code, "ambiguous");
-    assert_eq!(catalog.get("missing", None).unwrap_err().code, "not_found");
-    let mut flaky = Client::new(format!("{base}/flaky-rust"), Duration::from_secs(30)).unwrap();
-    flaky.refresh().await.unwrap();
-    assert_eq!(flaky.refresh().await.unwrap_err().code, "invalid_json");
-    assert_eq!(flaky.current().unwrap().revision(), 1);
-    for (path, code) in [
-        ("missing", "not_found"),
-        ("invalid", "invalid_json"),
-        ("incompatible", "schema_incompatible"),
-        ("bad-hash", "invalid_contract"),
-    ] {
-        let mut client = Client::new(format!("{base}/{path}"), Duration::from_secs(30)).unwrap();
-        assert_eq!(client.refresh().await.unwrap_err().code, code);
-    }
-    let mut slow = Client::new(format!("{base}/slow"), Duration::from_millis(5)).unwrap();
-    assert_eq!(slow.refresh().await.unwrap_err().code, "timeout");
-    let mut extended = Client::new(format!("{base}/extension"), Duration::from_secs(30)).unwrap();
-    assert_eq!(extended.refresh().await.unwrap().revision(), 1);
 }
 
 #[test]
-fn user_reads_actual_static_catalogue() {
-    // Given the actual SSG dataset supplied by the SDK integration launcher.
-    let Ok(path) = std::env::var("MODELS_DATA_FILE") else {
-        return;
-    };
-    let raw = std::fs::read_to_string(path).unwrap();
-    // When an offline Rust consumer loads the complete exported catalogue.
-    let catalog = lmspeed_models::Catalog::from_json(&raw).unwrap();
-    // Then all canonical source identities resolve with the declared model count.
+fn user_sees_compiler_inheritance_with_shared_fields_and_omissions() {
+    // Given both the normalized data and compiler-resolved provider listings.
+    let catalog = Catalog::from_json(VALID).unwrap();
+    let resolved: Value = serde_json::from_str(RESOLVED).unwrap();
+    // When the user reads the provider's models.
+    let models = &catalog.get_provider("host").unwrap().models;
+    // Then defaults, shared values, local overrides, and omissions match in full.
+    assert_eq!(serde_json::to_value(models).unwrap(), resolved);
     assert_eq!(
-        catalog.snapshot.counts.models as usize,
-        catalog.snapshot.data.models.len()
+        catalog.get_model("lab/chat", None).unwrap()["limit"]["image"],
+        json!({"max_bytes": 4096})
     );
-    for alias in &catalog.snapshot.data.aliases.models {
+    assert_eq!(catalog.get_provider_model("missing", "main"), None);
+    let mut invalid: Value = serde_json::from_str(VALID).unwrap();
+    invalid["providers"]["host"]["models"]["main"]["shared"] = json!([100]);
+    assert!(Catalog::from_json(&invalid.to_string())
+        .unwrap_err()
+        .to_string()
+        .contains("invalid shared override"));
+}
+
+#[test]
+fn user_reads_future_catalog_values() {
+    // Given future data with enum and nested extension fields.
+    let catalog = Catalog::from_json(FUTURE).unwrap();
+    // When the user reads the world model and its provider listing.
+    let model = catalog.get_model("World", Some("example")).unwrap();
+    let hosted = catalog.get_provider_model("host", "world").unwrap();
+    // Then new values deserialize as ordinary JSON strings and fields.
+    assert_eq!(model["type"], "3d-world");
+    assert_eq!(model["status"], "quantum-preview");
+    assert_eq!(model["release_date"], "2099-01-01");
+    assert_eq!(model["modalities"]["output"], json!(["volumetric-world"]));
+    assert_eq!(
+        model["capabilities"]["service_tier"],
+        json!(["orbital-priority"])
+    );
+    assert_eq!(
+        model["capabilities"]["reasoning"]["effort"],
+        json!(["world-scale"])
+    );
+    assert_eq!(model["links"][0]["type"], "world-gallery");
+    assert_eq!(hosted["recommended_api"], "world-streams");
+    let api = &hosted["api"]["world-streams"];
+    assert_eq!(api["compatibility"]["reasoning_field"], "spatial_reasoning");
+    let extension = json!({"layers": [{"coordinates": [1, 2, 3]}]});
+    for fields in [
+        model,
+        model["capabilities"].as_object().unwrap(),
+        model["limit"].as_object().unwrap(),
+        hosted["cost"].as_object().unwrap(),
+        api.as_object().unwrap(),
+        &catalog.get_provider("host").unwrap().fields,
+    ] {
+        assert_eq!(fields["future_geometry"], extension);
+    }
+}
+
+#[test]
+fn user_gets_an_error_for_an_invalid_catalog() {
+    // Given invalid JSON, an old major, or missing v2 maps.
+    let invalid = [
+        "{",
+        "null",
+        r#"{"schemaVersion":1}"#,
+        r#"{"schemaVersion":2,"models":[]}"#,
+    ];
+    // When the user opens each document.
+    // Then every invalid skeleton is rejected.
+    for raw in invalid {
+        assert!(Catalog::from_json(raw).is_err());
+    }
+    assert!(Catalog::from_json(VALID).unwrap().icon_url("..").is_err());
+}
+
+struct Fixture {
+    base: String,
+    http: reqwest::Client,
+}
+
+impl Fixture {
+    fn new(group: &str) -> Self {
+        let base = format!("{}/{group}", std::env::var("MODEL_TEST_BASE_URL").unwrap());
+        Self {
+            base,
+            http: reqwest::Client::builder()
+                .timeout(Duration::from_secs(10))
+                .build()
+                .unwrap(),
+        }
+    }
+
+    fn client(&self) -> Client {
+        Client::new(&self.base, Duration::from_secs(10)).unwrap()
+    }
+
+    async fn control(&self, mode: &str) {
+        self.http
+            .post(format!("{}/__control?{mode}", self.base))
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap();
+    }
+
+    async fn wait(&self, count: usize) {
+        self.http
+            .get(format!("{}/__wait?count={count}", self.base))
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap();
+    }
+
+    async fn stats(&self) -> Value {
+        self.http
+            .get(format!("{}/__stats", self.base))
+            .send()
+            .await
+            .unwrap()
+            .json()
+            .await
+            .unwrap()
+    }
+}
+
+#[tokio::test]
+async fn user_loads_each_compiled_endpoint_once_per_flight() {
+    // Given the real corpus over HTTP with five held responses.
+    let fixture = Fixture::new("rust-endpoints");
+    let client = fixture.client();
+    fixture.control("hold").await;
+    let load = || async {
+        let (card, provider, index, models, catalog) = tokio::join!(
+            client.fetch_model(MODEL),
+            client.fetch_provider("openai"),
+            client.fetch_index(),
+            client.fetch_models(),
+            client.refresh()
+        );
+        (
+            card.unwrap(),
+            provider.unwrap(),
+            index.unwrap(),
+            models.unwrap(),
+            catalog.unwrap(),
+        )
+    };
+    // When two groups of readers request the resources simultaneously.
+    let (original, duplicate, ()) = tokio::join!(load(), load(), async {
+        fixture.wait(5).await;
+        fixture.control("").await;
+    });
+    // Then each endpoint receives a single request and supports independent 304s.
+    let (card, provider, index, models, catalog) = &original;
+    assert_eq!(card.fields["name"], "GPT-5.6 Sol");
+    assert!(card.providers.iter().any(|id| id == "openai"));
+    assert_eq!(
+        catalog.get_provider_model("openai", "gpt-5.6-sol").unwrap(),
+        &provider.models["gpt-5.6-sol"]
+    );
+    assert_eq!(
+        index.providers["openai"]["modelCount"],
+        provider.models.len() as u64
+    );
+    assert_eq!(
+        catalog.get_model(MODEL, None).unwrap(),
+        &models.models[MODEL]
+    );
+    let first_stats = fixture.stats().await;
+    assert_eq!(first_stats.as_object().unwrap().len(), PATHS.len());
+    for path in PATHS {
         assert_eq!(
-            catalog
-                .resolve_model_id(&alias.value, Some(&alias.namespace))
-                .canonical_id
-                .as_deref(),
-            Some(alias.canonical_id.as_str())
+            first_stats[path],
+            json!({"requests":1,"notModified":0}),
+            "{path}"
         );
     }
+    let cached = load().await;
+    for other in [duplicate, cached] {
+        assert!(Arc::ptr_eq(card, &other.0));
+        assert!(Arc::ptr_eq(provider, &other.1));
+        assert!(Arc::ptr_eq(index, &other.2));
+        assert!(Arc::ptr_eq(models, &other.3));
+        assert!(Arc::ptr_eq(catalog, &other.4));
+    }
+    let stats = fixture.stats().await;
+    for path in PATHS {
+        assert_eq!(stats[path], json!({"requests":2,"notModified":1}), "{path}");
+    }
+    assert_eq!(
+        client.fetch_provider("anthropic").await.unwrap().id,
+        "anthropic"
+    );
+    assert_eq!(
+        client.fetch_model("openai/gpt-5-mini").await.unwrap().id,
+        "openai/gpt-5-mini"
+    );
 }
 
 #[tokio::test]
-async fn user_keeps_newer_loaded_specs_when_the_source_regresses() {
-    // Given a real HTTP source serving a newer snapshot before an older valid revision.
-    let base = std::env::var("MODEL_TEST_BASE_URL").unwrap();
-    let mut client = lmspeed_models::Client::new(
-        format!("{base}/rewind-rust"),
-        std::time::Duration::from_secs(5),
-    )
-    .unwrap();
-    let previous = client.refresh().await.unwrap().revision();
-    // When the caller explicitly refreshes across that regression.
-    let error = client
-        .refresh()
+async fn user_keeps_the_last_catalog_after_refresh_failure() {
+    // Given a loaded catalog with a cached ETag.
+    let fixture = Fixture::new("rust-retention");
+    let client = fixture.client();
+    assert!(client.current().is_none());
+    let original = client.refresh().await.unwrap();
+    // When the server returns an HTTP error, bad JSON, or an incompatible schema.
+    for fault in ["http", "json", "schema"] {
+        fixture.control(&format!("fault={fault}")).await;
+        assert!(client.refresh().await.is_err());
+        // Then the previous catalog and conditional request remain available.
+        assert!(Arc::ptr_eq(&original, &client.current().unwrap()));
+    }
+    fixture.control("").await;
+    assert!(Arc::ptr_eq(&original, &client.refresh().await.unwrap()));
+    assert_eq!(
+        fixture.stats().await[PATHS[4]],
+        json!({"requests":5,"notModified":1})
+    );
+    assert!(client
+        .fetch_model("openai/nonexistent")
         .await
-        .expect_err("A revision regression must be explicit");
-    // Then the loaded catalogue stays available and the failure is distinguishable.
-    assert_eq!(error.code, "revision_mismatch");
-    assert_eq!(client.current().unwrap().revision(), previous);
+        .unwrap_err()
+        .to_string()
+        .contains("404"));
+    assert!(client.fetch_model("noncanonical").await.is_err());
+    assert!(client.fetch_provider("..").await.is_err());
+}
+
+#[tokio::test]
+async fn user_can_cancel_one_subscriber_and_use_timeouts() {
+    // Given two tasks waiting for the same HTTP response.
+    let fixture = Fixture::new("rust-cancel");
+    let client = Arc::new(fixture.client());
+    fixture.control("hold").await;
+    let first = tokio::spawn({
+        let client = client.clone();
+        async move { client.fetch_model(MODEL).await }
+    });
+    // When one subscriber cancels after the shared request reaches the server.
+    let (survivor, ()) = tokio::join!(client.fetch_model(MODEL), async {
+        fixture.wait(1).await;
+        first.abort();
+        assert!(first.await.unwrap_err().is_cancelled());
+        fixture.control("").await;
+    });
+    // Then the other subscriber receives the response without another request.
+    assert_eq!(survivor.unwrap().id, MODEL);
+    assert_eq!(
+        fixture.stats().await[PATHS[0]],
+        json!({"requests":1,"notModified":0})
+    );
+
+    fixture.control("hold").await;
+    let timed = Client::new(&fixture.base, Duration::from_millis(50)).unwrap();
+    assert!(timed.fetch_index().await.is_err());
+    let lone = tokio::spawn({
+        let client = client.clone();
+        async move { client.fetch_provider("openai").await }
+    });
+    fixture.wait(1).await;
+    lone.abort();
+    assert!(lone.await.unwrap_err().is_cancelled());
+    fixture.control("").await;
+    assert_eq!(client.fetch_provider("openai").await.unwrap().id, "openai");
 }

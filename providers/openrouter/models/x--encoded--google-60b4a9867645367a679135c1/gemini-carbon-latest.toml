@@ -1,0 +1,63 @@
+description = "Gemini multimodal model for text, image, audio, video, and document tasks"
+family = "gemini"
+name = "Gemini Carbon Latest"
+open_weights = false
+provider_model_id = "~google/gemini-carbon-latest"
+recommended_api = "chat-completions"
+release_date = "2026-11-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.audio.input]
+price = 4
+
+  [cost.audio.input.cache]
+  read = 0.2
+
+[cost.image.input]
+price = 4
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 0.375
+
+[cost.text.output]
+price = 20
+reasoning = 20
+
+[cost.web_search]
+price = 14
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "audio", "application/pdf", "image", "text", "video" ]
+output = [ "text" ]

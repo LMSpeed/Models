@@ -1,0 +1,25 @@
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.74
+
+  [cost.text.input.cache]
+  read = 0.145
+
+[cost.text.output]
+price = 3.48
+
+[limit]
+context = 1_002_000
+output = 128_000

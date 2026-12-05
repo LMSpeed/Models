@@ -1,0 +1,7 @@
+api = "https://api.sparrowcodes.com/v1"
+doc = "https://sparrowcodes.com/models"
+env = [ "SPARROWCODES_API_KEY" ]
+name = "SparrowCodes"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

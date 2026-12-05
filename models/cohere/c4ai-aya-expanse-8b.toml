@@ -1,0 +1,32 @@
+# https://huggingface.co/CohereLabs/aya-expanse-8b
+description = "Compact open multilingual model optimized for generation across 23 languages"
+family = "aya"
+license = "CC-BY-NC-4.0"
+name = "Aya Expanse 8B"
+open_weights = true
+release_date = "2024-10-24"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_000
+output = 4_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/aya-expanse-8b"

@@ -1,0 +1,25 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# base_model: the FlashX lab entry (models/zhipuai/glm-5.3-flashx.toml); name, description and release_date come from it.
+model = "zhipuai/glm-5.3-flashx"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.37
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 1.25

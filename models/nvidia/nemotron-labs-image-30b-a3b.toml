@@ -1,0 +1,28 @@
+capabilities = { }
+license = "NVIDIA License. Section 3.3 limits use of the Work and derivative works to non-commercial research or evaluation. NVIDIA and its affiliates may use them commercially."
+name = "Nemotron-Labs-Image-30B-A3B"
+open_weights = true
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[parameters]
+active_billions = 3
+total_billions = 30
+
+[[sources]]
+checked_at = "2026-11-25"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"

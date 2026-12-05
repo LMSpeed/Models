@@ -1,0 +1,37 @@
+# Budget: thinking_budget (integer reasoning tokens, 128..32768) — SiliconFlow documents
+# thinking_budget for all reasoning models; enable_thinking is not enumerated for MiniMax
+# models on this host, so no toggle.
+# Sources: https://www.siliconflow.com/models (2026-09-08),
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+# SiliconFlow serves image input but not video for this model
+# (model page "Support image input: Yes"): https://www.siliconflow.com/models/minimax-m3
+# Image formats are the lab's.
+model = "minimax/x--encoded-minimax-m3-677d5437ab215c8698595178"
+provider_model_id = "MiniMaxAI/MiniMax-M3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+output = 131_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

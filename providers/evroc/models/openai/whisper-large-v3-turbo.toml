@@ -1,0 +1,17 @@
+# per audio minute
+# API: POST https://models.think.evroc.com/v1/audio/transcriptions (https://docs.evroc.com/products/think/openai-compatibility.html)
+model = "openai/whisper-large-v3-turbo"
+schema = 2
+
+[api.transcriptions.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/protocols/openai-transcription"
+
+[cost.audio.output]
+price = 2.3
+
+[cost.text.input]
+price = 0.0023
+
+[cost.text.output]
+price = 0.0023

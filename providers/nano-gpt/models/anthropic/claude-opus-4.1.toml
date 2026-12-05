@@ -1,0 +1,29 @@
+model = "anthropic/claude-opus-4-1"
+name = "Claude 4.1 Opus"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 15
+
+  [cost.text.input.cache]
+  read = 1.5
+  write = 18.75
+
+[cost.text.output]
+price = 75
+
+[limit]
+input = 200_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

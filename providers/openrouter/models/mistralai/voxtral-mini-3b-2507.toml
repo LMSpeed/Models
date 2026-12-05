@@ -1,0 +1,35 @@
+# Synced from https://openrouter.ai/api/v1/models?output_modalities=transcription
+# Input: wav, mp3, flac, m4a, ogg, webm, aac ("varies by provider"). Priced per second of input
+# audio, or per token when pricing.completion is set.
+# https://openrouter.ai/docs/guides/overview/multimodal/stt
+# Route: the open-weight chat model served on OpenRouter's transcription endpoint (DeepInfra, bf16, per
+#   /api/v1/models/{id}/endpoints), so the overrides follow that endpoint: audio in, text out, no tools,
+#   temperature only (https://openrouter.ai/docs/api/api-reference/stt/create-transcription). Audio formats
+#   are the lab's; context 0 is what OpenRouter's catalog reports for the endpoint.
+limit = { }
+model = "mistral/voxtral-mini-3b-2507"
+omit = [ "limit.context", "limit.output" ]
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://openrouter.ai/api/v1"
+
+  [api.transcriptions.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/protocols/openai-transcription"
+
+[capabilities]
+top_k = false
+top_p = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0.0000166667
+unit = "second"
+
+[modalities]
+input = [ "audio/wav", "audio/mpeg" ]
+output = [ "text" ]

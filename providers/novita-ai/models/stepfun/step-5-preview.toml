@@ -1,0 +1,45 @@
+# https://novita.ai/models/model-detail/stepfun-step-5-preview
+# Pricing/limits: Input $1, Cache Read $0.1, Output $2.7 per 1M tokens; 977K context, 63K max output.
+# https://platform.stepfun.ai/docs/en/guides/models/step-5-preview
+# Native: 1M context, 64k max output; reasoning_effort = low|medium|high.
+# Effort: reasoning_effort = low|medium|high (native baseline)
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "stepfun/step-5-preview"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.7
+
+[limit]
+output = 64_000

@@ -1,0 +1,40 @@
+# Audio MIME types: OpenAI's audio API file formats (flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm), as in whisper-1:
+# https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create
+# The open-source whisper package decodes audio with ffmpeg and publishes no narrower list.
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+family = "whisper"
+name = "Whisper Large v3 Turbo"
+open_weights = true
+release_date = "2024-10-01"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 448
+output = 448
+
+[modalities]
+input = [
+  "audio/flac",
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/wav",
+  "audio/webm"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openai/whisper-large-v3-turbo"

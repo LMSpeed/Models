@@ -1,0 +1,46 @@
+# Effort: reasoning_effort = none|low|medium|high|xhigh|max
+# Source: https://zenmux.ai/api/frontend/model/listByFilter (accessed 2026-09-25)
+# https://zenmux.ai/docs/api/openai/openai-list-models.html
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+model = "openai/gpt-6-sol"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gte = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gte = 272_000

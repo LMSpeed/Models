@@ -1,297 +1,466 @@
-import {
-  loadCompatibleSnapshot,
-  type Model,
-  type Resolution,
-  resolveModelId,
-  type Snapshot,
-} from '../../../packages/core/src/index';
-
-export type {
+import type {
+  Fields,
   Model,
-  Resolution,
-  Snapshot,
-} from '../../../packages/core/src/index';
-export const SDK_VERSION = '0.1.1';
-export type ErrorCode =
-  | 'not_found'
-  | 'ambiguous'
-  | 'network'
-  | 'timeout'
-  | 'cancelled'
-  | 'invalid_json'
-  | 'invalid_contract'
-  | 'schema_incompatible'
-  | 'not_loaded'
-  | 'revision_mismatch';
-export class ModelsError extends Error {
-  constructor(
-    public readonly code: ErrorCode,
-    message: string,
-    public readonly candidates: string[] = [],
-  ) {
-    super(message);
-    this.name = 'ModelsError';
-  }
-}
-export type Filter = {
-  task?: string;
+  ModelCard,
+  Models,
+  NormalizedCatalog,
+  Provider,
+  ProviderIndex,
+  ProviderModel,
+} from './types';
+
+export type * from './types';
+export const SDK_VERSION = '0.2.0';
+export const SCHEMA_VERSION = 2;
+export const DEFAULT_URL = 'https://models.lmspeed.net';
+
+export type Resolution =
+  | { status: 'resolved'; canonicalId: string }
+  | { status: 'not_found' | 'ambiguous'; candidates: readonly string[] };
+
+export interface Filter {
+  type?: string;
+  status?: string;
   input?: string;
   output?: string;
   developerId?: string;
-};
-export type LogoInfo = {
-  modelId: string;
-  key: string | null;
-  level: string;
-  fallback: boolean;
-  source: string;
-  version: string;
-  sha256: string;
-};
-export type LogoIndex = {
-  schemaVersion: number;
-  revision: number;
-  models: Record<string, LogoInfo>;
-};
-export class Catalog {
-  private logos?: LogoIndex;
-  private constructor(
-    public readonly snapshot: Snapshot,
-    public readonly baseUrl = 'https://models.lmspeed.net',
-  ) {}
-  static async fromJson(
-    input: unknown,
-    baseUrl = 'https://models.lmspeed.net',
-  ): Promise<Catalog> {
-    let raw: unknown = input;
-    if (typeof input === 'string') {
-      try {
-        raw = JSON.parse(input);
-      } catch {
-        throw new ModelsError('invalid_json', 'Catalogue is not valid JSON');
-      }
-    }
-    if (
-      typeof raw === 'object' &&
-      raw !== null &&
-      'schemaVersion' in raw &&
-      raw.schemaVersion !== 1
-    )
-      throw new ModelsError(
-        'schema_incompatible',
-        'Unsupported schema major version',
-      );
-    try {
-      return new Catalog(
-        await loadCompatibleSnapshot(raw),
-        baseUrl.replace(/\/+$/, ''),
-      );
-    } catch (error) {
-      throw new ModelsError(
-        'invalid_contract',
-        `Invalid model catalogue: ${String(error)}`,
-      );
-    }
+}
+
+function isRecord(value: unknown): value is Fields {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function record(value: unknown): Fields {
+  if (!isRecord(value)) throw new TypeError('Expected a JSON object');
+  return value;
+}
+
+function own<T>(
+  values: Readonly<Record<string, T>>,
+  key: string,
+): T | undefined {
+  return Object.hasOwn(values, key) ? values[key] : undefined;
+}
+
+function envelope(value: unknown): Fields {
+  const data = record(value);
+  if (data.schemaVersion !== SCHEMA_VERSION) {
+    throw new TypeError('Expected schemaVersion 2');
   }
-  get revision() {
-    return this.snapshot.revision;
-  }
-  get dataUpdatedAt() {
-    return this.snapshot.dataUpdatedAt;
-  }
-  get models() {
-    return this.snapshot.data.models;
-  }
-  resolveModelId(value: string, namespace?: string): Resolution {
-    return resolveModelId(this.snapshot.data, value, namespace);
-  }
-  get(value: string, namespace?: string): Model {
-    const resolution = this.resolveModelId(value, namespace);
-    if (resolution.status !== 'resolved')
-      throw new ModelsError(
-        resolution.status,
-        `${resolution.status}: ${value}`,
-        resolution.candidates,
-      );
-    return this.models[resolution.canonicalId];
-  }
-  filter(filter: Filter): Model[] {
-    return Object.values(this.models).filter(
-      (model) =>
-        (!filter.task || model.tasks.includes(filter.task)) &&
-        (!filter.input || model.modalities.input?.includes(filter.input)) &&
-        (!filter.output || model.modalities.output?.includes(filter.output)) &&
-        (!filter.developerId || model.developerId === filter.developerId),
+  return data;
+}
+
+function modelsDocument(value: unknown): Models {
+  const data = envelope(value);
+  for (const key of ['models', 'developers', 'aliases', 'counts'])
+    record(data[key]);
+  return data as Models;
+}
+
+function shard(value: unknown, id: string): Fields {
+  const data = record(value);
+  // The compiler emits bare shards. Check the version if a publisher supplies it.
+  if (data.schemaVersion !== undefined) envelope(data);
+  if (data.id !== id) throw new TypeError(`Expected shard ${id}`);
+  return data;
+}
+
+function merge(base: Fields, override: Fields): Fields {
+  const entries = new Map(Object.entries(base));
+  for (const [key, value] of Object.entries(override)) {
+    if (value === undefined) continue;
+    const previous = entries.get(key);
+    entries.set(
+      key,
+      isRecord(previous) &&
+        isRecord(value) &&
+        (value.supported === undefined ||
+          value.supported === previous.supported) &&
+        (value.type === undefined || value.type === previous.type)
+        ? merge(previous, value)
+        : value,
     );
   }
-  iconUrl(value: string, namespace?: string): string {
-    return `${this.baseUrl}/v1/models/${encodeURIComponent(this.get(value, namespace).id)}.svg`;
-  }
-  sources(value: string, field?: string, namespace?: string) {
-    const sources = this.get(value, namespace).sources;
-    return field
-      ? sources.filter((source) =>
-          source.fields.some(
-            (path) => path === field || field.startsWith(`${path}/`),
-          ),
-        )
-      : sources;
-  }
-  upstreamFacts(value: string, namespace?: string) {
-    return this.get(value, namespace).upstreamFacts?.modelsDev ?? [];
-  }
-  attachLogos(logos: LogoIndex): void {
-    if (logos.schemaVersion !== 1)
-      throw new ModelsError('schema_incompatible', 'Unsupported logo schema');
-    if (logos.revision !== this.revision)
-      throw new ModelsError(
-        'revision_mismatch',
-        'Logo metadata belongs to another data revision',
+  return Object.fromEntries(entries);
+}
+
+function omitAtPath(base: Fields, [key, ...rest]: string[]): Fields {
+  if (!key || !Object.hasOwn(base, key)) return base;
+  const { [key]: value, ...other } = base;
+  if (!rest.length) return other;
+  if (!isRecord(value)) return base;
+  const child = omitAtPath(value, rest);
+  return Object.keys(child).length ? { ...other, [key]: child } : other;
+}
+
+export function resolveProviderModel(
+  catalog: Pick<NormalizedCatalog, 'models' | 'providers'>,
+  providerId: string,
+  providerModelId: string,
+): ProviderModel | undefined {
+  const provider = own(catalog.providers, providerId);
+  const entry = provider && own(provider.models, providerModelId);
+  if (!provider || !entry) return undefined;
+  const base = entry.model ? own(catalog.models, entry.model) : undefined;
+  const fields: Fields = base ?? {};
+  const { schema: _schema, ...canonical } = fields;
+  const {
+    schema: _entrySchema,
+    provider_model_id: _externalId,
+    omit,
+    shared,
+    ...local
+  } = entry;
+  const overrides: Fields = Object.create(null);
+  for (const ref of shared ?? []) {
+    const value =
+      Array.isArray(provider.shared) && Number.isSafeInteger(ref) && ref >= 0
+        ? provider.shared[ref]
+        : undefined;
+    if (!value)
+      throw new Error(
+        `Invalid shared override ${ref} for ${providerId}/${providerModelId}`,
       );
-    this.logos = logos;
+    Object.assign(overrides, value);
   }
-  iconInfo(value: string, namespace?: string): LogoInfo {
-    if (!this.logos)
-      throw new ModelsError(
-        'not_loaded',
-        'Load logo metadata before reading its source',
+  Object.assign(overrides, local);
+  const inherited = (omit ?? []).reduce(
+    (fields, path) => omitAtPath(fields, path.split('.')),
+    canonical,
+  );
+  const result = {
+    ...merge(inherited, overrides),
+    id: providerModelId,
+    name: overrides.name ?? base?.name ?? providerModelId,
+    type: overrides.type ?? base?.type ?? 'chat',
+  } as ProviderModel;
+  if (result.api) {
+    result.api = Object.fromEntries(
+      Object.entries(result.api).map(([protocol, api]) => {
+        const aisdk = api.sdk?.aisdk ?? provider.npm;
+        const opencodeai =
+          api.sdk?.opencodeai ??
+          (aisdk === provider.npm ? provider.opencodeai : undefined);
+        const base_url = api.base_url ?? provider.api;
+        const sdk = {
+          ...(aisdk && aisdk !== 'none' ? { aisdk } : {}),
+          ...(opencodeai && opencodeai !== 'none' ? { opencodeai } : {}),
+        };
+        const { sdk: _sdk, ...fields } = api;
+        return [
+          protocol,
+          {
+            ...fields,
+            ...(base_url !== undefined ? { base_url } : {}),
+            ...(Object.keys(sdk).length ? { sdk } : {}),
+          },
+        ];
+      }),
+    );
+    const first = Object.keys(result.api)[0];
+    if (first !== undefined) result.recommended_api ??= first;
+  }
+  return result;
+}
+
+export class Catalog {
+  readonly models: Models['models'];
+  readonly providers: Record<string, Provider>;
+  private readonly names = new Map<string, Resolution>();
+
+  private constructor(
+    public readonly data: NormalizedCatalog,
+    public readonly baseUrl: string,
+  ) {
+    this.models = data.models;
+    const names = new Map<string, Set<string>>();
+    const add = (key: string, id: string) => {
+      const slash = key.indexOf('/');
+      if (slash < 0) return;
+      const name = key.slice(slash + 1);
+      const ids = names.get(name) ?? new Set<string>();
+      ids.add(id);
+      names.set(name, ids);
+    };
+    for (const id of Object.keys(data.models)) add(id, id);
+    for (const [key, id] of Object.entries(data.aliases)) add(key, id);
+    for (const [name, ids] of names) {
+      const candidates = Object.freeze([...ids].sort());
+      this.names.set(
+        name,
+        candidates.length === 1
+          ? { status: 'resolved', canonicalId: candidates[0] }
+          : { status: 'ambiguous', candidates },
       );
-    const id = this.get(value, namespace).id;
-    const info = this.logos.models[id];
-    if (!info)
-      throw new ModelsError('invalid_contract', `Missing logo metadata: ${id}`);
-    return info;
+    }
+    this.providers = Object.fromEntries(
+      Object.entries(data.providers).map(([id, provider]) => {
+        const { models, shared: _shared, ...fields } = provider;
+        return [
+          id,
+          {
+            ...fields,
+            id,
+            models: Object.fromEntries(
+              Object.keys(record(models)).map((key) => [
+                key,
+                resolveProviderModel(data, id, key) as ProviderModel,
+              ]),
+            ),
+          },
+        ];
+      }),
+    );
+  }
+
+  static fromJson(input: unknown, baseUrl = DEFAULT_URL): Catalog {
+    const value: unknown =
+      typeof input === 'string' ? JSON.parse(input) : input;
+    const data = modelsDocument(value);
+    record(data.providers);
+    return new Catalog(data as NormalizedCatalog, baseUrl.replace(/\/+$/, ''));
+  }
+
+  resolveModelId(idOrAlias: string, namespace?: string): Resolution {
+    if (Object.hasOwn(this.models, idOrAlias))
+      return { status: 'resolved', canonicalId: idOrAlias };
+    const key = namespace ? `${namespace}/${idOrAlias}` : idOrAlias;
+    const id = Object.hasOwn(this.models, key)
+      ? key
+      : own(this.data.aliases, key);
+    if (id !== undefined) return { status: 'resolved', canonicalId: id };
+    return (
+      (!namespace && this.names.get(key)) || {
+        status: 'not_found',
+        candidates: [],
+      }
+    );
+  }
+
+  getModel(idOrAlias: string, namespace?: string): Model | undefined {
+    const result = this.resolveModelId(idOrAlias, namespace);
+    return result.status === 'resolved'
+      ? own(this.models, result.canonicalId)
+      : undefined;
+  }
+
+  getProvider(id: string): Provider | undefined {
+    return own(this.providers, id);
+  }
+
+  getProviderModel(
+    providerId: string,
+    modelId: string,
+  ): ProviderModel | undefined {
+    const provider = this.getProvider(providerId);
+    return provider && own(provider.models, modelId);
+  }
+
+  filterModels(filter: Filter = {}): Model[] {
+    return Object.entries(this.models)
+      .filter(
+        ([id, model]) =>
+          (!filter.type || model.type === filter.type) &&
+          (!filter.status || model.status === filter.status) &&
+          (!filter.input || model.modalities?.input?.includes(filter.input)) &&
+          (!filter.output ||
+            model.modalities?.output?.includes(filter.output)) &&
+          (!filter.developerId || id.startsWith(`${filter.developerId}/`)),
+      )
+      .map(([, model]) => model);
+  }
+
+  iconUrl(icon: string): string {
+    return `${this.baseUrl}/v2/logos/${segment(icon)}.svg`;
   }
 }
-export type ClientOptions = {
+
+function segment(value: string): string {
+  if (!value || value === '.' || value === '..' || value.includes('/')) {
+    throw new TypeError('Expected a single URL path segment');
+  }
+  return encodeURIComponent(value);
+}
+
+export interface ClientOptions {
   baseUrl?: string;
   timeoutMs?: number;
-  conditionalRequests?: boolean;
+  fetch?: typeof globalThis.fetch;
+}
+
+type Flight<T> = {
+  controller: AbortController;
+  promise: Promise<T>;
+  callers: number;
 };
+
+class Endpoint<T> {
+  private cache?: { value: T; etag: string | null };
+  private flight?: Flight<T>;
+
+  get current(): T | undefined {
+    return this.cache?.value;
+  }
+
+  async load(
+    request: (etag: string | null, signal: AbortSignal) => Promise<Response>,
+    decode: (body: unknown) => T,
+    signal?: AbortSignal,
+  ): Promise<T> {
+    signal?.throwIfAborted();
+    if (!this.flight) {
+      const controller = new AbortController();
+      const flight: Flight<T> = {
+        controller,
+        callers: 0,
+        promise: Promise.resolve()
+          .then(async () => {
+            const response = await request(
+              this.cache?.etag ?? null,
+              controller.signal,
+            );
+            if (response.status === 304 && this.cache) return this.cache.value;
+            if (!response.ok)
+              throw new Error(`Catalog HTTP ${response.status}`);
+            const value = decode(await response.json());
+            controller.signal.throwIfAborted();
+            this.cache = { value, etag: response.headers.get('etag') };
+            return value;
+          })
+          .finally(() => {
+            if (this.flight === flight) this.flight = undefined;
+          }),
+      };
+      this.flight = flight;
+    }
+    const flight = this.flight;
+    flight.callers++;
+    let abort: (() => void) | undefined;
+    try {
+      if (!signal) return await flight.promise;
+      return await Promise.race([
+        flight.promise,
+        new Promise<never>((_, reject) => {
+          abort = () => reject(signal.reason);
+          signal.addEventListener('abort', abort, { once: true });
+        }),
+      ]);
+    } finally {
+      if (abort) signal?.removeEventListener('abort', abort);
+      if (--flight.callers === 0 && this.flight === flight) {
+        this.flight = undefined;
+        flight.controller.abort();
+      }
+    }
+  }
+}
+
 export class Client {
   readonly baseUrl: string;
-  readonly timeoutMs: number;
-  readonly conditionalRequests: boolean;
-  private etag?: string;
-  private catalogue?: Catalog;
+  private readonly timeoutMs: number;
+  private readonly fetcher: typeof globalThis.fetch;
+  private readonly full = new Endpoint<Catalog>();
+  private readonly index = new Endpoint<ProviderIndex>();
+  private readonly models = new Endpoint<Models>();
+  private readonly providers = new Map<string, Endpoint<Provider>>();
+  private readonly cards = new Map<string, Endpoint<ModelCard>>();
+
   constructor(options: ClientOptions = {}) {
-    this.baseUrl = (options.baseUrl ?? 'https://models.lmspeed.net').replace(
-      /\/+$/,
-      '',
-    );
-    this.timeoutMs = options.timeoutMs ?? 30000;
-    if (!Number.isFinite(this.timeoutMs) || this.timeoutMs <= 0)
-      throw new RangeError('timeoutMs must be positive');
-    this.conditionalRequests =
-      options.conditionalRequests ?? typeof window === 'undefined';
+    this.baseUrl = (options.baseUrl ?? DEFAULT_URL).replace(/\/+$/, '');
+    this.timeoutMs = options.timeoutMs ?? 30_000;
+    this.fetcher = options.fetch ?? globalThis.fetch.bind(globalThis);
   }
-  get current() {
-    return this.catalogue;
+
+  get current(): Catalog | undefined {
+    return this.full.current;
   }
-  private async request(
+
+  private load<T>(
+    endpoint: Endpoint<T>,
     path: string,
+    decode: (body: unknown) => T,
     signal?: AbortSignal,
-    headers: Record<string, string> = {},
-  ): Promise<{ status: number; headers: Headers; body: string }> {
-    try {
-      const response = await fetch(`${this.baseUrl}${path}`, {
-        headers,
-        signal: AbortSignal.any([
-          AbortSignal.timeout(this.timeoutMs),
-          ...(signal ? [signal] : []),
-        ]),
-      });
-      if (response.status !== 304 && !response.ok)
-        throw new ModelsError(
-          response.status === 404 ? 'not_found' : 'network',
-          `HTTP ${response.status}`,
-        );
-      return {
-        status: response.status,
-        headers: response.headers,
-        body: response.status === 304 ? '' : await response.text(),
-      };
-    } catch (error) {
-      if (error instanceof ModelsError) throw error;
-      if (signal?.aborted)
-        throw new ModelsError('cancelled', 'Request cancelled');
-      if (
-        error instanceof Error &&
-        ['AbortError', 'TimeoutError'].includes(error.name)
-      )
-        throw new ModelsError('timeout', 'Request timed out');
-      throw new ModelsError('network', String(error));
-    }
-  }
-  async refresh(signal?: AbortSignal): Promise<Catalog> {
-    const response = await this.request(
-      '/v1/api.json',
+  ) {
+    return endpoint.load(
+      (etag, flightSignal) =>
+        this.fetcher(`${this.baseUrl}/v2/${path}.json`, {
+          headers: etag ? { 'If-None-Match': etag } : undefined,
+          signal: AbortSignal.any([
+            flightSignal,
+            AbortSignal.timeout(this.timeoutMs),
+          ]),
+        }),
+      decode,
       signal,
-      this.etag && this.conditionalRequests
-        ? { 'if-none-match': this.etag }
-        : {},
-    );
-    if (response.status === 304) {
-      if (!this.catalogue)
-        throw new ModelsError(
-          'invalid_contract',
-          '304 without a loaded catalogue',
-        );
-      return this.catalogue;
-    }
-    const candidate = await Catalog.fromJson(response.body, this.baseUrl);
-    if (
-      this.catalogue &&
-      (candidate.revision < this.catalogue.revision ||
-        (candidate.revision === this.catalogue.revision &&
-          candidate.snapshot.sha256 !== this.catalogue.snapshot.sha256))
-    )
-      throw new ModelsError(
-        'revision_mismatch',
-        'Source revision regressed or changed without a new revision',
-      );
-    this.catalogue = candidate;
-    this.etag = response.headers.get('etag') ?? undefined;
-    return candidate;
-  }
-  async get(
-    value: string,
-    namespace?: string,
-    signal?: AbortSignal,
-  ): Promise<Model> {
-    return (this.catalogue ?? (await this.refresh(signal))).get(
-      value,
-      namespace,
     );
   }
-  async logos(signal?: AbortSignal): Promise<LogoIndex> {
-    const catalog = this.catalogue ?? (await this.refresh(signal));
-    const response = await this.request('/logos.json', signal);
-    let logos: LogoIndex;
-    try {
-      logos = JSON.parse(response.body) as LogoIndex;
-    } catch {
-      throw new ModelsError('invalid_json', 'Logo metadata is not valid JSON');
+
+  private resource<T>(
+    endpoints: Map<string, Endpoint<T>>,
+    id: string,
+  ): Endpoint<T> {
+    let endpoint = endpoints.get(id);
+    if (!endpoint) {
+      endpoint = new Endpoint();
+      endpoints.set(id, endpoint);
     }
-    catalog.attachLogos(logos);
-    return logos;
+    return endpoint;
   }
-  async coverage(signal?: AbortSignal): Promise<Record<string, unknown>> {
-    const response = await this.request('/coverage/models-dev.json', signal);
-    let data: Record<string, unknown>;
-    try {
-      data = JSON.parse(response.body) as Record<string, unknown>;
-    } catch {
-      throw new ModelsError(
-        'invalid_json',
-        'Coverage report is not valid JSON',
-      );
-    }
-    if (this.catalogue && data.revision !== this.catalogue.revision)
-      throw new ModelsError(
-        'revision_mismatch',
-        'Coverage belongs to another data revision',
-      );
-    return data;
+
+  refresh(signal?: AbortSignal): Promise<Catalog> {
+    return this.load(
+      this.full,
+      'api',
+      (body) => Catalog.fromJson(body, this.baseUrl),
+      signal,
+    );
+  }
+
+  fetchModels(signal?: AbortSignal): Promise<Models> {
+    return this.load(this.models, 'models', modelsDocument, signal);
+  }
+
+  fetchIndex(signal?: AbortSignal): Promise<ProviderIndex> {
+    return this.load(
+      this.index,
+      'index',
+      (body) => {
+        const data = envelope(body);
+        record(data.providers);
+        return data as ProviderIndex;
+      },
+      signal,
+    );
+  }
+
+  async fetchProvider(id: string, signal?: AbortSignal): Promise<Provider> {
+    const key = segment(id);
+    return this.load(
+      this.resource(this.providers, id),
+      `providers/${key}`,
+      (body) => {
+        const data = shard(body, id);
+        record(data.models);
+        return data as Provider;
+      },
+      signal,
+    );
+  }
+
+  async fetchModel(id: string, signal?: AbortSignal): Promise<ModelCard> {
+    const parts = id.split('/');
+    if (parts.length !== 2)
+      throw new TypeError('Expected developer/model canonical ID');
+    return this.load(
+      this.resource(this.cards, id),
+      `models/${parts.map(segment).join('/')}`,
+      (body) => {
+        const data = shard(body, id);
+        if (!Array.isArray(data.providers))
+          throw new TypeError('Expected model provider list');
+        return data as ModelCard;
+      },
+      signal,
+    );
   }
 }

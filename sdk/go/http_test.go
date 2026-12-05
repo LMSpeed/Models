@@ -1,135 +1,261 @@
+// @e2e sdk-http
 package models
 
 import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net/http"
 	"os"
+	"slices"
+	"strings"
+	"sync"
 	"testing"
 	"time"
 )
 
-func requireCode(t *testing.T, err error, code string) {
-	t.Helper()
-	var modelError *Error
-	if !errors.As(err, &modelError) || modelError.Code != code {
-		t.Fatalf("want %s, got %v", code, err)
-	}
+const testModel = "openai/gpt-5.6-sol"
+
+var paths = [...]string{"/v2/models/openai/gpt-5.6-sol.json", "/v2/providers/openai.json",
+	"/v2/index.json", "/v2/models.json", "/v2/api.json"}
+
+type requestStats struct {
+	Requests    int
+	NotModified int
 }
-func TestUserRefreshesAndRevalidatesRealHTTPWithoutLosingLoadedData(t *testing.T) {
-	// Given the verified static contract served over a real isolated HTTP boundary.
+
+type httpFixture struct {
+	t    *testing.T
+	base string
+	http *http.Client
+}
+
+func newFixture(t *testing.T, group string) httpFixture {
+	t.Helper()
 	base := os.Getenv("MODEL_TEST_BASE_URL")
 	if base == "" {
-		t.Skip("HTTP contract service is configured by test-sdks")
+		t.Fatal("run scripts/test-sdk.ts go to serve the compiled fixture")
 	}
-	ctx := context.Background()
-	client := NewClient(base + "/valid")
-	// When the caller loads, revalidates and requests source and logo metadata.
-	first, err := client.Refresh(ctx)
+	return httpFixture{t, base + "/" + group, &http.Client{Timeout: 10 * time.Second}}
+}
+
+func (f httpFixture) request(method, path string, value any) {
+	f.t.Helper()
+	req, err := http.NewRequest(method, f.base+path, nil)
 	if err != nil {
-		t.Fatal(err)
+		f.t.Fatal(err)
 	}
-	second, err := client.Refresh(ctx)
-	if err != nil || second != first {
-		t.Fatalf("304 lost catalogue: %v", err)
-	}
-	model, err := client.Get(ctx, "Example LLM", "")
-	if err != nil || model.ID != "fixture-llm" {
-		t.Fatal(err)
-	}
-	logos, err := client.Logos(ctx)
-	if err != nil || logos.Revision != first.Snapshot.Revision {
-		t.Fatal(err)
-	}
-	info, err := first.IconInfo("Example LLM", "")
-	if err != nil || !info.Fallback {
-		t.Fatal(err)
-	}
-	report, err := client.Coverage(ctx)
-	if err != nil || report["revision"] != float64(1) {
-		t.Fatal(err)
-	}
-	// Then the same revision exposes its explicit sources and offline filters.
-	sources, err := first.Sources("Example LLM", "/specs/text/contextWindowTokens", "")
-	if err != nil || len(sources) != 1 {
-		t.Fatal(err)
-	}
-	if sources, err = first.Sources("Example LLM", "/missing", ""); err != nil || len(sources) != 0 {
-		t.Fatal(err)
-	}
-	facts, err := first.UpstreamFacts("Example LLM", "")
-	if err != nil || len(facts) != 0 {
-		t.Fatal(err)
-	}
-	if got := first.Filter(Filter{Task: "text-generation", Input: "image", Output: "text", DeveloperID: "fixture-lab"}); len(got) != 1 {
-		t.Fatal("filter mismatch")
-	}
-	if got := first.Filter(Filter{Task: "missing"}); len(got) != 0 {
-		t.Fatal("unknown task matched")
-	}
-	if got := first.Filter(Filter{Input: "missing"}); len(got) != 0 {
-		t.Fatal("unknown input matched")
-	}
-	if got := first.Filter(Filter{Output: "missing"}); len(got) != 0 {
-		t.Fatal("unknown output matched")
-	}
-	if got := first.Filter(Filter{DeveloperID: "missing"}); len(got) != 0 {
-		t.Fatal("unknown developer matched")
-	}
-	icon, err := first.IconURL("Example LLM", "")
-	if err != nil || icon != base+"/valid/v1/models/fixture-llm.svg" {
-		t.Fatal(icon, err)
-	}
-	_, err = first.Get("shared", "")
-	requireCode(t, err, "ambiguous")
-	_, err = first.Get("missing", "")
-	requireCode(t, err, "not_found")
-	requireCode(t, first.AttachLogos(&LogoIndex{SchemaVersion: 2}), "schema_incompatible")
-	requireCode(t, first.AttachLogos(&LogoIndex{SchemaVersion: 1, Revision: 2}), "revision_mismatch")
-	flaky := NewClient(base + "/flaky-go")
-	previous, err := flaky.Refresh(ctx)
+	response, err := f.http.Do(req)
 	if err != nil {
-		t.Fatal(err)
+		f.t.Fatal(err)
 	}
-	_, err = flaky.Refresh(ctx)
-	requireCode(t, err, "invalid_json")
-	if flaky.Current() != previous {
-		t.Fatal("refresh failure erased cache")
+	defer response.Body.Close()
+	if response.StatusCode != 200 {
+		f.t.Fatalf("%s returned HTTP %d", path, response.StatusCode)
 	}
-	for path, code := range map[string]string{"missing": "not_found", "invalid": "invalid_json", "incompatible": "schema_incompatible", "bad-hash": "invalid_contract"} {
-		_, err = NewClient(base + "/" + path).Refresh(ctx)
-		requireCode(t, err, code)
-	}
-	slow := NewClient(base + "/slow")
-	slow.HTTPClient.Timeout = 5 * time.Millisecond
-	_, err = slow.Refresh(ctx)
-	requireCode(t, err, "timeout")
-	cancelled, cancel := context.WithCancel(ctx)
-	cancel()
-	_, err = client.Refresh(cancelled)
-	requireCode(t, err, "cancelled")
-	extended, err := NewClient(base + "/extension").Refresh(ctx)
-	if err != nil || extended.Snapshot.Revision != 1 {
-		t.Fatal(err)
-	}
-	var null interface{}
-	if err = json.Unmarshal([]byte("null"), &null); err != nil {
-		t.Fatal(err)
+	if value != nil {
+		if err := json.NewDecoder(response.Body).Decode(value); err != nil {
+			f.t.Fatal(err)
+		}
 	}
 }
 
-func TestUserKeepsNewerLoadedSpecsWhenSourceRegresses(t *testing.T) {
-	// Given a real HTTP source serving a newer catalogue followed by an older valid one.
-	client := NewClient(os.Getenv("MODEL_TEST_BASE_URL") + "/rewind-go")
-	previous, err := client.Refresh(context.Background())
+func (f httpFixture) control(mode string) {
+	f.request(http.MethodPost, "/__control?"+mode, nil)
+}
+
+func (f httpFixture) stats() map[string]requestStats {
+	var stats map[string]requestStats
+	f.request(http.MethodGet, "/__stats", &stats)
+	return stats
+}
+
+type awaitingContext struct {
+	context.Context
+	once  sync.Once
+	ready chan struct{}
+}
+
+func (c *awaitingContext) Done() <-chan struct{} {
+	c.once.Do(func() { c.ready <- struct{}{} })
+	return c.Context.Done()
+}
+
+type answer[T any] struct {
+	value T
+	err   error
+}
+
+func start[T any](ctx context.Context, load func(context.Context) (T, error)) <-chan answer[T] {
+	done := make(chan answer[T], 1)
+	go func() {
+		v, err := load(ctx)
+		done <- answer[T]{v, err}
+	}()
+	return done
+}
+
+func unwrap[T any](t *testing.T, value answer[T]) T {
+	t.Helper()
+	if value.err != nil {
+		t.Fatal(value.err)
+	}
+	return value.value
+}
+
+func TestUserLoadsFiveCompiledEndpointsOncePerFlight(t *testing.T) {
+	// Given the real compiled resources on a server that can hold requests.
+	f := newFixture(t, "go-endpoints")
+	f.control("hold")
+	c := NewClient(f.base)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	ready := make(chan struct{}, 10)
+	type batch struct {
+		card     <-chan answer[*ModelCard]
+		provider <-chan answer[*Provider]
+		index    <-chan answer[*ProviderIndex]
+		models   <-chan answer[*ModelsDocument]
+		catalog  <-chan answer[*Catalog]
+	}
+	load := func() batch {
+		waiter := func() context.Context { return &awaitingContext{Context: ctx, ready: ready} }
+		return batch{
+			start(waiter(), func(ctx context.Context) (*ModelCard, error) { return c.FetchModel(ctx, testModel) }),
+			start(waiter(), func(ctx context.Context) (*Provider, error) { return c.FetchProvider(ctx, "openai") }),
+			start(waiter(), c.FetchIndex), start(waiter(), c.FetchModels), start(waiter(), c.Refresh),
+		}
+	}
+	// When two groups of readers request the same resources before responses arrive.
+	a, b := load(), load()
+	for range 10 {
+		<-ready
+	}
+	f.request(http.MethodGet, "/__wait?count=5", nil)
+	f.control("")
+	// Then each path receives exactly one cold request and offers conditional revalidation.
+	card, provider := unwrap(t, <-a.card), unwrap(t, <-a.provider)
+	index, models, catalog := unwrap(t, <-a.index), unwrap(t, <-a.models), unwrap(t, <-a.catalog)
+	if card.Fields["name"] != "GPT-5.6 Sol" || !slices.Contains(card.Providers, "openai") ||
+		index.Providers["openai"]["modelCount"] != float64(len(provider.Models)) ||
+		models.Models[testModel]["name"] != card.Fields["name"] || catalog.GetModel(testModel, "")["name"] != card.Fields["name"] {
+		t.Fatal("wrong compiled HTTP content")
+	}
+	wire, err := json.Marshal(provider.Models["gpt-5.6-sol"])
 	if err != nil {
 		t.Fatal(err)
 	}
-	// When a caller explicitly refreshes across the revision regression.
-	_, err = client.Refresh(context.Background())
-	// Then the failure is explicit and the newer loaded catalogue remains available.
-	requireCode(t, err, "revision_mismatch")
-	if client.Current() != previous {
-		t.Fatal("Lost the newer catalogue")
+	assertJSON(t, catalog.GetProviderModel("openai", "gpt-5.6-sol"), wire)
+	firstStats := f.stats()
+	if len(firstStats) != len(paths) {
+		t.Fatalf("unexpected paths: %v", firstStats)
+	}
+	for _, path := range paths {
+		if firstStats[path] != (requestStats{1, 0}) {
+			t.Fatalf("%s duplicated: %v", path, firstStats)
+		}
+	}
+	for _, other := range []batch{b, load()} {
+		if unwrap(t, <-other.card) != card || unwrap(t, <-other.provider) != provider ||
+			unwrap(t, <-other.index) != index || unwrap(t, <-other.models) != models ||
+			unwrap(t, <-other.catalog) != catalog {
+			t.Fatal("did not reuse responses")
+		}
+	}
+	cachedStats := f.stats()
+	for _, path := range paths {
+		if cachedStats[path] != (requestStats{2, 1}) {
+			t.Fatalf("%s was not conditionally revalidated: %v", path, cachedStats)
+		}
+	}
+	if p, err := c.FetchProvider(ctx, "anthropic"); err != nil || p.ID != "anthropic" {
+		t.Fatalf("independent provider shard failed: %v", err)
+	}
+	if m, err := c.FetchModel(ctx, "openai/gpt-5-mini"); err != nil || m.ID != "openai/gpt-5-mini" {
+		t.Fatalf("independent model card failed: %v", err)
+	}
+}
+
+func TestUserKeepsThePreviousCatalogOnRefreshFailure(t *testing.T) {
+	// Given a successful refresh.
+	f := newFixture(t, "go-retention")
+	client := NewClient(f.base)
+	ctx := context.Background()
+	if client.Current() != nil {
+		t.Fatal("unexpected current catalog before refresh")
+	}
+	previous, err := client.Refresh(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// When the server returns an HTTP error, invalid JSON, or an old schema.
+	for _, fault := range []string{"http", "json", "schema"} {
+		f.control("fault=" + fault)
+		if _, err := client.Refresh(ctx); err == nil {
+			t.Fatalf("refresh accepted %s error", fault)
+		}
+		// Then the client's last valid catalog is still current.
+		if client.Current() != previous {
+			t.Fatal("losing the current catalog after failure")
+		}
+	}
+	f.control("")
+	if next, err := client.Refresh(ctx); err != nil || next != previous || f.stats()[paths[4]] != (requestStats{5, 1}) {
+		t.Fatalf("lost cached ETag after recovery: %v", err)
+	}
+	if _, err := client.FetchModel(ctx, "openai/nonexistent"); err == nil || !strings.Contains(err.Error(), "404") {
+		t.Fatalf("expected missing model 404, got %v", err)
+	}
+	if _, err := client.FetchModel(ctx, "wrong"); err == nil {
+		t.Fatal("accepted ID without developer")
+	}
+	if _, err := client.FetchProvider(ctx, ".."); err == nil {
+		t.Fatal("accepted invalid provider ID")
+	}
+}
+
+func TestUserCancelsOneWaiterAndControlsTimeout(t *testing.T) {
+	// Given a held model request with two subscribers.
+	f := newFixture(t, "go-cancel")
+	f.control("hold")
+	client := NewClient(f.base)
+	ctx := context.Background()
+	ready := make(chan struct{}, 2)
+	cancelled, cancel := context.WithCancel(ctx)
+	load := func(ctx context.Context) (*ModelCard, error) { return client.FetchModel(ctx, testModel) }
+	first := start(&awaitingContext{Context: cancelled, ready: ready}, load)
+	second := start(&awaitingContext{Context: ctx, ready: ready}, load)
+	<-ready
+	<-ready
+	f.request(http.MethodGet, "/__wait?count=1", nil)
+	// When one subscriber cancels before the response.
+	cancel()
+	if result := <-first; !errors.Is(result.err, context.Canceled) {
+		t.Fatalf("expected caller cancellation, got %v", result.err)
+	}
+	f.control("")
+	// Then the remaining subscriber receives the result from the same request.
+	if card := unwrap(t, <-second); card.ID != testModel || f.stats()[paths[0]] != (requestStats{1, 0}) {
+		t.Fatalf("cancellation interrupted the other subscriber: %v", card)
+	}
+
+	f.control("hold")
+	timed := NewClientWithHTTP(f.base, &http.Client{Timeout: 50 * time.Millisecond})
+	if _, err := timed.FetchIndex(ctx); !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("expected configured HTTP timeout, got %v", err)
+	}
+	lone, cancel := context.WithCancel(ctx)
+	pending := start(lone, func(ctx context.Context) (*Provider, error) { return client.FetchProvider(ctx, "openai") })
+	f.request(http.MethodGet, "/__wait?count=1", nil)
+	cancel()
+	if result := <-pending; !errors.Is(result.err, context.Canceled) {
+		t.Fatalf("expected last subscriber cancellation, got %v", result.err)
+	}
+	if _, err := client.FetchIndex(lone); !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected an already-cancelled context to fail, got %v", err)
+	}
+	f.control("")
+	if provider, err := client.FetchProvider(ctx, "openai"); err != nil || provider.ID != "openai" {
+		t.Fatalf("could not retry cancelled endpoint: %v", err)
 	}
 }

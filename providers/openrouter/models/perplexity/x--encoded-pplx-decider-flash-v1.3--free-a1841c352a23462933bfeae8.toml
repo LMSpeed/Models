@@ -1,0 +1,38 @@
+description = "Decision model for typed evaluation of shared state"
+family = "pplx-decider-flash"
+name = "Decider Flash V1.3 (free)"
+open_weights = false
+provider_model_id = "perplexity/pplx-decider-flash-v1.3:free"
+release_date = "2026-11-12"
+schema = 2
+type = "decision"
+
+[api.systemone.compatibility]
+media_input = "state"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

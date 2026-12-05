@@ -1,0 +1,43 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=bytedance%2Fdola-seed-2.0-code (accessed 2026-07-21)
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+model = "bytedance-seed/seed-2.0-code"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+context = 256_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/x-icon",
+  "image/x-icns",
+  "image/sgi",
+  "image/jp2",
+  "image/heic"
+]
+output = [ "text" ]

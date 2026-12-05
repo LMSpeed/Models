@@ -1,0 +1,37 @@
+# Model card (https://huggingface.co/microsoft/phi-4, accessed 2026-11-28): 14B dense decoder-only, text in and
+#   text out, "Context length: 16K tokens" (config.json max_position_embeddings 16,384), "cutoff dates of June 2024
+#   and earlier for publicly available data", "Release date: December 12, 2024", MIT. The card documents no function
+#   calling, so tools = false. No separate output cap is published, so output = context.
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Compact Microsoft model trained on synthetic data for reasoning, math, and coding in English"
+family = "phi"
+knowledge = "2024-06"
+license = "MIT"
+name = "Phi-4"
+open_weights = true
+release_date = "2024-12-12"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 16_384
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/microsoft/phi-4"

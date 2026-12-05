@@ -1,0 +1,17 @@
+model = "mistral/magistral-medium-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 5

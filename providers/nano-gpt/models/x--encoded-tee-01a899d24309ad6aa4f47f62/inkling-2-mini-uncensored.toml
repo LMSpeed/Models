@@ -1,0 +1,38 @@
+description = "Inkling 2 Mini Uncensored by OpenUncensored, a lower-refusal finetune of Thinking Machines Lab's open-weight Inkling 2 Mini mixture-of-experts model (26.4B total, 3.4B active parameters), with image input, tool calling, structured output, optional reasoning and a 262,144-token context. Runs inside a TEE (Trusted Execution Environment): each request is encrypted to an enclave instance whose attestation and measurements are verified first, and the model is unavailable while no measurement review covers its instances."
+family = "inkling"
+name = "Inkling 2 Mini Uncensored TEE"
+open_weights = true
+provider_model_id = "TEE/inkling-2-mini-uncensored"
+release_date = "2026-12-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 262_144
+input = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

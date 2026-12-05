@@ -1,0 +1,20 @@
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.23
+
+[cost.text.output]
+price = 0.92
+
+[limit]
+context = 65_536
+output = 65_536

@@ -1,0 +1,8 @@
+api = "https://api.tokenfactory.nebius.com/v1"
+doc = "https://docs.tokenfactory.nebius.com/"
+env = [ "NEBIUS_API_KEY" ]
+icon = "nebius"
+name = "Nebius Token Factory"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

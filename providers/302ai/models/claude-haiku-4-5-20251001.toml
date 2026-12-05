@@ -1,0 +1,22 @@
+# Toggle: thinking.type = enabled|disabled
+# Budget: thinking.budget_tokens (lab-mapped, not probed on 302.AI)
+model = "anthropic/claude-haiku-4-5-20251001"
+name = "claude-haiku-4-5-20251001"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  max = 63_999
+  min = 1_024
+
+[cost.text.input]
+price = 1
+
+[cost.text.output]
+price = 5

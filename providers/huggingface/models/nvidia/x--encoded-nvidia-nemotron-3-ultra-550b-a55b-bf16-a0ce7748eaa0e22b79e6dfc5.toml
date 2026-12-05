@@ -1,0 +1,39 @@
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+# Effort: reasoning_effort = none|medium|high, as on NVIDIA's own API
+#   (providers/nvidia/models/nvidia/nemotron-3-ultra-550b-a55b.toml). none turns reasoning off, so no toggle.
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+provider_model_id = "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.15
+
+[limit]
+context = 262_144

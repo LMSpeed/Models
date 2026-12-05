@@ -1,0 +1,32 @@
+# Sampling: open weights; generation_config.json sets temperature and top_p, and the model card samples with
+#   top_k=20 (https://huggingface.co/poolside/Laguna-S-2.1).
+description = "Agentic coding model from Poolside in the XS size class for local deployment"
+family = "laguna-s"
+name = "Laguna S 2.1"
+open_weights = true
+release_date = "2026-07-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/poolside/Laguna-S-2.1"

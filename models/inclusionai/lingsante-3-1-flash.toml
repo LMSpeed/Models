@@ -1,0 +1,34 @@
+capabilities = { }
+license = "MIT"
+name = "LingSante-3.1-flash"
+open_weights = true
+release_date = "2026-11-19"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 25
+total_billions = 560
+
+[[sources]]
+checked_at = "2026-11-23"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://huggingface.co/inclusionAI/LingSante-3.1-flash"

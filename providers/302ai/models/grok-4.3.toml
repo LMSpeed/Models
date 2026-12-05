@@ -1,0 +1,19 @@
+# Effort: reasoning_effort = none|low|medium|high (lab-mapped, not probed on 302.AI)
+model = "xai/grok-4.3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 2.5

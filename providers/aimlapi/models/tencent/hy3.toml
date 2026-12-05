@@ -1,0 +1,26 @@
+model = "tencent/hy3"
+omit = [ "limit.input" ]
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_details"
+
+[capabilities.reasoning]
+effort = [ "low", "high" ]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0.2116
+
+  [cost.text.input.cache]
+  read = 0.0529
+
+[cost.text.output]
+price = 0.8464
+
+[limit]
+context = 262_144
+output = 131_072

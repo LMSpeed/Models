@@ -1,0 +1,7 @@
+api = "https://opencode.ai/inference/go/openai/v1"
+doc = "https://opencode.ai/v2/docs/console/go/"
+env = [ "OPENCODE_API_KEY" ]
+name = "OpenCode Go"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

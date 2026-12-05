@@ -1,0 +1,29 @@
+# GMI Cloud model card, accessed 2026-11-26 (USD per million tokens):
+# https://console.gmicloud.ai/model/llm/deepseek-v4-flash/16e9ccd2-84e0-43b4-9d9a-5cb31b3341a2
+# Prices below use the advertised 35%-off rates: $0.091 input,
+# $0.0182 cached input, and $0.182 output. The card gives no end date.
+# Regular list rates: $0.14 input, $0.028 cached input, and $0.28 output.
+model = "deepseek/deepseek-v4-flash"
+provider_model_id = "deepseek-ai/DeepSeek-V4-Flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.091
+
+  [cost.text.input.cache]
+  read = 0.0182
+
+[cost.text.output]
+price = 0.182
+
+[limit]
+context = 1_048_575

@@ -1,0 +1,48 @@
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+family = "daisyrose"
+name = "DaisyRose 27B"
+open_weights = true
+recommended_api = "chat-completions"
+release_date = "2026-11-21"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.0375
+
+[cost.text.output]
+price = 1.875
+
+[limit]
+context = 262_144
+output = 235_929
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

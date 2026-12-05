@@ -1,0 +1,7 @@
+api = "https://api.together.xyz/v1"
+doc = "https://docs.together.ai/docs/serverless-models"
+env = [ "TOGETHER_API_KEY" ]
+name = "Together AI"
+npm = "@ai-sdk/togetherai"
+opencodeai = "@opencode/ai/providers/togetherai"
+schema = 2

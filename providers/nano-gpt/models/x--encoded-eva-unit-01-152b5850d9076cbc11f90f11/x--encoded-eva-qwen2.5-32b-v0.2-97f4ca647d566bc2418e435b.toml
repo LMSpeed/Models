@@ -1,0 +1,38 @@
+description = "A RP/storywriting specialist model, full-parameter finetune of Qwen2.5-32B on mixture of synthetic and natural data. It uses Celeste 70B 0.1 data mixture, greatly expanding it to improve versatility, creativity and flavor of the resulting model."
+family = "eva"
+name = "EVA-Qwen2.5-32B-v0.2"
+open_weights = true
+provider_model_id = "EVA-UNIT-01/EVA-Qwen2.5-32B-v0.2"
+release_date = "2025-07-26"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.799
+
+  [cost.text.input.cache]
+  read = 0.3995
+
+[cost.text.output]
+price = 0.799
+
+[limit]
+context = 16_384
+input = 16_384
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

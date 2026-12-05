@@ -1,0 +1,72 @@
+description = "xAI's Grok model for chat, coding, agentic tools, and lower hallucination risk"
+family = "grok"
+name = "Grok 4.5"
+open_weights = false
+release_date = "2026-07-08"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-08"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 64.7
+source = "https://x.ai/news/grok-4-5"
+
+[[benchmarks]]
+date = "2026-07-08"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 78
+source = "https://x.ai/news/grok-4-5"
+
+[[benchmarks]]
+date = "2026-07-08"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 83.3
+source = "https://x.ai/news/grok-4-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-07-08"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 62
+source = "https://x.ai/news/grok-4-5"
+version = "1.0"
+
+[[benchmarks]]
+date = "2026-07-08"
+harness = "mini-swe-agent"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 53
+source = "https://x.ai/news/grok-4-5"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-07-08"
+metric = "pass@1"
+name = "SWE Marathon"
+score = 29
+source = "https://x.ai/news/grok-4-5"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 500_000
+output = 500_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

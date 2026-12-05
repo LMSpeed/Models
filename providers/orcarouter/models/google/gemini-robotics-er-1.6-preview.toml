@@ -1,0 +1,22 @@
+# Toggle/budget: generationConfig.thinkingConfig
+model = "google/gemini-robotics-er-1.6-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    min = 0
+
+[cost.text.input]
+price = 1
+
+[cost.text.output]
+price = 5

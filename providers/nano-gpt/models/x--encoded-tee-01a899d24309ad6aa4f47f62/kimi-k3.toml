@@ -1,0 +1,31 @@
+model = "moonshotai/kimi-k3"
+name = "Kimi K3 TEE"
+provider_model_id = "TEE/kimi-k3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.85
+
+  [cost.text.input.cache]
+  read = 0.185
+
+[cost.text.output]
+price = 9.5
+
+[limit]
+input = 1_048_576
+output = 65_535
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,27 @@
+model = "tencent/hy3"
+name = "Hy3 (Tencent Cloud)"
+omit = [ "limit.input" ]
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.132
+
+  [cost.text.input.cache]
+  read = 0.033
+
+[cost.text.output]
+price = 0.528
+
+[limit]
+context = 262_144
+output = 131_072

@@ -1,0 +1,35 @@
+# https://docs.cohere.com/docs/models
+# https://huggingface.co/CohereLabs/command-a-translate-08-2025
+# License: https://huggingface.co/CohereLabs/command-a-translate-08-2025 (model card metadata: license: cc-by-nc-4.0).
+description = "Translation model for multilingual conversion, localization, and cross-language workflows"
+family = "command-a"
+knowledge = "2024-06-01"
+license = "CC-BY-NC-4.0"
+name = "Command A Translate"
+open_weights = true
+release_date = "2025-08-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 8_000
+output = 8_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/CohereLabs/command-a-translate-08-2025"

@@ -1,0 +1,66 @@
+model = "alibaba/qwen3-coder-flash"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+[cost.text.input]
+price = 0.144
+
+  [cost.text.input.cache]
+  read = 0.029
+
+  [[cost.text.input.overrides]]
+  price = 0.216
+
+    [cost.text.input.overrides.cache]
+    read = 0.044
+
+[cost.text.input.overrides.when.context]
+gte = 32_000
+
+  [[cost.text.input.overrides]]
+  price = 0.359
+
+    [cost.text.input.overrides.cache]
+    read = 0.072
+
+[cost.text.input.overrides.when.context]
+gte = 128_000
+
+  [[cost.text.input.overrides]]
+  price = 0.717
+
+    [cost.text.input.overrides.cache]
+    read = 0.144
+
+[cost.text.input.overrides.when.context]
+gte = 256_000
+
+[cost.text.output]
+price = 0.574
+
+  [[cost.text.output.overrides]]
+  price = 0.861
+
+[cost.text.output.overrides.when.context]
+gte = 32_000
+
+  [[cost.text.output.overrides]]
+  price = 1.434
+
+[cost.text.output.overrides.when.context]
+gte = 128_000
+
+  [[cost.text.output.overrides]]
+  price = 3.584
+
+[cost.text.output.overrides.when.context]
+gte = 256_000
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

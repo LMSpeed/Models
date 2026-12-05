@@ -1,0 +1,29 @@
+# Always on: reasons even at reasoning.effort none, and the routes take no other level (live probe 2026-11-13)
+# Limit: max_input_tokens 131072, max_tokens 16384 at https://api.concentrate.ai/v1/models, capped at the lab's
+model = "openai/gpt-oss-safeguard-20b"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.07
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+output = 16_384
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

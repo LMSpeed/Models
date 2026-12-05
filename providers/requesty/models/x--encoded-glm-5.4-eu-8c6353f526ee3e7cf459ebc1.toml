@@ -1,0 +1,27 @@
+model = "zhipuai/glm-5.4"
+name = "GLM-5.4 (EU)"
+provider_model_id = "glm-5.4@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.54
+
+  [cost.text.input.cache]
+  read = 0.154
+
+[cost.text.output]
+price = 4.84
+
+[limit]
+output = 128_000

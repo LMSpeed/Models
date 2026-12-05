@@ -1,0 +1,25 @@
+model = "zhipuai/glm-5.3-flash"
+name = "GLM-5.3 Flash (Z AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576

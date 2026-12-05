@@ -1,0 +1,39 @@
+# Toggle: thinking.type = enabled|disabled
+model = "anthropic/claude-haiku-4-5"
+schema = 2
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 4_096
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    min = 1_024
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+    [cost.text.input.cache.write]
+    1h = 2
+    5m = 1.25
+
+[cost.text.output]
+price = 5
+
+[cost.web_search]
+price = 10

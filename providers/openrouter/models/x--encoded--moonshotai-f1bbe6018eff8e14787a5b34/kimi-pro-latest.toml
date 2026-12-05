@@ -1,0 +1,49 @@
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+family = "kimi-pro"
+name = "Kimi Pro Latest"
+open_weights = false
+provider_model_id = "~moonshotai/kimi-pro-latest"
+recommended_api = "chat-completions"
+release_date = "2026-11-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2403
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 8.1523
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

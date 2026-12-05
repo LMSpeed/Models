@@ -1,0 +1,17 @@
+model = "meta/llama-guard-3-8b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.055
+
+[cost.text.output]
+price = 0.055
+
+[limit]
+context = 131_072

@@ -1,0 +1,33 @@
+model = "xai/grok-4-fast-non-reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+  [[cost.text.input.overrides]]
+  price = 0.4
+
+[cost.text.input.overrides.when.context]
+gt = 128_000
+
+[cost.text.output]
+price = 0.5
+
+  [[cost.text.output.overrides]]
+  price = 1
+
+[cost.text.output.overrides.when.context]
+gt = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

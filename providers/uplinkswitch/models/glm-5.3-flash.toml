@@ -1,0 +1,21 @@
+# Prices: https://api.uplinkswitch.com/v1/catalog (accessed 2026-11-14), USD per million tokens.
+# The catalog price includes this month's 3% co-op volume discount (coop_discount_pct), so it can change when a month starts.
+# Effort: reasoning_effort = low|high|max on Chat Completions, passed through by the gateway. Levels copied from providers/zhipuai for this model.
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.0873
+
+  [cost.text.input.cache]
+  read = 0.010864
+
+[cost.text.output]
+price = 0.1455

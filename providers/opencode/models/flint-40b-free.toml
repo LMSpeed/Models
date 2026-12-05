@@ -1,0 +1,32 @@
+# Endpoint (Chat Completions) and free pricing match the former LL Alpha Free listing.
+# Effort: reasoning_effort = low|medium|high|xhigh|max (not re-verified on Zen: the free tier only serves OpenCode clients)
+# Mid-conversation flags left out: recursive has no provider file for recursive/flint to follow (Zen passes requests through).
+family = "flint-free"
+model = "recursive/flint"
+name = "Flint 40B Free"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 65_536

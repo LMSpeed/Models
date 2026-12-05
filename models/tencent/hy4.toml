@@ -1,0 +1,57 @@
+# Limits: 1M context, 960K max input (983,040), 64K max output:
+#   https://cloud.tencent.com/document/product/1823/130051 (accessed 2026-11-24)
+# Open weights under the Tencent Hy License (public, not gated): https://huggingface.co/tencent/Hy4
+description = "A next-generation multimodal productivity model with significantly enhanced Agent and complex task execution capabilities."
+family = "hy"
+name = "Hy4"
+open_weights = true
+release_date = "2026-11-04"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+input = 983_040
+output = 65_536
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 49
+total_billions = 770
+
+[[sources]]
+checked_at = "2026-11-20"
+fields = [
+  "/license",
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions"
+]
+url = "https://huggingface.co/tencent/Hy4"
+
+[[sources]]
+checked_at = "2026-11-20"
+fields = [ "/release_date" ]
+url = "https://hy.tencent.ai/research/hy4"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/tencent/Hy4"

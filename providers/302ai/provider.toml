@@ -1,0 +1,7 @@
+api = "https://api.302.ai/v1"
+doc = "https://doc.302.ai"
+env = [ "302AI_API_KEY" ]
+name = "302.AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

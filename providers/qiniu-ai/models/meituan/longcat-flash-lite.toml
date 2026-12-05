@@ -1,0 +1,38 @@
+# Output limit: capped at the 256,000 context; no host cap is documented and the 320,000 from the base model or host listing is larger.
+# Status: deprecated. Qiniu's model square lists retirement_at 2026-06-02 (retired).
+# Prices: Qiniu model square (https://www.qiniu.com/ai/models, accessed 2026-10-21), CNY per 1K tokens
+# converted at 6.9 CNY/USD (the rate behind the square's own USD figures), rounded to 8 decimals.
+description = "Efficient model for low-latency assistance, extraction, and routine automation"
+name = "Meituan/Longcat-Flash-Lite"
+open_weights = false
+release_date = "2026-02-06"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

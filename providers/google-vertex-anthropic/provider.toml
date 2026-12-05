@@ -1,0 +1,12 @@
+api = "https://${GOOGLE_VERTEX_ENDPOINT}/v1/projects/${GOOGLE_VERTEX_PROJECT}/locations/${GOOGLE_VERTEX_LOCATION}/publishers/anthropic/models"
+doc = "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude"
+env = [
+  "GOOGLE_VERTEX_PROJECT",
+  "GOOGLE_VERTEX_LOCATION",
+  "GOOGLE_APPLICATION_CREDENTIALS"
+]
+icon = "vertexai"
+name = "Vertex (Anthropic)"
+npm = "@ai-sdk/google-vertex/anthropic"
+opencodeai = "@opencode/ai/providers/google-vertex/messages"
+schema = 2

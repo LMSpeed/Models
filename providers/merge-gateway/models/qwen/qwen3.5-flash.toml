@@ -1,0 +1,38 @@
+# Toggle: thinking.type = "enabled"|"disabled"; enabled requires thinking.budget_tokens.
+# https://docs.merge.dev/merge-gateway/capabilities/reasoning
+# Cache: default route alibaba is in the automatic caching family, https://docs.merge.dev/merge-gateway/capabilities/prompt-caching
+model = "alibaba/qwen3.5-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.029
+
+  [cost.text.input.cache]
+  read = 0.0058
+  write = 0.03625
+
+[cost.text.output]
+price = 0.287
+
+[limit]
+output = 250_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

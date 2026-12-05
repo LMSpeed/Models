@@ -1,0 +1,33 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-live-1
+# https://developers.openai.com/api/docs/changelog
+# Live audio MIME types: https://developers.openai.com/api/docs/guides/realtime-websocket (session.audio.format: audio/pcm, audio/pcmu, audio/pcma)
+description = "Full-duplex voice model for natural conversations that delegates reasoning and tools to a backend agent"
+family = "gpt-live"
+knowledge = "2025-07-31"
+limit = { }
+name = "GPT-Live 1"
+open_weights = false
+release_date = "2026-09-10"
+schema = 2
+type = "realtime"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[modalities]
+input = [ "text", "audio/pcm", "audio/pcmu", "audio/pcma" ]
+output = [ "text", "audio/pcm", "audio/pcmu", "audio/pcma" ]
+
+[[sources]]
+checked_at = "2026-11-15"
+fields = [ "/modalities/input", "/modalities/output" ]
+url = "https://developers.openai.com/api/docs/models/gpt-live-1"

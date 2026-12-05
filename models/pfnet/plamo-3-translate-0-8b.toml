@@ -1,0 +1,30 @@
+capabilities = { }
+license = "PLaMo Community License"
+name = "PLaMo 3 Translate 0.8B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 0.8
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/pfnet/plamo-3-translate-0.8b"

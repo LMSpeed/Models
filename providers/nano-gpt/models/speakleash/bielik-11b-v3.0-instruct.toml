@@ -1,0 +1,36 @@
+description = "SpeakLeash’s Polish-focused multilingual model for conversation, writing and text analysis across European languages. Supports tool calling with a 32K context window."
+name = "Bielik 11B v3.0"
+open_weights = true
+release_date = "2026-10-15"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.48
+
+  [cost.text.input.cache]
+  read = 0.24
+
+[cost.text.output]
+price = 0.48
+
+[limit]
+context = 32_768
+input = 32_768
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,18 @@
+model = "zhipuai/glm-5.1"
+provider_model_id = "GLM-5.1"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.8571
+
+[cost.text.output]
+price = 3.4286

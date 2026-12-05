@@ -1,0 +1,25 @@
+model = "moonshotai/kimi-k3"
+provider_model_id = "Kimi-K3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2.827
+
+  [cost.text.input.cache]
+  read = 0.283
+
+[cost.text.output]
+price = 14.133
+
+[limit]
+output = 1_048_576

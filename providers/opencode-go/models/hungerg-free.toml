@@ -1,0 +1,43 @@
+description = "Stealth reasoning model, free for a limited time"
+name = "HungerG Free"
+open_weights = false
+release_date = "2026-11-24"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "video/mp4",
+  "video/quicktime",
+  "video/x-matroska"
+]
+output = [ "text" ]

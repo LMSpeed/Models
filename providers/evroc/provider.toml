@@ -1,0 +1,7 @@
+api = "https://models.think.evroc.com/v1"
+doc = "https://docs.evroc.com/products/think/think.html"
+env = [ "EVROC_API_KEY" ]
+name = "evroc"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

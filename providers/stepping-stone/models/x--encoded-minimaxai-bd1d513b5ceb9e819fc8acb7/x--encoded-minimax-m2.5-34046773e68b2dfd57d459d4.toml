@@ -1,0 +1,26 @@
+# Price: https://www.stepping-stone.ch/en/products/artificial-intelligence/ai-on-demand-powered-by-minimaxai
+# 1.9400 / 0.2910 / 9.7000 CHF/MTok (input / cache / output), converted at 1.19 USD per 1.00 CHF (market exchange rate, 2026-10-14).
+# Context: 196,608 tokens — the product page price table lists a 196k window
+# (https://www.stepping-stone.ch/en/products/artificial-intelligence/ai-on-demand-powered-by-minimaxai); lab native 204,800.
+# Docs: https://wiki.stoney-cloud.com/wiki/AI_on_demand:_MiniMaxAI/MiniMax-M2.5 (gateway max_model_len 196608)
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+provider_model_id = "MiniMaxAI/MiniMax-M2.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 2.3086
+
+  [cost.text.input.cache]
+  read = 0.3463
+
+[cost.text.output]
+price = 11.543
+
+[limit]
+context = 196_608

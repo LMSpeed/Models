@@ -1,0 +1,23 @@
+# knowledge: FrogBot's value, unsourced (the lab states none). Kept so v1 doesn't change.
+knowledge = "2023-10"
+model = "xai/grok-code-fast-1"
+name = "Grok 4.1 Fast (Reasoning)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+output = 128_000

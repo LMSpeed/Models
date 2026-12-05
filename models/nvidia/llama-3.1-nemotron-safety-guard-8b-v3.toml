@@ -1,0 +1,31 @@
+# Sampling: safety classifier; kept off with temperature (deterministic labels).
+description = "Safety model for policy screening, moderation, and risk-aware routing workflows"
+family = "nemotron-safety"
+name = "Llama 3.1 Nemotron Safety Guard 8B v3"
+open_weights = true
+release_date = "2025-10-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3"

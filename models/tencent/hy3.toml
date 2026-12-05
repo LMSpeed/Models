@@ -1,0 +1,272 @@
+# Scores and detailed evaluation recipes: https://huggingface.co/tencent/Hy3/blob/main/assets/benchmark-appendix.png
+# https://cloud.tencent.com/document/product/1823/130051
+# Sampling: open weights; generation_config.json sets temperature 0.9, top_p 1, top_k -1 and the model card
+#   recommends temperature=0.9, top_p=1.0 (https://huggingface.co/tencent/Hy3).
+description = "Tencent Hy reasoning model for coding, instruction following, and agent tasks"
+family = "hy"
+name = "Hy3"
+open_weights = true
+release_date = "2026-07-06"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 78
+source = "https://huggingface.co/tencent/Hy3"
+
+[[benchmarks]]
+harness = "SWE-agent"
+metric = "score"
+name = "SWE-Bench Multilingual"
+score = 75.8
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+harness = "SWE-agent"
+metric = "score"
+name = "SWE-Bench Pro"
+score = 57.9
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+harness = "Terminus 2"
+metric = "score"
+name = "Terminal-Bench"
+score = 71.7
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; 4h timeout; 500 episodes"
+version = "2.1"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "NL2Repo"
+score = 45.6
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; 250 turns; 12000s timeout"
+
+[[benchmarks]]
+harness = "mini-swe-agent"
+metric = "score"
+name = "DeepSWE"
+score = 28
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; 2h timeout"
+
+[[benchmarks]]
+harness = "Tencent internal search harness"
+metric = "score"
+name = "BrowseComp"
+score = 84.2
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+harness = "Tencent internal search harness"
+metric = "score"
+name = "WideSearch"
+score = 76.4
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+harness = "Tencent internal search harness"
+metric = "score"
+name = "DeepSearchQA"
+score = 91
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "500 public tasks"
+harness = "Scale AI"
+metric = "score"
+name = "MCP Atlas"
+score = 79.1
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; April 2026; 100 tool calls"
+
+[[benchmarks]]
+metric = "score"
+name = "Toolathlon"
+score = 48.5
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "APEX-Agents"
+score = 25.6
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "105 queries"
+harness = "Tencent internal harness"
+metric = "pass@3"
+name = "ClawEval"
+score = 68.5
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+version = "20260325"
+
+[[benchmarks]]
+dataset = "35 text-only tasks"
+harness = "OpenClaw"
+metric = "score"
+name = "WildClawBench"
+score = 53.6
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "79 text-only tasks"
+harness = "Claude Code"
+metric = "average over 3 runs"
+name = "SkillsBench"
+score = 55.3
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+dataset = "text-only"
+metric = "score"
+name = "Humanity's Last Exam"
+score = 53.2
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; with tools"
+
+[[benchmarks]]
+dataset = "text-only"
+metric = "score"
+name = "Humanity's Last Exam"
+score = 37
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; without tools"
+
+[[benchmarks]]
+metric = "score"
+name = "GPQA Diamond"
+score = 90.4
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "FrontierScience"
+score = 21.3
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; research"
+
+[[benchmarks]]
+metric = "score"
+name = "FrontierScience"
+score = 74.8
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort; olympiad"
+
+[[benchmarks]]
+metric = "score"
+name = "USAMO"
+score = 72
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+version = "2026"
+
+[[benchmarks]]
+metric = "score"
+name = "MathArena Apex"
+score = 38.7
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "ArxivMath"
+score = 52.2
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "pass@12"
+name = "HorizonMath"
+score = 7.1
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "PHYBench"
+score = 77.4
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "CMT Benchmark"
+score = 37.8
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "IMOAnswerBench"
+score = 90
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "SuperChem"
+score = 54.9
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "CL-bench"
+score = 23.8
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "CL-bench-life"
+score = 17
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[[benchmarks]]
+metric = "score"
+name = "AA-LCR"
+score = 73.4
+source = "https://huggingface.co/tencent/Hy3"
+variant = "highest reasoning effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+input = 192_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/tencent/Hy3"

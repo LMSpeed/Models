@@ -1,0 +1,59 @@
+# Pricing and endpoint (Anthropic Messages): https://opencode.ai/v2/docs/console/go/ (accessed 2026-10-21).
+# Toggle: thinking.type = enabled|disabled (not verified on Go: no Go subscription key was available)
+# Budget: thinking.budget_tokens with thinking.type = enabled (not verified on Go: no Go subscription key was available)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/alibaba/models/qwen3.7-plus.toml (Go is a passthrough: opencode.ai/inference/go/... proxies the same upstreams, https://opencode.ai/v2/docs/console/go/).
+# effort_updates: left out. Changing thinking.type or thinking.budget_tokens on the next request keeps the cache, but there's no in-history effort message, so it doesn't count.
+# Tools follow Alibaba's API: https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling (Qwen models reject tool_choice required); Go passes requests through.
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+model = "alibaba/qwen3.7-plus"
+schema = 2
+
+[api.messages]
+base_url = "https://opencode.ai/inference/go/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic"
+
+[capabilities]
+system_updates = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.04
+  write = 0.5
+
+  [[cost.text.input.overrides]]
+  price = 1.2
+
+    [cost.text.input.overrides.cache]
+    read = 0.12
+    write = 1.5
+
+[cost.text.input.overrides.when.context]
+gt = 256_000
+
+[cost.text.output]
+price = 1.6
+
+  [[cost.text.output.overrides]]
+  price = 4.8
+
+[cost.text.output.overrides.when.context]
+gt = 256_000
+
+[limit]
+output = 65_536

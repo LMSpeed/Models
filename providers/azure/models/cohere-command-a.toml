@@ -1,0 +1,36 @@
+# API: Chat Completions only. Azure's Responses API lists OpenAI models only (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses, Supported models).
+# Mid-conversation flags: left out. This model is only on Azure's Chat Completions API, which has no documented way to change tools or effort mid-conversation and doesn't document mid-conversation system messages, so none of the three flags is marked.
+description = "Cohere command model for multilingual enterprise agents, tools, and chat"
+family = "command-a"
+knowledge = "2024-06-01"
+name = "Command A"
+open_weights = true
+release_date = "2025-03-13"
+schema = 2
+type = "chat"
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/azure/chat"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10
+
+[limit]
+context = 131_072
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,45 @@
+description = "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editing model on the Flash tier, succeeding Nano Banana 2 and Nano Banana Pro. It improves product recontextualization,..."
+model = "google/gemini-nano-banana-2.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 7.5
+
+[cost.web_search]
+price = 14
+
+[limit]
+context = 65_536
+output = 58_982
+
+[modalities]
+input = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "text",
+  "application/pdf"
+]
+output = [ "text", "image/png", "image/jpeg" ]

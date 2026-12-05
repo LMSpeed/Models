@@ -1,0 +1,58 @@
+# https://platform.stepfun.com/docs/zh/guides/models/step-3.5-flash (Agent-optimized variant of the open Step 3.5 Flash)
+# Sampling: same weights family as https://huggingface.co/stepfun-ai/Step-3.5-Flash, whose card recommends
+#   temperature and top_p.
+# Family: StepFun's Step series ("step" in packages/core/src/family.ts; providers already publish it for this model);
+#   https://huggingface.co/stepfun-ai/Step-3.5-Flash
+description = "StepFun flash model for efficient multimodal reasoning, coding, and tool use"
+family = "step-flash"
+knowledge = "2025-01"
+name = "Step 3.5 Flash 2603"
+open_weights = true
+release_date = "2026-04-02"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 34.6
+source = "https://openrouter.ai/stepfun/step-3.5-flash/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "percent correct"
+name = "SciCode"
+score = 38.5
+source = "https://openrouter.ai/stepfun/step-3.5-flash/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 32.6
+source = "https://openrouter.ai/stepfun/step-3.5-flash/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+input = 256_000
+output = 256_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/stepfun-ai/Step-3.5-Flash"

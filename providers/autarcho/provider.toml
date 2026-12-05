@@ -1,0 +1,7 @@
+api = "https://api.autarcho.com/v1"
+doc = "https://autarcho.com/use/"
+env = [ "AUTARCHO_API_KEY" ]
+name = "Autarcho"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

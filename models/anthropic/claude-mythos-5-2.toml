@@ -1,0 +1,20 @@
+capabilities = { }
+name = "Claude Mythos 5.2"
+release_date = "2026-11-09"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-10"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/release_date",
+  "/type"
+]
+url = "https://www.anthropic.com/claude-fable-and-mythos-5-2"

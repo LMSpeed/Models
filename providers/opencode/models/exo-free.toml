@@ -1,0 +1,35 @@
+# Effort: reasoning_effort = high (deprecated; not re-verified on Zen)
+description = "Free-tier preview reasoning model with text and image input and tool use"
+name = "Exo Free"
+open_weights = false
+release_date = "2026-10-06"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

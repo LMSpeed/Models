@@ -1,0 +1,7 @@
+api = "https://api.siliconflow.com/v1"
+doc = "https://cloud.siliconflow.com/models"
+env = [ "SILICONFLOW_API_KEY" ]
+name = "SiliconFlow"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

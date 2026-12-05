@@ -1,0 +1,21 @@
+# Retired: absent from https://unorouter.com/en/models; its model page shows it offline ("online": false, accessed 2026-10-21).
+family = "deepseek-flash-free"
+model = "deepseek/deepseek-v4-flash"
+provider_model_id = "deepseek-v4-flash:free"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,25 @@
+model = "alibaba/qwen2.5-72b-instruct"
+provider_model_id = "Qwen/Qwen2.5-72B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.36
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 32_768

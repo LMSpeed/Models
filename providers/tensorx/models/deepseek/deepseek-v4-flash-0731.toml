@@ -1,0 +1,27 @@
+# Toggle: chat_template_kwargs.thinking = true (default off). Effort: reasoning_effort = high|max, only with thinking on ("low"/"medium" map to "high").
+# https://docs.tensorx.ai/api-reference/reasoning (accessed 2026-10-21), DeepSeek V4 section.
+model = "deepseek/deepseek-v4-flash-0731"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+context = 1_048_576

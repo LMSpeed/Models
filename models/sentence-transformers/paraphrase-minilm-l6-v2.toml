@@ -1,0 +1,37 @@
+# https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2
+# Released 2021-05-19: initial commit of the model repository (https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2/commits/main)
+# Context: max_seq_length 128 (https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2/blob/main/sentence_bert_config.json);
+#   384-dimensional output.
+description = "Sentence embedding model for paraphrase detection and semantic similarity"
+family = "minilm"
+license = "Apache-2.0"
+name = "paraphrase-MiniLM-L6-v2"
+open_weights = true
+release_date = "2021-05-19"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 128
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 128
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2"

@@ -1,0 +1,39 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Deprecated: GET https://opencode.ai/inference/v1/models no longer lists this ID, and chat completions return 410 ModelDeprecated "Model kimi-k2.6 has been deprecated." (2026-11-24).
+# Toggle: thinking.type = enabled|disabled (not re-verified on Zen: model access is disabled for the probe key)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/moonshotai/models/kimi-k2.6.toml (Zen passes requests through).
+# Tools follow Moonshot's API: https://platform.kimi.ai/docs/api/models-overview (tool_choice per model), https://platform.kimi.ai/docs/api/chat (strict); Zen passes requests through.
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+model = "moonshotai/kimi-k2.6"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+system_updates = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 0.95
+
+  [cost.text.input.cache]
+  read = 0.16
+
+[cost.text.output]
+price = 4
+
+[limit]
+output = 65_536

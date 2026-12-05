@@ -1,0 +1,38 @@
+# Toggle: any $.reasoning_effort value turns thinking on; omitting it (or "none", which the gateway drops here) leaves it off.
+# The Novita mapping (requiresEnableThinking) receives chat_template_kwargs.thinking = true instead of reasoning_effort
+# (theopenco/llmgateway@1a1791f packages/actions/src/prepare-request-body.ts; packages/models/src/models/deepseek.ts).
+# Modalities: image formats JPEG, PNG, WebP, GIF (https://docs.llmgateway.io/features/vision)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+model = "deepseek/deepseek-v3.2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.26
+
+  [cost.text.input.cache]
+  read = 0.13
+
+[cost.text.output]
+price = 0.38
+
+[limit]
+context = 160_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp", "image/gif" ]
+output = [ "text" ]

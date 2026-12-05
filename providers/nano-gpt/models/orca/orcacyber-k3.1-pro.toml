@@ -1,0 +1,37 @@
+description = "An abliterated / uncensored variant of Kimi K3.1 Pro for authorized security research, coding, and tool use. Accepts text and images, with reasoning enabled by default and an option to turn it off. Supports a 1M-token context window, up to 943K output tokens, tool calling, and structured output. Offensive work is permitted only within an authorized security engagement."
+name = "OrcaCyber K3.1 Pro Uncensored"
+open_weights = false
+release_date = "2026-11-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.35
+
+[cost.text.output]
+price = 5
+
+[limit]
+context = 1_048_064
+input = 1_048_064
+output = 943_718
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

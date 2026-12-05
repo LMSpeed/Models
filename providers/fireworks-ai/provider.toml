@@ -1,0 +1,7 @@
+api = "https://api.fireworks.ai/inference/v1/"
+doc = "https://fireworks.ai/docs/"
+env = [ "FIREWORKS_API_KEY" ]
+name = "Fireworks AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/fireworks"
+schema = 2

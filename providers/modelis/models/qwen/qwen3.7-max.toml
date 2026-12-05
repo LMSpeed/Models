@@ -1,0 +1,19 @@
+# Reasoning controls verified against https://modelishub.com/v1 on 2026-08-02.
+#   Toggle:        {"reasoning": {"enabled": true|false}}
+#   Budget tokens: {"reasoning": {"max_tokens": <n>}}
+model = "alibaba/qwen3.7-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+budget = { }
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 3
+
+[cost.text.output]
+price = 9

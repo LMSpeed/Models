@@ -1,0 +1,34 @@
+description = "Kimi model for long-context chat, coding, and agentic reasoning"
+family = "kimi"
+name = "Kimi K2 (NovitaAI)"
+open_weights = false
+release_date = "2025-07-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.57
+
+[cost.text.output]
+price = 2.3
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

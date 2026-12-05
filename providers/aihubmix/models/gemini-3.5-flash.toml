@@ -1,0 +1,73 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Deprecated: catalog deprecated_at 2026-10-12, variant_kind deprecated-alias of gemini-3.6-flash.
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+model = "google/gemini-3.5-flash"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.audio.input]
+price = 0.75
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.075
+  storage = 1
+
+[cost.text.output]
+price = 3.75
+
+[cost.video.input]
+price = 0.75
+
+[limit]
+context = 1_000_000
+output = 64_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp"
+]
+output = [ "text" ]

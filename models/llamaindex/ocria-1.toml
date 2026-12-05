@@ -1,0 +1,21 @@
+capabilities = { }
+name = "OCRia-1"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 4
+
+[[sources]]
+checked_at = "2026-10-22"
+fields = [
+  "/modalities/output",
+  "/name",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://www.llamaindex.ai/blog/parse-ocria-1"

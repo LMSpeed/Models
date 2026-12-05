@@ -1,0 +1,7 @@
+api = "https://ai.zenifra.com/v1"
+doc = "https://docs.zenifra.com"
+env = [ "ZENIFRA_AI_API_KEY", "ZENIFRA_AI_KEY" ]
+name = "Zenifra"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

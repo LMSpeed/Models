@@ -1,0 +1,34 @@
+# Sources:
+# - https://unbiased.ai/model-card/
+# - https://developers.cloudflare.com/ai/models/unbiased/pareto/
+# - https://openrouter.ai/api/v1/models/unbiased/pareto/endpoints
+# Sampling: the published request schema takes temperature and top_p but no top_k
+#   (https://developers.cloudflare.com/ai/models/unbiased/pareto/, Parameters).
+# Image input: the Unbiased model card says only "Pareto accepts text and image inputs" and no Unbiased doc lists
+#   formats, so the input stays generic `image`.
+description = "Blended multimodal model that runs multiple language models in parallel and returns a synthesized answer"
+family = "pareto"
+name = "Pareto"
+open_weights = false
+release_date = "2026-09-17"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

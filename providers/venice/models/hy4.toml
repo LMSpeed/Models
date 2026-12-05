@@ -1,0 +1,44 @@
+# Capabilities the catalog doesn't state (capabilities.cache, capabilities.prompt_cache_key) come from hy4-preview, this host's previous model in the family.
+model = "tencent/hy4"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.responses]
+  base_url = "https://api.venice.ai/api/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+prompt_cache_key = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.0425
+
+  [cost.text.input.cache]
+  read = 0.0525
+
+[cost.text.output]
+price = 3.12625
+
+[cost.web_search]
+price = 10
+
+[limit]
+output = 64_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

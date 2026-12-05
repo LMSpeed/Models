@@ -1,0 +1,23 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+# No pool-wide effort control: at least one member does not forward reasoning_effort.
+model = "perplexity/sonar-reasoning-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 8
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,7 @@
+api = "https://openai.blueclaw.network/v1"
+doc = "https://blueclaw.network"
+env = [ "BLUECLAW_API_KEY" ]
+name = "Blue Claw"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

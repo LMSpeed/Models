@@ -1,0 +1,31 @@
+# Effort: reasoning.effort = minimal|low|medium|high|xhigh (deprecated; not re-verified on Zen)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/meta/models/muse-spark-1.2.toml (Zen passes requests through).
+family = "muse-spark-free"
+model = "meta/muse-spark-1.2"
+name = "Muse Spark 1.2 Free"
+schema = 2
+status = "deprecated"
+
+[api.responses]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai/responses"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

@@ -1,0 +1,7 @@
+api = "https://api-gw.klok.ipaas.se/proxy/kloker-key/v1"
+doc = "https://klokintegration.se/docs/ai-api"
+env = [ "KLOKINTEGRATION_API_KEY" ]
+name = "klokintegration.se"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

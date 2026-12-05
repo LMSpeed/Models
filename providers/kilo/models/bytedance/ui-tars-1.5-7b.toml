@@ -1,0 +1,31 @@
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+description = "Multimodal model for analyzing text, images, documents, and rich media"
+model = "bytedance-seed/ui-tars-1.5-7b"
+name = "ByteDance: UI-TARS 7B "
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+output = 2_048

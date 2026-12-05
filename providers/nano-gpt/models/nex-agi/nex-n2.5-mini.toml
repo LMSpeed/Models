@@ -1,0 +1,38 @@
+description = "Nex N2.5 Mini is an open-source multimodal agentic model for coding and long-horizon workflows. It supports image input, structured output, configurable reasoning, a 262K-token context window, and up to 235K output tokens."
+family = "nex-n-mini"
+name = "Nex N2.5 Mini"
+open_weights = true
+release_date = "2026-09-22"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.025
+
+  [cost.text.input.cache]
+  read = 0.0025
+
+[cost.text.output]
+price = 0.1
+
+[limit]
+context = 262_144
+input = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

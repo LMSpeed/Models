@@ -1,0 +1,19 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-4o-transcribe-diarize
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+model = "openai/gpt-4o-transcribe-diarize"
+schema = 2
+status = "deprecated"
+
+[api.transcriptions.sdk]
+opencodeai = "@opencode/ai/protocols/openai-transcription"
+
+[cost.audio.input]
+price = 2.5
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10

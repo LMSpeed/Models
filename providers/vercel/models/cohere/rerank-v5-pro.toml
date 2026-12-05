@@ -1,0 +1,15 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type reranking)
+# https://vercel.com/docs/ai-gateway/modalities/reranking
+model = "cohere/rerank-v5.0-pro"
+name = "Cohere Rerank 5 Pro"
+schema = 2
+
+[api.rerank]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.rerank.sdk]
+  aisdk = "@ai-sdk/cohere"
+  opencodeai = "none"
+
+[cost.text.input]
+price = 0.05

@@ -1,113 +1,141 @@
-import { readdir, readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { canonicalJson, schemaDocument } from '../packages/core/src/index';
-import { readSnapshot } from './sync-lib';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { z } from 'zod';
+import {
+  canonicalJson,
+  compileCatalogV2,
+  exportV2JsonSchema,
+  loadCatalogFromDisk,
+  normalizedCatalogSchema,
+  resolveProviderModel,
+  SCHEMA_VERSION,
+} from '../packages/core/src/index';
+import {
+  measureModelsDevCoverage,
+  readUpstreamState,
+} from './catalog-coverage';
 
 const root = process.cwd();
-const snapshot = await readSnapshot(root);
-const report = JSON.parse(
-  await readFile(join(root, 'coverage/models-dev.json'), 'utf8'),
-) as {
-  baselineCommit: string;
-  revision: number;
-  upstreamModelCount: number;
-  mappedModelCount: number;
-  totalFactCount: number;
-  coveredFactCount: number;
-  modelCoverage: number;
-  fieldCoverage: number;
-  supersetAchieved: boolean;
-  behindLatest?: boolean;
-  extraModels: string[];
-  extraFields: unknown[];
-  missingModels: string[];
-  unmappedFields: unknown[];
-};
-const upstream = snapshot.data.upstreams.find(
-  (source) => source.id === 'models.dev',
+const catalog = loadCatalogFromDisk(root);
+const state = readUpstreamState(root);
+const { counts, missingFiles, missingFields } = measureModelsDevCoverage(
+  root,
+  state,
 );
-if (
-  !upstream ||
-  report.baselineCommit !== upstream.commit ||
-  report.upstreamModelCount !== upstream.modelCount ||
-  report.revision !== snapshot.revision
-)
+
+const coverageCount = z.strictObject({
+  upstream: z.int().positive(),
+  covered: z.int().positive(),
+});
+const complete = z.literal(1);
+const report = z
+  .object({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    baselineCommit: z.literal(state.modelsDevCommit),
+    counts: z.record(
+      z.enum(['developers', 'models', 'providers', 'providerModels', 'fields']),
+      coverageCount,
+    ),
+    developerCoverage: complete,
+    modelCoverage: complete,
+    providerCoverage: complete,
+    providerModelCoverage: complete,
+    fieldCoverage: complete,
+    missingFiles: z.array(z.never()).max(0),
+    missingFields: z.array(z.never()).max(0),
+    supersetAchieved: z.literal(true),
+  })
+  .parse(
+    JSON.parse(readFileSync(join(root, 'coverage/models-dev.json'), 'utf8')),
+  );
+
+if (missingFiles.length || missingFields.length) {
   throw new Error(
-    'Coverage report and snapshot identify different baselines or revisions',
+    `models.dev coverage gap in ${missingFiles.length} files and ${missingFields.length} fields: ${[
+      ...missingFiles.slice(0, 10),
+      ...missingFields.slice(0, 10),
+    ].join(', ')}`,
   );
-if (
-  report.mappedModelCount + report.missingModels.length !==
-    report.upstreamModelCount ||
-  report.totalFactCount < report.coveredFactCount ||
-  report.coveredFactCount < 0
-)
-  throw new Error('Coverage denominator is inconsistent');
-if (
-  report.supersetAchieved &&
-  (report.modelCoverage !== 1 ||
-    report.fieldCoverage !== 1 ||
-    report.missingModels.length ||
-    report.unmappedFields.length ||
-    report.behindLatest ||
-    (!report.extraModels.length && !report.extraFields.length))
-)
-  throw new Error('Coverage claims an unproven superset');
-const config = JSON.parse(
-  await readFile(join(root, 'release.json'), 'utf8'),
-) as { version: string; schemaVersion: number };
-const js = JSON.parse(
-  await readFile('sdk/javascript/package.json', 'utf8'),
-) as { version: string };
-const py = await readFile('sdk/python/pyproject.toml', 'utf8');
-const rust = await readFile('sdk/rust/Cargo.toml', 'utf8');
-if (
-  js.version !== config.version ||
-  !py.includes(
-    `version = "${config.version.replace(/-(alpha|beta|rc)\.(\d+)$/, (_, channel: string, n: string) => `${({ alpha: 'a', beta: 'b', rc: 'rc' } as Record<string, string>)[channel]}${n}`)}"`,
-  ) ||
-  !rust.includes(`version = "${config.version}"`) ||
-  config.schemaVersion !== 1
-)
-  throw new Error('SDK versions or supported schema major disagree');
-const schema = schemaDocument();
-if (canonicalJson(schema).length < 100)
-  throw new Error('Empty contract schema');
-const visit = async (path: string): Promise<string[]> => {
-  const entries = await readdir(path, { withFileTypes: true });
-  return (
-    await Promise.all(
-      entries.map((entry) =>
-        entry.isDirectory()
-          ? visit(join(path, entry.name))
-          : Promise.resolve([join(path, entry.name)]),
-      ),
-    )
-  ).flat();
-};
-const logoFiles = await visit(resolve('logos'));
-if (
-  logoFiles.some(
-    (path) => path.endsWith('.svg') && !path.includes('/overrides/'),
-  )
-)
-  throw new Error('Do not vendor dependency SVG assets');
-for (const key of ['models', 'developers'] as const) {
-  const files = (await readdir(join('data', key))).filter((file) =>
-    file.endsWith('.json'),
-  );
-  if (files.length !== snapshot.counts[key])
-    throw new Error(`Unexpected stale data files in ${key}`);
 }
-process.stdout.write(
-  JSON.stringify({
-    revision: snapshot.revision,
-    sha256: snapshot.sha256,
-    models: snapshot.counts.models,
-    developers: snapshot.counts.developers,
-    baseline: report.baselineCommit,
-    modelCoverage: report.modelCoverage,
-    fieldCoverage: report.fieldCoverage,
-    supersetAchieved: report.supersetAchieved,
-    sdkVersion: config.version,
-  }) + '\n',
+for (const key of Object.keys(counts) as (keyof typeof counts)[]) {
+  const { upstream, covered } = counts[key];
+  if (
+    !upstream ||
+    covered !== upstream ||
+    report.counts[key].upstream !== upstream ||
+    report.counts[key].covered !== covered
+  ) {
+    throw new Error(`Inconsistent models.dev ${key} coverage`);
+  }
+}
+if (Object.keys(catalog.models).length <= counts.models.upstream) {
+  throw new Error('A strict superset must include extra canonical models');
+}
+
+const logoDir = join(root, 'logos');
+if (
+  readdirSync(logoDir, { recursive: true, withFileTypes: true }).some(
+    (entry) =>
+      entry.isSymbolicLink() || entry.name.toLowerCase().endsWith('.svg'),
+  )
+) {
+  throw new Error(
+    'Extract SVG files from the LobeHub dependency at build time',
+  );
+}
+
+const compiled = compileCatalogV2(catalog);
+normalizedCatalogSchema.parse(compiled.api);
+// Resolve the same listings directly from TOML and through the compiled wire
+// format to verify that normalization and shared overrides preserve all values.
+const source = { providers: catalog.providers, models: compiled.api.models };
+for (const [providerId, provider] of Object.entries(compiled.providerShards)) {
+  for (const [modelId, resolved] of Object.entries(provider.models)) {
+    if (
+      canonicalJson(resolved) !==
+      canonicalJson(resolveProviderModel(source, providerId, modelId))
+    ) {
+      throw new Error(
+        `Normalization lost provider model fields for ${providerId}/${modelId}`,
+      );
+    }
+  }
+}
+exportV2JsonSchema();
+const api = JSON.stringify(compiled.api);
+const models = JSON.stringify(compiled.models);
+const index = JSON.stringify(compiled.index);
+const apiBytes = Buffer.byteLength(api);
+if (apiBytes >= 5_000_000) {
+  throw new Error(
+    `The normalized API is ${apiBytes} bytes and must be below 5 MB`,
+  );
+}
+const icons = new Set(
+  [
+    ...Object.values(compiled.api.developers).map(({ icon }) => icon),
+    ...Object.values(compiled.api.models).map(({ icon }) => icon),
+    ...Object.values(compiled.api.providers).map(({ icon }) => icon),
+    ...Object.values(catalog.logoMapping?.families ?? {}),
+  ].filter((icon) => icon !== undefined),
+);
+
+console.log(
+  JSON.stringify(
+    {
+      baselineCommit: state.modelsDevCommit,
+      buildHash: compiled.api.buildHash,
+      ...compiled.api.counts,
+      apiBytes,
+      apiGzipBytes: gzipSync(api).length,
+      modelsBytes: Buffer.byteLength(models),
+      modelsGzipBytes: gzipSync(models).length,
+      indexBytes: Buffer.byteLength(index),
+      uniqueLobeHubIcons: icons.size,
+      modelsDevCoverage: counts,
+    },
+    null,
+    2,
+  ),
 );

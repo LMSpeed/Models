@@ -1,0 +1,37 @@
+# Pricing and limits from https://llmtr.com/api/models (accessed 2026-08-16).
+# The previous entry listed this route as free; LLMTR charges for it.
+# Tool calling verified absent on 2026-08-16: a chat/completions request with
+# `tools` is rejected with HTTP 400.
+description = "Turkish-language chat model for instruction following and assistant flows"
+last_updated = "2026-08-16"
+name = "Magibu 11B v8"
+open_weights = false
+release_date = "2026-06-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 8_192
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

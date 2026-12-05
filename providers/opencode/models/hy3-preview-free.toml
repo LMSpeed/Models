@@ -1,0 +1,24 @@
+# knowledge: the host's value, unsourced (no official cutoff found). Kept so v1 doesn't lose it.
+# Mid-conversation flags left out: tencent has no provider file for tencent/hy3-preview to follow (Zen passes requests through).
+description = "Legacy model retained for compatibility with older integrations"
+family = "hy-free"
+knowledge = "2025-06"
+model = "tencent/hy3-preview"
+name = "Hy3 preview Free"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

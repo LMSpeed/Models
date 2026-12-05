@@ -1,0 +1,52 @@
+# Prices/limits: https://refuseless.com/models/glm-5.3-flash-abliterated (2026-11-04).
+# Current promotional rates: https://refuseless.com/pricing
+# Inputs: https://docs.refuseless.com/models; efforts/default: https://docs.refuseless.com/api/models
+# Chat effort, none/off alias, caching and usage: https://docs.refuseless.com/api/chat-completions
+# Responses effort: https://docs.refuseless.com/api/responses
+# Wire: reasoning_effort (Chat) / reasoning.effort (Responses) = low|high|max; default low. Off/Medium are rejected.
+# Host input surface: docs.refuseless.com/models lists text and images for this ID;
+# use the base lab image MIME types. Lab video/PDF are outside that documented surface.
+# Effort validation: https://docs.refuseless.com/guides/reasoning explicitly rejects minimal, medium and xhigh with HTTP 400.
+description = "Abliterated variant of GLM 5.3 Flash hosted by Refuseless."
+model = "zhipuai/glm-5.3-flash"
+name = "GLM 5.3 Flash Abliterated"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+reasoning_field = "reasoning_content"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+stream_usage = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "low"
+
+[cost.text.input]
+price = 0.12
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

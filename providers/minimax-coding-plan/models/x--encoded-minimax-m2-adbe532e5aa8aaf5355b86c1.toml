@@ -1,0 +1,61 @@
+# Listed as retired; the plans now include only MiniMax-M3.1-Flash
+#   (https://platform.minimax.io/docs/faq/models, https://platform.minimax.io/docs/m-plan/intro).
+# Thinking is always on; thinking.type = disabled is accepted and ignored.
+# Tools: tool_choice supports only auto (ToolChoice schema); no strict tool mode documented
+#   (https://platform.minimax.io/docs/api-reference/text-chat-anthropic).
+description = "MiniMax model for chat, coding, office work, and agentic tasks"
+family = "minimax-m"
+name = "MiniMax-M2"
+open_weights = true
+provider_model_id = "MiniMax-M2"
+recommended_api = "messages"
+release_date = "2025-10-27"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+messages = { }
+
+  [api.chat-completions]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.chat-completions.compatibility]
+    reasoning_field = "reasoning_content"
+
+    [api.chat-completions.sdk]
+    aisdk = "@ai-sdk/openai-compatible"
+    opencodeai = "@opencode/ai/providers/minimax/chat"
+
+  [api.responses]
+  base_url = "https://api.minimax.io/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/openai"
+    opencodeai = "@opencode/ai/providers/minimax/responses"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 204_800
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

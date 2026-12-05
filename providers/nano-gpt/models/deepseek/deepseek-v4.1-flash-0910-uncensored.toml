@@ -1,0 +1,38 @@
+description = "Uncensored DeepSeek V4.1 Flash with text and image input, optional reasoning, and tool calling. The date label is retained for compatibility. Served only by its own checkpoint; it may be unavailable while that host is down."
+family = "deepseek"
+name = "DeepSeek V4.1 Flash 0910 Uncensored"
+open_weights = true
+release_date = "2026-10-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.33
+
+  [cost.text.input.cache]
+  read = 0.009
+
+[cost.text.output]
+price = 1.32
+
+[limit]
+context = 524_288
+input = 524_288
+output = 32_768
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

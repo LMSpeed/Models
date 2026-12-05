@@ -1,0 +1,33 @@
+# This model is restricted here to $.reasoning_effort or $.reasoning.effort
+# = "low"|"medium"|"high"; no exact token budget is documented for it.
+# https://docs.llmgateway.io/features/reasoning (accessed 2026-06-25)
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.llmgateway.io/features/reasoning)
+description = "Fast Grok model for responsive chat, reasoning, and tool-assisted work"
+model = "xai/grok-4.1-fast-reasoning"
+name = "Grok 4.1 Fast Reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 128_000

@@ -1,3 +1,7 @@
+import { SCHEMA_VERSION } from '../../packages/core/src/validation';
+
+export class UnsupportedReleaseSchema extends Error {}
+
 export type Ecosystem = 'npm' | 'pypi' | 'crates' | 'go';
 export type ReleaseState = {
   version: string;
@@ -124,7 +128,11 @@ export function stateFromBody(body: string): ReleaseState {
   if (!match) throw new Error('Release has no recoverable state manifest');
   const state = JSON.parse(match[1]) as ReleaseState;
   parseVersion(state.version);
-  if (!/^[a-f0-9]{40}$/.test(state.commit) || state.schemaVersion !== 1)
+  if (state.schemaVersion !== SCHEMA_VERSION)
+    throw new UnsupportedReleaseSchema(
+      `Unsupported release schema: ${state.schemaVersion}`,
+    );
+  if (!/^[a-f0-9]{40}$/.test(state.commit))
     throw new Error('Invalid release identity');
   for (const name of ['npm', 'pypi', 'crates', 'go'] as const)
     if (

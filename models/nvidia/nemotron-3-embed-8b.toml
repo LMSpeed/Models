@@ -1,0 +1,35 @@
+# Released 2026-07-16: https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16 (OpenMDW-1.1)
+# Card: text input, 4096-dimensional output (sliceable), "The model's max sequence length is 32768".
+description = "Open multilingual text embedding model for retrieval and semantic similarity"
+family = "nemotron-embed"
+license = "OpenMDW-1.1"
+name = "Nemotron 3 Embed 8B"
+open_weights = true
+release_date = "2026-07-16"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_768
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16"

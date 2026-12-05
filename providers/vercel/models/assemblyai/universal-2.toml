@@ -1,0 +1,35 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type transcription)
+# https://vercel.com/docs/ai-gateway/modalities/speech-to-text
+# release_date: AssemblyAI released Universal-2 on 2024-10-30 (https://www.assemblyai.com/research/universal-2), not on Vercel's launch date.
+description = "Speech transcription model for accurate audio-to-text and captioning workflows"
+limit = { }
+name = "Universal-2"
+open_weights = false
+release_date = "2024-10-30"
+schema = 2
+type = "transcription"
+
+[api.transcriptions]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.transcriptions.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.audio.input]
+price = 0.00004167
+unit = "second"
+
+[modalities]
+input = [ "audio" ]
+output = [ "text" ]

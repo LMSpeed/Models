@@ -1,0 +1,29 @@
+model = "alibaba/qwen3.6-27b"
+name = "Qwen3.6 27B TEE"
+provider_model_id = "TEE/qwen3.6-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 2
+
+[limit]
+input = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

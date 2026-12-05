@@ -1,0 +1,53 @@
+# Retired: absent from GET https://zenmux.ai/api/v1/models and its model page redirects to /bytedance/doubao-seed-code (2026-10-21).
+# Modalities: image formats from the Volcengine Ark image understanding, 图片格式说明 table (https://www.volcengine.com/docs/82379/1362931).
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+knowledge = "2025-01-01"
+name = "Doubao-Seed-Code"
+open_weights = false
+release_date = "2025-11-11"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.17
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.12
+
+[limit]
+context = 256_000
+output = 64_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/x-icon",
+  "image/x-icns",
+  "image/sgi",
+  "image/jp2",
+  "image/heic"
+]
+output = [ "text" ]

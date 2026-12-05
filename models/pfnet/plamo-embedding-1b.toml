@@ -1,0 +1,35 @@
+# https://huggingface.co/pfnet/plamo-embedding-1b (Apache-2.0; "Maximum Context Length: 4096 tokens",
+# "Embedding Dimensionality: 2048"). Repository created 2025-04-11 (Hugging Face API createdAt).
+description = "Japanese text embedding model from Preferred Networks producing 2048-dimensional vectors"
+family = "plamo-embedding"
+license = "Apache-2.0"
+name = "PLaMo Embedding 1B"
+open_weights = true
+release_date = "2025-04-11"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 4_096
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/pfnet/plamo-embedding-1b"

@@ -1,0 +1,14 @@
+model = "mistral/mixtral-8x7b-instruct-v0.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 0.4

@@ -1,0 +1,26 @@
+model = "deepseek/deepseek-v4.1-flash"
+name = "DeepSeek V4.1 Flash (Runware)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 1_048_576
+output = 393_216

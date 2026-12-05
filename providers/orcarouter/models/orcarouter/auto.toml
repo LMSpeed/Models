@@ -1,0 +1,35 @@
+description = "Automatic model router for matching prompts to suitable backends and budgets"
+family = "auto"
+last_updated = "2026-05-14"
+name = "OrcaRouter Auto"
+open_weights = false
+release_date = "2025-01-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 128_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

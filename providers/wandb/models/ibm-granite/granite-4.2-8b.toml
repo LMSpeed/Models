@@ -1,0 +1,29 @@
+# Mid-conversation: CoreWeave serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://docs.wandb.ai/inference
+description = "Granite 4.2 8B is an instruct model capable of enhanced tool calling, instruction following, and chat capabilities."
+model = "ibm/granite-4.2-8b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.06
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.15
+
+[limit]
+output = 131_072

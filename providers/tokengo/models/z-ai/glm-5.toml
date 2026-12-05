@@ -1,0 +1,23 @@
+# Toggle: thinking.type = enabled|disabled
+# Pricing (USD/MTok, accessed 2026-08-27):
+# - Public hub $0.89/$3.26: https://www.tokengo.com/models
+# - Exact console rates incl. cache $0.89/$3.2647/$0.2226 (TokenGo model table ratios)
+# TokenGo OpenAI-compatible extra_body; same on/off as typical GLM-5 openai-compat peers.
+model = "zhipuai/glm-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.89
+
+  [cost.text.input.cache]
+  read = 0.2226
+
+[cost.text.output]
+price = 3.2647

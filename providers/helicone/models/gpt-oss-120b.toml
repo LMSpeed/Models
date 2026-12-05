@@ -1,0 +1,22 @@
+# Native exception (accessed 2026-06-25): top-level `reasoning_effort` is low,
+# medium, or high; there is no per-request numeric reasoning-token budget.
+# https://huggingface.co/openai/gpt-oss-120b
+model = "openai/gpt-oss-120b"
+name = "OpenAI GPT-OSS 120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.04
+
+[cost.text.output]
+price = 0.16
+
+[limit]
+output = 131_072

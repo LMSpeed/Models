@@ -1,0 +1,25 @@
+# Budget: thinking_budget. Dedicated thinking SKU, so no off switch.
+model = "alibaba/qwen3-vl-235b-a22b-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 81_920
+    min = 1_024
+
+[cost.text.input]
+price = 0.4
+
+[cost.text.output]
+price = 4
+
+[limit]
+output = 40_960

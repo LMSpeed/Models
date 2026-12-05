@@ -5,6 +5,8 @@
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
+    "@iarna/toml": "2.2.5",
+    "@lobehub/icons-static-svg": "1.106.0",
     "zod": "4.4.3"
   }
 }

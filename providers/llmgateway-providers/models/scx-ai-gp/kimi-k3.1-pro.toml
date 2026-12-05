@@ -1,0 +1,22 @@
+model = "moonshotai/kimi-k3.1-pro"
+name = "Kimi K3.1 Pro (scx-ai-gp)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.9
+
+  [cost.text.input.cache]
+  read = 0.19
+
+[cost.text.output]
+price = 9.5

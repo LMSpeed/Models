@@ -1,0 +1,30 @@
+# Retired 2026-10-04 (rerouted to its replacement): https://docs.tensorx.ai/api-reference/model-deprecation (accessed 2026-10-21).
+# Toggle: chat_template_kwargs.thinking = true (default off). Effort: reasoning_effort = high|max, only with thinking on ("low"/"medium" map to "high").
+# https://docs.tensorx.ai/api-reference/reasoning (accessed 2026-10-21), DeepSeek V4 section.
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 1.75
+
+  [cost.text.input.cache]
+  read = 0.4375
+  write = 2.185
+
+[cost.text.output]
+price = 3.5
+
+[limit]
+context = 1_048_576

@@ -1,0 +1,25 @@
+model = "inclusionai/ling-3.0-flash-sante"
+name = "Ling-3.0-flash-Sante"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.22
+
+[limit]
+input = 262_144

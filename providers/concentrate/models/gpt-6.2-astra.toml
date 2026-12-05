@@ -1,0 +1,58 @@
+# Custom tools: formats from gpt-6-astra, this host's previous model in the line (regex grammar enforced there, live probe 2026-11-13)
+model = "openai/gpt-6.2-astra"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+ttl = [ "30m", "12h" ]
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  freeform = [ "text", "lark", "regex" ]
+  supported = true
+
+[cost.text.input]
+price = 8
+
+  [cost.text.input.cache]
+  read = 0.4
+
+    [cost.text.input.cache.write]
+    30m = 10
+
+  [[cost.text.input.overrides]]
+  price = 16
+
+    [cost.text.input.overrides.cache]
+    read = 0.8
+
+      [cost.text.input.overrides.cache.write]
+      30m = 20
+
+[cost.text.input.overrides.when.context]
+gte = 272_000
+
+[cost.text.output]
+price = 40
+
+  [[cost.text.output.overrides]]
+  price = 60
+
+[cost.text.output.overrides.when.context]
+gte = 272_000
+
+[cost.web_search]
+price = 10

@@ -1,0 +1,54 @@
+# Toggle: reasoning.effort = none (off) | omitted (on); reasoning_effort on Chat Completions
+model = "alibaba/qwen3.5-35b-a3b"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.05
+
+  [[cost.text.input.overrides]]
+  price = 0.229
+
+    [cost.text.input.overrides.cache]
+    read = 0.05
+
+[cost.text.input.overrides.when.context]
+gte = 128_000
+
+[cost.text.output]
+price = 1
+
+  [[cost.text.output.overrides]]
+  price = 1.835
+
+[cost.text.output.overrides.when.context]
+gte = 128_000
+
+[cost.web_search]
+price = 0.573411
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,20 @@
+model = "thedrummer/cydonia-24b-v4.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.3174
+
+  [cost.text.input.cache]
+  read = 0.1587
+
+[cost.text.output]
+price = 0.529
+
+[limit]
+output = 131_072

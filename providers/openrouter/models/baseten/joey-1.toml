@@ -1,0 +1,37 @@
+description = "Decision model for typed evaluation of shared state"
+family = "joey"
+name = "Joey 1"
+open_weights = true
+release_date = "2026-10-29"
+schema = 2
+type = "decision"
+
+[api.systemone.compatibility]
+media_input = "state"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.01
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 16_384
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

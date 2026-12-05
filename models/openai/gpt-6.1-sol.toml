@@ -1,0 +1,37 @@
+# Sampling: live 2026-11-13: effort none is rejected (400) and temperature with any other effort returns 400
+# "Unsupported parameter: temperature", so temperature and top_p stay false.
+description = "Near-Astra performance for complex coding, computer use, and professional work at a lower cost."
+family = "gpt-sol"
+knowledge = "2026-04-30"
+name = "GPT-6.1 Sol"
+open_weights = false
+release_date = "2026-09-29"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

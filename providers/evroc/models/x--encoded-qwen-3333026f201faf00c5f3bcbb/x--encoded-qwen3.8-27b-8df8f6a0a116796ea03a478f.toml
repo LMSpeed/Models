@@ -1,0 +1,27 @@
+# Toggle: chat_template_kwargs: enable_thinking true|false
+# Effort: reasoning_effort = low|medium|xhigh
+# evroc catalogue: https://docs.evroc.com/products/think/supported-models.html (2026-10-21) describes Qwen3.8 27B as covering image and video understanding, so the lab's modalities apply.
+model = "alibaba/qwen3.8-27b"
+name = "Qwen3.8-27B"
+provider_model_id = "Qwen/Qwen3.8-27B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.87
+
+[cost.text.output]
+price = 3.5
+
+[limit]
+output = 262_144

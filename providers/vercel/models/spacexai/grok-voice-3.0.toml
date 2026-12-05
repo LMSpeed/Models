@@ -1,0 +1,21 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type realtime)
+# https://vercel.com/docs/ai-gateway/modalities/realtime
+# Price: session duration billed as audio input per second; $0.004 per client message not represented
+model = "xai/grok-voice-3.0"
+schema = 2
+
+[api.realtime]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.realtime.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.audio.input]
+price = 0.001334
+unit = "second"

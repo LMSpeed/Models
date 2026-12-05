@@ -1,0 +1,38 @@
+description = "An OrcaCyber model for authorized security research, vulnerability analysis, code auditing, and tool use. Accepts text and images, with reasoning kept enabled. Supports a 1,000,000-token context window and up to 64,000 output tokens. Offensive work is permitted only within an authorized security engagement."
+family = "step"
+name = "OrcaCyber Step 5 Preview"
+open_weights = false
+release_date = "2026-11-23"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 5.4
+
+[limit]
+context = 999_488
+input = 999_488
+output = 64_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

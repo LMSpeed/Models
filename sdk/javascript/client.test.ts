@@ -1,61 +1,107 @@
-import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Catalog } from './src/index';
+import type { NormalizedCatalog } from './src';
+import { Catalog, resolveProviderModel } from './src';
 
-const root = new URL('../../', import.meta.url);
-describe('user can consume the same offline model catalogue in JavaScript', () => {
-  it('user resolves every shared contract case without a network request', async () => {
-    // Given the shared cross-language catalogue and identity examples.
-    const catalogue = await Catalog.fromJson(
-      await readFile(new URL('fixtures/contracts/valid.json', root), 'utf8'),
+function fixture(name: string): string {
+  return readFileSync(
+    new URL(`../../fixtures/contracts/${name}.json`, import.meta.url),
+    'utf8',
+  );
+}
+
+describe('user can use a full v2 catalog offline', () => {
+  it('user resolves exact, scoped and ambiguous names with case sensitivity', () => {
+    // Given a catalog with shared alias names in two namespaces.
+    const catalog = Catalog.fromJson(
+      fixture('valid'),
+      'https://example.org/catalog/',
     );
-    const cases = JSON.parse(
-      await readFile(
-        new URL('fixtures/contracts/resolution.json', root),
-        'utf8',
-      ),
-    );
-    // When each explicit identity is resolved through the public package entry point.
-    for (const entry of cases) {
-      const resolved = catalogue.resolveModelId(entry.input, entry.namespace);
-      // Then all canonical identities and ambiguity candidates match the contract.
-      expect(resolved).toMatchObject({
-        status: entry.status,
-        ...(entry.canonicalId ? { canonicalId: entry.canonicalId } : {}),
-        ...(entry.candidates ? { candidates: entry.candidates } : {}),
-      });
+    const cases = JSON.parse(fixture('resolution'));
+    for (const { input, namespace, ...expected } of cases) {
+      // When the user supplies a name with or without a namespace.
+      const result = catalog.resolveModelId(input, namespace);
+      // Then the catalog returns the expected identity or ambiguity.
+      expect(result).toEqual(expected);
     }
-    expect(catalogue.get('Example LLM').specs.text?.contextWindowTokens).toBe(
-      0,
-    );
-    expect(catalogue.get('fixture-llm').capabilities.reasoning).toBe(false);
-    expect(catalogue.get('fixture-llm').specs.text?.maxOutputTokens).toBeNull();
+    expect(catalog.getModel('Shared')).toBeUndefined();
+    expect(catalog.getModel('Shared', 'example')?.name).toBe('Contract Chat');
+    expect(catalog.getModel('toString')).toBeUndefined();
+    expect(catalog.getProvider('__proto__')).toBeUndefined();
+    expect(catalog.getProviderModel('host', 'constructor')).toBeUndefined();
     expect(
-      catalogue.filter({ task: 'image-generation' }).map((m) => m.id),
-    ).toEqual(['fixture-image']);
-    expect(catalogue.iconUrl('Example LLM')).toBe(
-      'https://models.lmspeed.net/v1/models/fixture-llm.svg',
+      catalog
+        .filterModels({
+          type: 'image',
+          input: 'text',
+          output: 'image',
+          developerId: 'lab',
+        })
+        .map((model) => model.name),
+    ).toEqual(['Contract Image']);
+    expect(catalog.filterModels({ status: 'missing' })).toEqual([]);
+    expect(catalog.iconUrl('default')).toBe(
+      'https://example.org/catalog/v2/logos/default.svg',
     );
-    expect(() => catalogue.get('shared')).toThrow(/ambiguous/);
+  });
+
+  it('user sees the same provider inheritance as the compiler', () => {
+    // Given a normalized catalog with shared fields, overrides and exclusions.
+    const raw = fixture('valid');
+    const catalog = Catalog.fromJson(raw);
+    // When the user reads both listings from the provider.
+    const provider = catalog.getProvider('host');
+    // Then both match the compiler, including its protocol defaults.
+    expect(provider?.name).toBe('Contract Host');
+    expect(provider?.models).toEqual(JSON.parse(fixture('resolved')));
+    expect(catalog.getModel('lab/chat')?.limit?.image).toEqual({
+      max_bytes: 4096,
+    });
+    expect(
+      resolveProviderModel(catalog.data, 'missing', 'main'),
+    ).toBeUndefined();
+    const invalid: NormalizedCatalog = JSON.parse(raw);
+    invalid.providers.host.models.main.shared = [100];
+    expect(() => Catalog.fromJson(invalid)).toThrow(/Invalid shared override/);
+  });
+
+  it('user reads future model kinds, enum values and nested extensions', () => {
+    // Given a v2 catalog produced after this SDK.
+    const catalog = Catalog.fromJson(fixture('future-compatible'));
+    // When the user opens the new world model and its hosted API.
+    const model = catalog.getModel('World', 'example');
+    const hosted = catalog.getProviderModel('host', 'world');
+    // Then future strings and extension fields are available.
+    expect(model?.release_date).toBe('2099-01-01');
+    expect(model?.type).toBe('3d-world');
+    expect(model?.status).toBe('quantum-preview');
+    expect(model?.modalities?.output).toEqual(['volumetric-world']);
+    expect(model?.capabilities?.service_tier).toEqual(['orbital-priority']);
+    expect(model?.capabilities?.reasoning?.effort).toEqual(['world-scale']);
+    expect(model?.links?.[0].type).toBe('world-gallery');
+    expect(hosted?.api?.['world-streams'].compatibility?.reasoning_field).toBe(
+      'spatial_reasoning',
+    );
+    expect(hosted?.recommended_api).toBe('world-streams');
+    const extension = { layers: [{ coordinates: [1, 2, 3] }] };
+    expect(model?.future_geometry).toEqual(extension);
+    expect(model?.capabilities?.future_geometry).toEqual(extension);
+    expect(model?.limit?.future_geometry).toEqual(extension);
+    expect(hosted?.cost?.future_geometry).toEqual(extension);
+    expect(catalog.getProvider('host')?.future_geometry).toEqual(extension);
+    expect(catalog.data.extensions).toEqual({ future_geometry: extension });
+  });
+
+  it('user gets an error for malformed JSON and unsupported catalog skeletons', () => {
+    // Given a malformed document, an older schema, and missing catalog maps.
+    const documents = [
+      '{',
+      'null',
+      '{"schemaVersion":1}',
+      '{"schemaVersion":2,"models":[]}',
+    ];
+    // When the user loads each file.
+    // Then none is accepted as a v2 catalog.
+    for (const raw of documents) expect(() => Catalog.fromJson(raw)).toThrow();
   });
 });
-if (process.env.MODELS_DATA_FILE)
-  it('user reads every actual imported model through the public JavaScript catalogue', async () => {
-    // Given the exact SSG catalogue produced from the tracked source snapshot.
-    const raw = await readFile(process.env.MODELS_DATA_FILE!, 'utf8');
-    // When the public SDK loads it offline and resolves every registered source ID.
-    const catalog = await Catalog.fromJson(raw);
-    const parsed = JSON.parse(raw);
-    // Then models retain their canonical identity and both real model types are readable.
-    expect(catalog.snapshot.counts.models).toBe(parsed.counts.models);
-    for (const alias of catalog.snapshot.data.aliases.models)
-      expect(
-        catalog.resolveModelId(alias.value, alias.namespace),
-      ).toMatchObject({ status: 'resolved', canonicalId: alias.canonicalId });
-    expect(catalog.filter({ task: 'text-generation' }).length).toBeGreaterThan(
-      0,
-    );
-    expect(catalog.filter({ task: 'image-generation' }).length).toBeGreaterThan(
-      0,
-    );
-  });

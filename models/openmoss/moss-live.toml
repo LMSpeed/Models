@@ -1,0 +1,13 @@
+capabilities = { }
+name = "MOSS-Live"
+schema = 2
+type = "audio"
+
+[modalities]
+input = [ "audio", "video" ]
+output = [ "audio", "text" ]
+
+[[sources]]
+checked_at = "2026-11-14"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://platform.moss.cn/en/docs/scenarios/moss-live/"

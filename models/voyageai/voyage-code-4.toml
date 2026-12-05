@@ -1,0 +1,30 @@
+# Released 2026-08-13: https://blog.voyageai.com/2026/08/13/voyage-code-4/
+# Context length: https://docs.voyageai.com/docs/embeddings
+description = "Code embedding model for code retrieval and coding agents"
+family = "voyage-code"
+name = "voyage-code-4"
+open_weights = false
+release_date = "2026-08-13"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_000

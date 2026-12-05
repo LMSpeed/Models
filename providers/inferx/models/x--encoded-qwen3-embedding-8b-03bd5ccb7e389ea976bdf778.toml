@@ -1,0 +1,15 @@
+# Lab identity: https://huggingface.co/Qwen/Qwen3-Embedding-8B (embedding model).
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+model = "alibaba/qwen3-embedding-8b"
+name = "Qwen3-Embedding-8B"
+provider_model_id = "Qwen3-Embedding-8B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

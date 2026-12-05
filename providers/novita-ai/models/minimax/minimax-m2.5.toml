@@ -1,0 +1,42 @@
+# https://novita.ai/models/model-detail/minimax-minimax-m2.5
+# Novita's /models reports max_output_tokens=131100, and the linked model page's example uses max_tokens=131100 (verified 2026-10-09); this is a host delta, not a transcription of the lab's 131072 limit.
+# Always-on reasoning: thinking.type, enable_thinking, chat_template_kwargs.enable_thinking, and effort=none did not suppress it.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "minimax/x--encoded-minimax-m2.5-34046773e68b2dfd57d459d4"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+output = 131_100

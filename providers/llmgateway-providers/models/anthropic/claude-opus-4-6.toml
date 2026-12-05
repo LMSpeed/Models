@@ -1,0 +1,26 @@
+model = "anthropic/claude-opus-4-6"
+name = "Claude Opus 4.6 (Anthropic)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+
+    [cost.text.input.cache.write]
+    1h = 10
+    5m = 6.25
+
+[cost.text.output]
+price = 25

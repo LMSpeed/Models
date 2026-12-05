@@ -1,0 +1,25 @@
+capabilities = { }
+license = "PLaMo community license"
+name = "PLaMo 3.0 Fin"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ ]
+
+[parameters]
+total_billions = 8
+
+[[sources]]
+checked_at = "2026-11-09"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://www.preferred.jp/ja/blog/tech/plamo-3-fin-development"

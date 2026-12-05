@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "WeMM-Ecom-35B-A3B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ ]
+
+[parameters]
+active_billions = 3
+total_billions = 35
+
+[[sources]]
+checked_at = "2026-11-29"
+fields = [
+  "/license",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B"

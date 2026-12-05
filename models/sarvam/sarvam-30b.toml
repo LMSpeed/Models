@@ -1,0 +1,30 @@
+description = "Efficient Indian-language reasoning model for chat, coding, and multilingual work"
+family = "sarvam"
+name = "Sarvam 30B"
+open_weights = true
+release_date = "2026-02-18"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/sarvamai/sarvam-30b"

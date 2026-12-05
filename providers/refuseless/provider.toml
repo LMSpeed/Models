@@ -1,0 +1,9 @@
+# Logo mark: https://mintcdn.com/refuseless/ahpMJS5k1cjHp0Zo/logo-light.svg
+# API and authentication: https://docs.refuseless.com/quickstart
+api = "https://api.refuseless.com/v1"
+doc = "https://docs.refuseless.com/models"
+env = [ "REFUSELESS_API_KEY" ]
+name = "Refuseless"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

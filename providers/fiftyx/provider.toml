@@ -1,0 +1,7 @@
+api = "https://api.ai.50x.energy/v1"
+doc = "https://ai.50x.energy/docs"
+env = [ "FIFTYX_API_KEY" ]
+name = "50X"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

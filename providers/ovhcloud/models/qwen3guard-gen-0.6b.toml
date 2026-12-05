@@ -1,0 +1,33 @@
+# Mid-conversation: OVHcloud AI Endpoints serves this model on POST /v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
+name = "Qwen3Guard-Gen-0.6B"
+open_weights = true
+release_date = "2026-01-22"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 32_768
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

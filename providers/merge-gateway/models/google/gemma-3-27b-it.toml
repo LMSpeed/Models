@@ -1,0 +1,27 @@
+model = "google/gemma-3-27b-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 0.45
+
+[limit]
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

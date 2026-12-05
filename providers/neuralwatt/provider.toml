@@ -1,0 +1,7 @@
+api = "https://api.neuralwatt.com/v1"
+doc = "https://portal.neuralwatt.com/docs"
+env = [ "NEURALWATT_API_KEY" ]
+name = "Neuralwatt"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

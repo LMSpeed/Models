@@ -1,0 +1,94 @@
+# https://huggingface.co/ornith-ai/Ornith-1.0-397B
+# Sampling: open weights; the Ornith model cards use temperature=0.6, top_p=0.95, top_k=20
+#   (https://huggingface.co/ornith-ai/Ornith-1.0-9B, https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B).
+# Input: image input comes from the Qwen3.5 vision stack (config.json image_token_id). Neither the model card nor
+#   DeepReinforce (no first-party API) lists image formats, so input stays generic `image`.
+description = "Large coding-reasoning model for agentic software tasks and RL search"
+family = "ornith"
+license = "MIT"
+name = "Ornith 1.0 397B"
+open_weights = true
+release_date = "2026-06-25"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "percent resolved"
+name = "SWE-Bench Verified"
+score = 82.4
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[benchmarks]]
+metric = "percent resolved"
+name = "SWE-Bench Pro"
+score = 62.2
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[benchmarks]]
+metric = "percent resolved"
+name = "SWE-Bench Multilingual"
+score = 78.9
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[benchmarks]]
+metric = "percent"
+name = "Terminal-Bench 2.1"
+score = 77.5
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+variant = "Terminus-2"
+
+[[benchmarks]]
+metric = "percent"
+name = "Terminal-Bench 2.1"
+score = 78.2
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+variant = "Claude Code"
+
+[[benchmarks]]
+metric = "percent"
+name = "NL2Repo"
+score = 48.2
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[benchmarks]]
+metric = "percent"
+name = "Claw-eval"
+score = 77.1
+source = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://deep-reinforce.com/ornith_1_0.html"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B"
+
+[[weights]]
+label = "Hugging Face (FP8)"
+quantization = "fp8"
+url = "https://huggingface.co/deepreinforce-ai/Ornith-1.0-397B-FP8"

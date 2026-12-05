@@ -1,0 +1,14 @@
+model = "anthropic/claude-haiku-4-5-20251001"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 1.2
+
+[cost.text.output]
+price = 6

@@ -1,0 +1,47 @@
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+model = "moonshotai/kimi-k3.1-pro-highspeed"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+explicit = true
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 5
+
+[cost.text.output]
+price = 20
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

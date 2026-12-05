@@ -1,0 +1,30 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-tts-preview
+# - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-tts/
+description = "Low-latency speech generation with steerable prompts and expressive audio tags"
+family = "gemini-tts-flash"
+knowledge = "2025-01"
+name = "Gemini 3.1 Flash TTS Preview"
+open_weights = false
+release_date = "2026-04-15"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/l16" ]

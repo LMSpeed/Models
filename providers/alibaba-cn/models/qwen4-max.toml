@@ -1,0 +1,90 @@
+# Sources (accessed 2026-11-24):
+# https://help.aliyun.com/zh/model-studio/qwen4-max (China (Beijing): ¥10 input, ¥30 output per 1M)
+# https://help.aliyun.com/zh/model-studio/explicit-cache-qwen4
+# CNY→USD rate: 6.679299, 2026-11-24, source: https://open.er-api.com/v6/latest/USD
+# Cache: the page lists no CNY cache prices, so they follow the Singapore ratios from the catalog API GET https://dashscope-intl.aliyuncs.com/api/v1/models: implicit and explicit read 5% (¥0.5), creation 125% (¥12.5, 5m) and 200% (¥20, 1h) of input.
+# Reasoning (Chat API reference https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions and https://www.alibabacloud.com/help/en/model-studio/qwen4-max, accessed 2026-11-24):
+# Effort: reasoning_effort = none|low|high|xhigh (default high); minimal maps to low, medium to high, max to xhigh, none disables thinking. Responses uses reasoning.effort, Anthropic Messages output_config.effort, with the same levels.
+# Budget: thinking_budget 1..262144 (positive integer, not 0) cannot be combined with reasoning_effort. Off is effort none, so no separate toggle.
+# Limits: 1,000,000 context; 991,808 max input; 131,072 max output (262,144 with thinking), from the lab file.
+# Cache: implicit and explicit (https://www.alibabacloud.com/help/en/model-studio/explicit-cache-qwen4): cache_control ephemeral or prompt_cache_options, TTL 5m or 1h, up to 4 breakpoints, 1,024-token minimum. Writes bill at about 125% (5m) and 200% (1h) of input.
+# Tools: tool_choice auto|none|named on every API, plus required (`any`) on Anthropic Messages; no strict tool mode (sources in provider.toml).
+# Not probed live, so system_updates and effort_updates are left unset.
+# Web search: $0.573411 per 1,000 calls in China (Beijing) (agent policy, also the Responses and Anthropic web_search tool rate): https://www.alibabacloud.com/help/en/model-studio/web-search (accessed 2026-10-23).
+# Batch: Bailian batch inference (Beijing) serves it and bills input and output at 50%: https://help.aliyun.com/zh/model-studio/batch-inference and the Batch File prices on https://www.qianwenai.com/models/qwen4-max (accessed 2026-11-30). Batch doesn't use the context cache, so the halved cache prices never apply. Token-only factor, so cost.web_search is unscaled.
+model = "alibaba/qwen4-max"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://dashscope.aliyuncs.com/apps/anthropic/v1"
+
+[api.messages.capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/alibaba/messages"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/alibaba/responses"
+
+[capabilities]
+batch = true
+stream_usage = true
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+targets = [ "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+    min = 1
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 1.497163
+
+  [cost.text.input.cache]
+  read = 0.074858
+
+    [cost.text.input.cache.explicit]
+    read = 0.074858
+
+      [cost.text.input.cache.explicit.write]
+      1h = 2.994326
+      5m = 1.871454
+
+[cost.text.output]
+price = 4.491489
+
+[cost.web_search]
+price = 0.573411

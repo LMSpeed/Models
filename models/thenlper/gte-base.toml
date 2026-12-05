@@ -1,0 +1,35 @@
+# Published July 2023 (MIT, 512-token input): https://huggingface.co/thenlper/gte-base
+# Paper: https://arxiv.org/abs/2308.03281
+description = "English text embedding model producing 768-dimensional vectors"
+family = "gte"
+license = "MIT"
+name = "GTE Base"
+open_weights = true
+release_date = "2023-07"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 512
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 512
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/thenlper/gte-base"

@@ -1,0 +1,32 @@
+# Sources (accessed 2026-12-02):
+# - Model page: https://docs.qwencloud.com/models/qwen-audio-3-1-tts-flash (text in, audio out; no documented input or output length limit)
+# - Release: 2026-10-12 per https://docs.qwencloud.com/changelog/models
+# - Output formats: input.format mp3 (default), pcm, wav or opus per https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/http-api
+description = "Low-latency hosted text-to-speech model for real-time voice apps"
+family = "qwen-tts-flash"
+limit = { }
+name = "Qwen-Audio-3.1-TTS Flash"
+open_weights = false
+release_date = "2026-10-12"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/pcm", "audio/wav", "audio/opus" ]
+
+[[sources]]
+checked_at = "2026-11-29"
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+url = "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-tts-flash"

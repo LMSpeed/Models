@@ -1,0 +1,24 @@
+# Prices listed in EUR on Regolo; converted to USD at 1 EUR = 1.1537 USD (2026-08-05)
+# Toggle: thinking = true|false
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.58
+
+[cost.text.output]
+price = 2.42
+
+[limit]
+context = 120_000
+output = 120_000

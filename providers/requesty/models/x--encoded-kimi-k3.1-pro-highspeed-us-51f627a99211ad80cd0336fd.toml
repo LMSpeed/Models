@@ -1,0 +1,25 @@
+model = "moonshotai/kimi-k3.1-pro-highspeed"
+name = "Kimi K3.1 Pro Highspeed (US)"
+provider_model_id = "kimi-k3.1-pro-highspeed@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 4.4
+
+  [cost.text.input.cache]
+  read = 0.22
+  write = 5.5
+
+[cost.text.output]
+price = 22

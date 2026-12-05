@@ -1,0 +1,39 @@
+description = "DeepSeek V4 Pro April preview (2026-04-23) with chain-of-thought enabled: a large-scale Mixture-of-Experts model with a 1M-token context window. Plain DeepSeek V4 Pro now means V4 Pro 0813."
+family = "deepseek-pro"
+name = "DeepSeek V4 Pro (April preview, Thinking)"
+open_weights = true
+provider_model_id = "deepseek/deepseek-v4-pro-20260423:thinking"
+release_date = "2026-04-24"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.95124
+
+  [cost.text.input.cache]
+  read = 0.17925
+
+[cost.text.output]
+price = 1.79607
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

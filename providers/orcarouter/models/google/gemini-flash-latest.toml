@@ -1,0 +1,23 @@
+# Host prices this alias below Google's own flash-latest rate.
+# /api/pricing publishes no audio_ratio for it, so no input_audio.
+model = "google/gemini-flash-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 3

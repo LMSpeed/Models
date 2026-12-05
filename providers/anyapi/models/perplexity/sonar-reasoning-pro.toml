@@ -1,0 +1,8 @@
+model = "perplexity/sonar-reasoning-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true

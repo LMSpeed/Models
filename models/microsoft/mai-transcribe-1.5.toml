@@ -1,0 +1,34 @@
+# Released 2026-06-02: https://microsoft.ai/news/mai-transcribe-1-5more-accurate-context-aware-and-built-for-production/
+# Input formats: the common list in OpenRouter's speech-to-text docs (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/stt
+description = "Multilingual speech-to-text model across 43 languages"
+family = "mai-transcribe"
+limit = { }
+name = "MAI-Transcribe-1.5"
+open_weights = false
+release_date = "2026-06-02"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/webm",
+  "audio/aac"
+]
+output = [ "text" ]

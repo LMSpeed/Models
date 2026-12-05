@@ -1,0 +1,65 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-11-16); prices are USD per token there, per MTok here.
+# Service tiers: catalog <tier>_service_tier_pricing as multipliers of the default prices.
+# Not represented: web search $0.01 per request (no v2 per-request field).
+# Effort: reasoning.effort = low|medium|high|xhigh|max
+#   Live GET https://api.fastrouter.ai/api/v1/models (2026-11-16): supported_parameters lists reasoning (schemas empty, no enum).
+#   Baseline: lab providers/openai gpt-6-astra = effort low|medium|high|xhigh|max; peer providers/openrouter openai/gpt-6-astra = effort low|medium|high|xhigh|max.
+#   https://docs.fastrouter.ai/explore-features/reasoning-tokens (accessed 2026-10-25)
+# Limit: not overridden. The catalog reports context_length 1050000 and max_completion_tokens 128000 for this route, the same as the lab (context 1_050_000, input 922_000, output 128_000), so the lab limits are inherited.
+model = "openai/gpt-6-astra"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex", "fast", "ultrafast" ]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[[cost.multipliers]]
+factor = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[[cost.multipliers]]
+factor = 2
+
+[cost.multipliers.when.service_tier]
+equals = "fast"
+
+[[cost.multipliers]]
+factor = 6
+
+[cost.multipliers.when.service_tier]
+equals = "ultrafast"
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 1
+  write = 12.5
+
+  [[cost.text.input.overrides]]
+  price = 20
+
+    [cost.text.input.overrides.cache]
+    read = 2
+    write = 25
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 50
+
+  [[cost.text.output.overrides]]
+  price = 75
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

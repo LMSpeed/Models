@@ -1,0 +1,41 @@
+description = "Flagship Claude model for deep reasoning, coding, and long-horizon agents"
+family = "claude-opus"
+knowledge = "2025-03-31"
+name = "Claude Opus 4"
+open_weights = false
+release_date = "2025-05-22"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-05-25"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 72
+source = "https://aider.chat/docs/leaderboards/"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 32_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

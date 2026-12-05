@@ -1,0 +1,29 @@
+description = "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model..."
+model = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)"
+provider_model_id = "deepseek/deepseek-v4.1-flash-1017:tee"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.006
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_048_576
+output = 943_718

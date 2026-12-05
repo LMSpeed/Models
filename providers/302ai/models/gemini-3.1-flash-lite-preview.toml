@@ -1,0 +1,19 @@
+# Effort: reasoning_effort = minimal|low|medium|high (lab-mapped, not probed on 302.AI)
+model = "google/gemini-3.1-flash-lite-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.25
+
+[cost.text.output]
+price = 1.5

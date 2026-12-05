@@ -1,0 +1,7 @@
+api = "https://${WATSONX_REGION}.ml.cloud.ibm.com"
+doc = "https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models"
+env = [ "WATSONX_AI_APIKEY", "WATSONX_AI_PROJECT_ID" ]
+name = "watsonx.ai"
+npm = "watsonx-ai-provider"
+opencodeai = "none"
+schema = 2

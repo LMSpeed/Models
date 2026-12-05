@@ -1,0 +1,39 @@
+# Effort: reasoning_effort none|low|medium|xhigh (none = off); high, max and minimal are rejected with 400. https://docs.lyceum.technology/docs/inference/serverless#controlling-reasoning
+# Off: reasoning_effort "none" or chat_template_kwargs {"enable_thinking": false}, the same switch, so no toggle. Lyceum documents no reasoning budget field, so no budget.
+# Limits: GET https://api.lyceum.technology/openai/v1/models (2026-11-11) reports max_output_tokens 65,536; the context matches the lab file.
+model = "alibaba/qwen3.8-27b"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "xhigh" ]
+supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

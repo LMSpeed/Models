@@ -1,0 +1,28 @@
+capabilities = { }
+name = "Spark-X2.6"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 30
+total_billions = 293
+
+[[sources]]
+checked_at = "2026-10-22"
+fields = [
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://maas.xfyun.cn/modelSquare"

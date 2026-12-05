@@ -1,0 +1,21 @@
+# API: Chat Completions only. Azure's Responses API lists OpenAI models only (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses, Supported models).
+# Mid-conversation flags: left out. This model is only on Azure's Chat Completions API, which has no documented way to change tools or effort mid-conversation and doesn't document mid-conversation system messages, so none of the three flags is marked.
+model = "openai/gpt-4-turbo"
+omit = [ "capabilities.structured_output" ]
+schema = 2
+status = "deprecated"
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/azure/chat"
+
+[capabilities]
+cache = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 10
+
+[cost.text.output]
+price = 30

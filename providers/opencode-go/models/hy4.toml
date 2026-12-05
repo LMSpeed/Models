@@ -1,0 +1,22 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/go/ (accessed 2026-11-04).
+# Effort: reasoning_effort = none|high, as on Tencent TokenHub (https://cloud.tencent.com/document/product/1823/131208),
+#   which Go proxies; none and high verified through opencode.ai/inference on 2026-11-04.
+# Mid-conversation flags left out: tencent-tokenhub/hy4 sets none.
+model = "tencent/hy4"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+[capabilities.reasoning]
+effort = [ "none", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.834
+
+  [cost.text.input.cache]
+  read = 0.042
+
+[cost.text.output]
+price = 2.501

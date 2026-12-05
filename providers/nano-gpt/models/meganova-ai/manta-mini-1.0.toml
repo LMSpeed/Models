@@ -1,0 +1,39 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+description = "Efficient model for low-latency assistance, extraction, and routine automation"
+family = "nova"
+last_updated = "2025-12-20"
+name = "Manta Mini 1.0"
+open_weights = false
+release_date = "2025-09-20"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.02
+
+  [cost.text.input.cache]
+  read = 0.01
+
+[cost.text.output]
+price = 0.16
+
+[limit]
+context = 8_192
+input = 8_192
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

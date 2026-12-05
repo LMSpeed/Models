@@ -1,0 +1,29 @@
+# Source: https://routellm.abacus.ai/v1/models
+# Image output uses Google's advertised rate; Abacus states proprietary prices have no markup: https://abacus.ai/help/route-llm/
+# RouteLLM input_modalities: ['text', 'image']
+# RouteLLM output_modalities: ['text', 'image']
+# RouteLLM context_length: 65536
+# RouteLLM max_completion_tokens: 32768
+# RouteLLM input_token_rate: 0.000002
+# RouteLLM output_token_rate: 0.000012
+# RouteLLM cached_input_token_rate: 0.0000002
+model = "google/gemini-3-pro-image"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.image.output]
+price = 120
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 12

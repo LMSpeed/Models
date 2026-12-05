@@ -1,0 +1,19 @@
+# Modalities: Meta Model API image inputs png, jpeg, gif, webp (https://dev.meta.ai/docs/file-handling); Muse Image output_format webp (default) | png | jpeg (https://dev.meta.ai/docs/image-generation)
+model = "meta/muse-image-1.0"
+name = "Muse Image 1.0"
+schema = 2
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[cost.image.output]
+price = 0.01
+unit = "image"
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/gif", "image/webp" ]
+output = [ "image/webp", "image/png", "image/jpeg" ]

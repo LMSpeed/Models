@@ -2,17 +2,25 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }
     open-pull-requests-limit: 3
     groups:
+      effect-and-alchemy:
+        patterns: ["effect", "@effect/*", "alchemy"]
       lobe-icons:
-        patterns: ['@lobehub/icons-static-svg']
+        patterns: ["@lobehub/icons-static-svg"]
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }
+    groups:
+      github-actions:
+        patterns: ["*"]
   - package-ecosystem: cargo
     directory: /sdk/rust
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }
+    groups:
+      cargo:
+        patterns: ["*"]
   - package-ecosystem: gomod
     directory: /sdk/go
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }

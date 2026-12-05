@@ -1,0 +1,7 @@
+api = "https://openai.bothub.ru/v1"
+doc = "https://bothub.ru/models"
+env = [ "BOTHUB_API_KEY" ]
+name = "Bothub"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

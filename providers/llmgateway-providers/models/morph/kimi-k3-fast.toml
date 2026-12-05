@@ -1,0 +1,26 @@
+# Capabilities the catalog doesn't state (api.chat-completions.compatibility.reasoning_field) come from novita/kimi-k2.6, this host's previous model in the family.
+model = "moonshotai/kimi-k3"
+name = "Kimi K3 Fast (morph)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 6
+
+  [cost.text.input.cache]
+  read = 0.6
+
+[cost.text.output]
+price = 22.5
+
+[limit]
+output = 1_040_384

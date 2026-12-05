@@ -1,0 +1,29 @@
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+# Effort: reasoning_effort = none|low|medium, as on OpenRouter, Kilo and Kenari. none turns reasoning off, so no toggle.
+model = "nvidia/nemotron-3-super-120b-a12b"
+provider_model_id = "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.4

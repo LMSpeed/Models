@@ -1,0 +1,31 @@
+# Released 2026-06-02: https://microsoft.ai/news/introducing-mai-image-2-5/
+#   Edits take JPEG or PNG references; output is always PNG; prompt up to 32,000 tokens:
+#   https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image
+description = "Image generation and precise editing model"
+family = "mai-image"
+name = "MAI-Image-2.5"
+open_weights = false
+release_date = "2026-06-02"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true

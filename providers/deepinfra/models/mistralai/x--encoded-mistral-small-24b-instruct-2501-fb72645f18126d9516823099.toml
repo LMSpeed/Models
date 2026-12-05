@@ -1,0 +1,22 @@
+model = "mistral/mistral-small-24b-instruct-2501"
+provider_model_id = "mistralai/Mistral-Small-24B-Instruct-2501"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0.08

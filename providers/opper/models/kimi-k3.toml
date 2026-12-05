@@ -1,0 +1,23 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+# No pool-wide effort control: members do not share a supported effort level.
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+[cost.text.output]
+price = 15
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

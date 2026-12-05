@@ -1,0 +1,33 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-live-translate-preview
+# - https://ai.google.dev/gemini-api/docs/live-api/live-translate
+# - https://deepmind.google/models/model-cards/gemini-3-5-audio/
+# - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/
+# Audio is raw PCM in and out, like every Live API model (https://ai.google.dev/gemini-api/docs/live-api/capabilities).
+description = "Low-latency audio-to-audio model for real-time speech translation across 70+ languages"
+family = "gemini-live-translate"
+knowledge = "2025-01"
+name = "Gemini 3.5 Live Translate Preview"
+open_weights = false
+release_date = "2026-06-09"
+schema = 2
+type = "realtime"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 131_072
+output = 65_536
+
+[modalities]
+input = [ "audio/pcm" ]
+output = [ "audio/pcm", "text" ]

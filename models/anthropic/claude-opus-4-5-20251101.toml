@@ -1,0 +1,43 @@
+# release_date: Anthropic announced Claude Opus 4.5 (claude-opus-4-5-20251101) on 2025-11-24
+#   (https://www.anthropic.com/news/claude-opus-4-5); the 20251101 suffix is the snapshot ID, not the release.
+description = "Flagship Claude model for deep reasoning, coding, and long-horizon agents"
+family = "claude-opus"
+knowledge = "2025-05"
+name = "Claude Opus 4.5"
+open_weights = false
+release_date = "2025-11-24"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+dataset = "public"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 45.89
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 64_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

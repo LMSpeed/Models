@@ -1,0 +1,28 @@
+# cost as described on the AKI.IO pricing page at https://aki.io/#pricing
+# Prices: https://aki.io/#pricing lists EUR per 1M tokens (net); converted to USD at the ECB
+# reference rate of 1.1215 USD/EUR (2026-10-20). They were stored as unconverted EUR values.
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.1215
+
+  [cost.text.input.cache]
+  read = 0.280375
+
+[cost.text.output]
+price = 3.92525
+
+[limit]
+context = 524_288
+output = 81_920

@@ -1,0 +1,7 @@
+api = "https://api.steadyrouter.com/v1"
+doc = "https://www.steadyrouter.com/site/docs.html?utm_source=models.dev"
+env = [ "STEADYROUTER_API_KEY" ]
+name = "SteadyRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

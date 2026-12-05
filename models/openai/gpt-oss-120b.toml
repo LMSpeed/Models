@@ -1,0 +1,33 @@
+# Limits: 131,072 context window and 131,072 max output tokens (https://developers.openai.com/api/docs/models/gpt-oss-120b, accessed 2026-11-13).
+# Knowledge cutoff: June 2024 (gpt-oss model card §2.4, https://openai.com/index/gpt-oss-model-card/; https://developers.openai.com/api/docs/models/gpt-oss-120b).
+description = "Open GPT reasoning model for self-hosted agents and controllable deployments"
+family = "gpt-oss"
+knowledge = "2024-06"
+name = "GPT OSS 120B"
+open_weights = true
+release_date = "2025-08-05"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openai/gpt-oss-120b"

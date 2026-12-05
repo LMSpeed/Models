@@ -1,0 +1,30 @@
+# Lab metadata carried over from providers/openrouter/models/aion-labs/aion-2.0.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# Release date: the `date` field of https://api.aionlabs.ai/v1/models (2025-12-21).
+# Sampling: https://www.aionlabs.ai/docs/api-reference/ documents temperature only (no top_p or top_k).
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+family = "aion"
+name = "Aion-2.0"
+open_weights = false
+release_date = "2025-12-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,7 @@
+api = "https://api.vivgrid.com/v1"
+doc = "https://docs.vivgrid.com/models"
+env = [ "VIVGRID_API_KEY" ]
+name = "Vivgrid"
+npm = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai/responses"
+schema = 2

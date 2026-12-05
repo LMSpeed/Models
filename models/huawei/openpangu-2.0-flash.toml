@@ -1,0 +1,79 @@
+# Facts: https://huggingface.co/openpangu/openPangu-2.0-Flash (README: 512K context, params, release; benchmarks table)
+description = "Huawei's 92B MoE lightweight (6B active) for fast agents and 512K context work, Ascend-native with slow/fast thinking"
+family = "pangu-flash"
+knowledge = "2026-06"
+name = "openPangu 2.0 Flash"
+open_weights = true
+release_date = "2026-06-30"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "Avg@16"
+name = "AIME 2026"
+score = 93.3
+source = "https://huggingface.co/openpangu/openPangu-2.0-Flash"
+variant = "thinking"
+
+[[benchmarks]]
+metric = "Avg@3"
+name = "SWE-bench Verified"
+score = 63.1
+source = "https://huggingface.co/openpangu/openPangu-2.0-Flash"
+variant = "thinking"
+
+[[benchmarks]]
+metric = "Avg@3"
+name = "LiveCodeBench V6"
+score = 85.1
+source = "https://huggingface.co/openpangu/openPangu-2.0-Flash"
+variant = "thinking"
+
+[[benchmarks]]
+metric = "Avg@4"
+name = "GPQA-Diamond"
+score = 83.7
+source = "https://huggingface.co/openpangu/openPangu-2.0-Flash"
+variant = "thinking"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 524_288
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 6
+total_billions = 92
+
+[[sources]]
+checked_at = "2026-11-16"
+fields = [ "/parameters/active_billions", "/parameters/total_billions" ]
+url = "https://support.huaweicloud.com/console-functions-maas/maas_0002.html"
+
+[[sources]]
+checked_at = "2026-11-16"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output"
+]
+url = "https://support.huaweicloud.com/model-list-maas/model_list_0001.html"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openpangu/openPangu-2.0-Flash"

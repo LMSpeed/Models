@@ -1,0 +1,34 @@
+description = "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool..."
+name = "ScaleDown: Toolcall (free)"
+open_weights = false
+provider_model_id = "scaledown/toolcall:free"
+release_date = "2026-12-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+output = 900_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

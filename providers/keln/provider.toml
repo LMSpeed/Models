@@ -1,0 +1,7 @@
+api = "https://api.keln.ai/v1"
+doc = "https://docs.keln.ai/models-pricing/"
+env = [ "KELN_API_KEY" ]
+name = "Keln"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

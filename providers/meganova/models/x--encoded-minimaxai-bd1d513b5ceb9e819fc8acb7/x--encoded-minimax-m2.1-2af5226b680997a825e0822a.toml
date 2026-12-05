@@ -1,0 +1,20 @@
+description = "MiniMax model for chat, coding, office work, and agentic tasks"
+model = "minimax/x--encoded-minimax-m2.1-2af5226b680997a825e0822a"
+name = "MiniMax M2.1"
+provider_model_id = "MiniMaxAI/MiniMax-M2.1"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.28
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 196_608

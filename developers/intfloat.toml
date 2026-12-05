@@ -1,0 +1,3 @@
+# Name: Hugging Face handle the E5 models are published under (huggingface.co/intfloat)
+name = "intfloat"
+schema = 2

@@ -1,0 +1,7 @@
+api = "https://api.dinference.com/v1"
+doc = "https://dinference.com"
+env = [ "DINFERENCE_API_KEY" ]
+name = "DInference"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

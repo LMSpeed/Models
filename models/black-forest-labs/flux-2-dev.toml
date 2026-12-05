@@ -1,0 +1,36 @@
+# Released 2025-11-25 with open weights under the FLUX Non-Commercial License: https://bfl.ai/blog/flux-2,
+#   https://huggingface.co/black-forest-labs/FLUX.2-dev (license_name flux-non-commercial-license)
+# 32B text-to-image and multi-reference editing model. BFL's API has no FLUX.2 [dev] endpoint, so input images and
+# output stay generic `image`: the open weights take and produce pixels and the format is chosen by the host.
+# No sampling temperature; prompts are not chat tokens, so context and output are 0.
+description = "Open-weight 32B FLUX.2 image generation and multi-reference editing model"
+family = "flux-dev"
+license = "FLUX Non-Commercial License"
+limit = { }
+name = "FLUX.2 [dev]"
+open_weights = true
+release_date = "2025-11-25"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[specs.image]
+generation = true
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/black-forest-labs/FLUX.2-dev"

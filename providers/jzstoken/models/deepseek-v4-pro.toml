@@ -1,0 +1,53 @@
+# Pricing: https://jzstoken.com/model-pricing/deepseek-v4-pro (2026-10-30).
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|high|max
+# The displayed base prices are off-peak. The cited page says: "During
+# 09:00-12:00 x2, 14:00-18:00 x2 (Asia/Shanghai) every rate above is multiplied
+# by the peak factor." It states no weekday or holiday restriction.
+model = "deepseek/deepseek-v4-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+[[cost.multipliers]]
+factor = 2
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "01:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "04:00"
+
+[[cost.multipliers.when.any]]
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+gte = "06:00"
+
+[[cost.multipliers.when.any.all]]
+[cost.multipliers.when.any.all.utc_hours]
+lt = "10:00"
+
+[cost.text.input]
+price = 0.4491
+
+  [cost.text.input.cache]
+  read = 0.0449
+  write = 0.4491
+
+[cost.text.output]
+price = 2.25

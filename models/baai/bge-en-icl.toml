@@ -1,0 +1,36 @@
+# https://huggingface.co/BAAI/bge-en-icl (Apache-2.0; Mistral-7B based, in-context learning embedding model, 4096 dimensions)
+# Context: max_seq_length 32768 (https://huggingface.co/BAAI/bge-en-icl/blob/main/sentence_bert_config.json).
+# Repository created 2024-07-25 (Hugging Face API createdAt). Paper: https://arxiv.org/abs/2409.15700
+description = "LLM-based English embedding model that takes few-shot examples in the query"
+family = "bge"
+license = "Apache-2.0"
+name = "BGE EN ICL"
+open_weights = true
+release_date = "2024-07-25"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 32_768
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/BAAI/bge-en-icl"

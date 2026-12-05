@@ -1,0 +1,115 @@
+# Public code-agent benchmarks use DeepSeek Harness minimal mode, max effort, temperature=1.0, top_p=0.95.
+# https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+# Released 2026-08-13 (V4-Pro GA): https://api-docs.deepseek.com/updates/#date-2026-08-13
+description = "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes"
+family = "deepseek-pro"
+last_updated = "2026-08-22"
+license = "MIT"
+name = "DeepSeek V4 Pro 0813"
+open_weights = true
+release_date = "2026-08-13"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+metric = "score"
+name = "Humanity's Last Exam"
+score = 42.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "without tools"
+
+[[benchmarks]]
+metric = "score"
+name = "Humanity's Last Exam"
+score = 60
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "with tools"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "Terminal-Bench"
+score = 87.9
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "NL2Repo"
+score = 61.5
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "CyberGym"
+score = 83.3
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "max effort"
+
+[[benchmarks]]
+harness = "DeepSeek Harness minimal mode"
+metric = "score"
+name = "DeepSWE"
+score = 62.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+variant = "max effort"
+
+[[benchmarks]]
+metric = "score"
+name = "Toolathlon-Verified"
+score = 74.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 25.7
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+
+[[benchmarks]]
+dataset = "public"
+metric = "score"
+name = "AutomationBench"
+score = 31.8
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "DSBench-FullStack"
+score = 71.1
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+
+[[benchmarks]]
+dataset = "internal"
+metric = "score"
+name = "DSBench-Hard"
+score = 67.2
+source = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 384_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"

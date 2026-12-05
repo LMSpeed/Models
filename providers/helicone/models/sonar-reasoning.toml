@@ -1,0 +1,34 @@
+description = "Web-grounded reasoning model for multi-step research and cited answers"
+family = "sonar-reasoning"
+knowledge = "2025-01"
+name = "Perplexity Sonar Reasoning"
+open_weights = false
+release_date = "2025-01-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1
+
+[cost.text.output]
+price = 5
+
+[limit]
+context = 127_000
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

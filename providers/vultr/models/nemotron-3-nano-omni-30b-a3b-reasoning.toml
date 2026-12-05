@@ -1,0 +1,19 @@
+# Toggle: reasoning.enabled = true|false
+model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.25
+
+[limit]
+context = 262_144

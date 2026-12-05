@@ -1,0 +1,10 @@
+# Chat Completions caps output with `max_tokens` only; `max_completion_tokens` is ignored
+# (https://api-docs.deepseek.com/api/create-chat-completion, live probe 2026-10-24).
+api = "https://api.deepseek.com"
+doc = "https://api-docs.deepseek.com/quick_start/pricing"
+env = [ "DEEPSEEK_API_KEY" ]
+icon = "deepseek"
+name = "DeepSeek"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/deepseek"
+schema = 2

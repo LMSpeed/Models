@@ -1,0 +1,30 @@
+# Full release 2024-12-18 ("Flux + Phoenix 1.0 have landed ... the full release of Phoenix 1.0, our foundational
+# model"): https://x.com/LeonardoAi_/status/1869351934576205869
+# Leonardo.Ai's foundational text-to-image model. Leonardo doesn't document an output format, so output stays generic
+# `image`. Prompts are not chat tokens, so context and output are 0.
+description = "Leonardo.Ai's foundational text-to-image model with strong prompt adherence and coherent text"
+family = "phoenix"
+limit = { }
+name = "Phoenix 1.0"
+open_weights = false
+release_date = "2024-12-18"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "image" ]
+
+[specs.image]
+generation = true

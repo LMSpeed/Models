@@ -1,0 +1,40 @@
+description = "Higher-refinement Arrow 2 variant combining Arrow's speed with frontier-model reasoning."
+family = "arrow"
+name = "Arrow 2 Telos"
+open_weights = false
+release_date = "2026-09-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 6
+
+  [cost.text.input.cache]
+  read = 0.6
+  write = 7.5
+
+[cost.text.output]
+price = 30
+reasoning = 0
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text", "image" ]

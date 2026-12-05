@@ -1,0 +1,194 @@
+description = "Reasoning-first Gemini preview for agentic coding and complex problem solving"
+family = "gemini-pro"
+knowledge = "2025-01"
+name = "Gemini 3.1 Pro Preview"
+open_weights = false
+release_date = "2026-02-19"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-05-28"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 54.2
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+
+[[benchmarks]]
+date = "2026-05-28"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 70.3
+source = "https://www.anthropic.com/news/claude-opus-4-8"
+version = "2.1"
+
+[[benchmarks]]
+dataset = "public"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 46.1
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[[benchmarks]]
+harness = "Mini-SWE-Agent"
+metric = "score"
+name = "SWE-Atlas Codebase QnA"
+score = 13.5
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+harness = "Gemini CLI"
+metric = "score"
+name = "SWE-Atlas Refactoring"
+score = 33.81
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+harness = "Mini-SWE-Agent"
+metric = "score"
+name = "SWE-Atlas Test Writing"
+score = 29.84
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[[benchmarks]]
+harness = "Gemini CLI"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 43
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+harness = "Gemini CLI"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 45.6
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Gemini CLI"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 15.1
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+
+[[benchmarks]]
+harness = "Gemini CLI"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 68.3
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "high"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-04-23"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 94.3
+source = "https://openai.com/index/introducing-gpt-5-5/"
+
+[[benchmarks]]
+dataset = "full set, text + MM"
+date = "2026-05-19"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 44.4
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "ARC-AGI-2"
+score = 77.1
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "MMMU Pro"
+score = 80.5
+source = "https://deepmind.google/models/gemini/flash/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "MCP Atlas"
+score = 78.2
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 76.2
+source = "https://deepmind.google/models/gemini/flash/"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 83.3
+source = "https://deepmind.google/models/gemini/flash/"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-05-19"
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_314
+source = "https://deepmind.google/models/gemini/flash/"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

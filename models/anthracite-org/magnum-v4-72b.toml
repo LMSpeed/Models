@@ -1,0 +1,36 @@
+# Lab metadata carried over from providers/openrouter/models/anthracite-org/magnum-v4-72b.toml (curated catalogue data already in this repo),
+# with provider-specific fields (cost, reasoning_options, status) stripped.
+# Weights: https://huggingface.co/anthracite-org/magnum-v4-72b (Apache-2.0)
+# Sampling: open weights; generation_config.json sets temperature 0.7, top_p 0.8, top_k 20
+# (https://huggingface.co/anthracite-org/magnum-v4-72b/blob/main/generation_config.json).
+description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
+family = "magnum"
+knowledge = "2024-06-30"
+name = "Magnum v4 72B"
+open_weights = true
+release_date = "2024-10-22"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/anthracite-org/magnum-v4-72b"

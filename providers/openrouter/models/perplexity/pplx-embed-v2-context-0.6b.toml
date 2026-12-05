@@ -1,0 +1,31 @@
+# Synced from https://openrouter.ai/api/v1/models?output_modalities=embeddings (prices per token)
+# https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request
+description = "Multimodal embedding model"
+name = "Embed V2 Context 0.6B"
+open_weights = true
+release_date = "2026-11-20"
+schema = 2
+type = "embedding"
+
+[api.embeddings]
+base_url = "https://openrouter.ai/api/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@openrouter/ai-sdk-provider"
+  opencodeai = "@opencode/ai/providers/openrouter/embeddings"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.02
+
+[limit]
+context = 32_000
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "embedding" ]

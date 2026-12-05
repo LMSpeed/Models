@@ -1,0 +1,39 @@
+description = "An abliterated (refusal-removed) version of DeepSeek V4.1 Flash 1017. Text only, with tool calling, optional reasoning and a 1M-token context window. Its behavior may differ from DeepSeek V4.1 Flash 1017. Served by a single host; it may be unavailable while that host is down."
+family = "deepseek"
+name = "DeepSeek V4.1 Flash 1017 Abliterated Thinking"
+open_weights = false
+provider_model_id = "deepseek/deepseek-v4.1-flash-1017-abliterated:thinking"
+release_date = "2026-11-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.375
+
+  [cost.text.input.cache]
+  read = 0.0075
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

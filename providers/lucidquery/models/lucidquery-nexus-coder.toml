@@ -1,0 +1,35 @@
+# attachment = false: https://lucidquery.com/docs (accessed 2026-10-21) documents text-only message content and the file lists text input only; v1 had attachment = true.
+description = "Coding model for repository understanding, refactors, and agentic engineering tasks"
+family = "lucid"
+knowledge = "2025-08-01"
+name = "LucidQuery Nexus Coder"
+open_weights = false
+release_date = "2025-09-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 5
+
+[limit]
+context = 250_000
+output = 60_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

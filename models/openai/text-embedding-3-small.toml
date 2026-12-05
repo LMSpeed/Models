@@ -1,0 +1,31 @@
+# Released 2024-01-25: https://openai.com/index/new-embedding-models-and-api-updates/
+# https://developers.openai.com/api/docs/models/text-embedding-3-small
+# Context: "Max input 8192": https://developers.openai.com/api/docs/guides/embeddings
+description = "Small, efficient OpenAI text embedding model"
+family = "text-embedding"
+name = "text-embedding-3-small"
+open_weights = false
+release_date = "2024-01-25"
+schema = 2
+type = "embedding"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]
+
+[specs.embedding]
+max_input_tokens = 8_192

@@ -1,0 +1,31 @@
+model = "anthropic/claude-opus-4-6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[[cost.multipliers]]
+factor = 6
+
+[cost.multipliers.when.service_tier]
+equals = "fast"
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.5
+  write = 6.25
+
+[cost.text.output]
+price = 25
+
+[experimental.modes.fast.body]
+speed = "fast"
+
+[experimental.modes.fast.headers]
+anthropic-beta = "fast-mode-2026-02-01"

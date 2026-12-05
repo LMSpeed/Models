@@ -1,0 +1,21 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/go/ (accessed 2026-10-21).
+# Effort: reasoning_effort = none|high (not verified on Go: no Go subscription key was available)
+# Mid-conversation flags left out: tencent has no provider file for tencent/hy4-preview to follow (Go is a passthrough: opencode.ai/inference/go/... proxies the same upstreams, https://opencode.ai/v2/docs/console/go/).
+model = "tencent/hy4-preview"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+[capabilities.reasoning]
+effort = [ "none", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.834
+
+  [cost.text.input.cache]
+  read = 0.042
+
+[cost.text.output]
+price = 2.501

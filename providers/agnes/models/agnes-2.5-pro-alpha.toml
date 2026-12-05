@@ -1,0 +1,38 @@
+# toggle: API: {"chat_template_kwargs": {"enable_thinking": true}}
+description = "Paid reasoning model for advanced coding, scientific reasoning, long-context analysis, agentic workflows, and multimodal understanding."
+name = "Agnes 2.5 Pro Alpha"
+open_weights = true
+release_date = "2026-07-24"
+schema = 2
+type = "chat"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.0038
+
+[cost.text.output]
+price = 0.9
+
+[limit]
+context = 1_000_000
+output = 65_536
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

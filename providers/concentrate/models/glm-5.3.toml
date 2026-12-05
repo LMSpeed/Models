@@ -1,0 +1,28 @@
+model = "zhipuai/glm-5.3"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.75
+
+  [cost.text.input.cache]
+  read = 0.325
+
+[cost.text.output]
+price = 5.5
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

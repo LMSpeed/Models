@@ -1,0 +1,45 @@
+# https://vercel.com/changelog/ling-3-0-flash-sante-is-now-available-on-ai-gateway-for-free
+# https://novita.ai/models/model-detail/inclusionai-ling-3.0-flash-sante
+# The open Ling backbone does not establish that Sante's medical fine-tune has public weights.
+# Sampling: no Sante-specific docs; this is a fine-tune of Ling 3.0 Flash, whose model card recommends temperature,
+#   top_p and top_k (https://huggingface.co/inclusionAI/Ling-3.0-flash).
+description = "Health and medicine specialization of Ling 3.0 Flash for medical reasoning and evidence-based retrieval"
+family = "ling-flash"
+name = "Ling 3.0 Flash Sante"
+open_weights = false
+release_date = "2026-09-04"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 5.1
+total_billions = 124
+
+[[sources]]
+checked_at = "2026-10-23"
+fields = [
+  "/license",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions"
+]
+url = "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante"

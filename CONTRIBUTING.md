@@ -1,9 +1,33 @@
 # Contributing
 
-For data corrections, open an issue with the exact model identity, field, and a primary official source. Maintainers update LMSpeed first; the generated snapshot is synchronized here. Do not edit `data/` by hand.
+Install the locked dependencies with Node.js 22+ and `pnpm install --frozen-lockfile`.
 
-Logo mappings, licensed supplemental SVGs, SDKs, tools and documentation accept pull requests. LobeHub SVG and source files must never be committed. Add supplemental attribution to `logos/sources.json`.
+## Edit catalog TOML
 
-Use pnpm on Node.js 22+, Python 3.10+, Rust 1.89+ and Go 1.23+. Install with `pnpm install --frozen-lockfile`, then run `pnpm check`, `pnpm build`, and the shared cross-language contract suite. Code generation must leave no uncommitted changes. Every public behavior change includes a `.changes/<name>.json` entry with `type` (`patch`, `minor`, `major`) and a user-facing `summary`. Data, documentation and tests alone do not cause package releases.
+- Add developer metadata in `developers/<id>.toml`.
+- Add provider-independent specifications in `models/<developer>/<model>.toml`. The developer must exist.
+- Add provider metadata in `providers/<provider>/provider.toml`.
+- Add a listing in `providers/<provider>/models/<safe-slug>.toml`. Use `model = "<developer>/<model>"` to inherit canonical specifications. Put provider-specific APIs, overrides and prices in the listing. When the provider expects an ID different from the filename, put the original value in `provider_model_id`.
+- Add external or historical IDs to `aliases.toml` with an existing canonical model as the target.
 
-Write Given / When / Then acceptance scenarios before behavior changes. Use real infrastructure; no mocks. Each language consumes the same generated contract fixtures. Test descriptions start with `user`. Keep known `false`, `0`, `null`, date precision and absent type blocks distinct. Do not guess aliases from similar names or strip version suffixes.
+Use `schema = 2` in catalog records. Use lowercase ASCII letters, digits, dots, underscores and hyphens in path segments. Start each segment with a letter or digit, avoid trailing dots and Windows device names such as `con`, `nul`, `com1` and `lpt1`. The catalog also supports nested safe listing paths for provider IDs that contain slashes. Preserve punctuation such as colons in `provider_model_id`.
+
+Use strict RFC 3986 ASCII URIs in URL fields and percent-encode Unicode path components. Use a slug from the pinned `@lobehub/icons-static-svg` dependency in `icon`. Supply positive integers for limits and omit unknown or inapplicable limits. Record official references with `[[sources]]` entries or header comments. A meaningful `checked_at` date is allowed for sources. Avoid ingestion timestamps and commit hashes in TOML.
+
+Before opening a data PR, run the same checks as the fast CI job.
+
+```sh
+pnpm validate
+pnpm build
+pnpm exec tsx scripts/validate-artifacts.ts
+```
+
+## Change tooling or SDKs
+
+Run `pnpm check`, the catalog checks above, and the SDK contract and Playwright checks for the affected code. If you change a public SDK or schema behavior, add a `.changes/<name>.json` record with a `type` of `patch`, `minor` or `major` and a short user-facing `summary`. Keep third-party attribution in [NOTICE.md](NOTICE.md).
+
+## Review synchronization
+
+The sync workflow combines models.dev provider data with LMSpeed model specifications. It compares the last imported upstream baseline, the checked-in TOML and the new upstream values. Routine updates share the `automation/sync-catalog` branch. An outlier or a competing edit gets a `needs-review` PR with its reasons and, for conflicts, the base, current and incoming values. Review the proposed value against the source and edit the PR if the catalog should keep the human correction.
+
+Run `pnpm sync --out <empty-directory>` from a checkout with committed catalog edits to generate the same patches locally. The GitHub App publisher uses the `automation` environment, whose App needs repository Contents and Pull requests read/write permissions. Enable auto-merge in the repository and require the `required` check.

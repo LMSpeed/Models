@@ -1,0 +1,99 @@
+# Benchmarks use the "Grok 4.6 High" comparison column and Grok 4.6 (high) GDPval chart in the Grok 4.7 announcement.
+# Limits: https://docs.x.ai/developers/models/grok-4.6 lists a 500,000-token context window (maxPromptLength 500,000) and no output cap.
+#   max_completion_tokens "Defaults to 128,000 when unset; set a larger value to allow longer generations"
+#   (https://docs.x.ai/developers/rest-api-reference/inference/chat-completions), with no documented maximum, so output = context, as on grok-4.5.
+description = "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects"
+family = "grok"
+knowledge = "2026-02-01"
+name = "Grok 4.6"
+open_weights = false
+release_date = "2026-08-12"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "CursorBench"
+score = 40.4
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "DeepSWE"
+score = 65.2
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "EEBench"
+score = 53
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "Elo"
+name = "AA-Briefcase"
+score = 1_546
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "Terminal-Bench"
+score = 20.3
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "Harvey Legal Agent Benchmark"
+score = 15.8
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "HealthBench"
+score = 48.5
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort; professional"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "Elo"
+name = "GDPval"
+score = 1_605
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 500_000
+output = 500_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

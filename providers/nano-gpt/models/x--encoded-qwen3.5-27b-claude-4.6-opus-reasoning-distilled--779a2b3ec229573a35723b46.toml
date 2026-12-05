@@ -1,0 +1,40 @@
+description = "Qwen3.5 27B Claude 4.6 Opus Reasoning Distilled Derestricted Lite is a lighter-tuned community finetune for responsive multimodal chat, expressive writing, and roleplay."
+family = "qwen"
+name = "Qwen3.5 27B Claude 4.6 Opus Reasoning Distilled Derestricted Lite"
+open_weights = true
+provider_model_id = "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted-Lite"
+release_date = "2026-05-15"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.306
+
+  [cost.text.input.cache]
+  read = 0.0306
+  write = 0.3825
+
+[cost.text.output]
+price = 0.306
+
+[limit]
+context = 262_144
+input = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

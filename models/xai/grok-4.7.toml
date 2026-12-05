@@ -1,0 +1,100 @@
+# Sources: https://docs.x.ai/developers/models/grok-4.7, https://docs.x.ai/developers/models
+# Modalities: the model page lists "text, image -> text"; PDF input is a per-host feature (xAI's own files API), set in provider files as on grok-4.5 and grok-4.6.
+# Limits: https://docs.x.ai/developers/models/grok-4.7 lists a 500,000-token context window (maxPromptLength 500,000) and no output cap.
+#   max_completion_tokens "Defaults to 128,000 when unset; set a larger value to allow longer generations"
+#   (https://docs.x.ai/developers/rest-api-reference/inference/chat-completions), with no documented maximum, so output = context, as on grok-4.5.
+description = "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects"
+family = "grok"
+knowledge = "2026-05"
+name = "Grok 4.7"
+open_weights = false
+release_date = "2026-09-21"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "CursorBench"
+score = 46.3
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "DeepSWE"
+score = 71
+source = "https://x.ai/news/grok-4-7"
+variant = "high effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "EEBench"
+score = 64
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "Elo"
+name = "AA-Briefcase"
+score = 1_657
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "Terminal-Bench"
+score = 37.6
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+version = "4.0"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "Harvey Legal Agent Benchmark"
+score = 19.6
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "score"
+name = "HealthBench"
+score = 56.7
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort; professional"
+
+[[benchmarks]]
+date = "2026-09-21"
+metric = "Elo"
+name = "GDPval"
+score = 1_695
+source = "https://x.ai/news/grok-4-7"
+variant = "xhigh effort"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 500_000
+output = 500_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png" ]
+output = [ "text" ]

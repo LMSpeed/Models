@@ -1,0 +1,6 @@
+api = "https://api.inferenceapis.com/v1"
+doc = "https://inferenceapis.com/models"
+env = [ "INFERENCEAPIS_API_KEY" ]
+name = "Inference APIs"
+npm = "@ai-sdk/openai-compatible"
+schema = 2

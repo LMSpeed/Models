@@ -1,0 +1,42 @@
+description = "Compact GPT model for low-latency assistance and high-volume workloads"
+family = "gpt"
+knowledge = "2023-12"
+last_updated = "2024-04-09"
+name = "GPT-4 Turbo"
+open_weights = false
+release_date = "2023-11-06"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 21.5
+source = "https://openrouter.ai/openai/gpt-4-turbo/benchmarks"
+
+[[benchmarks]]
+date = "2026-03-11"
+metric = "percent correct"
+name = "SciCode"
+score = 31.9
+source = "https://openrouter.ai/openai/gpt-4-turbo/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

@@ -1,0 +1,28 @@
+model = "sakana/fugu-max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+
+[cost.text.output]
+price = 6
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

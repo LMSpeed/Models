@@ -1,0 +1,46 @@
+# Not tested live on this model. These follow the sibling Inkling files on this host, which share the serving route:
+# - system_updates: thinkingmachines/inkling-small (live 2026-10-19, a mid-conversation system message stays in place) and inkling-2-small.
+# - reasoning_field: thinkingmachines/inkling-2-small (live 2026-11-23); reasoning_content is the field Inkling's chat template reads (https://huggingface.co/thinkingmachines/Inkling-2-Small).
+model = "thinkingmachines/inkling-2-mini"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+[api.responses]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/open-responses"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.075
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.3

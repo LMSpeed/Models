@@ -1,0 +1,19 @@
+model = "moonshotai/kimi-k2.6"
+provider_model_id = "moonshotai/Kimi-K2.6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+
+[cost.text.input]
+price = 1.4375
+
+[cost.text.output]
+price = 5.75

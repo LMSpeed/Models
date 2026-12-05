@@ -1,0 +1,26 @@
+# Pricing, limits and API surface (Chat Completions only):
+# https://vivgrid.com/docs/models/gemini-4-carbon (accessed 2026-11-20)
+# Effort: reasoning_effort = low|medium|high, as on Google's OpenAI-compatible
+# endpoint for this model.
+model = "google/gemini-4-carbon"
+schema = 2
+
+[api.chat-completions.sdk]
+aisdk = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 20

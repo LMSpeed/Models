@@ -1,0 +1,7 @@
+api = "https://api.thegrid.ai/v1"
+doc = "https://thegrid.ai/docs"
+env = [ "THEGRID_API_KEY" ]
+name = "The Grid AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

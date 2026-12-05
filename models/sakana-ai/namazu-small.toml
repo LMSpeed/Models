@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Not published. No public weight URL was found."
+name = "Namazu Small"
+release_date = "2026-11-25"
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 30
+
+[[sources]]
+checked_at = "2026-11-25"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://sakana.ai/namazu-small/"

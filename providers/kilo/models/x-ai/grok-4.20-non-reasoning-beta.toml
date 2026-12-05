@@ -1,0 +1,41 @@
+description = "Grok 4.20 Beta is the newest flagship model from xAI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering consistently precise and truthful responses."
+family = "grok"
+name = "SpaceXSI: Grok 4.20 Beta Non-Reasoning"
+open_weights = false
+release_date = "2026-03-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 2.5
+reasoning = 0
+
+[cost.web_search]
+price = 5
+
+[limit]
+context = 2_000_000
+output = 2_000_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

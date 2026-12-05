@@ -1,0 +1,41 @@
+# Formats (model card input formats: video mp4, audio wav and mp3, image jpeg and png):
+#   https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host;
+#   the model card documents temperature, top_p and top_k per mode.
+description = "Open Nemotron omni model combining reasoning with text, vision, and audio"
+family = "nemotron-nano"
+name = "Nemotron 3 Nano Omni 30B A3B Reasoning"
+open_weights = true
+release_date = "2026-04-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 256_000
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "audio/wav",
+  "audio/mpeg"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"

@@ -1,0 +1,8 @@
+api = "https://api.perplexity.ai"
+doc = "https://docs.perplexity.ai"
+env = [ "PERPLEXITY_API_KEY" ]
+icon = "perplexity"
+name = "Perplexity"
+npm = "@ai-sdk/perplexity"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

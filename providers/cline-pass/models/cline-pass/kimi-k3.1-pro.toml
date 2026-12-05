@@ -1,0 +1,33 @@
+# ClinePass limits and reasoning levels: https://github.com/cline/cline/blob/72b3d7140553a733242126e51a7c2e87efe75c64/sdk/packages/llms/src/catalog/catalog.generated.ts#L29888-L29922
+# Reference rates, including the two cache-write TTLs: https://docs.cline.bot/getting-started/clinepass#reference-pricing
+model = "moonshotai/kimi-k3.1-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+    [cost.text.input.cache.write]
+    1h = 4
+    5m = 2
+
+[cost.text.output]
+price = 10
+
+[limit]
+output = 943_718

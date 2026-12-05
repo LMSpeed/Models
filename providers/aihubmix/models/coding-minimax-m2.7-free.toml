@@ -1,0 +1,24 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+description = "MiniMax model for chat, coding, office work, and agentic tasks"
+family = "minimax-m-free"
+model = "minimax/x--encoded-minimax-m2.7-47b445a5370ffe097a72cdc0"
+name = "Coding MiniMax M2.7 (Free)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+output = 128_100

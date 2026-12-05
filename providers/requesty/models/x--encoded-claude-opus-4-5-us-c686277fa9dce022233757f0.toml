@@ -1,0 +1,24 @@
+model = "anthropic/claude-opus-4-5"
+name = "Claude Opus 4.5 (latest) (US)"
+provider_model_id = "claude-opus-4-5@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 5.5
+
+  [cost.text.input.cache]
+  read = 0.55
+  write = 6.875
+
+[cost.text.output]
+price = 27.5

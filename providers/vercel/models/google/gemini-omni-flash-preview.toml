@@ -1,0 +1,35 @@
+# Output: video only. https://ai-gateway.vercel.sh/v1/models tags it "video-generation" (type "language"),
+# and the lab returns video/mp4 (https://ai.google.dev/gemini-api/docs/omni).
+model = "google/gemini-omni-flash-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 9
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "application/pdf"
+]
+output = [ "video/mp4" ]

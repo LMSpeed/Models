@@ -1,0 +1,25 @@
+# Price: GET https://api.meganova.ai/api/v1/serverless/models (public catalog behind console.meganova.ai/serverless, accessed 2026-10-21)
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+model = "deepseek/deepseek-v3.1"
+name = "DeepSeek V3.1"
+provider_model_id = "deepseek-ai/DeepSeek-V3.1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.19
+
+[cost.text.output]
+price = 0.79
+
+[limit]
+context = 164_000
+output = 164_000

@@ -1,0 +1,18 @@
+model = "nvidia/nemotron-3-super-120b-a12b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium" ]
+  supported = true
+
+[cost.text.input]
+price = 0.075
+
+[cost.text.output]
+price = 0.4

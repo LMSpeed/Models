@@ -1,0 +1,35 @@
+# Status: https://poe.com/GPT-3.5-Turbo-Instruct is titled "GPT-3.5-Turbo-Instr_DEPRECATED" (2026-10-21).
+description = "Compact GPT model for low-latency assistance and high-volume workloads"
+family = "gpt"
+name = "GPT-3.5-Turbo-Instruct"
+open_weights = false
+release_date = "2023-09-20"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.4
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+context = 3_500
+output = 1_024
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

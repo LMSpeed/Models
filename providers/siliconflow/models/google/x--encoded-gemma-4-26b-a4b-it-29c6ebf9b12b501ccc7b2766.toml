@@ -1,0 +1,27 @@
+# Modalities: image input but no video, per the model page ("Support image input: Supported",
+# https://www.siliconflow.com/models/gemma-4-26b-a4b-it, 2026-10-21); image formats from the lab.
+# Prices: https://www.siliconflow.com/models/gemma-4-26b-a4b-it and https://www.siliconflow.com/pricing (USD, 2026-10-21).
+model = "google/gemma-4-26b-a4b-it"
+provider_model_id = "google/gemma-4-26B-A4B-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 0.14
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+output = 262_144

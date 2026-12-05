@@ -1,0 +1,28 @@
+# Alias for the current Gemini Flash-Lite release (gemini-3.1-flash-lite).
+model = "google/gemini-flash-lite-latest"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 0.5
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.025
+
+[cost.text.output]
+price = 1.5

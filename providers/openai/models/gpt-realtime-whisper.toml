@@ -1,0 +1,12 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-realtime-whisper
+# https://developers.openai.com/api/docs/pricing
+model = "openai/gpt-realtime-whisper"
+schema = 2
+
+[api.realtime.sdk]
+opencodeai = "none"
+
+[cost.audio.input]
+price = 0.017
+unit = "minute"

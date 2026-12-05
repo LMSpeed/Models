@@ -1,0 +1,125 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+import {
+  canonicalJson,
+  hashText,
+  isRecord,
+  isSafePathSegment,
+  parseToml,
+} from '../packages/core/src/index';
+
+const filePattern =
+  /^(?:developers\/[^/]+|models\/[^/]+\/[^/]+|providers\/[^/]+\/(?:provider|models\/.+))\.toml$/;
+const stateSchema = z.strictObject({
+  schemaVersion: z.literal(2),
+  modelsDevCommit: z.string().regex(/^[0-9a-f]{40}$/),
+  lmspeedSpecHash: z.string().regex(/^[0-9a-f]{64}$/),
+  files: z.record(
+    z
+      .string()
+      .refine(
+        (file) =>
+          file === 'aliases.toml' ||
+          (filePattern.test(file) && file.split('/').every(isSafePathSegment)),
+      ),
+    z.strictObject({
+      hash: z.string().regex(/^[0-9a-f]{64}$/),
+      value: z.record(z.string(), z.unknown()),
+      modelsDev: z.union([z.literal(true), z.array(z.string())]).optional(),
+    }),
+  ),
+});
+export type UpstreamState = z.infer<typeof stateSchema>;
+
+export function readUpstreamState(root: string): UpstreamState {
+  return stateSchema.parse(
+    JSON.parse(readFileSync(join(root, '.sync/upstream-state.json'), 'utf8')),
+  );
+}
+
+export function serializeUpstreamState({
+  files,
+  ...header
+}: UpstreamState): string {
+  const entries = Object.keys(files)
+    .sort()
+    .map(
+      (path) => `    ${JSON.stringify(path)}: ${canonicalJson(files[path])}`,
+    );
+  const metadata = JSON.stringify(header, null, 2).slice(0, -2);
+  return `${metadata},\n  "files": {\n${entries.join(',\n')}\n  }\n}\n`;
+}
+
+function fieldPaths(value: unknown, path: string[] = []): string[][] {
+  const entries =
+    isRecord(value) || Array.isArray(value) ? Object.entries(value) : [];
+  return entries.length
+    ? entries.flatMap(([key, child]) => fieldPaths(child, [...path, key]))
+    : [path];
+}
+
+function hasField(value: unknown, keys: string[]): boolean {
+  for (const key of keys) {
+    if (
+      !(isRecord(value) || Array.isArray(value)) ||
+      !Object.hasOwn(value, key)
+    )
+      return false;
+    value = isRecord(value) ? value[key] : value[Number(key)];
+  }
+  return true;
+}
+
+export function measureModelsDevCoverage(
+  root: string,
+  state: UpstreamState,
+  read = (file: string) => {
+    const path = join(root, file);
+    return existsSync(path) ? parseToml(readFileSync(path, 'utf8')) : undefined;
+  },
+) {
+  const counters = {
+    developers: { upstream: 0, covered: 0 },
+    models: { upstream: 0, covered: 0 },
+    providers: { upstream: 0, covered: 0 },
+    providerModels: { upstream: 0, covered: 0 },
+    fields: { upstream: 0, covered: 0 },
+  };
+  const missingFiles: string[] = [];
+  const missingFields: string[] = [];
+  for (const [file, { hash, value, modelsDev }] of Object.entries(
+    state.files,
+  )) {
+    if (hashText(canonicalJson(value)) !== hash)
+      throw new Error(`Invalid upstream state hash for ${file}`);
+    if (!modelsDev) continue;
+    const group = file.startsWith('developers/')
+      ? 'developers'
+      : file.startsWith('models/')
+        ? 'models'
+        : file.endsWith('/provider.toml')
+          ? 'providers'
+          : 'providerModels';
+    counters[group].upstream++;
+    const current = read(file);
+    if (current) counters[group].covered++;
+    else missingFiles.push(file);
+    const upstream =
+      modelsDev === true
+        ? value
+        : Object.fromEntries(
+            modelsDev.map((key) => {
+              if (!Object.hasOwn(value, key))
+                throw new Error(`Unknown baseline field ${key} in ${file}`);
+              return [key, value[key]];
+            }),
+          );
+    for (const field of fieldPaths(upstream)) {
+      counters.fields.upstream++;
+      if (current && hasField(current, field)) counters.fields.covered++;
+      else missingFields.push(`${file}#${field.join('/')}`);
+    }
+  }
+  return { counts: counters, missingFiles, missingFields };
+}

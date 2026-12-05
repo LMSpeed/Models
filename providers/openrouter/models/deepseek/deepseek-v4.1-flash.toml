@@ -1,0 +1,57 @@
+# Toggle: reasoning.enabled = true|false
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates unset: live probes disagreed (in place on Wafer, Relace; hoisted on Decart)
+# effort_updates = false: configuration_update is rejected with a 400 for this model (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#mid-conversation-effort)
+# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
+description = "Fast DeepSeek model for efficient chat, coding help, and agent loops"
+model = "deepseek/deepseek-v4.1-flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+batch = true
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor.text]
+output = 0.3125
+
+  [cost.multipliers.factor.text.input]
+  price = 0.99404
+
+    [cost.multipliers.factor.text.input.cache]
+    read = 0.2222
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 0.0503
+
+  [cost.text.input.cache]
+  read = 0.018
+
+[cost.text.output]
+price = 0.48
+
+[limit]
+context = 1_048_576

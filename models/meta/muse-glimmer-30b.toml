@@ -1,0 +1,120 @@
+# Sources:
+# https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model
+# https://huggingface.co/meta-models/Muse-Glimmer-30B
+# https://developer.meta.com/ai/models/muse-glimmer/
+# Sampling (temperature 1.0, top_p 0.95, top_k 64): https://dev.meta.ai/docs/muse-glimmer/prompting
+# `image` stays generic: Muse Glimmer is self-hosted only, not on Model API (https://dev.meta.ai/docs/models), and its
+# deploy guide (https://dev.meta.ai/docs/muse-glimmer/deploy) takes a URL, data URI or local path without naming formats.
+description = "Muse Glimmer is a 30-billion-parameter open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark for always-on local agents, tool use, coding, and image understanding."
+family = "muse-glimmer"
+knowledge = "2026-01-04"
+license = "Apache 2.0"
+name = "Muse Glimmer 30B"
+open_weights = true
+release_date = "2026-08-10"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "success rate"
+name = "MCP Atlas"
+score = 75.5
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+variant = "public"
+
+[[benchmarks]]
+date = "2026-08-10"
+name = "DeepSearch QA"
+score = 74.6
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 51.2
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "resolve rate"
+name = "SWE-Bench Verified"
+score = 76
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 51.7
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+variant = "with terminus2"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 65.9
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "accuracy"
+name = "AIME 2026"
+score = 94.7
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 83.5
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+variant = "AA"
+
+[[benchmarks]]
+date = "2026-08-10"
+metric = "accuracy"
+name = "CharXiv Reasoning"
+score = 78.8
+source = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+
+[[links]]
+label = "Model card"
+type = "model_card"
+url = "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+
+[[links]]
+label = "Developer docs"
+type = "docs"
+url = "https://developer.meta.com/ai/models/muse-glimmer/"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meta-models/Muse-Glimmer-30B"

@@ -1,0 +1,34 @@
+description = "Qwen reasoning model for deliberate problem solving, math, and coding"
+family = "qwen"
+name = "Qwen3 30B A3B Thinking 2507"
+open_weights = true
+provider_model_id = "Qwen/Qwen3-30B-A3B-Thinking-2507"
+release_date = "2025-07-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

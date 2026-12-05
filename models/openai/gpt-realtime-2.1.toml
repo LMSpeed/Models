@@ -1,0 +1,38 @@
+# Realtime audio MIME types: https://developers.openai.com/api/reference/resources/realtime (audio/pcm, audio/pcmu, audio/pcma)
+description = "Realtime speech-to-speech model with configurable reasoning, tool use, and robust voice-agent behavior"
+family = "gpt-realtime"
+knowledge = "2024-09-30"
+name = "GPT-Realtime-2.1"
+open_weights = false
+release_date = "2026-07-06"
+schema = 2
+type = "realtime"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+input = 96_000
+output = 32_000
+
+[modalities]
+input = [
+  "text",
+  "audio/pcm",
+  "audio/pcmu",
+  "audio/pcma",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp"
+]
+output = [ "text", "audio/pcm", "audio/pcmu", "audio/pcma" ]

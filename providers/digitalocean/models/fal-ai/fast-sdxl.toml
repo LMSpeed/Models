@@ -1,0 +1,30 @@
+# Endpoints: https://docs.digitalocean.com/products/inference/how-to/si-endpoints/ (fal models: POST /v1/async-invoke, no OpenAI protocol)
+# Prices: https://docs.digitalocean.com/products/inference/details/pricing/ ($0.00111 per compute second; no cost unit for compute time)
+# Output: fal's input schema `format` enum jpeg|png (https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/fast-sdxl);
+#   DigitalOcean relays the fal input object unchanged.
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "stable-diffusion"
+last_updated = "2026-04-16"
+limit = { }
+name = "Fast SDXL"
+open_weights = true
+release_date = "2023-07-26"
+schema = 2
+type = "image"
+
+[api.images.sdk]
+aisdk = "none"
+opencodeai = "none"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "image/jpeg", "image/png" ]

@@ -1,0 +1,8 @@
+api = "https://router.inference.ai.exchange/v1"
+doc = "https://liquidinference.ai/docs"
+env = [ "LIQUID_API_KEY" ]
+icon = "liquid"
+name = "Liquid Inference"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,54 @@
+# Sources (accessed 2026-09-14):
+# https://huggingface.co/openbmb/MiniCPM5-2B (model card, config.json)
+# Hub createdAt 2026-09-06, lastModified 2026-09-12; open-weights drop of
+# MiniCPM5-2B with BF16 final release (RL + OPD post-training).
+# Sampling: open weights, so temperature, top_p and top_k are runtime sampler settings on any host; the model card
+#   recommends temperature 1.0, top_p 0.95, min_p 0.0.
+description = "Dense 2B-class open-source model for on-device and resource-constrained use, with native long-context support, tool calling, and agentic tasks"
+family = "minicpm"
+last_updated = "2026-09-12"
+license = "apache-2.0"
+name = "MiniCPM5-2B"
+open_weights = true
+release_date = "2026-09-06"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 2.51675648
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/release_date"
+]
+url = "https://huggingface.co/openbmb/MiniCPM5-2B"
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/openbmb/MiniCPM5-2B"

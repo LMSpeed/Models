@@ -1,0 +1,49 @@
+# Image MIME types: Meta's Llama API (retired 2026-07-06) took image/jpeg, image/jpg, image/png, image/gif, image/webp and
+# image/x-icon (mime_type enum in its OpenAPI spec, https://storage.googleapis.com/stainless-sdk-openapi-specs/meta%2Fllama-api-edf0a308dd29bea2feb29f2e7f04eec4dbfb130ffe52511641783958168f60a4.yml,
+# referenced by https://github.com/meta-llama/llama-api-python/blob/main/.stats.yml). Meta Model API lists the same set
+# (https://dev.meta.ai/docs/image-understanding); this keeps the four types the Muse lab files use for it.
+description = "Open multimodal Llama for strong reasoning with efficient everyday serving"
+family = "llama"
+knowledge = "2024-08"
+name = "Llama 4 Maverick 17B Instruct"
+open_weights = true
+release_date = "2025-04-05"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-04-06"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 15.6
+source = "https://aider.chat/docs/leaderboards/"
+
+[[benchmarks]]
+dataset = "public"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 5.24
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 16_384
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"

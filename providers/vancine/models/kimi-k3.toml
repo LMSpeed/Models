@@ -1,0 +1,30 @@
+# Sources (accessed 2026-07-17):
+# https://platform.kimi.ai/docs/pricing/chat-k3
+# https://platform.moonshot.ai/docs/api/chat
+# Lab reasoning controls: thinking.type = "enabled" | "disabled" | "adaptive";
+# in adaptive mode the depth is set by output_config.effort = "low"|"high"|"max".
+# Interleaved field: reasoning_content.
+# Lab cost: input 3.00 / output 15.00 / cache_read 0.30 (USD/MTok).
+# Vancine public pricing (/api/pricing) is 2.40 / 12.00 / 0.24 (USD/MTok).
+model = "moonshotai/kimi-k3"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 2.4
+
+  [cost.text.input.cache]
+  read = 0.24
+
+[cost.text.output]
+price = 12

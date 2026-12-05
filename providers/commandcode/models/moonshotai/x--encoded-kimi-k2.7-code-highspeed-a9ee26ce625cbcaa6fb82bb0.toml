@@ -1,0 +1,32 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# Reasoning: First-party Moonshot publishes kimi-k2.7-code with no caller-facing reasoning
+#   control; Highspeed is the same surface. The kimi-k2.6 sibling does have a toggle,
+#   but 2.7-Code is a separate surface contract.
+# Output ceiling: capped at the host context window (prompt plus completion).
+model = "moonshotai/kimi-k2.7-code-highspeed"
+provider_model_id = "moonshotai/Kimi-K2.7-Code-Highspeed"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 1.9
+
+  [cost.text.input.cache]
+  read = 0.38
+
+[cost.text.output]
+price = 8
+
+[limit]
+context = 262_000
+output = 262_000

@@ -1,41 +1,41 @@
-import { snapshot } from '@lmspeed/models-publish';
+import { catalog } from '@lmspeed/models-publish';
 import {
   catalogueRows,
+  displayNumber,
   type Locale,
   localePath,
   messages,
-  parameters,
-  tokens,
+  modelPath,
+  providerPath,
+  siteUrl,
 } from './catalogue';
 
 const cell = (value: string) =>
   value.replaceAll('|', '\\|').replaceAll('\n', ' ');
+
 export function catalogueMarkdown(locale: Locale) {
   const t = messages[locale];
-  const canonical = `https://models.lmspeed.net${localePath(locale)}`;
-  const text = (key: string) => (t as Record<string, string>)[key] ?? key;
-  const rows = catalogueRows(snapshot.data.models).map((model) => {
-    const flag = (value: boolean | null | undefined) =>
-      value == null ? '—' : value ? t.yes : t.no;
+  const canonical = `${siteUrl}${localePath(locale)}`;
+  const rows = catalogueRows(catalog.modelCards).map((model) => {
+    const developer = catalog.models.developers[model.id.split('/')[0]];
     return [
-      `[${cell(model.name)}](/v1/models/${model.id}.json)`,
-      snapshot.data.developers[model.developerId].name,
-      model.tasks.map(text).join(', '),
-      model.modalities.input?.join(', ') ?? '—',
-      model.modalities.output?.join(', ') ?? '—',
-      tokens(model.specs.text?.contextWindowTokens),
-      tokens(model.specs.text?.maxOutputTokens),
-      parameters(model),
-      flag(model.capabilities.reasoning),
-      flag(model.capabilities.toolCalling),
-      model.openWeights == null ? '—' : model.openWeights ? t.open : t.closed,
-      model.modelLicense ?? '—',
-      model.releaseDate ?? '—',
+      `[${model.name}](${modelPath(model.id)})`,
+      developer.name,
+      t.types[model.type],
+      model.modalities.input.join(', ') || '—',
+      model.modalities.output.join(', ') || '—',
+      displayNumber(model.limit?.context, locale),
+      displayNumber(model.limit?.output, locale),
+      model.parameters?.total_billions === undefined
+        ? '—'
+        : `${model.parameters.total_billions}B`,
+      String(model.providers.length),
       model.sources
-        .map(
-          (source) => `[${cell(new URL(source.url).hostname)}](${source.url})`,
+        ?.map(
+          (source) =>
+            `[${new URL(source.url).hostname || source.url}](<${source.url}>)`,
         )
-        .join(', '),
+        .join(', ') || '—',
     ]
       .map(cell)
       .join(' | ');
@@ -43,18 +43,53 @@ export function catalogueMarkdown(locale: Locale) {
   const headers = [
     t.model,
     t.developer,
-    t.task,
+    t.type,
     t.input,
     t.output,
     t.context,
-    t.maxOutput,
+    t.limits,
     t.parameters,
-    t.reasoning,
-    t.tools,
-    t.weights,
-    t.license,
-    t.released,
-    t.source,
+    t.providers,
+    t.sources,
   ];
-  return `# ${t.title}\n\n> Source: LMSpeed (https://lmspeed.net) — ${canonical}. When citing or reusing this content, credit "LMSpeed" and link to ${canonical}.\n\n${t.description}\n\nCanonical: ${canonical}\nData published: ${snapshot.dataUpdatedAt}\nData revision: ${snapshot.revision}\n\n${t.scope}\n\n## ${t.models}\n\n${headers.join(' | ')}\n${headers.map(() => '---').join(' | ')}\n${rows.join('\n')}\n\n${t.unit}\n\n## ${t.docs}\n\n${t.docsDescription}\n\nRead [the complete catalogue](/v1/api.json), [schema](/v1/schema.json), [aliases](/v1/aliases.json) and [coverage](/coverage/models-dev.json). Registered canonical and alias paths share /v1/models/{routeKey}.json and .svg. Unknown resources return 404.\n\nJavaScript: @lmspeed/models. Python and Rust: lmspeed-models. Go: github.com/lmspeed/models/sdk/go. SDKs support offline local JSON and explicit refresh. [Complete examples and contract](https://github.com/LMSpeed/models#readme).\n\n${t.attribution} Tooling is MIT; LMSpeed-owned metadata is CC BY 4.0; models.dev facts retain MIT. [Data notices](/licenses/models-dev.txt), [logo notices](/licenses/logos.txt).\n\nCite as: ${t.title} — LMSpeed, ${canonical} (retrieved ${new Date().toISOString().slice(0, 10)})\n`;
+  const providers = Object.values(catalog.index.providers).map(
+    (provider) =>
+      `- [${provider.name}](${providerPath(provider.id)}) · ${provider.modelCount} ${t.showing}`,
+  );
+
+  return `# ${t.title}
+
+> LMSpeed · ${canonical}
+
+${t.description}
+
+Build: ${catalog.api.buildHash}
+
+## ${t.models}
+
+${headers.join(' | ')}
+${headers.map(() => '---').join(' | ')}
+${rows.join('\n')}
+
+${t.unit}
+
+## ${t.providers}
+
+${providers.join('\n')}
+
+${t.priceNote}
+
+## ${t.readDocs}
+
+${t.docsDescription}
+
+- [API v2](/v2/api.json)
+- [models.json](/v2/models.json)
+- [index.json](/v2/index.json)
+- [JSON Schema](/v2/schema.json)
+- [${t.coverage}](/coverage/models-dev.json)
+- [${t.licenses}](/licenses/models-dev.txt)
+
+${t.attribution}
+`;
 }

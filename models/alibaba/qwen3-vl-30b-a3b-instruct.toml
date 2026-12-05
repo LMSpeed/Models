@@ -1,0 +1,49 @@
+# https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct
+# https://github.com/QwenLM/Qwen3-VL (News: 2025.10.4)
+# Input MIME types: images and video per https://www.alibabacloud.com/help/en/model-studio/vision (Image limits, Video limits; video lists extensions, registered MIME types used)
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Open vision-language MoE model for image and video understanding, documents, and visual agents"
+family = "qwen-vl"
+license = "Apache-2.0"
+name = "Qwen3 VL 30B A3B Instruct"
+open_weights = true
+release_date = "2025-10-04"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"

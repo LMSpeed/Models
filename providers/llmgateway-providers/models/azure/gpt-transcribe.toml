@@ -1,0 +1,15 @@
+model = "openai/gpt-transcribe"
+name = "GPT Transcribe (Azure)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

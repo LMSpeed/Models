@@ -1,0 +1,31 @@
+# Sampling: open weights, so temperature/top_p/top_k are runtime features of the host.
+description = "Nemotron model for efficient reasoning, coding, and specialized AI agents"
+family = "nemotron"
+name = "Llama 3.1 Nemotron 70B Instruct"
+open_weights = true
+release_date = "2025-04-15"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 128_000
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF"

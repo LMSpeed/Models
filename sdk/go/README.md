@@ -1,7 +1,18 @@
-# LMSpeed Models — go
+# LMSpeed models for Go
 
-Source-attributed model specifications with explicit canonical aliases, offline loading and refresh. Package releases are being prepared; consult [release status and examples](https://github.com/LMSpeed/models#readme).
+Read the LMSpeed v2 catalog with Go 1.23+. The SDK uses the standard library.
 
-This SDK supports schema major 1. Data revisions are independent of SDK versions. Unknown values remain null, unavailable type sections are absent, and false and zero remain explicit. Failed refreshes preserve the last loaded catalogue. No background requests run on import.
+```go
+import models "github.com/lmspeed/models/sdk/go"
 
-See [the common contract and usage examples](https://github.com/LMSpeed/models#readme), [field-source attribution](https://github.com/LMSpeed/models/blob/main/data/NOTICE.md), and [MIT code license](https://github.com/LMSpeed/models/blob/main/LICENSE).
+client := models.NewClient(models.DefaultURL)
+card, err := client.FetchModel(ctx, "openai/gpt-5.6-sol")
+provider, err := client.FetchProvider(ctx, "openai")
+index, err := client.FetchIndex(ctx)
+modelSpecs, err := client.FetchModels(ctx)
+catalog, err := client.Refresh(ctx)
+```
+
+`models.LoadJSON` loads a saved full catalog. `ResolveModelID` reports exact and scoped matches, ambiguity, and missing IDs. Use `GetModel`, `GetProvider`, `GetProviderModel`, or `FilterModels` to read the loaded data. `IconURL` takes an icon slug. Records expose JSON fields directly and preserve future enum strings.
+
+The client shares in-flight requests and revalidates ETags independently. Pass a context with a deadline or cancellation. `NewClientWithHTTP` accepts a configured HTTP client. `Current` keeps the last successful full catalog. Treat cached results as read-only.

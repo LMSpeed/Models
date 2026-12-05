@@ -1,0 +1,28 @@
+# Effort: extra_body.effort = max|high|medium|low|none|xhigh (default high)
+# Budget: extra_body.thinking_budget = number (default 4096)
+# Reasoning fields: https://api.poe.com/v1/models parameters (2026-10-21).
+description = "Claude model for careful reasoning, writing, coding, and tool use"
+limit = { }
+name = "claude-code"
+open_weights = false
+release_date = "2025-11-27"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  budget = { }
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,28 @@
+capabilities = { }
+license = "Not a public general API; Microsoft security products only"
+name = "MAI Cyber 2 Flash"
+open_weights = false
+release_date = "2026-11-17"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/release_date",
+  "/type"
+]
+url = "https://microsoft.ai/news/introducing-mai-cyber-2-flash/"

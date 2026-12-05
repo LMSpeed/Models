@@ -1,0 +1,36 @@
+description = "Flint is Recursive's open-weight mixture-of-experts model for agentic coding, with 40 billion total parameters and 2.5 billion active per token. It returns its reasoning alongside the answer and supports tool calling and structured outputs."
+family = "flint"
+name = "Recursive: Flint v1.1"
+open_weights = false
+release_date = "2026-12-02"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+reasoning = 0
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

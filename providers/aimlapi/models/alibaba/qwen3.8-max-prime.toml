@@ -1,0 +1,25 @@
+model = "alibaba/qwen3.8-max-prime"
+name = "Qwen3.8 Max Prime"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4.232
+
+  [cost.text.input.cache]
+  read = 0.529
+
+[cost.text.output]
+price = 12.696

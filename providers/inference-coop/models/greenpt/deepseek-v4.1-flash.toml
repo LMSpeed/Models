@@ -1,0 +1,25 @@
+# Source: https://git.inference.coop/co-op/docs/src/branch/main/models.md (accessed 2026-11-01):
+# served on the GreenPT tier, $0.22/$1.10 per 1M tokens with $0.011 cached input, 1M context.
+# Reasoning surface copied from the underlying host entry (providers/greenpt/models/deepseek-v4.1-flash.toml):
+# reasoning_effort = none|minimal|low|medium|high; accepted by the gateway (probe, 2026-11-01).
+model = "deepseek/deepseek-v4.1-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.011
+
+[cost.text.output]
+price = 1.1

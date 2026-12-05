@@ -1,0 +1,25 @@
+capabilities = { }
+license = "modified Open RAIL-M"
+name = "OCRia-nano-1"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 0.0081
+
+[[sources]]
+checked_at = "2026-11-24"
+fields = [
+  "/license",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/llamaindex/OCRia-nano-1"

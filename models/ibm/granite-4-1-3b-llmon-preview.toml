@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache 2.0"
+name = "Granite 4.1 3B LLMON Preview"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 3
+
+[[sources]]
+checked_at = "2026-11-13"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/ibm-granite/granite-4.1-3b-llmon-preview"

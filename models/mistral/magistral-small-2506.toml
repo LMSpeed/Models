@@ -1,0 +1,31 @@
+description = "Open Mistral reasoning model for transparent step-by-step problem solving"
+family = "magistral-small"
+license = "Apache 2.0"
+name = "Magistral Small"
+open_weights = true
+release_date = "2025-06-10"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 131_072
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Magistral-Small-2506"

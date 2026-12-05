@@ -1,0 +1,20 @@
+capabilities = { }
+name = "Niji 8"
+release_date = "2026-11-24"
+schema = 2
+type = "image"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image" ]
+
+[[sources]]
+checked_at = "2026-11-26"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/release_date",
+  "/type"
+]
+url = "https://nijijourney.com/blog/niji-8"

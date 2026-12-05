@@ -1,0 +1,90 @@
+description = "Fast Gemini workhorse for multimodal apps where latency and price matter"
+family = "gemini-flash"
+knowledge = "2025-01"
+name = "Gemini 2.5 Flash"
+open_weights = false
+release_date = "2025-06-17"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-05-25"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 55.1
+source = "https://aider.chat/docs/leaderboards/"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "index"
+name = "Artificial Analysis Coding Index"
+score = 22.2
+source = "https://openrouter.ai/google/gemini-2.5-flash/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "percent correct"
+name = "SciCode"
+score = 39.4
+source = "https://openrouter.ai/google/gemini-2.5-flash/benchmarks"
+
+[[benchmarks]]
+date = "2026-06-02"
+metric = "success rate"
+name = "Terminal-Bench Hard"
+score = 13.6
+source = "https://openrouter.ai/google/gemini-2.5-flash/benchmarks"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "application/pdf"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-17"
+fields = [ "/license", "/open_weights" ]
+url = "https://artificialanalysis.ai/models/gemini-2-5-flash"

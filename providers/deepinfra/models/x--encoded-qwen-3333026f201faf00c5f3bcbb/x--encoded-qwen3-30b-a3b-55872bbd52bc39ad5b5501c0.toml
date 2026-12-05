@@ -1,0 +1,34 @@
+model = "alibaba/qwen3-30b-a3b"
+provider_model_id = "Qwen/Qwen3-30B-A3B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.12
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 40_960

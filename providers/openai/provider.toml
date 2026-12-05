@@ -1,0 +1,8 @@
+api = "https://api.openai.com/v1"
+doc = "https://platform.openai.com/docs/models"
+env = [ "OPENAI_API_KEY" ]
+icon = "openai"
+name = "OpenAI"
+npm = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai/responses"
+schema = 2

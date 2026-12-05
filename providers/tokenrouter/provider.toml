@@ -1,0 +1,7 @@
+api = "https://api.tokenrouter.com/v1"
+doc = "https://www.tokenrouter.com/docs/tokenrouter-feature-guide/"
+env = [ "TOKENROUTER_API_KEY" ]
+name = "TokenRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

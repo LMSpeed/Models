@@ -1,0 +1,25 @@
+model = "aleph-alpha/kolibri-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.168
+
+  [cost.text.input.cache]
+  read = 0.0987
+
+[cost.text.output]
+price = 0.588
+
+[limit]
+input = 1_048_576
+output = 943_718

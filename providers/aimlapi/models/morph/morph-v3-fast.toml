@@ -1,0 +1,19 @@
+model = "morph/morph-v3-fast"
+name = "V3 Fast"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 0.8464
+
+[cost.text.output]
+price = 1.2696
+
+[limit]
+context = 81_920
+output = 38_000

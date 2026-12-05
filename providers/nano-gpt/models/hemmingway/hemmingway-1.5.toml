@@ -1,0 +1,34 @@
+description = "Hemmingway AI's specialist writing model for emails, articles, dialogue and fiction, tuned to write like a person. Thinks before it answers (off, low, medium or high) and supports tool calling. Text only. Developed by Hemmingway AI (hemmingway.io)."
+name = "Hemmingway-1.5"
+open_weights = false
+release_date = "2026-11-30"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.72
+
+[cost.text.output]
+price = 2.7
+
+[limit]
+context = 262_144
+input = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

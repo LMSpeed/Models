@@ -1,0 +1,56 @@
+# Effort: reasoning_effort = none|low|medium|xhigh; none turns reasoning off (Alibaba's own API also switches it off: providers/alibaba/models/qwen3.8-27b.toml), so no toggle.
+#   Source: the router catalog's model-level `reasoning` field (https://router.huggingface.co/v1/models, accessed 2026-12-04).
+#   HF chat routing is powered by OpenRouter (https://huggingface.co/docs/inference-providers/en/index,
+#   https://huggingface.co/docs/inference-providers/en/routing).
+# Modalities: the router catalog lists ["text","image"]; exact types are the lab's (alibaba/qwen3.8-27b).
+# max_tokens_field: the router's Chat Completion API documents max_tokens and not max_completion_tokens (https://huggingface.co/docs/inference-providers/tasks/chat-completion, accessed 2026-10-24)
+# Price and context: synced from https://router.huggingface.co/v1/models (cheapest live provider's price, largest live context).
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen3.8-27b"
+provider_model_id = "Qwen/Qwen3.8-27B"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+max_tokens_field = "max_tokens"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "xhigh" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.04
+
+  [cost.text.input.cache]
+  read = 0.018
+
+[cost.text.output]
+price = 1.35
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

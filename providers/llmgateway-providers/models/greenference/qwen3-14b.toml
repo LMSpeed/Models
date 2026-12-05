@@ -1,0 +1,33 @@
+description = "Tool-capable chat model for instruction following and agentic application workflows"
+name = "Qwen3 14B (greenference)"
+open_weights = false
+release_date = "2025-04-28"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.0608
+
+[cost.text.output]
+price = 0.1824
+
+[limit]
+context = 16_384
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

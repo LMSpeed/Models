@@ -1,0 +1,50 @@
+# Cache: OpenAI caches eligible prefixes automatically; Eden AI forwards prompt_cache_key,
+# prompt_cache_retention, and (GPT-5.6+) prompt_cache_breakpoint / prompt_cache_options
+# (https://www.edenai.co/docs/v3/llms/prompt-caching). Limits follow OpenAI's own API.
+model = "openai/gpt-6.1-sol"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+prompt_cache_key = true
+structured_output = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+ttl = [ "30m" ]
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.2
+    write = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 272_000

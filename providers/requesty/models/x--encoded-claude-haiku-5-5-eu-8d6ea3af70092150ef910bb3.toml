@@ -1,0 +1,46 @@
+# system_updates = true: supports_system_mid_conversation on https://router.requesty.ai/v1/models/managed
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.requesty.ai/features/reasoning)
+model = "anthropic/claude-haiku-5-5"
+name = "Claude Haiku 5.5 (EU)"
+provider_model_id = "claude-haiku-5-5@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.11
+
+  [cost.text.input.cache]
+  read = 0.02
+  write = 0.14
+
+  [[cost.text.input.overrides]]
+  price = 0.55
+
+    [cost.text.input.overrides.cache]
+    read = 0.06
+    write = 0.69
+
+[cost.text.input.overrides.when.context]
+gt = 100_000
+
+[cost.text.output]
+price = 0.55
+
+  [[cost.text.output.overrides]]
+  price = 2.75
+
+[cost.text.output.overrides.when.context]
+gt = 100_000

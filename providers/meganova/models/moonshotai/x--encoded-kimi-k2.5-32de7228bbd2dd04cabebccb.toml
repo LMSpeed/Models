@@ -1,0 +1,38 @@
+# knowledge: Meganova's value, unsourced and different from the lab's. Kept so v1 doesn't change.
+# Price: GET https://api.meganova.ai/api/v1/serverless/models (public catalog behind console.meganova.ai/serverless, accessed 2026-10-21)
+description = "Kimi multimodal agent model for visual understanding, coding, and planning"
+knowledge = "2026-01"
+model = "moonshotai/kimi-k2.5"
+provider_model_id = "moonshotai/Kimi-K2.5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.45
+
+  [cost.text.input.cache]
+  read = 0.07
+
+[cost.text.output]
+price = 2.25
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/bmp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

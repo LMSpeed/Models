@@ -1,0 +1,25 @@
+# Sync: https://api.cast.ai/ai-optimizer/v1beta/model-prices; prices are USD per million tokens.
+# Feed owns roster, cap bounds, tool/reasoning support and image input kinds.
+# Effort: top-level reasoning_effort=low|medium|high|xhigh|max; side channel: reasoning_content.
+# Model-specific controls: Ergo's native levels (https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html); reasoning is mandatory, so no none. Not probed on Kimchi.
+model = "amazon/ergo-1.0"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 3

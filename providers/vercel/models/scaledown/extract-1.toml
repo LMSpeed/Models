@@ -1,0 +1,28 @@
+description = "Multimodal model for analyzing text, images, documents, and rich media"
+name = "Extract-1"
+open_weights = false
+release_date = "2026-10-20"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

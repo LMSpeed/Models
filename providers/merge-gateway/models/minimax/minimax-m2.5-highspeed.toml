@@ -1,0 +1,29 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=minimax%2Fminimax-m2.5-highspeed (accessed 2026-07-21)
+model = "minimax/x--encoded-minimax-m2.5-highspeed-eb4db62532c8d6ce8910b035"
+name = "MiniMax M2.5 Highspeed"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.03
+  write = 0.375
+
+[cost.text.output]
+price = 2.4
+
+[limit]
+output = 8_192

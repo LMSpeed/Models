@@ -1,0 +1,45 @@
+# Image MIME types: MegaNova lists none for chat; this ID serves Qwen2.5-VL-32B-Instruct, so the lab's formats apply:
+# https://www.alibabacloud.com/help/en/model-studio/vision (Supported image formats; same list as models/alibaba/qwen2-5-vl-72b-instruct).
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+family = "qwen-vl"
+name = "Qwen2.5 VL 32B Instruct"
+open_weights = true
+provider_model_id = "Qwen/Qwen2.5-VL-32B-Instruct"
+release_date = "2025-03-24"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 16_384
+output = 16_384
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

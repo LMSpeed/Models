@@ -1,0 +1,7 @@
+api = "https://routellm.abacus.ai/v1"
+doc = "https://abacus.ai/help/api"
+env = [ "ABACUS_API_KEY" ]
+name = "Abacus"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

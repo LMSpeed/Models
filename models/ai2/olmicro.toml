@@ -1,0 +1,26 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Olmicro"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-12-01"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://allenai.org/blog/olmicro"

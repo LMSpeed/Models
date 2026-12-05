@@ -1,0 +1,30 @@
+# Capabilities the catalog doesn't state (capabilities.structured_output) come from qwen3.8-27b, this host's previous model in the family.
+model = "alibaba/qwen4-35b-a3b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.003
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_000_000
+output = 256_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,181 @@
+# Sources (accessed 2026-07-20):
+# https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview
+# https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview
+# https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models
+# https://platform.qianwenai.com/docs/developer-guides/getting-started/text-generation-models
+# https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/opencode
+# https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/opencode
+# https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/kilo-cli
+# https://platform.qianwenai.com/docs/developer-guides/clients-and-developer-tools/kilo-cli
+# https://github.com/QwenLM/qwen-code/issues/7198
+# https://github.com/QwenLM/qwen-code/pull/7199
+# Input MIME types: images and video per https://www.alibabacloud.com/help/en/model-studio/vision (Image limits, Video limits; video lists extensions, registered MIME types used)
+# Sampling: temperature, top_p and top_k are request parameters on Model Studio: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions
+description = "Preview Qwen flagship for million-token multimodal reasoning and long-horizon agentic workflows"
+family = "qwen-max"
+name = "Qwen3.8 Max Preview"
+open_weights = false
+release_date = "2026-07-19"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 86.6
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-08-03"
+harness = "Claude Code"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 67.7
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+harness = "Claude Code"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 56.6
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-08-03"
+harness = "Claude Code"
+metric = "resolve rate"
+name = "NL2Repo"
+score = 55.9
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+harness = "Claude Code"
+metric = "dominance score"
+name = "FrontierSWE"
+score = 73.5
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+harness = "Claude Code"
+metric = "score"
+name = "MLS-Bench-Lite"
+score = 41
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+dataset = "600-task public subset"
+date = "2026-08-03"
+metric = "pass@1"
+name = "AutomationBench"
+score = 27.3
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "pass@1"
+name = "Toolathlon Verified"
+score = 72.5
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "F1"
+name = "WideSearch"
+score = 81.9
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 56.2
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh, with tools"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "accuracy"
+name = "GPQA Diamond"
+score = 92.6
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 43.6
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh, no tools"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "score"
+name = "IFBench"
+score = 82.8
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 86.1
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[[benchmarks]]
+date = "2026-08-03"
+metric = "accuracy"
+name = "MMMU Pro"
+score = 82.3
+source = "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421"
+variant = "xhigh"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]

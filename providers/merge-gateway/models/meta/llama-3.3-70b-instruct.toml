@@ -1,0 +1,26 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=meta%2Fllama-3.3-70b-instruct (accessed 2026-07-21)
+model = "meta/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 131_072
+output = 32_768

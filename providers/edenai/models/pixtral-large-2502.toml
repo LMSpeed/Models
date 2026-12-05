@@ -1,0 +1,14 @@
+model = "mistral/pixtral-large-2502"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 6

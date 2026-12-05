@@ -1,0 +1,22 @@
+model = "openai/gpt-audio-mini"
+name = "GPT Audio Mini"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 2.4
+
+[modalities]
+input = [ "text", "audio/wav", "audio/mpeg" ]
+output = [ "text" ]

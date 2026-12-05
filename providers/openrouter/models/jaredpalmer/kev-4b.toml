@@ -1,0 +1,30 @@
+description = "Decision model for typed evaluation of shared state"
+model = "jaredpalmer/kev-4b"
+schema = 2
+type = "decision"
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/openrouter/decisions"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.042
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

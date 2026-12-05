@@ -1,0 +1,20 @@
+model = "mistral/mixtral-8x22b-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.116
+
+  [cost.text.input.cache]
+  read = 0.2116
+
+[cost.text.output]
+price = 6.348

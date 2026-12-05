@@ -1,0 +1,7 @@
+api = "https://hyper.charm.land/v1"
+doc = "https://hyper.charm.land"
+env = [ "HYPER_API_KEY" ]
+name = "Charm Hyper"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

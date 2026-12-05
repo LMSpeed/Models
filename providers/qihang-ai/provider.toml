@@ -1,0 +1,7 @@
+api = "https://api.qhaigc.net/v1"
+doc = "https://www.qhaigc.net/docs"
+env = [ "QIHANG_API_KEY" ]
+name = "QiHang"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

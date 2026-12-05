@@ -1,0 +1,7 @@
+api = "https://modelishub.com/v1"
+doc = "https://modelishub.com/pricing"
+env = [ "MODELIS_API_KEY" ]
+name = "Modelis"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

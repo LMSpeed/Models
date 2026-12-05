@@ -1,0 +1,32 @@
+description = "o3-mini is OpenAI's most recent small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini."
+model = "openai/o3-mini"
+name = "OpenAI: o3-mini"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.1
+
+  [cost.text.input.cache]
+  read = 0.55
+  write = 0
+
+[cost.text.output]
+price = 4.4
+reasoning = 0
+
+[cost.web_search]
+price = 14
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

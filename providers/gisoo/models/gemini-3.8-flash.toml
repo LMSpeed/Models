@@ -1,0 +1,18 @@
+model = "google/gemini-3.8-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 1.05
+
+  [cost.text.input.cache]
+  read = 0.105
+
+[cost.text.output]
+price = 5.25

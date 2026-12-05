@@ -1,0 +1,39 @@
+# Pricing: https://docs.salad.com/ai-gateway/reference/pricing (accessed 2026-08-04)
+# Limits and modalities: https://docs.salad.com/ai-gateway/reference/models (accessed 2026-08-04)
+# Reasoning toggle: chat_template_kwargs.enable_thinking true|false.
+# https://github.com/SaladTechnologies/ai-sdk-provider (accessed 2026-08-04)
+description = "Qwen MoE for agentic tasks, complex reasoning, code generation, and instruction following"
+model = "alibaba/qwen3.6-35b-a3b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.09
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+input = 262_144
+output = 262_144
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

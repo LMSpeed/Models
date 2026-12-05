@@ -1,0 +1,37 @@
+# Endpoints: https://docs.digitalocean.com/products/inference/how-to/si-endpoints/ (POST /v1/embeddings)
+# Prices: https://docs.digitalocean.com/products/inference/details/pricing/
+description = "Embedding model for semantic search, retrieval, clustering, and ranking pipelines"
+family = "text-embedding"
+last_updated = "2026-04-16"
+name = "Qwen3 Embedding 0.6B"
+open_weights = true
+release_date = "2025-06-03"
+schema = 2
+status = "beta"
+type = "embedding"
+
+[api.embeddings.sdk]
+opencodeai = "@opencode/ai/providers/digitalocean/embeddings"
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.04
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 8_000
+output = 1_024
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]

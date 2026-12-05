@@ -1,0 +1,44 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# Toggle: see provider.toml (Chat `reasoning_effort = none`, Messages `thinking.type = disabled`).
+description = "GLM vision model for visual reasoning, documents, and multimodal agents"
+model = "zhipuai/glm-5v-turbo"
+name = "GLM 5 Vision Turbo"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.7042
+
+  [cost.text.input.cache]
+  read = 0.169008
+
+  [[cost.text.input.overrides]]
+  price = 0.986
+
+    [cost.text.input.overrides.cache]
+    read = 0.253402
+
+[cost.text.input.overrides.when.context]
+gt = 32_000
+
+[cost.text.output]
+price = 3.09848
+
+  [[cost.text.output.overrides]]
+  price = 3.662004
+
+[cost.text.output.overrides.when.context]
+gt = 32_000

@@ -1,0 +1,44 @@
+# Vertex `thinkingBudget`: -1 (dynamic) or 512..24576; no disable sentinel is listed.
+# https://docs.zenmux.ai/api/vertexai/generate-content.html (accessed 2026-06-25)
+# Prices, limits and input modalities: ZenMux catalog GET https://zenmux.ai/api/v1/models (2026-10-21).
+# Reasoning: catalog capabilities.reasoning = true. Toggle + budget: Vertex thinking_budget 512..24,576, 0 disables (ZenMux reasoning guide table); Chat reasoning.enabled / reasoning.max_tokens.
+# Cache: https://docs.zenmux.ai/guide/advanced/prompt-cache.html (implicit: OpenAI, DeepSeek, Grok, Gemini, Qwen, Kimi, GLM, Ling/Ring; cache_control: Claude, Gemini, Qwen).
+description = "Low-latency Gemini model for high-volume multimodal and agent workloads"
+model = "google/gemini-2.5-flash-lite"
+name = "Gemini 2.5 Flash Lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+explicit = true
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.budget]
+  max = 24_576
+  min = 512
+
+[cost.audio.input]
+price = 0.3
+
+  [cost.audio.input.cache]
+  read = 0.03
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.01
+  storage = 1
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_048_000
+output = 65_535

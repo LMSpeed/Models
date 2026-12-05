@@ -1,0 +1,33 @@
+# Image formats: jpg, png, webp (https://docs.deepinfra.com/chat/vision, Limitations).
+model = "alibaba/qwen3-vl-30b-a3b-instruct"
+provider_model_id = "Qwen/Qwen3-VL-30B-A3B-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0.6
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "text" ]

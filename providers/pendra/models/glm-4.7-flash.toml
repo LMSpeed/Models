@@ -1,0 +1,16 @@
+# Hybrid reasoning; Pendra exposes no configurable effort/budget control.
+# Self-hosted on your own workers — no per-token charge at the API.
+model = "zhipuai/glm-4.7-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

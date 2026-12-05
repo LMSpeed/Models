@@ -1,0 +1,35 @@
+# Synced from https://api.empiriolabs.ai/v1/models (accessed 2026-10-21); model page https://docs.empiriolabs.ai/models/qwen3-8-omni-flash.md
+# Effort: reasoning_effort = none|low|medium|high|max
+#   (model page: "low, medium, high, and max set bounded thinking budgets sized to the selected model")
+# Budget: thinking_budget (integer reasoning tokens)
+# Mid-conversation flags unset: EmpirioLabs forwards multiple system messages to the upstream as-is
+# (https://docs.empiriolabs.ai/compatibility.md) but documents no cache or effort/tool update behavior; not tested live.
+# APIs: /v1/chat/completions, /v1/responses, /v1/messages, /v1beta/models/qwen3-8-omni-flash:generateContent
+model = "alibaba/qwen3.8-omni-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 262_144
+    min = 1
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.3
+
+[cost.text.output]
+price = 0.94
+
+[limit]
+context = 1_006_592

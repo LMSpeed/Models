@@ -1,0 +1,36 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+# cache write kept from the file; the catalog lists none.
+model = "google/gemini-3.1-flash-lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+[cost.audio.input]
+price = 0.5
+
+[cost.text.input]
+price = 0.25
+
+  [cost.text.input.cache]
+  read = 0.025
+  storage = 1
+  write = 1
+
+[cost.text.output]
+price = 1.5
+
+[cost.video.input]
+price = 0.25

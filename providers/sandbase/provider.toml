@@ -1,0 +1,7 @@
+api = "https://api.sandbase.ai/v1"
+doc = "https://www.sandbase.ai/docs/model-api-reference/llm-models"
+env = [ "SANDBASE_API_KEY" ]
+name = "SandBase"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

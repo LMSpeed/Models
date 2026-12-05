@@ -1,0 +1,22 @@
+model = "google/gemini-4-neon"
+name = "Gemini 4 Neon (Google Vertex AI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 3
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 15

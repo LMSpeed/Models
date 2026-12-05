@@ -1,0 +1,38 @@
+# Reasoning: o1-mini always reasons and takes no reasoning_effort (OpenAI), so no control.
+description = "O-series reasoning model for hard analysis, math, coding, and planning"
+family = "o-mini"
+knowledge = "2025-01"
+name = "OpenAI: o1-mini"
+open_weights = false
+release_date = "2025-01-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 1.1
+
+  [cost.text.input.cache]
+  read = 0.55
+
+[cost.text.output]
+price = 4.4
+
+[limit]
+context = 128_000
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

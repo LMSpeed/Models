@@ -1,0 +1,21 @@
+model = "mistral/devstral-2512"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 2
+
+[modalities]
+input = [ "text", "application/pdf" ]
+output = [ "text" ]

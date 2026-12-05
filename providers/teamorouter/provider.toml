@@ -1,0 +1,7 @@
+api = "https://api.teamorouter.com/v1"
+doc = "https://teamorouter.com/docs/api-integration"
+env = [ "TEAMOROUTER_API_KEY" ]
+name = "TeamoRouter"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

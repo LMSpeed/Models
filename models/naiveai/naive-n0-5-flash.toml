@@ -1,0 +1,34 @@
+capabilities = { }
+license = "MIT"
+name = "Naive-N0.5-Flash"
+open_weights = true
+release_date = "2026-09-27"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 15.5
+total_billions = 309
+
+[[sources]]
+checked_at = "2026-11-11"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/release_date",
+  "/type"
+]
+url = "https://naive.ai/en/research/"

@@ -1,0 +1,24 @@
+# Prices: GET https://api.intelligence.io.solutions/api/v1/models input/output/cache_read_token_price (USD per token, 2026-10-21); io.net documents this endpoint as the pricing source and lists no cache-write price.
+description = "Kimi reasoning model for long-horizon research, planning, and tool use"
+model = "moonshotai/kimi-k2-thinking"
+provider_model_id = "moonshotai/Kimi-K2-Thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.3
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 32_768
+output = 4_096

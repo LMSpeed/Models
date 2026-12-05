@@ -1,0 +1,27 @@
+# Output limit: capped at the 262,144 context; no host cap is documented and the 1,010,000 from the base model or host listing is larger.
+model = "alibaba/qwen3.8-2.4t-a95b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 2.5
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 6.25
+
+[limit]
+output = 262_144

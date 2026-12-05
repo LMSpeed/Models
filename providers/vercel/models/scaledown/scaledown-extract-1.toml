@@ -1,0 +1,44 @@
+description = "General-purpose chat model for instruction following, writing, and analysis"
+name = "Extract-1"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-10-20"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.reasoning]
+supported = false
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+output = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

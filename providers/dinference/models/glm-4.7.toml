@@ -1,0 +1,18 @@
+model = "zhipuai/glm-4.7"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.45
+
+[cost.text.output]
+price = 1.65
+
+[limit]
+context = 200_000
+output = 128_000

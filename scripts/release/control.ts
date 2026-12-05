@@ -1,6 +1,10 @@
 import { appendFile, readdir, readFile } from 'node:fs/promises';
 import { api, run } from '../lib/process';
-import { recoverableEcosystems, stateFromBody } from './state';
+import {
+  recoverableEcosystems,
+  stateFromBody,
+  UnsupportedReleaseSchema,
+} from './state';
 
 const repo = process.env.GITHUB_REPOSITORY ?? 'LMSpeed/models';
 let mode = 'none';
@@ -11,22 +15,36 @@ const changes = (await readdir('.changes')).filter((name) =>
 const releases = api<Array<{ draft: boolean; body: string; tag_name: string }>>(
   `repos/${repo}/releases?per_page=100`,
 );
+const config = JSON.parse(await readFile('release.json', 'utf8')) as {
+  version: string;
+};
+const ref = process.env.GITHUB_REF;
+const tagged = ref?.startsWith('refs/tags/');
+if (tagged && ref !== `refs/tags/sdk-v${config.version}`)
+  throw new Error('SDK tag and release configuration differ');
+
 const pending = releases
   .filter((item) => item.draft && item.body.includes('lmspeed-release-state'))
-  .map((item) => stateFromBody(item.body))
+  .flatMap((item) => {
+    try {
+      return [stateFromBody(item.body)];
+    } catch (error) {
+      if (error instanceof UnsupportedReleaseSchema) return [];
+      throw error;
+    }
+  })
   .find(
     (state) =>
+      (!tagged ||
+        (state.version === config.version && state.commit === commit)) &&
       recoverableEcosystems(state, process.env.SDK_PUBLISH_ECOSYSTEMS).length >
-      0,
+        0,
   );
 if (pending) {
   mode = 'publish';
   commit = pending.commit;
-} else if (changes.length) mode = 'prepare';
-else {
-  const config = JSON.parse(await readFile('release.json', 'utf8')) as {
-    version: string;
-  };
+} else if (!tagged && changes.length) mode = 'prepare';
+else if (!tagged) {
   if (
     !releases.some(
       (item) =>
@@ -42,4 +60,4 @@ if (process.env.GITHUB_OUTPUT)
     process.env.GITHUB_OUTPUT,
     `mode=${mode}\ncommit=${commit}\n`,
   );
-process.stdout.write(JSON.stringify({ mode, commit }) + '\n');
+process.stdout.write(`${JSON.stringify({ mode, commit })}\n`);

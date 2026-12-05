@@ -1,0 +1,18 @@
+model = "alibaba/qwen3-30b-a3b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.076
+
+[cost.text.output]
+price = 0.228
+
+[limit]
+context = 8_192
+output = 8_192

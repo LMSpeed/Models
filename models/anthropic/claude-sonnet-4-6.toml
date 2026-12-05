@@ -1,0 +1,123 @@
+# Max output 128K tokens: https://platform.claude.com/docs/en/about-claude/models/overview (All models table); GET https://api.anthropic.com/v1/models reports max_tokens = 128000 (2026-11-24).
+description = "Claude workhorse for coding agents, careful analysis, and production cost control"
+family = "claude-sonnet"
+knowledge = "2025-08-31"
+last_updated = "2026-03-13"
+name = "Claude Sonnet 4.6"
+open_weights = false
+release_date = "2026-02-17"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "SWE-Atlas Codebase QnA"
+score = 31.2
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "SWE-Atlas Refactoring"
+score = 32.21
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "score"
+name = "SWE-Atlas Test Writing"
+score = 31.76
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "average pass@1"
+name = "Artificial Analysis Coding Agent Index"
+score = 49.4
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Atlas Codebase QnA"
+score = 70.3
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+dataset = "hard-aa"
+harness = "Claude Code"
+metric = "pass@1"
+name = "SWE-Bench Pro"
+score = 14.9
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+
+[[benchmarks]]
+harness = "Claude Code"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 63.1
+source = "https://artificialanalysis.ai/agents/coding-agents"
+variant = "medium"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-30"
+harness = "Terminus-2"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 67
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+version = "2.1"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 34.6
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+variant = "no tools"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 46.8
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+variant = "with tools"
+
+[[benchmarks]]
+date = "2026-06-30"
+metric = "success rate"
+name = "OSWorld-Verified"
+score = 78.5
+source = "https://www.anthropic.com/news/claude-sonnet-5"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

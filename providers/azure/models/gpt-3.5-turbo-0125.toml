@@ -1,0 +1,40 @@
+# OpenAI lists the 0125 snapshot with a 4,096-token maximum output:
+# https://developers.openai.com/api/docs/models/gpt-3.5-turbo
+# API: Chat Completions only. Azure's Responses API lists OpenAI models only (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses, Supported models).
+# Mid-conversation flags: left out. This model is only on Azure's Chat Completions API, which has no documented way to change tools or effort mid-conversation and doesn't document mid-conversation system messages, so none of the three flags is marked.
+description = "Compact GPT model for low-latency assistance and high-volume workloads"
+family = "gpt"
+knowledge = "2021-08"
+name = "GPT-3.5 Turbo 0125"
+open_weights = false
+release_date = "2024-01-25"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/azure/chat"
+
+[capabilities]
+cache = false
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.5
+
+[cost.text.output]
+price = 1.5
+
+[limit]
+context = 16_384
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

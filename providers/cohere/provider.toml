@@ -1,0 +1,8 @@
+api = "https://api.cohere.com/v2"
+doc = "https://docs.cohere.com/docs/models"
+env = [ "COHERE_API_KEY" ]
+icon = "cohere"
+name = "Cohere"
+npm = "@ai-sdk/cohere"
+opencodeai = "@opencode/ai/providers/cohere"
+schema = 2

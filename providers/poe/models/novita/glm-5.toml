@@ -1,0 +1,22 @@
+# Toggle: extra_body.enable_thinking true|false (Poe's parameter for Novita-hosted bots in https://api.poe.com/v1/models, e.g. deepseek-v3.2, glm-4.6; this bot isn't in the public listing)
+model = "zhipuai/glm-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 3.2
+
+[limit]
+context = 205_000

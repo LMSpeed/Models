@@ -1,0 +1,32 @@
+# Sampling: the Sonar chat completions reference documented temperature (0-2) and top_p, and no top_k
+#   (https://web.archive.org/web/20260804172333/https://docs.perplexity.ai/api-reference/sonar-post).
+# Input formats: PNG (image/png), JPEG (image/jpeg), WEBP (image/webp) and GIF (image/gif), per
+#   https://docs.perplexity.ai/docs/agent-api/image-attachments (formerly the Sonar image attachments guide).
+description = "Web-grounded Sonar for multi-step research questions that need cited reasoning"
+family = "sonar-reasoning-pro"
+knowledge = "2025-09-01"
+last_updated = "2025-09-01"
+name = "Sonar Reasoning Pro"
+open_weights = false
+release_date = "2024-01-01"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 128_000
+output = 4_096
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]

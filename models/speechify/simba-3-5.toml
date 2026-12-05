@@ -1,0 +1,19 @@
+capabilities = { }
+name = "Simba 3.5"
+release_date = "2026-10-21"
+schema = 2
+type = "speech"
+
+[modalities]
+input = [ "text" ]
+output = [ ]
+
+[[sources]]
+checked_at = "2026-11-14"
+fields = [ "/release_date" ]
+url = "https://docs.speechify.ai/build/changelog/2026/10/21"
+
+[[sources]]
+checked_at = "2026-11-14"
+fields = [ "/modalities/input", "/name", "/type" ]
+url = "https://docs.speechify.ai/build/guides/concepts/models"

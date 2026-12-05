@@ -5,7 +5,7 @@ const commit = execFileSync('git', ['rev-parse', 'HEAD'], {
 }).trim();
 for (const args of [
   ['validate'],
-  ['build'],
+  ['--filter', '@lmspeed/models-site', 'build'],
   ['exec', 'tsx', 'scripts/validate-artifacts.ts'],
 ])
   execFileSync('pnpm', args, {

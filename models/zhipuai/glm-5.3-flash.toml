@@ -1,0 +1,94 @@
+# Scores: https://raw.githubusercontent.com/zai-org/GLM-5/refs/heads/main/resources/bench_53.png
+# Open weights: https://huggingface.co/zai-org/GLM-5.3-Flash (MIT, safetensors)
+# Input formats (Z.AI / Zhipu Chat API, vision request content items, accessed 2026-10-20):
+# image_url: jpg, jpeg, png (≤5 MB, ≤6000×6000 px); video_url: mp4, mkv, mov (≤200 MB).
+# - https://docs.z.ai/api-reference/llm/chat-completion
+# - https://docs.bigmodel.cn/api-reference/模型-api/对话补全 (names the GLM-5.3-Flash, GLM-5V-Turbo, GLM-4.6V and GLM-4.5V series)
+# file: file_id / file_url / file_data (pdf, txt, word, jsonl, xlsx, pptx; ≤50 MB); PDF verified live 2026-10-17.
+description = "Native multimodal GLM model for efficient coding and long-horizon agent tasks"
+family = "glm-flash"
+name = "GLM-5.3-Flash"
+open_weights = true
+release_date = "2026-08-26"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+harness = "Claude Code 2.1.207"
+metric = "pass@1"
+name = "Terminal-Bench"
+score = 84.3
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort"
+version = "2.1"
+
+[[benchmarks]]
+harness = "mini-swe-agent"
+metric = "resolved"
+name = "DeepSWE"
+score = 63.4
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort"
+version = "1.1"
+
+[[benchmarks]]
+metric = "score"
+name = "Agents' Last Exam"
+score = 26.3
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort"
+
+[[benchmarks]]
+metric = "pass@1"
+name = "AutomationBench"
+score = 48.8
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort"
+version = "1.0.6"
+
+[[benchmarks]]
+dataset = "full set"
+metric = "accuracy"
+name = "Humanity's Last Exam"
+score = 55.3
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort; with tools"
+
+[[benchmarks]]
+metric = "Elo"
+name = "GDPval-AA"
+score = 1_773
+source = "https://huggingface.co/zai-org/GLM-5.3-Flash"
+variant = "max effort"
+version = "2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime",
+  "application/pdf"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/zai-org/GLM-5.3-Flash"

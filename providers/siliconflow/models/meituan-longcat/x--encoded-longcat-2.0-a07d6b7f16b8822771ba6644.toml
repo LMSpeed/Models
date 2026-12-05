@@ -1,0 +1,30 @@
+# Budget: thinking_budget (integer reasoning tokens, 128..32768) — SiliconFlow documents
+# thinking_budget for all reasoning models and enumerates enable_thinking only for specific
+# models (LongCat not among them), so no toggle on this host.
+# Sources: https://www.siliconflow.com/models (2026-09-08),
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+model = "meituan/longcat-2.0"
+provider_model_id = "meituan-longcat/LongCat-2.0"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 2.95
+
+[limit]
+context = 1_049_000

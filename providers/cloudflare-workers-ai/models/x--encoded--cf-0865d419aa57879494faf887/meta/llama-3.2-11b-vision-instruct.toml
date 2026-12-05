@@ -1,0 +1,27 @@
+# Cache: none. The model page lists no cached-input price (prefix caching is enabled per model:
+# https://developers.cloudflare.com/workers-ai/features/prompt-caching/).
+# Mid-conversation: not probed (the account must first accept the Llama 3.2 license); no effort control.
+description = "Open Llama multimodal model for image understanding and text reasoning"
+model = "meta/llama-3.2-11b-vision-instruct"
+name = "Llama 3.2 11B Vision Instruct"
+provider_model_id = "@cf/meta/llama-3.2-11b-vision-instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+cache = false
+structured_output = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.0485
+
+[cost.text.output]
+price = 0.676
+
+[limit]
+output = 128_000

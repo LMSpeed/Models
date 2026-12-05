@@ -1,0 +1,35 @@
+# Capabilities the catalog doesn't state (capabilities.cache) come from qwen/qwen3.8-max-prime, this host's previous model in the family.
+description = "Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default...."
+model = "alibaba/qwen4-max"
+name = "Qwen: Qwen4 Max"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.075
+  write = 1.875
+
+[cost.text.output]
+price = 4.5
+
+[limit]
+output = 131_072
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

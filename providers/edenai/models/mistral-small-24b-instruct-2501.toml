@@ -1,0 +1,24 @@
+model = "mistral/mistral-small-24b-instruct-2501"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0.08
+
+[limit]
+context = 128_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

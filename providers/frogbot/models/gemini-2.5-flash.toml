@@ -1,0 +1,22 @@
+description = "Fast Gemini model balancing multimodal reasoning, tool use, and cost"
+model = "google/gemini-2.5-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 24_576
+  min = 0
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 2.5

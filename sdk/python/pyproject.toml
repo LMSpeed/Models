@@ -3,15 +3,13 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 [project]
 name = "lmspeed-models"
-version = "0.1.1"
+version = "0.2.0"
 description = "Source-attributed model specifications, stable aliases and logos"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{name = "LMSpeed"}]
 dependencies = [
     "httpx==0.28.1",
-    "rfc8785==0.1.4",
-    "jsonschema==4.26.0",
 ]
 [project.urls]
 Homepage = "https://models.lmspeed.net"

@@ -1,0 +1,36 @@
+# API: Chat Completions only. Azure's Responses API lists OpenAI models only (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses, Supported models).
+# Mid-conversation flags: left out. This model is only on Azure's Chat Completions API, which has no documented way to change tools or effort mid-conversation and doesn't document mid-conversation system messages, so none of the three flags is marked.
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+family = "deepseek"
+knowledge = "2024-07"
+name = "DeepSeek-V3.2"
+open_weights = true
+release_date = "2025-12-01"
+schema = 2
+type = "chat"
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/azure/chat"
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.58
+
+[cost.text.output]
+price = 1.68
+
+[limit]
+context = 128_000
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

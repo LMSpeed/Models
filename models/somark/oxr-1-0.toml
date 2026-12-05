@@ -1,0 +1,20 @@
+capabilities = { }
+license = "OXR Open Source License"
+name = "OXR-1.0"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-10-21"
+fields = [ "/modalities/output", "/name", "/type" ]
+url = "https://github.com/SoMarkAI/OXR"
+
+[[sources]]
+checked_at = "2026-10-21"
+fields = [ "/license", "/open_weights" ]
+url = "https://github.com/SoMarkAI/OXR/blob/main/LICENSE"

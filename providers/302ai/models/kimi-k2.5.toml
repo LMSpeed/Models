@@ -1,0 +1,20 @@
+# Toggle: thinking.type = enabled|disabled
+# Cost: 302.AI price list https://dash-api.302.ai/products/price?page_size=2000 (retrieved 2026-10-21).
+model = "moonshotai/kimi-k2.5"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.627
+
+[cost.text.output]
+price = 3.3

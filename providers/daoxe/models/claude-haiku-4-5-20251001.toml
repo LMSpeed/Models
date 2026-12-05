@@ -1,0 +1,21 @@
+# Pricing and endpoint support: https://daoxe.com/api/pricing (accessed 2026-07-11)
+# USD quota basis: https://daoxe.com/api/status (accessed 2026-07-11)
+model = "anthropic/claude-haiku-4-5-20251001"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+  write = 5
+
+[cost.text.output]
+price = 5

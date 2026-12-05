@@ -1,0 +1,43 @@
+# Image input: POST https://ai-gateway.vercel.sh/v1/images/edits uses the input image (verified live 2026-10-28)
+# Modalities: Seedream 5.0 output_format png | jpeg, https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api
+# Price: AI Gateway catalog pricing.image 0.09 per image, image_dimension_quality_pricing max_pixels 2,610,000 at 0.045 (https://ai-gateway.vercel.sh/v1/models, 2026-11-19).
+description = "Image model for prompt-driven generation, editing, and visual design workflows"
+family = "seedream-pro"
+limit = { }
+name = "Seedream 5.0 Pro"
+open_weights = false
+release_date = "2026-07-11"
+schema = 2
+type = "image"
+
+[api.images]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.images.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/images"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.image.output]
+price = 0.09
+unit = "image"
+
+  [[cost.image.output.overrides]]
+  price = 0.045
+
+[cost.image.output.overrides.when.megapixels]
+lte = 2.61
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "image/png", "image/jpeg" ]

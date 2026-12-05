@@ -1,0 +1,18 @@
+model = "deepseek/deepseek-v4-flash"
+provider_model_id = "DeepSeek-V4-Flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.143
+
+[cost.text.output]
+price = 0.2857

@@ -1,0 +1,22 @@
+model = "cloudflare/clef"
+schema = 2
+
+[api.systemone.sdk]
+aisdk = "@ai-sdk/typesafe-ai"
+opencodeai = "@opencode/ai/providers/typesafe-ai/decisions"
+
+[capabilities]
+structured_output = true
+temperature = false
+top_k = false
+top_p = false
+
+[cost.text.input]
+price = 0.24
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

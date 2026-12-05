@@ -1,0 +1,8 @@
+api = "https://api.arcee.ai/api/v1"
+doc = "https://docs.arcee.ai"
+env = [ "ARCEE_API_KEY" ]
+icon = "arcee"
+name = "Arcee"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

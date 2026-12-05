@@ -1,0 +1,35 @@
+model = "zhipuai/glm-5.3-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.12
+
+  [cost.text.input.cache]
+  read = 0.024
+
+[cost.text.output]
+price = 0.4
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

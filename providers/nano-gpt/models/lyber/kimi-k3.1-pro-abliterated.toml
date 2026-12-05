@@ -1,0 +1,38 @@
+description = "Kimi K3.1 Pro Abliterated served by Lyber.ai."
+family = "kimi-pro"
+name = "Kimi K3.1 Pro Abliterated (Lyber)"
+open_weights = false
+release_date = "2026-11-16"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 15
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 262_144
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

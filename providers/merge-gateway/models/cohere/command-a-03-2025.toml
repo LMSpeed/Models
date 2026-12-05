@@ -1,0 +1,19 @@
+# Source: https://api-gateway.merge.dev/v1/models?model=cohere%2Fcommand-a-03-2025 (accessed 2026-07-21)
+model = "cohere/command-a-03-2025"
+name = "Command A 03-2025"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2.5
+
+[cost.text.output]
+price = 10

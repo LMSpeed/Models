@@ -1,0 +1,39 @@
+# Native exception (accessed 2026-06-25): `thinkingBudget` -1 is dynamic and the
+# manual range is 128..32768; thinking cannot be disabled with budget 0.
+# https://ai.google.dev/gemini-api/docs/thinking
+# knowledge: kept from v1, where the generator copied the Helicone registry trainingDate; unsourced (lab: 2025-01).
+knowledge = "2025-06"
+model = "google/gemini-2.5-pro"
+name = "Google Gemini 2.5 Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+  [capabilities.reasoning.budget]
+  max = 32_768
+  min = 128
+
+[cost.text.input]
+price = 1.25
+
+  [cost.text.input.cache]
+  read = 0.3125
+  write = 1.25
+
+[cost.text.output]
+price = 10
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif"
+]
+output = [ "text" ]

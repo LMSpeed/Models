@@ -1,0 +1,34 @@
+# Released 2025-02-12: https://deepgram.com/learn/introducing-nova-3-speech-to-text-api
+# Input formats (MP3, MP4, AAC, WAV, FLAC, M4A, Ogg, Opus, WebM): https://developers.deepgram.com/docs/supported-audio-formats
+description = "General-purpose speech-to-text model with monolingual and multilingual transcription"
+family = "deepgram-nova"
+limit = { }
+name = "Nova-3"
+open_weights = false
+release_date = "2025-02-12"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/aac",
+  "audio/wav",
+  "audio/flac",
+  "audio/ogg",
+  "audio/opus",
+  "audio/webm"
+]
+output = [ "text" ]

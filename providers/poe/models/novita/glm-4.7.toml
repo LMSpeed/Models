@@ -1,0 +1,13 @@
+model = "zhipuai/glm-4.7"
+name = "glm-4.7"
+schema = 2
+status = "deprecated"
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[limit]
+context = 205_000

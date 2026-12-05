@@ -1,0 +1,21 @@
+# Prices: https://submodel.gitbook.io/docs/instagen/overview-1/available-models (USD per 1M tokens, checked 2026-10-21).
+description = "Qwen reasoning model for deliberate problem solving, math, and coding"
+model = "alibaba/qwen3-235b-a22b-thinking-2507"
+name = "Qwen3 235B A22B Thinking 2507"
+provider_model_id = "Qwen/Qwen3-235B-A22B-Thinking-2507"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+output = 131_072

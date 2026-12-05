@@ -1,0 +1,21 @@
+description = "DeepSeek chat model for instruction following, coding, and analysis"
+model = "deepseek/deepseek-v3-0324"
+name = "deepseek-ai/DeepSeek-V3"
+provider_model_id = "deepseek-ai/DeepSeek-V3"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.25
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 164_000
+output = 164_000

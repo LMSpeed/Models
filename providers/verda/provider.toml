@@ -1,0 +1,7 @@
+api = "https://inference.verda.com/v1"
+doc = "https://docs.verda.com/inference/quickstart/"
+env = [ "VERDA_INFERENCE_API_KEY" ]
+name = "Verda"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

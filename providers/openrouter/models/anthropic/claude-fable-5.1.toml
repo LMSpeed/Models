@@ -1,0 +1,60 @@
+# Mid-conversation: system_updates = true: forwarded to Claude in place (live 2026-10-23 on claude-haiku-5.5 pinned to Anthropic: cache kept and followed on Chat Completions, Messages with the system message after the last user turn, and Responses with top-level cache_control)
+# effort_updates = true: per-message output_config on Messages (beta mid-conversation-output-config-2026-07-01), and configuration_update on Chat Completions, keep the cache, as on Anthropic's own API (Chat live 2026-10-19 on Opus 5.5, Fable 5.1) (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#mid-conversation-effort) Top level: OpenRouter documents the in-history update on Chat Completions, Responses and Messages and converts between them, so it holds on every listed API.
+# tools.updates = false: tool_addition/tool_removal system blocks are accepted but have no effect on Chat Completions (live)
+# Cache: cache_control (top-level or per block), 4 breakpoints, 5m/1h TTL, 1h write = 2x input; min tokens per model (https://openrouter.ai/docs/guides/best-practices/prompt-caching#anthropic-claude)
+description = "Claude model for creative writing, analysis, and controlled agent workflows"
+model = "anthropic/claude-fable-5-1"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+batch = true
+effort_updates = true
+structured_output = true
+system_updates = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 512
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 0.25
+
+    [cost.text.input.cache.write]
+    1h = 20
+    5m = 12.5
+
+[cost.text.output]
+price = 50
+
+[cost.web_search]
+price = 10

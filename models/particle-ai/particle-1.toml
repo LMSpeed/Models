@@ -1,0 +1,51 @@
+# Sources (accessed 2026-11-16):
+# https://particle.ai/blog/introducing-particle-1 (launch 2026-10-28; post-trained on DeepSeek V4.1 Flash, weights not released)
+# https://docs.particle.ai/models (context, output ceiling, text and image input, default effort high)
+# https://docs.particle.ai/chat-completions (temperature, top_p, top_k, tools)
+# Image formats: the docs name inline data URLs and public HTTPS URLs but no MIME types for Particle-1, so the lane stays generic.
+description = "Token-efficient agentic coding model post-trained on DeepSeek V4.1 Flash to finish software engineering tasks with fewer reasoning and tool-call tokens"
+family = "particle"
+name = "Particle-1"
+open_weights = false
+release_date = "2026-10-28"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[[links]]
+label = "Announcement"
+type = "announcement"
+url = "https://particle.ai/blog/introducing-particle-1"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-04"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output"
+]
+url = "https://docs.particle.ai/usage-billing"
+
+[[sources]]
+checked_at = "2026-11-04"
+fields = [ "/release_date" ]
+url = "https://particle.ai/blog/introducing-particle-1"

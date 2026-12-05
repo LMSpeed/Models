@@ -1,0 +1,22 @@
+# Pool metadata: https://api.opper.ai/v3/models (2026-09-08).
+model = "perplexity/sonar-pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 3
+
+[cost.text.output]
+price = 15
+
+[limit]
+output = 8_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

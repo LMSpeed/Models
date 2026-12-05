@@ -1,0 +1,8 @@
+api = "https://api.moonshot.ai/v1"
+doc = "https://platform.kimi.ai/docs/api/chat"
+env = [ "MOONSHOT_API_KEY" ]
+icon = "moonshot"
+name = "Moonshot AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/moonshot/chat"
+schema = 2

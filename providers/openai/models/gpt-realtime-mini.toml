@@ -1,0 +1,37 @@
+# Sources:
+# https://developers.openai.com/api/docs/models/gpt-realtime-mini
+# https://developers.openai.com/api/docs/pricing
+# https://developers.openai.com/api/docs/deprecations
+model = "openai/gpt-realtime-mini"
+schema = 2
+status = "deprecated"
+
+[api.realtime.sdk]
+opencodeai = "none"
+
+[capabilities]
+structured_output = false
+
+[cost.audio.input]
+price = 10
+
+  [cost.audio.input.cache]
+  read = 0.3
+
+[cost.audio.output]
+price = 20
+
+[cost.image.input]
+price = 0.8
+
+  [cost.image.input.cache]
+  read = 0.08
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 2.4

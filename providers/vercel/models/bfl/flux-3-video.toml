@@ -1,0 +1,31 @@
+# Modalities: FLUX 3 video result.sample is an MP4, https://docs.bfl.ml/flux_3/flux3_video
+# Inputs: AI Gateway's catalog video_capabilities.input_limits (kinds and supported_formats), https://ai-gateway.vercel.sh/v1/models
+description = "Video model for prompt-guided generation, editing, and motion workflows"
+family = "flux-video"
+limit = { }
+name = "Flux 3"
+open_weights = false
+release_date = "2026-08-04"
+schema = 2
+type = "video"
+
+[api.videos]
+base_url = "https://ai-gateway.vercel.sh/v4/ai"
+
+  [api.videos.sdk]
+  opencodeai = "none"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image", "video/mp4" ]
+output = [ "video/mp4" ]

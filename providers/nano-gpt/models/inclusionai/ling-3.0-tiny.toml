@@ -1,0 +1,27 @@
+model = "inclusionai/ling-3.0-tiny"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.015
+
+  [cost.text.input.cache]
+  read = 0.003
+
+[cost.text.output]
+price = 0.045
+
+[limit]
+context = 262_144
+input = 262_144

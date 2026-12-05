@@ -1,0 +1,47 @@
+# Sources (accessed 2026-11-12):
+# - https://developers.openai.com/api/docs/models/gpt-image-2.6-flare
+# - https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26 (complexity, SVG output_format "svg", animated GIF output_format "gif")
+# Release date: model object "created" on GET /v1/models (2026-10-28).
+# Image output MIME types: output_format png, jpeg, webp, svg and gif (https://developers.openai.com/api/docs/guides/image-generation).
+description = "Fast image generation and editing with complexity control, markup-guided edits, SVG and animated GIF output"
+family = "gpt-image"
+limit = { }
+name = "GPT Image 2.6 Flare"
+open_weights = false
+release_date = "2026-10-28"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/svg+xml",
+  "image/gif"
+]
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [ "/modalities/input", "/modalities/output" ]
+url = "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare"
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [ "/release_date" ]
+url = "https://openai.com/index/introducing-images-2-6/"
+
+[specs.image]
+generation = true

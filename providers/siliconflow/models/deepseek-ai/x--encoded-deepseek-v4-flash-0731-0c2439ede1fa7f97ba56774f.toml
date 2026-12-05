@@ -1,0 +1,28 @@
+# Sources: https://www.siliconflow.com/models (2026-09-08)
+# Budget: thinking_budget = 128..32768 (top-level request field)
+# https://docs.siliconflow.com/en/api-reference/chat-completions/chat-completions
+model = "deepseek/deepseek-v4-flash-0731"
+provider_model_id = "deepseek-ai/DeepSeek-V4-Flash-0731"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+    [capabilities.reasoning.budget]
+    max = 32_768
+    min = 128
+
+[cost.text.input]
+price = 0.22
+
+  [cost.text.input.cache]
+  read = 0.014
+
+[cost.text.output]
+price = 0.66

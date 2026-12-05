@@ -1,0 +1,44 @@
+# https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-480b-a35b-instruct.html
+# AWS Price List: USW2-Qwen3Coder-480B-A35B-{input,output}-tokens (Standard).
+# Service tiers: priority|flex (Converse serviceTier.type; Mantle service_tier), per model card + live 2026-10-19. Prices: AmazonBedrock us-east-1 price list (1.75x/0.5x; exact SKU prices where AWS rounds).
+# Mid-conversation (Converse): AWS documents system-role messages and tool changes for Claude only (https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html); live 2026-10-19 this model rejects them ("This model doesn't support system messages"). No per-turn effort on Converse.
+# Status: Legacy 2026-09-30, EOL 2027-03-30 per https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html.
+# tools.strict: Converse toolSpec.strict (structured outputs: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html); the model card lists Structured outputs on bedrock-runtime: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-480b-a35b-instruct.html
+last_updated = "2025-09-18"
+model = "alibaba/qwen3-coder-480b-a35b-instruct"
+provider_model_id = "qwen.qwen3-coder-480b-a35b-v1:0"
+release_date = "2025-07-23"
+schema = 2
+status = "deprecated"
+
+[api]
+converse = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+  [capabilities.tools]
+  strict = true
+  supported = true
+
+[[cost.multipliers]]
+factor = 1.75
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.45
+
+[cost.text.output]
+price = 1.8
+
+[limit]
+context = 131_072

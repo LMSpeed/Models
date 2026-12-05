@@ -1,0 +1,31 @@
+# Published March 2025 (Apache-2.0): https://huggingface.co/canopylabs/orpheus-3b-0.1-ft
+# Output formats: mp3 and pcm, as documented for OpenRouter's speech API (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/tts
+description = "Open English text-to-speech model fine-tuned for natural prosody and expressive delivery"
+family = "orpheus"
+license = "Apache-2.0"
+limit = { }
+name = "Orpheus 3B"
+open_weights = true
+release_date = "2025-03"
+schema = 2
+type = "speech"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/mpeg", "audio/pcm" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"

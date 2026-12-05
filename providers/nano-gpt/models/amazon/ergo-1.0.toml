@@ -1,0 +1,26 @@
+model = "amazon/ergo-1.0"
+name = "Amazon Ergo 1.0"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 1_000_000
+input = 1_000_000

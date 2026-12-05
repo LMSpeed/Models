@@ -1,0 +1,28 @@
+model = "thinkingmachines/inkling-2-small"
+name = "Inkling 2 Small TEE"
+provider_model_id = "TEE/inkling-2-small"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 524_288
+input = 524_288
+output = 131_072

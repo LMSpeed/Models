@@ -1,0 +1,32 @@
+description = "Small open Llama base model for lightweight text generation and self-hosting"
+family = "llama"
+knowledge = "2023-12"
+license = "Llama 3.2 Community License"
+name = "Llama-3.2-3B"
+open_weights = true
+release_date = "2024-09-25"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 131_072
+output = 8_192
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/meta-llama/Llama-3.2-3B"

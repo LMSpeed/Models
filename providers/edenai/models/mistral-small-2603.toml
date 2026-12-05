@@ -1,0 +1,24 @@
+model = "mistral/mistral-small-2603"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 262_144

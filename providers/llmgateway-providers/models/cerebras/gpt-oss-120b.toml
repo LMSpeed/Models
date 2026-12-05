@@ -1,0 +1,23 @@
+# Output limit: 40,960 tokens, the cap its upstream documents (providers/cerebras/models/gpt-oss-120b.toml); the lab's raised cap would exceed it.
+model = "openai/gpt-oss-120b"
+name = "GPT OSS 120B (Cerebras)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.35
+
+[cost.text.output]
+price = 0.75
+
+[limit]
+output = 32_768

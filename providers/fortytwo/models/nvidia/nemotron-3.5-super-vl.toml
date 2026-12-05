@@ -1,0 +1,41 @@
+# https://docs.fortytwo.network/docs/models (accessed 2026-11-16)
+# https://docs.fortytwo.network/docs/pricing (USD per million tokens; accessed 2026-11-16)
+# reasoning_effort: none disables reasoning; minimal/low/medium share shorter
+# reasoning, while high/xhigh/max share full reasoning (xhigh is the default).
+model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+stream_usage = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "xhigh" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "xhigh"
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.015
+
+[cost.text.output]
+price = 0.45
+
+[limit]
+context = 262_144
+output = 235_929
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "text" ]

@@ -1,0 +1,8 @@
+api = "https://api.qnaigc.com/v1"
+doc = "https://developer.qiniu.com/aitokenapi"
+env = [ "QINIU_API_KEY" ]
+icon = "qiniu"
+name = "Qiniu"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

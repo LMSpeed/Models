@@ -1,0 +1,28 @@
+# knowledge: Meganova's value, unsourced (the lab states none). Kept so v1 doesn't change.
+# Price: GET https://api.meganova.ai/api/v1/serverless/models (public catalog behind console.meganova.ai/serverless, accessed 2026-10-21)
+description = "DeepSeek reasoning model for multi-step analysis, math, coding, and tools"
+knowledge = "2024-07"
+model = "deepseek/deepseek-r1-0528"
+provider_model_id = "deepseek-ai/DeepSeek-R1-0528"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[capabilities.tools]
+supported = false
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.4
+
+[cost.text.output]
+price = 2.15
+
+[limit]
+output = 64_000

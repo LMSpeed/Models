@@ -1,0 +1,33 @@
+# Synced from https://ai-gateway.vercel.sh/v1/models (type embedding)
+# https://vercel.com/docs/ai-gateway/modalities/embeddings
+model = "google/gemini-embedding-2"
+schema = 2
+
+[api.embeddings]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.embeddings.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/vercel-ai-gateway/embeddings"
+
+[cost.audio.input]
+price = 6.5
+
+[cost.text.input]
+price = 0.2
+
+  [[cost.text.input.overrides]]
+  price = 0.22
+
+[cost.text.input.overrides.when.region]
+equals = "eu"
+
+  [[cost.text.input.overrides]]
+  price = 0.22
+
+[cost.text.input.overrides.when.region]
+equals = "us"
+
+[modalities]
+input = [ "text" ]
+output = [ "embedding" ]

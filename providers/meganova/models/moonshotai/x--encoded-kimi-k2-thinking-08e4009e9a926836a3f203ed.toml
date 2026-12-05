@@ -1,0 +1,16 @@
+description = "Kimi reasoning model for long-horizon research, planning, and tool use"
+model = "moonshotai/kimi-k2-thinking"
+provider_model_id = "moonshotai/Kimi-K2-Thinking"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 2.6

@@ -1,0 +1,7 @@
+api = "https://www.xpersona.co/v1"
+doc = "https://www.xpersona.co/docs"
+env = [ "XPERSONA_API_KEY" ]
+name = "Xpersona"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

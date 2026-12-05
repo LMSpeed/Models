@@ -1,0 +1,7 @@
+api = "${AICORE_DEPLOYMENT_URL}"
+doc = "https://help.sap.com/docs/sap-ai-core"
+env = [ "AICORE_SERVICE_KEY" ]
+name = "SAP AI Core"
+npm = "@jerome-benoit/sap-ai-provider-v2"
+opencodeai = "none"
+schema = 2

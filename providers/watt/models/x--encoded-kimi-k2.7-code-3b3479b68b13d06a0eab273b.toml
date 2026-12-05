@@ -1,0 +1,25 @@
+# Always-on thinking (dedicated coding ID; the Moonshot lab
+# entry authors no caller control).
+# Pricing & limits: Watt catalog (2026-10-23), Kimi-K2.7-Code row:
+# 0.95/4 USD per MTok, context 271_360
+model = "moonshotai/kimi-k2.7-code"
+provider_model_id = "Kimi-K2.7-Code"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.95
+
+[cost.text.output]
+price = 4
+
+[limit]
+context = 271_360

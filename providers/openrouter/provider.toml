@@ -1,0 +1,8 @@
+api = "https://openrouter.ai/api/v1"
+doc = "https://openrouter.ai/models"
+env = [ "OPENROUTER_API_KEY" ]
+icon = "openrouter"
+name = "OpenRouter"
+npm = "@openrouter/ai-sdk-provider"
+opencodeai = "@opencode/ai/providers/openrouter"
+schema = 2

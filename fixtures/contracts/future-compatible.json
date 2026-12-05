@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "buildHash": "8e5cc70924dc8685d954226497b3daa1ea96fbacdbe169f033fb7f1b78f507f4",
+  "counts": {
+    "developers": 1,
+    "models": 3,
+    "providers": 1,
+    "providerModels": 4,
+    "future": {
+      "future_geometry": {
+        "layers": [
+          {
+            "coordinates": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "developers": {
+    "lab": {
+      "name": "Contract Lab"
+    }
+  },
+  "models": {
+    "lab/chat": {
+      "name": "Contract Chat",
+      "type": "chat",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "high"
+          ]
+        },
+        "tools": {
+          "supported": true,
+          "choice": [
+            "auto"
+          ]
+        }
+      },
+      "limit": {
+        "context": 32768,
+        "output": 1024,
+        "image": {
+          "max_bytes": 4096
+        }
+      }
+    },
+    "lab/image": {
+      "name": "Contract Image",
+      "type": "image",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "high"
+          ]
+        },
+        "tools": {
+          "supported": true,
+          "choice": [
+            "auto"
+          ]
+        }
+      },
+      "limit": {
+        "context": 32768,
+        "output": 1024,
+        "image": {
+          "max_bytes": 4096
+        }
+      }
+    },
+    "lab/world-builder": {
+      "name": "World Builder",
+      "type": "3d-world",
+      "status": "quantum-preview",
+      "release_date": "2099-01-01",
+      "modalities": {
+        "input": [
+          "spatial-prompt"
+        ],
+        "output": [
+          "volumetric-world"
+        ],
+        "future_geometry": {
+          "layers": [
+            {
+              "coordinates": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "world-scale"
+          ],
+          "future_geometry": {
+            "layers": [
+              {
+                "coordinates": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        "service_tier": [
+          "orbital-priority"
+        ],
+        "future_geometry": {
+          "layers": [
+            {
+              "coordinates": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      "limit": {
+        "context": 100000,
+        "future_geometry": {
+          "layers": [
+            {
+              "coordinates": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      "links": [
+        {
+          "type": "world-gallery",
+          "url": "https://example.org/gallery",
+          "future_geometry": {
+            "layers": [
+              {
+                "coordinates": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "future_geometry": {
+        "layers": [
+          {
+            "coordinates": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "providers": {
+    "host": {
+      "name": "Contract Host",
+      "api": "https://example.org/api",
+      "npm": "@example/adapter",
+      "opencodeai": "@example/plugin",
+      "models": {
+        "main": {
+          "model": "lab/chat",
+          "omit": [
+            "limit.image.max_bytes",
+            "capabilities.tools.choice"
+          ],
+          "capabilities": {
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "output": 2048
+          },
+          "shared": [
+            0,
+            1,
+            2
+          ]
+        },
+        "second": {
+          "model": "lab/chat",
+          "shared": [
+            0,
+            1,
+            2
+          ]
+        },
+        "standalone": {},
+        "world": {
+          "model": "lab/world-builder",
+          "api": {
+            "world-streams": {
+              "compatibility": {
+                "reasoning_field": "spatial_reasoning"
+              },
+              "future_geometry": {
+                "layers": [
+                  {
+                    "coordinates": [
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 7,
+                "future_geometry": {
+                  "layers": [
+                    {
+                      "coordinates": [
+                        1,
+                        2,
+                        3
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "future_geometry": {
+              "layers": [
+                {
+                  "coordinates": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "shared": [
+        {
+          "api": {
+            "responses": {
+              "compatibility": {
+                "reasoning_field": "reasoning_details"
+              }
+            },
+            "chat-completions": {
+              "sdk": {
+                "aisdk": "none"
+              }
+            }
+          }
+        },
+        {
+          "limit": {
+            "output": 8192,
+            "input": 2048
+          }
+        },
+        {
+          "limit": {
+            "output": 4096
+          }
+        }
+      ],
+      "future_geometry": {
+        "layers": [
+          {
+            "coordinates": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "aliases": {
+    "Alias Exact": "lab/chat",
+    "example/Equal": "lab/chat",
+    "example/Shared": "lab/chat",
+    "other/Equal": "lab/chat",
+    "other/Shared": "lab/image",
+    "example/World": "lab/world-builder"
+  },
+  "extensions": {
+    "future_geometry": {
+      "layers": [
+        {
+          "coordinates": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Source: GET https://go.fastrouter.ai/api/v1/models (public catalog, 2026-10-21); prices are USD per token there, per MTok here.
+# Reasoning: the catalog lists `reasoning`, `reasoning_effort` in supported_parameters; the control set is unchanged from v1 (not re-tested, no API key).
+model = "openai/gpt-oss-120b"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0.09
+
+[cost.text.output]
+price = 0.36

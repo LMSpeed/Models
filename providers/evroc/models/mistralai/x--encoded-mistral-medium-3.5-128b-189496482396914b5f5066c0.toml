@@ -1,0 +1,19 @@
+model = "mistral/mistral-medium-2604"
+provider_model_id = "mistralai/Mistral-Medium-3.5-128B"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.725
+
+[cost.text.output]
+price = 6.9

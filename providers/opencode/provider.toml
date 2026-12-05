@@ -1,0 +1,8 @@
+api = "https://opencode.ai/inference/openai/v1"
+doc = "https://opencode.ai/v2/docs/console/models/"
+env = [ "OPENCODE_API_KEY" ]
+icon = "opencode"
+name = "OpenCode"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

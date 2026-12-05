@@ -1,0 +1,26 @@
+# Price: https://docs.frogbot.ai/api-reference/models (accessed 2026-10-21)
+# knowledge: FrogBot's value, unsourced and different from the lab's. Kept so v1 doesn't change.
+description = "Flagship DeepSeek model for coding, reasoning, and agentic work"
+knowledge = "2026-01"
+model = "deepseek/deepseek-v4-pro"
+name = "DeepSeek v4 Pro"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 1.32
+
+  [cost.text.input.cache]
+  read = 0.044
+
+[cost.text.output]
+price = 3.96
+
+[limit]
+context = 128_000
+output = 8_192

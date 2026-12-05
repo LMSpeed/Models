@@ -1,0 +1,65 @@
+# Sampling: open weights; generation_config.json sets temperature and top_p, and the model card samples with
+#   top_k=20 (https://huggingface.co/poolside/Laguna-XS-2.1).
+description = "Agentic coding model from Poolside in the XS size class for local deployment"
+family = "laguna-xs"
+name = "Laguna XS 2.1"
+open_weights = true
+release_date = "2026-07-02"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-07-02"
+harness = "Harbor"
+metric = "resolved"
+name = "SWE-Bench Verified"
+score = 70.9
+source = "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+
+[[benchmarks]]
+date = "2026-07-02"
+harness = "Harbor"
+metric = "resolve rate"
+name = "SWE-Bench Multilingual"
+score = 63.1
+source = "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+
+[[benchmarks]]
+date = "2026-07-02"
+harness = "Harbor"
+metric = "resolve rate"
+name = "SWE-Bench Pro"
+score = 47.6
+source = "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+
+[[benchmarks]]
+date = "2026-07-02"
+harness = "Harbor"
+metric = "success rate"
+name = "Terminal-Bench"
+score = 37.5
+source = "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+version = "2.0"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/poolside/Laguna-XS-2.1"

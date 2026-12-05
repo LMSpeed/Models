@@ -1,28 +1,3 @@
 # Third-party model metadata
 
-Source: https://github.com/anomalyco/models.dev
-The adopted baseline and per-field revisions are recorded in [upstreams.json](upstreams.json) and each model’s sources.
-
-Only model-body specifications are imported. Prices, hosting API configuration and benchmarks are excluded. Sources preserve exact upstream paths, fields, commit and observation times.
-
-MIT License
-
-Copyright (c) 2025 models.dev
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The [repository notice](../NOTICE.md) records the models.dev and LMSpeed metadata attribution and license terms. The imported models.dev revision is recorded in the [coverage report](../coverage/models-dev.json).

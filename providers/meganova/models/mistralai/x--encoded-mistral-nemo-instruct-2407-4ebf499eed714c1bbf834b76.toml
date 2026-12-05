@@ -1,0 +1,21 @@
+description = "Mistral model for multilingual chat, reasoning, and tool-assisted workflows"
+model = "mistral/mistral-nemo"
+name = "Mistral Nemo Instruct 2407"
+provider_model_id = "mistralai/Mistral-Nemo-Instruct-2407"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[cost.text.input]
+price = 0.02
+
+[cost.text.output]
+price = 0.04
+
+[limit]
+context = 131_072
+output = 65_536

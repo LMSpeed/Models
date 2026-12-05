@@ -1,0 +1,22 @@
+model = "moonshotai/kimi-k2.5"
+name = "Kimi K2.5 (Alibaba Cloud)"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.574
+
+[cost.text.output]
+price = 3.011
+
+[limit]
+output = 98_304

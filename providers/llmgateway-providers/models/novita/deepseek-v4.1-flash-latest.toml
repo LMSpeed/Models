@@ -1,0 +1,38 @@
+description = "Fast DeepSeek model for efficient chat, coding help, and agent loops"
+family = "deepseek"
+name = "deepseek-v4.1-flash-latest (NovitaAI)"
+open_weights = false
+release_date = "2026-10-17"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.006
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 1_048_576
+output = 393_216
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

@@ -1,0 +1,63 @@
+# Sources (accessed 2026-12-03):
+# - Model and context: https://platform.minimax.io/docs/guides/text-generation and
+#   https://platform.minimax.io/docs/guides/models-intro (MiniMax-M4, 2.74T parameters, 66B active, 1,000,000-token
+#   context window).
+# - Release: https://platform.minimax.io/docs/release-notes/models (2026-12-03). The guide says the model weights are
+#   "to follow", so open_weights is false until they are published.
+# - Output: CreateMessageReq.max_tokens and ChatCompletionReq.max_completion_tokens
+#   (https://platform.minimax.io/docs/api-reference/text/api/openapi-chat-anthropic.json,
+#   https://platform.minimax.io/docs/api-reference/text/api/openapi-chat-openai.json): recommended 131,072, maximum
+#   262,144 for MiniMax-M4.
+# - Input: images JPEG, PNG, GIF, WEBP; video MP4, AVI, MOV, MKV (Input Limits in
+#   https://platform.minimax.io/docs/api-reference/text-anthropic-api). No file/PDF input. Video is documented but not
+#   verified here yet, so it is not listed.
+# - Sampling: temperature is fixed at 1, top_p at 0.95, and top_k is ignored
+#   (https://platform.minimax.io/docs/api-reference/text-anthropic-api).
+# - Thinking: always on and cannot be disabled; effort low|medium|high|xhigh|max, default max
+#   (https://platform.minimax.io/docs/guides/text-generation).
+description = "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks"
+family = "minimax-m"
+name = "MiniMax-M4"
+open_weights = false
+release_date = "2026-12-03"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 262_144
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 66
+total_billions = 2_740
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/type"
+]
+url = "https://platform.minimax.io/docs/pricing/overview"
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [ "/parameters/active_billions", "/parameters/total_billions" ]
+url = "https://www.minimax.io/blog/m4"

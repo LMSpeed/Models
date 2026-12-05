@@ -1,0 +1,41 @@
+# https://novita.ai/models/model-detail/moonshotai-kimi-k2.7-code
+# Always-on reasoning (native baseline); thinking.type=disabled and effort=none did not suppress it.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+# Per API: system_updates sits on [api.chat-completions] only, where it was tested; Messages is untested.
+model = "moonshotai/kimi-k2.7-code"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.capabilities]
+system_updates = true
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.95
+
+  [cost.text.input.cache]
+  read = 0.19
+
+[cost.text.output]
+price = 4

@@ -1,0 +1,25 @@
+model = "zhipuai/glm-5.3-flash"
+name = "GLM-5.3 Flash (NovitaAI)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.135
+
+  [cost.text.input.cache]
+  read = 0.027
+
+[cost.text.output]
+price = 0.45
+
+[limit]
+context = 1_048_576

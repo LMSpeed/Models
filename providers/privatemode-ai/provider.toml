@@ -1,0 +1,7 @@
+api = "http://localhost:8080/v1"
+doc = "https://docs.privatemode.ai/models/overview/"
+env = [ "PRIVATEMODE_API_KEY" ]
+name = "Privatemode"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

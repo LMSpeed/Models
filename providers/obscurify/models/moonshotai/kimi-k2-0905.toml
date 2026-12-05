@@ -1,0 +1,12 @@
+# Prices: GET https://obscurify.ai/v1/models (pricing.* per token x 1M), synced by packages/core/src/sync/providers/obscurify.ts. One flat price per model.
+model = "moonshotai/kimi-k2-0905"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.78
+
+[cost.text.output]
+price = 3.25

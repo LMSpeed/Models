@@ -1,0 +1,14 @@
+# context = 32_000 is the catalog's context_window for this route (the lab says 32_768 from Cohere's docs).
+model = "cohere/rerank-v4.0-fast"
+name = "Cohere Rerank 4 Fast"
+schema = 2
+
+[api.rerank]
+base_url = "https://ai-gateway.vercel.sh/v1"
+
+  [api.rerank.sdk]
+  aisdk = "@ai-sdk/cohere"
+  opencodeai = "none"
+
+[limit]
+context = 32_000

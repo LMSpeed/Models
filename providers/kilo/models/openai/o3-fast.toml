@@ -1,0 +1,28 @@
+description = "OpenAI's o3 is their most powerful reasoning model, setting new state-of-the-art benchmarks in coding, math, science, and visual perception. It excels at complex queries requiring multi-faceted analysis, with particular strength in analyzing images, charts, and graphics."
+model = "openai/o3"
+name = "OpenAI: o3 (Fast)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 3.5
+
+  [cost.text.input.cache]
+  read = 0.875
+  write = 0
+
+[cost.text.output]
+price = 14
+reasoning = 0
+
+[cost.web_search]
+price = 10

@@ -1,0 +1,35 @@
+description = "Kimi K2 0905. Kimi-k2 is a Mixture-of-Experts (MoE) foundation model with exceptional coding and agent capabilities, featuring 1 trillion total parameters and 32 billion activated parameters. In benchmark evaluations covering general knowledge reasoning, programming, mathematics, and agent-related tasks, the K2 model outperforms other leading open-source models. Quantized at FP8."
+family = "kimi"
+name = "Kimi K2 0905"
+open_weights = true
+provider_model_id = "moonshotai/Kimi-K2-Instruct-0905"
+release_date = "2025-09-25"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.6
+
+[cost.text.output]
+price = 2.5
+
+[limit]
+context = 262_144
+input = 262_144
+output = 98_304
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,29 @@
+# Released 2026-10-15: https://www.krea.ai/blog/introducing-krea-3 (served on OpenRouter as K3 Edit)
+#   API: https://www.krea.ai/docs/developers/krea-3/overview; input JPEG, PNG or WebP per
+#   https://www.eachlabs.ai/krea/krea-3/krea-3-image-edit/llms.txt. Output image/png through OpenRouter (2026-10-20).
+description = "Fast image editing model that keeps products and characters consistent"
+family = "krea"
+limit = { }
+name = "Krea 3"
+open_weights = false
+release_date = "2026-10-15"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/png" ]
+
+[specs.image]
+generation = true

@@ -1,0 +1,32 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/lyria-realtime-exp (input: weighted text prompts; output: raw 16-bit PCM)
+# - https://ai.google.dev/gemini-api/docs/realtime-music-generation (48 kHz stereo PCM; MusicGenerationConfig takes
+#   temperature, top_k and seed, no top_p)
+# - https://ai.google.dev/gemini-api/docs/deprecations (released 2025-05-20, experimental, no shutdown date)
+# - https://generativelanguage.googleapis.com/v1beta/models (limits; bidiGenerateMusic only)
+description = "Experimental streaming music generation model steered in real time by weighted text prompts"
+family = "lyria-realtime"
+name = "Lyria RealTime"
+open_weights = false
+release_date = "2025-05-20"
+schema = 2
+type = "realtime"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "audio/pcm" ]

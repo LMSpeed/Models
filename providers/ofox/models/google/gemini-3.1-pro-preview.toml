@@ -1,0 +1,39 @@
+# Mid-conversation (Ofox Gemini native API, https://ofox.ai/docs/api/gemini/generate-content): systemInstruction, thinkingConfig and tools are request-level and content roles are user/model, so system_updates, effort_updates and tools.updates are false.
+# Cache: implicit, plus explicit cachedContents on the Gemini native API (https://ofox.ai/docs/develop/models/gemini#caching, https://ofox.ai/docs/develop/advanced/gemini-explicit-cache).
+# Effort: generationConfig.thinkingConfig.thinkingLevel = low|medium|high (https://ofox.ai/docs/develop/models/gemini/thinking)
+model = "google/gemini-3.1-pro-preview"
+schema = 2
+
+[api.generate-content]
+base_url = "https://api.ofox.ai/gemini/v1beta"
+
+  [api.generate-content.sdk]
+  aisdk = "@ai-sdk/google"
+  opencodeai = "@opencode/ai/providers/google"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  explicit = true
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.audio.input]
+price = 2
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 4.5
+
+[cost.text.output]
+price = 12

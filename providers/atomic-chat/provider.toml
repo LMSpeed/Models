@@ -1,0 +1,7 @@
+api = "http://127.0.0.1:1337/v1"
+doc = "https://atomic.chat"
+env = [ "ATOMIC_CHAT_API_KEY" ]
+name = "Atomic Chat"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

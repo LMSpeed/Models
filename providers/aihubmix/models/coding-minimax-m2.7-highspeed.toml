@@ -1,0 +1,23 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+description = "High-speed MiniMax model for low-latency coding and agent workflows"
+model = "minimax/x--encoded-minimax-m2.7-highspeed-38b95aec2589b2d6ed5bb6a9"
+name = "Coding MiniMax M2.7 Highspeed"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+[cost.text.output]
+price = 0.2
+
+[limit]
+output = 128_100

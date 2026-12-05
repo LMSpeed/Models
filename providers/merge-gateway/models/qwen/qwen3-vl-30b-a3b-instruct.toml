@@ -1,0 +1,36 @@
+model = "alibaba/qwen3-vl-30b-a3b-instruct"
+name = "Qwen3-VL 30B-A3B Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.15
+
+  [cost.text.input.cache]
+  read = 0.0216
+
+[cost.text.output]
+price = 0.6
+
+[limit]
+context = 131_072
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

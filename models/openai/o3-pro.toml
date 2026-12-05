@@ -1,0 +1,34 @@
+description = "High-effort o3 tier for difficult technical reasoning and careful answers"
+family = "o-pro"
+knowledge = "2024-05"
+name = "o3-pro"
+open_weights = false
+release_date = "2025-06-10"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-06-28"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 84.9
+source = "https://aider.chat/docs/leaderboards/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 100_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

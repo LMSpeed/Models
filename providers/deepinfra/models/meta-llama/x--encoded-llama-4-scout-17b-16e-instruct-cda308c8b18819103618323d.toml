@@ -1,0 +1,34 @@
+# Lab identity: https://deepinfra.com/meta-llama/Llama-4-Scout-17B-16E-Instruct (Hugging Face repo meta-llama/Llama-4-Scout-17B-16E-Instruct)
+description = "Open multimodal Llama model for long-context analysis and efficient agents"
+model = "meta/llama-4-scout-17b-instruct"
+name = "Llama 4 Scout 17B"
+provider_model_id = "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+service_tier = [ "flex", "priority" ]
+structured_output = true
+
+[[cost.multipliers]]
+factor = 1.5
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+factor = 0.8
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[cost.text.input]
+price = 0.1
+
+[cost.text.output]
+price = 0.3
+
+[limit]
+context = 327_680

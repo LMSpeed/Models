@@ -1,0 +1,39 @@
+# Released January 2026 (Apache-2.0): https://huggingface.co/Qwen/Qwen3-ASR-0.6B
+# Input formats: the common list in OpenRouter's speech-to-text docs (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/stt
+description = "Open multilingual speech recognition model covering 30 languages and 22 Chinese dialects"
+family = "qwen-asr"
+license = "Apache-2.0"
+limit = { }
+name = "Qwen3 ASR 0.6B"
+open_weights = true
+release_date = "2026-01"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/webm",
+  "audio/aac"
+]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"

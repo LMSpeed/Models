@@ -1,0 +1,33 @@
+# Image formats: OpenAI image inputs: PNG, JPEG, WEBP, non-animated GIF (https://platform.openai.com/docs/guides/images-vision).
+model = "openai/gpt-5-search-api"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 10
+
+[limit]
+context = 272_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

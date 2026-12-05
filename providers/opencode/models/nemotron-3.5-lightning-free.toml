@@ -1,0 +1,27 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Mid-conversation flags left out: nvidia has no provider file for nvidia/nemotron-3.5-lightning to follow (Zen passes requests through).
+family = "nemotron-lightning-free"
+model = "nvidia/nemotron-3.5-lightning"
+name = "Nemotron 3.5 Lightning Free"
+schema = 2
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

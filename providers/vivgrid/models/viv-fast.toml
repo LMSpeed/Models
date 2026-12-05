@@ -1,0 +1,30 @@
+# Pricing, context window and max output:
+# https://docs.vivgrid.com/models/viv-fast (accessed 2026-09-21)
+# Effort: reasoning_effort = low|high|max
+# APIs: Responses and Chat Completions. https://docs.vivgrid.com/models/viv-fast (accessed 2026-10-23)
+model = "vivgrid/viv-fast"
+recommended_api = "responses"
+schema = 2
+
+[api]
+responses = { }
+
+[api.chat-completions.sdk]
+aisdk = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.13
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.4

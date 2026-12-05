@@ -1,0 +1,28 @@
+capabilities = { }
+license = "HAI-DEF Terms of Use"
+name = "MedGemma 2 26B-A4B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 3.8
+total_billions = 25.2
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/active_billions",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/google/medgemma-2-26B-A4B-it"

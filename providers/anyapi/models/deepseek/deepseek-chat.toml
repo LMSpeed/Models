@@ -1,0 +1,5 @@
+model = "deepseek/deepseek-chat"
+schema = 2
+
+[api]
+chat-completions = { }

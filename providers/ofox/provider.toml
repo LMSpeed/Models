@@ -1,0 +1,7 @@
+api = "https://api.ofox.ai/v1"
+doc = "https://ofox.ai/docs"
+env = [ "OFOX_API_KEY" ]
+name = "Ofox"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

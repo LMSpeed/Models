@@ -1,0 +1,27 @@
+# Source: GET https://api.kitani.ai/v1/models (accessed 2026-11-08): context_length, contract.max_output_tokens,
+# modalities, capabilities, and providers[].input/output_price_per_million and cache_pricing.read_per_million (USD per 1M tokens).
+model = "google/gemma-4-12b-it"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = false
+
+[cost.text.input]
+price = 0.045
+
+  [cost.text.input.cache]
+  read = 0.0225
+
+[cost.text.output]
+price = 0.23
+
+[limit]
+context = 8_192
+output = 4_096
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

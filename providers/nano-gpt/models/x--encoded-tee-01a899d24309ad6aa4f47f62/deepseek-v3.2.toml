@@ -1,0 +1,26 @@
+model = "deepseek/deepseek-v3.2"
+name = "DeepSeek V3.2 TEE"
+provider_model_id = "TEE/deepseek-v3.2"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 1
+
+[limit]
+input = 128_000
+output = 65_536

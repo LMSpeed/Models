@@ -1,0 +1,55 @@
+# Sources: https://developers.openai.com/api/docs/models/gpt-6.2-astra (limits, modalities, knowledge cutoff), https://openai.com/index/introducing-gpt-6-2-astra-sol/ (launch 2026-11-17).
+# Sampling: live 2026-11-17: effort none is rejected (400) and any temperature other than 1 (or top_p other than 1) returns 400
+# "Unsupported parameter: temperature", so temperature and top_p stay false.
+description = "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents."
+family = "gpt-astra"
+knowledge = "2026-05-18"
+name = "GPT-6.2 Astra"
+open_weights = false
+release_date = "2026-11-17"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-11-17"
+metric = "Elo"
+name = "AA-3D"
+score = 1_318
+source = "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-11-18"
+fields = [
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output"
+]
+url = "https://developers.openai.com/api/docs/models/gpt-6.2-astra"

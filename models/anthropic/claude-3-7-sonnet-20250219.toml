@@ -1,0 +1,41 @@
+description = "Balanced Claude model for coding, analysis, agent workflows, and cost control"
+family = "claude-sonnet"
+knowledge = "2024-10-31"
+name = "Claude Sonnet 3.7"
+open_weights = false
+release_date = "2025-02-19"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2025-02-24"
+metric = "percent correct"
+name = "Aider Polyglot"
+score = 64.9
+source = "https://aider.chat/docs/leaderboards/"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 64_000
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,46 @@
+# Sources (accessed 2026-11-08):
+# - Pricing, limits, precision: https://entrim.ai/ai-models/glm/glm-5-3-api and https://entrim.ai/pricing/
+# - Status: beta (model page and library badge "Beta"; /v1/models returns "status":"beta","beta":true)
+# - Turbo is Entrim's NVFP4 serving mode: only the linear-operator weights and activations inside
+#   the MoE transformer blocks are stored in NVFP4, the rest stays in higher precision (model page).
+# - Effort: reasoning_effort = low|high|max, defaulting to max (model page). Live 2026-11-08:
+#   reasoning_effort none and thinking.type disabled were ignored (no non-thinking mode), low
+#   produced a direct answer, high and max kept thinking on.
+# - Probes live 2026-11-08: json_schema structured output works; tool calling works with auto,
+#   required and strict; text-only (images rejected with "This model accepts only text"); implicit
+#   KV-cache hits.
+model = "zhipuai/glm-5.3"
+provider_model_id = "zai-org/GLM-5.3"
+schema = 2
+status = "beta"
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+  [capabilities.tools]
+  choice = [ "auto", "required" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.15
+
+[cost.text.output]
+price = 2

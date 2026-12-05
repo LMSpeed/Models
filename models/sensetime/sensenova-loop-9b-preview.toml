@@ -1,0 +1,30 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "SenseNova-Loop-9B-Preview"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 9
+
+[[sources]]
+checked_at = "2026-10-31"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview"

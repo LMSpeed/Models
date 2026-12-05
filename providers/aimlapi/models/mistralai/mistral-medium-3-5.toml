@@ -1,0 +1,22 @@
+model = "mistral/mistral-medium-3-5"
+name = "Medium 3.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.587
+
+[cost.text.output]
+price = 7.935

@@ -1,0 +1,40 @@
+# effort_updates = false: NanoGPT documents per-turn effort updates (configuration_update) only for GPT-6 Astra and Claude Fable 5.1 (https://docs.nano-gpt.com/api-reference/miscellaneous/inline-reasoning-effort)
+description = "Open Llama instruction model for multilingual chat, reasoning, and coding"
+family = "llama"
+last_updated = "2024-07-23"
+name = "Llama 3.1 70B Celeste v0.1"
+open_weights = true
+provider_model_id = "nothingiisreal/L3.1-70B-Celeste-V0.1-BF16"
+release_date = "2024-01-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.493
+
+  [cost.text.input.cache]
+  read = 0.2465
+
+[cost.text.output]
+price = 0.493
+
+[limit]
+context = 32_768
+input = 32_768
+output = 16_384
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

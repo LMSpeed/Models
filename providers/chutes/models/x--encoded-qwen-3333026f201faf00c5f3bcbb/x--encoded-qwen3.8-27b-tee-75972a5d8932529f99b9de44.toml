@@ -1,0 +1,43 @@
+# Mid-conversation: Chutes serves this model on POST https://llm.chutes.ai/v1/chat/completions; reasoning and tools are per-request fields with no per-turn effort or tool-change mechanism (effort_updates = false, tools.updates = false). https://llm.chutes.ai/v1/models
+# Input MIME types: the lab's image list; Chutes' catalog reports image input without formats (https://llm.chutes.ai/v1/models).
+description = "Qwen instruction model for multilingual chat, reasoning, and tool use"
+model = "alibaba/qwen3.8-27b"
+name = "Qwen3.8 27B TEE"
+provider_model_id = "Qwen/Qwen3.8-27B-TEE"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.039
+
+  [cost.text.input.cache]
+  read = 0.0039
+
+[cost.text.output]
+price = 1.25
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic"
+]
+output = [ "text" ]

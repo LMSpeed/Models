@@ -1,0 +1,47 @@
+# Prices, limits and input modalities: AIHubMix catalog GET https://aihubmix.com/api/v1/models (2026-10-21).
+# Cache: https://docs.aihubmix.com/cn/practices/prompt-caching.md
+model = "openai/gpt-5.6-luna"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.02
+  write = 0.25
+
+  [[cost.text.input.overrides]]
+  price = 0.4
+
+    [cost.text.input.overrides.cache]
+    read = 0.04
+    write = 0.5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 1.2
+
+  [[cost.text.output.overrides]]
+  price = 1.8
+
+[cost.text.output.overrides.when.context]
+gt = 272_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

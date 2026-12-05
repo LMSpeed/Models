@@ -1,0 +1,23 @@
+# Toggle: chat_template_kwargs.thinking true|false (Watt docs:
+# https://www.watt-cloud.com/docs/inference/features/deep-thinking/)
+# Pricing & limits: Watt catalog (2026-10-23), Qwen3.5-35B-A3B row:
+# 0.25/2 USD per MTok (limits inherit the lab: 262_144/65_536)
+model = "alibaba/qwen3.5-35b-a3b"
+provider_model_id = "Qwen3.5-35B-A3B"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 0.25
+
+[cost.text.output]
+price = 2

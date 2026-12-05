@@ -1,0 +1,36 @@
+# Pricing and endpoint (Chat Completions): https://opencode.ai/v2/docs/console/models/ (accessed 2026-10-21).
+# Effort: reasoning_effort = low|medium|high|xhigh|max (not re-verified on Zen: the free tier only serves OpenCode clients)
+# Mid-conversation flags (system_updates, effort_updates, tools.updates) follow providers/reflection/models/beam-1.0-501b-a23b.toml (Zen passes requests through).
+# Tools follow providers/reflection/models/Beam-1.0-501B-A23B.toml; Zen passes requests through.
+family = "beam-free"
+model = "reflection/beam-1.0-501b-a23b"
+name = "Beam Free"
+schema = 2
+status = "deprecated"
+
+[api.chat-completions]
+base_url = "https://opencode.ai/inference/openai/v1"
+
+  [api.chat-completions.compatibility]
+  reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

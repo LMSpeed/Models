@@ -1,0 +1,28 @@
+model = "amazon/ergo-1.0"
+name = "Ergo 1.0 (US)"
+provider_model_id = "ergo-1.0@us"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 1.1
+
+  [cost.text.input.cache]
+  read = 0.033
+  write = 1.375
+
+[cost.text.output]
+price = 3.3
+
+[limit]
+context = 1_048_568

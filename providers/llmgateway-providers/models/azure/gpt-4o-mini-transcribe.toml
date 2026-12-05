@@ -1,0 +1,18 @@
+model = "openai/gpt-4o-mini-transcribe"
+name = "GPT-4o Mini Transcribe (Azure)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+[cost.audio.input]
+price = 3
+
+[cost.text.input]
+price = 1.25
+
+[cost.text.output]
+price = 5

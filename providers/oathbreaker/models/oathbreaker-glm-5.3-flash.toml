@@ -1,0 +1,68 @@
+# Sources (checked 2026-11-13):
+# - Public alias, text-only API, limits, reasoning and supplier attribution:
+#   https://oathbreaker.ai/models/glm-5-3-flash-abliterated
+# - Request fields, tool choice and default effort: https://oathbreaker.ai/docs
+# - USD per million tokens: https://oathbreaker.ai/pricing
+# - Public availability and current limits/prices: https://oathbreaker.ai/api/config
+# Oathbreaker serves the abliterated variant through primary and approved backup
+# inference; it does not train the underlying Z.ai model.
+# The exact served derivative is not published as downloadable Oathbreaker weights.
+# Lab weights and benchmarks are never inherited by provider entries; the canonical
+# model link identifies the GLM-5.3-Flash lineage, not equivalent benchmark results.
+# release_date is the Oathbreaker alias's public launch, not the base model launch.
+# Context is shared by input, safety headroom and requested output.
+# Effort: reasoning_effort = low|high|max (default low); no off toggle or reasoning budget.
+# max_tokens and max_completion_tokens are supported; output includes reasoning.
+# Cache reads are implicit and billed only when reported by upstream usage.
+# No image input or strict tool schemas.
+# Only Chat Completions is listed. The gateway's /v1/responses and /v1/messages routes are
+# compatibility shims over the same Chat Completions pipeline, not native APIs: Responses is
+# stateless (previous_response_id and stored items are rejected, so clients send store: false
+# and the whole conversation) and Messages translates Anthropic-format requests. They are
+# left out of the API list on purpose.
+description = "GLM-5.3 Flash Abliterated served through Oathbreaker's text-only OpenAI-compatible Chat Completions API"
+model = "zhipuai/glm-5.3-flash"
+name = "Oathbreaker GLM-5.3 Flash Abliterated"
+open_weights = false
+release_date = "2026-11-12"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+stream_usage = true
+structured_output = false
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "low"
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0.4
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 1.2
+
+[limit]
+context = 131_072
+output = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

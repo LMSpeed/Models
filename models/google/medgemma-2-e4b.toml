@@ -1,0 +1,26 @@
+capabilities = { }
+license = "HAI-DEF Terms of Use"
+name = "MedGemma 2 E4B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[modalities]
+input = [ "text", "image", "video", "audio" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 8
+
+[[sources]]
+checked_at = "2026-12-04"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/google/medgemma-2-E4B-it"

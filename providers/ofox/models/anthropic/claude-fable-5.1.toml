@@ -1,0 +1,37 @@
+# Sources:
+# - https://ofox.ai/models/anthropic/claude-fable-5.1 (pricing, context, capabilities; accessed 2026-09-03)
+# - https://api.ofox.ai/v2/models/catalog (remote id anthropic/claude-fable-5.1)
+# - Lab: models/anthropic/claude-fable-5-1.toml; first-party effort: providers/anthropic/models/claude-fable-5-1.toml
+# Effort: Anthropic adaptive thinking effort on Ofox Anthropic protocol (same surface as other ofox anthropic/* entries)
+# Mid-conversation (Ofox Anthropic Messages, https://ofox.ai/docs/api/anthropic/messages): system_updates, effort_updates, tools.updates unset: Anthropic supports them, but Ofox's reference doesn't document passing them through.
+# Cache: explicit cache_control only (neither endpoint caches automatically), 5m TTL or 1h with ttl = "1h"; minimum length per Anthropic (https://ofox.ai/docs/develop/models/claude/caching). 1h write price: catalog input_cache_write_1h.
+model = "anthropic/claude-fable-5-1"
+schema = 2
+
+[api.messages]
+base_url = "https://api.ofox.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[capabilities.cache.explicit]
+min_tokens = 512
+ttl = [ "5m", "1h" ]
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 10
+
+  [cost.text.input.cache]
+  read = 0.25
+
+    [cost.text.input.cache.write]
+    1h = 20
+    5m = 12.5
+
+[cost.text.output]
+price = 50

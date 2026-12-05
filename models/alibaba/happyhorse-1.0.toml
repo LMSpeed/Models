@@ -1,0 +1,27 @@
+# Released 2026-04-22 (happyhorse-1.0-t2v, -i2v): https://www.alibabacloud.com/help/en/model-studio/newly-released-models
+# Formats: images JPEG, JPG, PNG, BMP or WEBP; audio WAV or MP3:
+#   https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference
+# Output: MP4.
+description = "Video model for text, image and reference to video with realistic motion"
+family = "happyhorse"
+limit = { }
+name = "HappyHorse-1.0"
+open_weights = false
+release_date = "2026-04-22"
+schema = 2
+type = "video"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/bmp", "image/webp" ]
+output = [ "video/mp4" ]

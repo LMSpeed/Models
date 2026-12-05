@@ -1,0 +1,24 @@
+# Capabilities the catalog doesn't state (capabilities.system_updates, capabilities.structured_output) come from gemini-4-argon, this host's previous model in the family.
+model = "google/gemini-4-carbon"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "medium", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 4
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 0.375
+
+[cost.text.output]
+price = 20

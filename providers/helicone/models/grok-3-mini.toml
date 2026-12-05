@@ -1,0 +1,37 @@
+description = "Fast Grok model for responsive chat, reasoning, and tool-assisted work"
+family = "grok"
+knowledge = "2024-06"
+name = "xAI Grok 3 Mini"
+open_weights = false
+release_date = "2024-06-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.075
+
+[cost.text.output]
+price = 0.5
+
+[limit]
+context = 131_072
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -1,0 +1,38 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image
+# - https://ai.google.dev/gemini-api/docs/pricing
+# - https://firebase.google.com/docs/ai-logic/thinking
+# - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-pro-image
+# Grounding with Google Search: $14 per 1,000 search queries (each query the model runs is billed). Price: https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image; support ("Search grounding: Supported"): https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image
+# Interactions API: https://ai.google.dev/gemini-api/docs/interactions-overview (confirmed live 2026-10-22). OpenCode's google/interactions reads text output only.
+model = "google/gemini-3-pro-image"
+recommended_api = "images"
+schema = 2
+
+[api]
+generate-content = { }
+
+[api.images.sdk]
+opencodeai = "@opencode/ai/providers/google/images"
+
+[api.interactions.sdk]
+opencodeai = "none"
+
+[capabilities]
+cache = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "high" ]
+  supported = true
+
+[cost.image.output]
+price = 120
+
+[cost.text.input]
+price = 2
+
+[cost.text.output]
+price = 12
+
+[cost.web_search]
+price = 14

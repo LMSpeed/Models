@@ -1,0 +1,7 @@
+api = "https://api.lkeap.cloud.tencent.com/coding/v3"
+doc = "https://cloud.tencent.com/document/product/1772/128947"
+env = [ "TENCENT_CODING_PLAN_API_KEY" ]
+name = "Tencent Coding Plan (China)"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,7 @@
+api = "https://cc.freemodel.dev/v1"
+doc = "https://freemodel.dev"
+env = [ "FREEMODEL_API_KEY" ]
+name = "FreeModel"
+npm = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+schema = 2

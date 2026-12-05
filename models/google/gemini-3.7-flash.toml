@@ -1,0 +1,105 @@
+description = "High-efficiency Gemini model for agentic workflows, coding, and multimodal reasoning"
+family = "gemini-flash"
+knowledge = "2026-03"
+name = "Gemini 3.7 Flash"
+open_weights = false
+release_date = "2026-08-13"
+schema = 2
+type = "chat"
+
+[[benchmarks]]
+date = "2026-08-13"
+metric = "score"
+name = "FrontierCode"
+score = 43.6
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+version = "1.1 Main"
+
+[[benchmarks]]
+date = "2026-08-13"
+metric = "resolve rate"
+name = "DeepSWE"
+score = 65.3
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+version = "1.1"
+
+[[benchmarks]]
+date = "2026-08-13"
+metric = "accuracy"
+name = "Terminal-Bench"
+score = 85.8
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+version = "2.1"
+
+[[benchmarks]]
+dataset = "private set"
+date = "2026-08-13"
+metric = "accuracy"
+name = "AutomationBench"
+score = 30.4
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+
+[[benchmarks]]
+date = "2026-08-13"
+metric = "accuracy"
+name = "GDP.pdf"
+score = 34
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+
+[[benchmarks]]
+date = "2026-08-13"
+metric = "accuracy"
+name = "GDM-MRCR"
+score = 97
+source = "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+variant = "128k average, 8-needle"
+version = "v2"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_048_576
+output = 65_536
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp",
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm",
+  "application/pdf"
+]
+output = [ "text" ]

@@ -1,0 +1,54 @@
+# Modalities: generic image kept, Callstack publishes no image format list for Apex
+# Mid-conversation (@ai-sdk/gateway, live 2026-10-23): the mid-conversation system message is dropped: prompt tokens are identical with and without it (12244) and the model never follows it (2 of 2), so system_updates is left out. No per-turn effort or tool-change mechanism reaches this model on this API.
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+name = "Apex"
+open_weights = false
+recommended_api = "chat-completions"
+release_date = "2026-10-08"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+  [api.messages]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.messages.sdk]
+    aisdk = "@ai-sdk/anthropic"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages"
+
+  [api.responses]
+  base_url = "https://ai-gateway.vercel.sh/v1"
+
+    [api.responses.sdk]
+    aisdk = "@ai-sdk/open-responses"
+    opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "none", "low", "medium", "xhigh" ]
+supported = true
+
+[capabilities.tools]
+choice = [ "auto", "none", "required", "tool" ]
+supported = true
+
+[cost.text.input]
+price = 0.5
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 3
+
+[limit]
+context = 262_144
+output = 131_072
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

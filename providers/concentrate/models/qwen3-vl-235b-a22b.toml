@@ -1,0 +1,31 @@
+model = "alibaba/qwen3-vl-235b-a22b-instruct"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+[cost.text.input]
+price = 0.53
+
+  [cost.text.input.cache]
+  read = 0.11
+
+[cost.text.output]
+price = 2.66
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

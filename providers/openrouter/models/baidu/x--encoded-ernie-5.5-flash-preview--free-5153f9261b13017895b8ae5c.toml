@@ -1,0 +1,46 @@
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+family = "ernie-free"
+name = "ERNIE-5.5-Flash-Preview (free)"
+open_weights = true
+provider_model_id = "baidu/ernie-5.5-flash-preview:free"
+recommended_api = "chat-completions"
+release_date = "2026-11-10"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_024_000
+output = 921_600
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

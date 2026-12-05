@@ -1,0 +1,25 @@
+# https://novita.ai/models/model-detail/qwen-qwen3.6-35b-a3b
+# Toggle: thinking.type = enabled|disabled
+# Budget: thinking_budget (reasoning tokens)
+model = "alibaba/qwen3.6-35b-a3b"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  budget = { }
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.248
+
+[cost.text.output]
+price = 1.485

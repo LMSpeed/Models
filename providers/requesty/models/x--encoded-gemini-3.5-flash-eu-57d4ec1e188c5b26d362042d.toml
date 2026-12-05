@@ -1,0 +1,33 @@
+# system_updates = true: supports_system_mid_conversation on https://router.requesty.ai/v1/models/managed
+# effort_updates = false, tools.updates = false: Chat Completions takes reasoning_effort per request and has no tool-change message (https://docs.requesty.ai/features/reasoning)
+model = "google/gemini-3.5-flash"
+name = "Gemini 3.5 Flash (EU)"
+provider_model_id = "gemini-3.5-flash@eu"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.65
+
+  [cost.text.input.cache]
+  read = 0.165
+  write = 1.7413
+
+[cost.text.output]
+price = 9.9
+
+[limit]
+output = 65_535

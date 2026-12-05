@@ -1,0 +1,19 @@
+# Bothub wire: reasoning in message.reasoning (also mirrored in message.reasoning_details as reasoning.text)
+family = "nemotron-ultra-free"
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+name = "Nemotron 3 Ultra (free)"
+provider_model_id = "nemotron-3-ultra-550b-a55b:free"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "medium", "high" ]
+supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

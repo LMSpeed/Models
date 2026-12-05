@@ -1,0 +1,7 @@
+api = "https://api.minimax.io/anthropic/v1"
+doc = "https://platform.minimax.io/docs/token-plan/intro"
+env = [ "MINIMAX_API_KEY" ]
+name = "MiniMax Token Plan (minimax.io)"
+npm = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/minimax/messages"
+schema = 2

@@ -1,0 +1,30 @@
+capabilities = { }
+license = "webAI Non-Commercial License ver. 1.0"
+name = "TwIL-8B"
+open_weights = true
+schema = 2
+type = "chat"
+
+[limit]
+context = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+total_billions = 8.79
+
+[[sources]]
+checked_at = "2026-11-05"
+fields = [
+  "/license",
+  "/limit/context",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://huggingface.co/webAI-Official/TwIL-8B"

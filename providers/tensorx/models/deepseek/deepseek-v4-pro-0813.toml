@@ -1,0 +1,28 @@
+# DeepSeek V4 reasons off by default; toggle chat_template_kwargs.thinking, effort high|max when on.
+# https://docs.tensorx.ai/api-reference/reasoning
+model = "deepseek/deepseek-v4-pro-0813"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 4
+
+[limit]
+context = 1_048_576
+output = 64_000

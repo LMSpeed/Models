@@ -1,0 +1,29 @@
+# Sources:
+# - Models: https://docs.cohere.com/docs/rerank (text-only, context length)
+# - Release: https://docs.cohere.com/changelog ("Cohere's Rerank v4.0 Model is Here!", December 11, 2025)
+# Reranking returns relevance scores, not generated tokens (limit.output = 0).
+description = "Multilingual reranker for maximum relevance on documents and semi-structured data"
+family = "cohere-rerank-pro"
+name = "Rerank 4 Pro"
+open_weights = false
+release_date = "2025-12-11"
+schema = 2
+type = "reranking"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 32_768
+
+[modalities]
+input = [ "text" ]
+output = [ "reranking" ]

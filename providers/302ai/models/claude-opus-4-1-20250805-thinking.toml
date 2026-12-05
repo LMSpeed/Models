@@ -1,0 +1,19 @@
+model = "anthropic/claude-opus-4-1-20250805"
+name = "claude-opus-4-1-20250805-thinking"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 15
+
+[cost.text.output]
+price = 75
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

@@ -1,0 +1,34 @@
+# https://novita.ai/models/model-detail/stepfun-step-3.7-flash
+# Effort: reasoning_effort = low|medium|high (native baseline); thinking.type=disabled does not suppress reasoning.
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "stepfun/step-3.7-flash"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.2
+
+  [cost.text.input.cache]
+  read = 0.04
+
+[cost.text.output]
+price = 1.15
+
+[limit]
+context = 262_144

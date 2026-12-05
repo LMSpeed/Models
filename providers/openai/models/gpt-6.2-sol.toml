@@ -1,0 +1,143 @@
+# tools: function calling (strict mode, tool_choice auto/none/required/named) and custom tools (free-form text, or lark/regex grammars; GPT-5 and later): https://developers.openai.com/api/docs/guides/function-calling
+# tools.search: tool_search on the Responses API only (gpt-5.4 and later, per the model page's Supported tools): https://developers.openai.com/api/docs/guides/tools-tool-search
+# Per-API tools: tool_search is Responses-only (Chat Completions returns 400 "Invalid value: 'tool_search'. Supported values are: 'function' and 'custom'", live 2026-11-17), so tools.search sits on [api.responses]. Strict function tools, tool_choice and custom tools (text, lark and regex) work on both APIs (Chat Completions `ChatCompletionCustomTool`: https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create; live 2026-11-17).
+# gpt-6.2-sol takes function tools on Chat Completions only with reasoning_effort "none", which it doesn't support (https://developers.openai.com/api/docs/models/gpt-6.2-sol, https://developers.openai.com/api/docs/guides/latest-model; live 2026-11-17: 400 "Function tools with reasoning_effort are not supported"), so tools.strict sits on [api.responses]. Custom tools still work there.
+# Model and pricing: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+# Reasoning: https://developers.openai.com/api/docs/guides/latest-model
+# Ultrafast: https://developers.openai.com/api/docs/guides/ultrafast-mode
+# Ultrafast pricing: 3x Standard through 2027-02-28, 6x from 2027-03-01 (Pacific time): https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast
+# Web search: $10 per 1,000 web_search tool calls (all models): https://developers.openai.com/api/docs/pricing#built-in-tools
+# Token-only multipliers (object factor, so cost.web_search is unscaled): Fast mode (https://developers.openai.com/api/docs/guides/priority-processing); Ultrafast (https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast); Flex is not offered (live 2026-11-17: 400 "This model does not support service_tier=flex"; the Flex pricing table omits it).
+# APIs: the Endpoints table on https://developers.openai.com/api/docs/models/gpt-6.2-sol
+# Per-API flags: additional_tools (and configuration_update, where set) exist only on the Responses API, so tools.updates / effort_updates sit on [api.responses]. Developer messages mid-conversation are documented on both Chat Completions and Responses, so system_updates stays top-level.
+# Cache writes: 30m (default) is 1.25x input; 12h (Responses API) is 2.5x. https://developers.openai.com/api/docs/guides/prompt-caching
+# Regional processing (data residency) endpoints: +10% on token prices for models released on or after 2026-03-05 (FedRAMP endpoints also +10%, not modeled). Token-only factor so cost.web_search is unscaled. Source: https://developers.openai.com/api/docs/pricing (accessed 2026-11-12)
+# tools.updates: additional_tools add and replace (a redefinition, the call uses the new schema) work live 2026-11-17 on /v1/responses; removal is documented and works the same on gpt-6-astra and gpt-5.6-sol (announced in a developer message, live 2026-11-17). effort_updates: a configuration_update item is accepted live 2026-11-17 (https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation).
+# Batch: the Batch API (v1/batch, Supported on the model page) bills input, cached input, cache writes and output at 50%, at both context sizes: Batch pricing on https://developers.openai.com/api/docs/pricing (accessed 2026-11-30). Token-only factor, so cost.web_search is unscaled.
+model = "openai/gpt-6.2-sol"
+recommended_api = "responses"
+schema = 2
+
+[api.chat-completions.sdk]
+opencodeai = "@opencode/ai/providers/openai/chat"
+
+[api.responses.capabilities]
+effort_updates = true
+
+  [api.responses.capabilities.tools]
+  search = true
+  strict = true
+  updates = [ "add", "remove", "replace" ]
+
+[capabilities]
+batch = true
+prompt_cache_key = true
+service_tier = [ "priority", "ultrafast" ]
+store = true
+structured_output = true
+system_updates = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 1_024
+ttl = [ "30m", "12h" ]
+
+[capabilities.cache.implicit]
+min_tokens = 1_024
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  freeform = [ "text", "lark", "regex" ]
+  supported = true
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 2
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 3
+
+[cost.multipliers.when.date]
+lt = "2027-03-01"
+
+[cost.multipliers.when.service_tier]
+equals = "ultrafast"
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 6
+
+[cost.multipliers.when.date]
+gte = "2027-03-01"
+
+[cost.multipliers.when.service_tier]
+equals = "ultrafast"
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 1.1
+
+[cost.multipliers.when.not.region]
+equals = "global"
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.1
+
+    [cost.text.input.cache.write]
+    12h = 5
+    30m = 2.5
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.2
+
+      [cost.text.input.overrides.cache.write]
+      12h = 10
+      30m = 5
+
+[cost.text.input.overrides.when.context]
+gt = 272_000
+
+[cost.text.output]
+price = 10
+
+  [[cost.text.output.overrides]]
+  price = 15
+
+[cost.text.output.overrides.when.context]
+gt = 272_000
+
+[cost.web_search]
+price = 10
+
+[experimental.modes.fast]
+service_tier = "priority"
+
+  [experimental.modes.fast.body]
+  service_tier = "priority"
+
+[experimental.modes.pro.body.reasoning]
+mode = "pro"
+
+[experimental.modes.ultrafast.body]
+service_tier = "ultrafast"

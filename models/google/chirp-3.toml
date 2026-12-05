@@ -1,0 +1,35 @@
+# API ID chirp_3, public preview 2025-08-29: https://docs.cloud.google.com/speech-to-text/docs/release-notes
+# https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3
+# Input formats: the common list in OpenRouter's speech-to-text docs (the lab lists none here):
+#   https://openrouter.ai/docs/guides/overview/multimodal/stt
+description = "Multilingual speech-to-text model with diarization and automatic language detection"
+family = "chirp"
+limit = { }
+name = "Chirp 3"
+open_weights = false
+release_date = "2025-08-29"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/flac",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/webm",
+  "audio/aac"
+]
+output = [ "text" ]

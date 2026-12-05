@@ -1,0 +1,41 @@
+# Released 2026-07-08: https://seed.bytedance.com/en/seedream5_0_pro,
+#   https://finance.sina.com.cn/tech/digi/2026-07-08/doc-inihceiu8052714.shtml
+#   Input formats jpeg, png, webp, bmp, tiff, gif, heic, heif:
+#   https://ai.byteplus.com/resources/seedream-5-0-overview-what-we-know-about-this-version
+#   Output: output_format png or jpeg (jpeg by default).
+description = "Image generation and interactive editing model for commercial visual production"
+family = "seedream-pro"
+limit = { }
+name = "Seedream 5.0 Pro"
+open_weights = false
+release_date = "2026-07-08"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/bmp",
+  "image/tiff",
+  "image/gif",
+  "image/heic",
+  "image/heif"
+]
+output = [ "image/jpeg", "image/png" ]
+
+[specs.image]
+generation = true

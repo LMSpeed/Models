@@ -1,0 +1,12 @@
+# opencodeai = "none": @aihubmix/ai-sdk-provider sends the APP-Code header on every request,
+# routes claude-* to Messages and gemini* to the native Gemini API. The generic entry points do none of that.
+# Source: @aihubmix/ai-sdk-provider 2.2.1 dist/index.js (APP-Code header; startsWith("claude-") and "gemini" routing), https://github.com/AIhubmix/ai-sdk-provider
+# Image models keep their own opencode image entry point. There is no @opencode/ai/providers/aihubmix entry.
+api = "https://aihubmix.com/v1"
+doc = "https://docs.aihubmix.com"
+env = [ "AIHUBMIX_API_KEY" ]
+icon = "aihubmix"
+name = "AIHubMix"
+npm = "@aihubmix/ai-sdk-provider"
+opencodeai = "none"
+schema = 2

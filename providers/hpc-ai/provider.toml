@@ -1,0 +1,7 @@
+api = "https://api.hpc-ai.com/inference/v1"
+doc = "https://www.hpc-ai.com/doc/docs/quickstart/"
+env = [ "HPC_AI_API_KEY" ]
+name = "HPC-AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

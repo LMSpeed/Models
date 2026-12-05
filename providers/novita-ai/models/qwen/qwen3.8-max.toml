@@ -1,0 +1,69 @@
+# https://novita.ai/models/model-detail/qwen-qwen3.8-max
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|medium|xhigh
+# thinking_budget requests are rejected on this route; do not inherit the lab API's budget control.
+# Modalities: Novita lists ["text","image","video"]; exact types are the lab's (alibaba/qwen3.8-max).
+# system_updates = true: cache hit right after a mid-conversation system message (live 2026-10-20).
+model = "alibaba/qwen3.8-max"
+recommended_api = "chat-completions"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[api.messages]
+base_url = "https://api.novita.ai/anthropic/v1"
+
+  [api.messages.sdk]
+  aisdk = "@ai-sdk/anthropic"
+  opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses]
+base_url = "https://api.novita.ai/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "xhigh" ]
+  supported = true
+  toggle = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.25
+  write = 2.5
+
+[cost.text.output]
+price = 6
+
+[modalities]
+input = [
+  "text",
+  "image/bmp",
+  "image/jpeg",
+  "image/png",
+  "image/tiff",
+  "image/webp",
+  "image/heic",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/x-matroska",
+  "video/quicktime",
+  "video/x-flv",
+  "video/x-ms-wmv"
+]
+output = [ "text" ]

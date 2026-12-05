@@ -1,0 +1,7 @@
+api = "https://api.infomaniak.com/2/ai/${INFOMANIAK_PRODUCT_ID}/openai/v1"
+doc = "https://www.infomaniak.com/en/hosting/ai-services/open-source-models"
+env = [ "INFOMANIAK_API_KEY", "INFOMANIAK_PRODUCT_ID" ]
+name = "Infomaniak"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

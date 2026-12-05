@@ -1,0 +1,78 @@
+# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates = false: Gemini has one systemInstruction, so it is hoisted (live: cache prefix lost; https://openrouter.ai/docs/guides/best-practices/prompt-caching#google-gemini)
+# effort_updates = false: configuration_update is rejected with a 400 for this model (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens#mid-conversation-effort)
+# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
+# Cache: implicit on Gemini 2.5+; cache_control uses only the last breakpoint, 5m TTL (https://openrouter.ai/docs/guides/best-practices/prompt-caching#google-gemini)
+model = "google/gemini-3.6-flash"
+recommended_api = "chat-completions"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[api.messages.sdk]
+aisdk = "@ai-sdk/anthropic"
+opencodeai = "@opencode/ai/providers/anthropic-compatible"
+
+[api.responses.sdk]
+aisdk = "@ai-sdk/openai"
+opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+batch = true
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    max_breakpoints = 1
+    ttl = [ "5m" ]
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.audio.input]
+price = 0.75
+
+  [cost.audio.input.cache]
+  read = 0.075
+
+[cost.image.input]
+price = 0.75
+
+[[cost.multipliers]]
+[cost.multipliers.factor]
+audio = 0.5
+image = 0.5
+
+  [cost.multipliers.factor.text]
+  output = 0.5
+
+    [cost.multipliers.factor.text.input]
+    price = 0.5
+
+      [cost.multipliers.factor.text.input.cache]
+      read = 0.5
+      write = 1
+
+[cost.multipliers.when.batch]
+equals = true
+
+[cost.text.input]
+price = 0.75
+
+  [cost.text.input.cache]
+  read = 0.075
+  write = 0.041667
+
+[cost.text.output]
+price = 3.75
+reasoning = 3.75
+
+[cost.web_search]
+price = 14

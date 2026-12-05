@@ -1,0 +1,25 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Clipstral (Mistral Multimodal Embed)"
+open_weights = true
+schema = 2
+type = "embedding"
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ ]
+
+[parameters]
+total_billions = 1.24
+
+[[sources]]
+checked_at = "2026-12-01"
+fields = [
+  "/license",
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/parameters/total_billions",
+  "/type"
+]
+url = "https://mistral.ai/news/mistral-multimodal-embed/"

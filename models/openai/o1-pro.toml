@@ -1,0 +1,27 @@
+description = "O-series reasoning model for hard analysis, math, coding, and planning"
+family = "o-pro"
+knowledge = "2023-09"
+name = "o1-pro"
+open_weights = false
+release_date = "2025-03-19"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 200_000
+output = 100_000
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]
+output = [ "text" ]

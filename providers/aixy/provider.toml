@@ -1,0 +1,7 @@
+api = "https://api.aixy-gateway.com/v1"
+doc = "https://docs.aixy-gateway.com/integrations/overview"
+env = [ "AIXY_API_KEY" ]
+name = "Aixy"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

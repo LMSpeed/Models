@@ -1,0 +1,49 @@
+# Modalities (image, video: the Gemini API's formats, as on models/google/deep-research-preview-04-2026; Poe lists none): https://ai.google.dev/gemini-api/docs/image-understanding, https://ai.google.dev/gemini-api/docs/video-understanding#supported-formats
+description = "Legacy model retained for compatibility with older integrations"
+name = "gemini-deep-research"
+open_weights = false
+release_date = "2025-12-11"
+schema = 2
+status = "deprecated"
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+temperature = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 1.6
+
+[cost.text.output]
+price = 9.6
+
+[limit]
+context = 1_048_576
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/mpeg",
+  "video/mov",
+  "video/avi",
+  "video/x-flv",
+  "video/mpg",
+  "video/webm",
+  "video/wmv",
+  "video/3gpp"
+]
+output = [ "text" ]

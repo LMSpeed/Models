@@ -1,0 +1,50 @@
+# Effort: generationConfig.thinkingConfig.thinkingLevel = low|high (deprecated; not re-verified on Zen)
+# Mid-conversation flags left out: google has no provider file for google/gemini-3-pro-preview to follow (Zen passes requests through).
+# Tools follow Google's Gemini API: https://ai.google.dev/gemini-api/docs/function-calling#function-calling-modes (auto/any/none, allowed function names); Zen passes requests through.
+description = "Legacy model retained for compatibility with older integrations"
+model = "google/gemini-3-pro-preview"
+name = "Gemini 3 Pro"
+schema = 2
+status = "deprecated"
+
+[api.generate-content]
+base_url = "https://opencode.ai/inference/google/v1beta"
+
+  [api.generate-content.sdk]
+  aisdk = "@ai-sdk/google"
+  opencodeai = "@opencode/ai/providers/google"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto", "none", "required", "tool" ]
+  supported = true
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 12
+
+  [[cost.text.output.overrides]]
+  price = 18
+
+[cost.text.output.overrides.when.context]
+gt = 200_000

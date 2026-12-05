@@ -1,0 +1,47 @@
+# Route: REST POST /ai/run with { model, input }; input per GET /ai/catalog/models/{id}/schema. https://developers.cloudflare.com/ai-gateway/usage/rest-api/
+# Modalities: the schema's prompt/image/video/audio fields (the lab's MIME types) and output_format enum, else the lab's video outputs. Prices: catalog provider_details per second of output video, USD, passed through with no markup (https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+model = "bytedance-seed/seedance-2.0-mini"
+schema = 2
+
+[api.workers-ai-run]
+base_url = "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai"
+
+  [api.workers-ai-run.sdk]
+  opencodeai = "none"
+
+[cost.video.output]
+price = 0.09
+unit = "second"
+
+  [[cost.video.output.overrides]]
+  price = 0.04
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.resolution]
+equals = "480p"
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.input_video]
+equals = false
+
+  [[cost.video.output.overrides]]
+  price = 0.084
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.resolution]
+equals = "480p"
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.input_video]
+equals = true
+
+  [[cost.video.output.overrides]]
+  price = 0.182
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.resolution]
+equals = "720p"
+
+[[cost.video.output.overrides.when.all]]
+[cost.video.output.overrides.when.all.input_video]
+equals = true

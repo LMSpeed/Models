@@ -1,0 +1,40 @@
+description = "pqhaz's Heretic checkpoint of DeepSeek V4.1 Flash 1017, served by Sable at original mixed precision (FP8 dense/Engram and MXFP4 experts). Supports text and image input, tools, structured output, and optional reasoning. Separate from the DeAlign uncensored checkpoint."
+family = "deepseek"
+name = "DeepSeek V4.1 Flash Heretic"
+open_weights = true
+provider_model_id = "pqhaz/DeepSeek-V4.1-Flash-1017-heretic"
+release_date = "2026-10-31"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.198
+
+  [cost.text.input.cache]
+  read = 0.0132
+  write = 0.198
+
+[cost.text.output]
+price = 0.792
+
+[limit]
+context = 512_000
+input = 512_000
+output = 128_000
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

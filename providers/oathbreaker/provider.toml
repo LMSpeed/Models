@@ -1,0 +1,8 @@
+# API setup and public model: https://oathbreaker.ai/docs
+api = "https://oathbreaker.ai/v1"
+doc = "https://oathbreaker.ai/docs"
+env = [ "OATHBREAKER_API_KEY" ]
+name = "Oathbreaker AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

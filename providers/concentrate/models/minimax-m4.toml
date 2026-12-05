@@ -1,0 +1,32 @@
+model = "minimax/x--encoded-minimax-m4-32689e2e1116bd5873689a57"
+schema = 2
+
+[api]
+responses = { }
+
+[capabilities.cache.implicit]
+min_tokens = 512
+
+[capabilities.reasoning]
+effort = [ "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.8
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 3.1
+
+[modalities]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "application/pdf"
+]
+output = [ "text" ]

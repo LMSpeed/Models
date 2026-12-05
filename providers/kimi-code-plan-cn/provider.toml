@@ -1,0 +1,12 @@
+# NOTE: api.kimi.com/coding serves BOTH Anthropic (/v1/messages) and
+# OpenAI-compatible (/v1/chat/completions) protocols. All four models
+# verified on /chat/completions 2026-09-18 with kimi-code OAuth credentials
+# (reasoning returned via reasoning_content). The global deployment
+# (api.kimi.ai) is the separate kimi-code-plan-global provider.
+api = "https://api.kimi.com/coding/v1"
+doc = "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+env = [ "KIMI_API_KEY" ]
+name = "Kimi For Coding (kimi.com)"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/moonshot/chat"
+schema = 2

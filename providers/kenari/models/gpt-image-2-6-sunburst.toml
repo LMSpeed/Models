@@ -1,0 +1,13 @@
+# Synced from kenari's public API by the kenari sync module.
+# Catalog: GET https://kenari.id/docs/models
+# Pricing: GET https://kenari.id/api/public/pricing (usd_idr_rate = 17500, re-read on every sync)
+# IDR prices were converted to USD by dividing by that rate: per 1M tokens, or per unit for pricing_lines.
+model = "openai/gpt-image-2.6-sunburst"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.image.output]
+price = 0.03714286
+unit = "image"

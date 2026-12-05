@@ -1,0 +1,7 @@
+api = "https://api.claudin.io/v1"
+doc = "https://claudin.io"
+env = [ "CLAUDINIO_API_KEY" ]
+name = "Claudinio"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

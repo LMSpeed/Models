@@ -1,0 +1,7 @@
+api = "https://api.cortecs.ai/v1"
+doc = "https://api.cortecs.ai/v1/models"
+env = [ "CORTECS_API_KEY" ]
+name = "Cortecs"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,36 @@
+# Sources:
+# - https://docs.vivgrid.com/models/viv-fast
+# - https://docs.vivgrid.com/api/model-api
+# Image input: the model page lists "Modalities: Text, Image" and the Model API docs list no formats, so the input
+#   stays generic `image`. Sampling flags are unchanged from the earlier entry (temperature false).
+description = "Fast coding model"
+family = "viv"
+knowledge = "2026-09"
+name = "Viv Fast"
+open_weights = false
+release_date = "2026-09-21"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 1_000_000
+output = 256_000
+
+[[links]]
+label = "Model docs"
+url = "https://docs.vivgrid.com/models/viv-fast"
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

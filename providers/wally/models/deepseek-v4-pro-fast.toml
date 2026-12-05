@@ -1,0 +1,40 @@
+# Effort: reasoning_effort = none|high|max; thinking is off unless reasoning_effort asks for it.
+# minimal, low and medium render the same prompt as high (same usage.prompt_tokens); xhigh maps to max.
+# Cache: automatic; a repeated prompt returns usage.prompt_tokens_details.cached_tokens.
+# top_k: not in the catalog's supported_sampling_parameters; the API ignores it (even top_k: "x" returns 200).
+# Pricing: https://www.runwally.com/pricing
+# Limits and modalities: GET https://inference.runanywhere.ai/v1/models
+model = "deepseek/deepseek-v4-pro"
+name = "DeepSeek V4 Pro Fast"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+top_k = false
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "none"
+
+[cost.text.input]
+price = 1.68
+
+  [cost.text.input.cache]
+  read = 0.14
+
+[cost.text.output]
+price = 3.38
+
+[limit]
+context = 1_048_576
+output = 65_536

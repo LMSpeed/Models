@@ -1,0 +1,7 @@
+# Catalog (public, no auth): https://router.hostinger.com/v1/models
+api = "https://router.hostinger.com/v1"
+doc = "https://www.hostinger.com/ai-router"
+env = [ "HOSTINGER_ROUTER_API_KEY" ]
+name = "Hostinger Router"
+npm = "@ai-sdk/openai-compatible"
+schema = 2

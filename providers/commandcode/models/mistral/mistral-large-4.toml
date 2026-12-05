@@ -1,0 +1,28 @@
+# Source: https://commandcode.ai/docs/provider (accessed 2026-10-14)
+# Model catalog + pricing: https://commandcode.ai/models and
+# https://api.commandcode.ai/provider/v1/models
+# Live /chat/completions (2026-10-14): reasoning_effort = none -> HTTP 400 invalid option.
+model = "mistral/mistral-large-4"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+[cost.text.input]
+price = 1.36
+
+  [cost.text.input.cache]
+  read = 0.14
+
+[cost.text.output]
+price = 4.18
+
+[limit]
+context = 524_288

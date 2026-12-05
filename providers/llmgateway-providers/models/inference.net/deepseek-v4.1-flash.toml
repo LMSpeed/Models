@@ -1,0 +1,26 @@
+model = "deepseek/deepseek-v4.1-flash"
+name = "DeepSeek V4.1 Flash (Inference.net)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.007
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 1_040_000
+output = 393_216

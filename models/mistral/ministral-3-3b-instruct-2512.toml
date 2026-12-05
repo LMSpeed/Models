@@ -1,0 +1,37 @@
+# https://mistral.ai/news/mistral-3
+# https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+# https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/blob/main/generation_config.json
+# Native examples request max_tokens = 262144; generation_config.max_length is also 262144.
+# This is a shared prompt/generation ceiling, not a host-specific independent output cap.
+# Image formats: https://docs.mistral.ai/studio/conversations/vision (PNG, JPEG, WEBP, non-animated GIF)
+description = "Compact open vision-language model for edge deployment, instruction following, and tool use"
+family = "ministral"
+license = "Apache 2.0"
+name = "Ministral 3 3B"
+open_weights = true
+release_date = "2025-12-02"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[limit]
+context = 262_144
+output = 262_144
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+output = [ "text" ]
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"

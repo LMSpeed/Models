@@ -1,0 +1,8 @@
+api = "https://api.upstage.ai/v1/solar"
+doc = "https://developers.upstage.ai/docs/apis/chat"
+env = [ "UPSTAGE_API_KEY" ]
+icon = "upstage"
+name = "Upstage"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+schema = 2

@@ -1,0 +1,31 @@
+# Source (accessed 2026-10-25): https://inference.phala.com/v1/models
+# Toggle: reasoning.enabled = true|false (gateway src/middleware/reasoning.rs; live-tested 2026-10-25)
+# Effort: reasoning_effort = low|high|max (accepted 2026-10-25)
+# Limits: catalog context_length 1048576, max_output_length 393216
+# Cache: catalog pricing.input_cache_read
+model = "deepseek/deepseek-v4-flash-0731"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+effort = [ "low", "high", "max" ]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.44
+
+  [cost.text.input.cache]
+  read = 0.028
+
+[cost.text.output]
+price = 1.32
+
+[limit]
+context = 1_048_576
+output = 393_216
