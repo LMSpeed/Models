@@ -21,6 +21,8 @@ export const siteUrl = 'https://models.lmspeed.net';
 export const modelPath = (id: string) => `/v2/models/${id}.json`;
 export const providerPath = (id: string) => `/v2/providers/${id}.json`;
 export const developerId = (id: string) => id.split('/')[0];
+export type LogoTone = 'mono' | 'color' | 'plate';
+
 export function squareLogoUrl(
   icon: string | undefined,
   colorIcons: ReadonlySet<string>,
@@ -28,6 +30,17 @@ export function squareLogoUrl(
   if (!icon || icon === 'default') return;
   const slug = colorIcons.has(icon) ? `${icon}-color` : icon;
   return `/v2/logos/${encodeURIComponent(slug)}.svg`;
+}
+
+export function squareLogoTone(
+  icon: string | undefined,
+  monoIcons: ReadonlySet<string>,
+  plateIcons: ReadonlySet<string>,
+): LogoTone {
+  if (!icon || icon === 'default') return 'mono';
+  if (monoIcons.has(icon)) return 'mono';
+  if (plateIcons.has(icon)) return 'plate';
+  return 'color';
 }
 
 export function entityMonogram(name: string): string {

@@ -5,6 +5,7 @@ import {
   type Locale,
   messages,
   type SearchItem,
+  squareLogoTone,
   squareLogoUrl,
 } from './catalogue';
 import { element } from './element';
@@ -24,9 +25,12 @@ export function loadSearchIndex() {
   return indexPromise;
 }
 
-export const colorIcons = new Set(
-  document.body.dataset.colorIcons?.split(' ') ?? [],
-);
+const iconDataset = (value: string | undefined) =>
+  new Set((value ?? '').split(' ').filter(Boolean));
+export const colorIcons = iconDataset(document.body.dataset.colorIcons);
+export const monoIcons = iconDataset(document.body.dataset.monoIcons);
+export const plateIcons = iconDataset(document.body.dataset.plateIcons);
+export const plateSlugs = iconDataset(document.body.dataset.plateSlugs);
 
 export function logoTile(icon: string | undefined, name: string, size: number) {
   const logo = document.createElement('span');
@@ -35,6 +39,7 @@ export function logoTile(icon: string | undefined, name: string, size: number) {
   logo.style.setProperty('--logo-size', `${size}px`);
   const src = squareLogoUrl(icon, colorIcons);
   if (src) {
+    logo.dataset.tone = squareLogoTone(icon, monoIcons, plateIcons);
     const img = document.createElement('img');
     img.src = src;
     img.alt = '';

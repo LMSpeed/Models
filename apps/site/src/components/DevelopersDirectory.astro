@@ -11,6 +11,10 @@ const t = messages[locale];
 const sorted = [...developers].sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
 ---
 <Directory locale={locale} section="developers" count={developers.length}>
+  <colgroup slot="columns" class="developer-columns">
+    <col class="col-dev-name" /><col class="col-dev-models" /><col class="col-dev-providers" />
+    <col class="col-dev-weights" /><col class="col-dev-released" /><col class="col-dev-desc" />
+  </colgroup>
   <TableHead initial="name" columns={[
     ['name', t.developer], ['models', t.models, 'number'], ['providers', t.providers, 'number'],
     ['weights', t.openWeights, 'number'], ['released', t.latestRelease, 'date'], ['description', t.descriptionLabel],

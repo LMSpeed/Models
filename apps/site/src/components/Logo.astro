@@ -1,6 +1,6 @@
 ---
-import { entityMonogram, squareLogoUrl } from '../lib/catalogue';
-import { colorIcons } from '../lib/directory-data';
+import { entityMonogram, squareLogoTone, squareLogoUrl } from '../lib/catalogue';
+import { colorIcons, monoIcons, plateIcons } from '../lib/directory-data';
 
 interface Props {
   icon?: string;
@@ -9,7 +9,8 @@ interface Props {
 }
 const { icon, name, size } = Astro.props;
 const src = squareLogoUrl(icon, colorIcons);
+const tone = src ? squareLogoTone(icon, monoIcons, plateIcons) : undefined;
 ---
-<span class:list={['logo', { 'logo-monogram': !src }]} style={`--logo-size: ${size}px`} aria-hidden="true">
+<span class:list={['logo', { 'logo-monogram': !src }]} data-tone={tone} style={`--logo-size: ${size}px`} aria-hidden="true">
   {src ? <img src={src} width={size} height={size} alt="" loading="lazy" decoding="async" /> : entityMonogram(name)}
 </span>

@@ -19,10 +19,16 @@ import {
   providerPath,
   publicLink,
   type SearchItem,
+  squareLogoTone,
   squareLogoUrl,
 } from './catalogue';
 import { element } from './element';
-import { colorIcons } from './search-controls';
+import {
+  colorIcons,
+  monoIcons,
+  plateIcons,
+  plateSlugs,
+} from './search-controls';
 import { setupFilter, setupTable } from './table-controls';
 
 const escapeHtml = (value: string | number) =>
@@ -44,9 +50,10 @@ function link(label: string, href: string, className = '') {
 
 function logo(icon: string | undefined, name: string) {
   const src = squareLogoUrl(icon, colorIcons);
-  return src
-    ? `<span class="logo" aria-hidden="true"><img src="${escapeHtml(src)}" width="16" height="16" alt="" loading="lazy"></span>`
-    : `<span class="logo logo-monogram" aria-hidden="true">${escapeHtml(entityMonogram(name))}</span>`;
+  if (!src)
+    return `<span class="logo logo-monogram" aria-hidden="true">${escapeHtml(entityMonogram(name))}</span>`;
+  const tone = squareLogoTone(icon, monoIcons, plateIcons);
+  return `<span class="logo" data-tone="${tone}" aria-hidden="true"><img src="${escapeHtml(src)}" width="16" height="16" alt="" loading="lazy"></span>`;
 }
 
 type LogoIndex = typeof import('@lmspeed/models-publish').logoIndex;
@@ -76,12 +83,25 @@ export async function renderLogoVariants(icon: string, locale: Locale) {
     if (!path) return [];
     const { icon: slug, source } = icons[path];
     const square = variant === 'color' || variant === 'mono';
+    const isMonoVariant =
+      variant === 'text' ||
+      variant === 'text-cn' ||
+      variant === 'brand' ||
+      (variant === 'mono' &&
+        (source === '@lobehub/icons-static-svg' || monoIcons.has(icon)));
+    const previewTone = isMonoVariant
+      ? 'mono'
+      : plateSlugs.has(slug)
+        ? 'plate'
+        : 'color';
     return [
       `<li class="logo-variant">
-        <div class="logo-preview${square ? ' logo-preview-square' : ''}"><img src="${escapeHtml(path)}" alt=""></div>
-        <strong>${escapeHtml(t.logoVariants[variant])}</strong>
-        <code>${escapeHtml(slug)}</code>
-        ${source === 'anomalyco/models.dev' ? '<small>models.dev (MIT)</small>' : ''}
+        <div class="logo-preview${square ? ' logo-preview-square' : ''}" data-tone="${previewTone}"><img src="${escapeHtml(path)}" alt=""></div>
+        <div class="logo-variant-meta">
+          <strong>${escapeHtml(t.logoVariants[variant])}</strong>
+          <code>${escapeHtml(slug)}</code>
+          ${source === 'anomalyco/models.dev' ? '<small>models.dev (MIT)</small>' : ''}
+        </div>
         <div class="logo-variant-actions">
           <button class="button" type="button" data-copy="${escapeHtml(new URL(path, location.origin).href)}" data-copy-label="${escapeHtml(t.copyUrl)}">${escapeHtml(t.copyUrl)}</button>
           <a href="${escapeHtml(path)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.openSvg)}">SVG</a>

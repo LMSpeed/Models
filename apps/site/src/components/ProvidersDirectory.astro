@@ -13,6 +13,10 @@ const t = messages[locale];
 const sorted = [...providers].sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
 ---
 <Directory locale={locale} section="providers" count={providers.length}>
+  <colgroup slot="columns" class="provider-columns">
+    <col class="col-provider" /><col class="col-count" /><col class="col-types" />
+    <col class="col-api" /><col class="col-sdk" /><col class="col-docs" />
+  </colgroup>
   <TableHead initial="name" columns={[
     ['name', t.provider], ['models', t.models, 'number'], ['types', t.typesLabel],
     ['api', 'API'], ['sdk', t.sdk], ['docs', t.docsLink],

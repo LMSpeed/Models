@@ -81,7 +81,9 @@ async function openDrawer(kind: DetailKind, id: string) {
   progress.textContent = t.loading;
   detailContent.replaceChildren(progress);
   show(drawer);
-  drawer.querySelector('.drawer-body')?.scrollTo(0, 0);
+  const body = drawer.querySelector<HTMLElement>('.drawer-body');
+  body?.scrollTo(0, 0);
+  body?.focus({ preventScroll: true });
 
   function render(name: string, icon: string | undefined, html: string) {
     detailTitle.textContent = name;
@@ -179,6 +181,7 @@ const pills = Array.from(
   form.querySelectorAll<HTMLButtonElement>('button[data-type]'),
 );
 const type = form.querySelector<HTMLSelectElement>('select[name=type]');
+const clearButton = form.querySelector<HTMLButtonElement>('button.clear');
 const count = element<HTMLElement>(form, '#result-count');
 const empty = element<HTMLElement>(main, '#empty-state');
 const { rows, sort } = setupTable(table, locale, (key, direction) => {
@@ -209,6 +212,8 @@ const filter = setupFilter(
   (matches) => {
     count.textContent = matches.toLocaleString(locale);
     empty.hidden = matches > 0;
+    const hasFilter = fields.some((field) => Boolean(fieldValue(field)));
+    if (clearButton) clearButton.hidden = !hasFilter;
     for (const pill of pills)
       pill.setAttribute(
         'aria-pressed',
