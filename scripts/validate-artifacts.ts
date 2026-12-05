@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import {
+  localePath,
+  locales,
+  markdownPath,
+  sections,
+  siteUrl,
+} from '../apps/site/src/lib/catalogue';
 import { normalizedCatalogSchema } from '../packages/core/src/index';
 import {
   artifacts,
@@ -108,17 +115,87 @@ assertDeployment(
   expected.commit,
 );
 
+const htmlRoutes = new Set(['404.html']);
+const sitemap = await read('sitemap.xml');
+for (const section of sections) {
+  for (const locale of locales) {
+    const path = localePath(locale, section);
+    const artifact =
+      path === '/' ? 'index.html' : `${path.slice(1)}/index.html`;
+    htmlRoutes.add(artifact);
+    const page = await read(artifact);
+    const canonical = `${siteUrl}${path}`;
+    assert(
+      page.includes(`<html lang="${locale}">`),
+      `Invalid language for ${path}`,
+    );
+    assert(
+      page.includes(`rel="canonical" href="${canonical}"`),
+      `Invalid canonical for ${path}`,
+    );
+    assert(
+      page.includes(`property="og:url" content="${canonical}"`),
+      `Invalid Open Graph URL for ${path}`,
+    );
+    assert(
+      page.includes(
+        `type="text/markdown" href="${siteUrl}${markdownPath(locale)}"`,
+      ),
+    );
+    assert(sitemap.includes(`<loc>${canonical}</loc>`));
+    for (const language of [...locales, 'x-default'] as const) {
+      const alternate = localePath(
+        language === 'x-default' ? 'en' : language,
+        section,
+      );
+      const attributes = `hreflang="${language}" href="${siteUrl}${alternate}"`;
+      assert(
+        page.includes(attributes),
+        `Missing ${language} alternate for ${path}`,
+      );
+      assert(
+        sitemap.includes(attributes),
+        `Missing sitemap alternate for ${path}`,
+      );
+    }
+  }
+}
+assert.deepEqual(
+  new Set(files.filter((file) => file.endsWith('.html'))),
+  htmlRoutes,
+);
+assert.equal(sitemap.match(/<loc>/g)?.length, htmlRoutes.size - 1);
+
+const search = await read('search.json');
+assert(gzipSync(search).length < 100_000, 'Search index exceeds 100 KB gzip');
+const searchItems: { kind: string; id: string; name: string }[] =
+  JSON.parse(search);
+for (const [kind, records] of [
+  ['model', artifacts.modelCards],
+  ['provider', artifacts.providerShards],
+  ['developer', artifacts.models.developers],
+] as const) {
+  const entries = searchItems.filter((item) => item.kind === kind);
+  const expected = Object.entries(records).map(
+    ([id, { name }]) => [id, name] as const,
+  );
+  assert.equal(entries.length, expected.length, `Invalid ${kind} search count`);
+  assert.deepEqual(
+    new Map(entries.map(({ id, name }) => [id, name])),
+    new Map(expected),
+  );
+}
+assert.equal(
+  searchItems.length,
+  artifacts.api.counts.models +
+    artifacts.api.counts.providers +
+    artifacts.api.counts.developers,
+);
+
 for (const path of [
-  'index.html',
-  'zh/index.html',
-  'ru/index.html',
-  '404.html',
-  'index.md',
-  'zh/index.md',
-  'ru/index.md',
+  ...locales.map((locale) => markdownPath(locale).slice(1)),
   'llms.txt',
   'llms-full.txt',
-  'sitemap.xml',
   'licenses/models-dev.txt',
   'licenses/logos.txt',
 ])
@@ -127,6 +204,8 @@ for (const path of [
 const sizes = Object.fromEntries(
   await Promise.all(
     [
+      'index.html',
+      'search.json',
       'v2/api.json',
       'v2/models.json',
       'v2/index.json',
@@ -146,6 +225,7 @@ console.log(
     {
       buildHash: expected.buildHash,
       files: files.length,
+      htmlPages: htmlRoutes.size,
       providers: Object.keys(artifacts.providerShards).length,
       models: Object.keys(artifacts.modelCards).length,
       logos: Object.keys(artifacts.logos).length,

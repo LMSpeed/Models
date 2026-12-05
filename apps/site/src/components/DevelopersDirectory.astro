@@ -1,0 +1,39 @@
+---
+import { detailPath, displayNumber, type Locale, messages, missing } from '../lib/catalogue';
+import { developers } from '../lib/directory-data';
+import Directory from './Directory.astro';
+import Logo from './Logo.astro';
+import TableHead from './TableHead.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const sorted = [...developers].sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
+---
+<Directory locale={locale} section="developers" count={developers.length}>
+  <TableHead initial="name" columns={[
+    ['name', t.developer], ['models', t.models, 'number'], ['providers', t.providers, 'number'],
+    ['weights', t.openWeights, 'number'], ['released', t.latestRelease, 'date'], ['description', t.descriptionLabel],
+  ]} />
+  <tbody>
+    {sorted.map(developer => {
+      const { id, name, icon, description, counts, released } = developer;
+      const href = detailPath(locale, 'developer', id);
+      return (
+        <tr data-entry data-search={[name, id, description].join(' ')}>
+          <th scope="row" data-value={name}>
+            <a class="entity-link entity-with-logo" href={href} aria-label={name} data-detail="developer" data-id={id}>
+              <Logo icon={icon} size={20} />
+              <span><span class="entity-name" title={name}>{name}</span><code class="entity-id">{id}</code></span>
+            </a>
+          </th>
+          <td class="numeric" data-value={counts.models}>{displayNumber(counts.models, locale)}</td>
+          <td class="numeric" data-value={counts.providers}>{displayNumber(counts.providers, locale)}</td>
+          <td class="numeric" data-value={counts.open}>{displayNumber(counts.open, locale)}</td>
+          <td class="date" data-value={released}>{released ?? missing}</td>
+          <td class="truncate" data-value={description} title={description}>{description ?? missing}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</Directory>

@@ -1,4 +1,4 @@
-import { localePath, locales, messages, siteUrl } from '../lib/catalogue';
+import { locales, markdownPath, messages, siteUrl } from '../lib/catalogue';
 
 export const GET = () =>
   new Response(
@@ -6,7 +6,7 @@ export const GET = () =>
 
 > Each catalog lists the complete set of models and providers and links to their v2 cards and shards. Credit LMSpeed and retain original field sources.
 
-${locales.map((locale) => `- [${messages[locale].title}](${siteUrl}${localePath(locale)}index.md)`).join('\n')}
+${locales.map((locale) => `- [${messages[locale].title}](${siteUrl}${markdownPath(locale)})`).join('\n')}
 `,
     {
       headers: {

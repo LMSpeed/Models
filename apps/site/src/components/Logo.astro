@@ -1,0 +1,10 @@
+---
+import { logoUrl } from '../lib/catalogue';
+
+interface Props {
+  icon?: string;
+  size: number;
+}
+const { icon, size } = Astro.props;
+---
+<span class="logo"><img src={logoUrl(icon)} width={size} height={size} alt="" loading="lazy" decoding="async" /></span>

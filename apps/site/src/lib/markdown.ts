@@ -47,7 +47,7 @@ export function catalogueMarkdown(locale: Locale) {
     t.input,
     t.output,
     t.context,
-    t.limits,
+    t.maxOutput,
     t.parameters,
     t.providers,
     t.sources,

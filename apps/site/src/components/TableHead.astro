@@ -1,0 +1,19 @@
+---
+interface Props {
+  columns: [string, string, type?: 'number' | 'date', title?: string][];
+  initial: string;
+  descending?: boolean;
+}
+const { columns, initial, descending } = Astro.props;
+---
+<thead>
+  <tr>
+    {columns.map(([key, label, type, title]) => (
+      <th scope="col" class={type === 'number' ? 'numeric' : undefined} aria-sort={key === initial ? (descending ? 'descending' : 'ascending') : undefined}>
+        <button type="button" data-sort={key} data-order={type} title={title}>
+          <span class="column-label">{label}</span><span class="sort-icon" aria-hidden="true">{key === initial ? (descending ? '↓' : '↑') : '↕'}</span>
+        </button>
+      </th>
+    ))}
+  </tr>
+</thead>

@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Catalogue from '../components/Catalogue.astro';
+import { localePath, locales, sections } from '../lib/catalogue';
+
+export const getStaticPaths = (() =>
+  locales.flatMap(locale => sections.map(section => ({
+    params: { directory: localePath(locale, section).slice(1) || undefined },
+    props: { locale, section },
+  })))) satisfies GetStaticPaths;
+
+const { locale, section } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+---
+<Catalogue locale={locale} section={section} />
