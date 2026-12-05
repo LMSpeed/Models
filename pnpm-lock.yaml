@@ -107,11 +107,7 @@ importers:
         specifier: 5.12.1
         version: 5.12.1
 
-  sdk/javascript:
-    dependencies:
-      zod:
-        specifier: 4.4.3
-        version: 4.4.3
+  sdk/javascript: {}
 
 packages:
 
