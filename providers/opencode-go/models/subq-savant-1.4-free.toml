@@ -1,0 +1,46 @@
+# Pricing and endpoint: https://opencode.ai/v2/docs/console/go/.
+# Model facts (accessed 2026-12-04): https://docs.subq.ai/using-the-api/models/#subq-savant-14
+# - Status Preview; 4M-token context; text and image input (files via Chat Completions), text output.
+# - Reasoning always on: reasoning_effort = low|high|max, default high; `none` returns 400.
+# - Temperature fixed at 1 (inherited from the lab file).
+# OpenCode serves this model over Responses, passed through to SubQ (https://docs.subq.ai/endpoints/responses-api/).
+# Tool choice is `auto` or `none` only, as in providers/subq/models/subq-savant-1.4.toml.
+model = "subquadratic/subq-savant-1.4"
+name = "SubQ Savant 1.4 Free"
+release_date = "2026-12-06"
+schema = 2
+status = "beta"
+
+[api.responses]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+
+  [api.responses.sdk]
+  aisdk = "@ai-sdk/openai"
+  opencodeai = "@opencode/ai/providers/openai-compatible/responses"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+  [capabilities.tools]
+  choice = [ "auto", "none" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+  [cost.text.input.cache]
+  read = 0
+
+[cost.text.output]
+price = 0

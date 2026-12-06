@@ -10,7 +10,7 @@ type = "chat"
 chat-completions = { }
 
 [capabilities]
-structured_output = false
+structured_output = true
 temperature = true
 
   [capabilities.reasoning]

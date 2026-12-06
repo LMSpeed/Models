@@ -6,7 +6,7 @@ schema = 2
 chat-completions = { }
 
 [capabilities]
-structured_output = false
+structured_output = true
 
   [capabilities.reasoning]
   effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
