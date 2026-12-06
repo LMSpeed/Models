@@ -5,7 +5,7 @@
   "exports": "./src/index.ts",
   "dependencies": {
     "@lmspeed/models-core": "workspace:*",
-    "@lobehub/icons-static-svg": "1.106.0",
+    "@lobehub/icons-static-svg": "1.107.0",
     "fast-xml-parser": "5.12.1"
   },
   "scripts": {
