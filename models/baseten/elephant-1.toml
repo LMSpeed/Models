@@ -38,11 +38,6 @@ total_billions = 9
 
 [[sources]]
 checked_at = "2026-10-22"
-fields = [ "/release_date" ]
-url = "https://www.baseten.co/blog/the-best-decision-models-in-the-world-mammoth-1-and-elephant-1/"
-
-[[sources]]
-checked_at = "2026-10-22"
 fields = [
   "/license",
   "/modalities/input",

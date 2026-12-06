@@ -22,8 +22,12 @@ structured_output = true
   implicit = true
 
   [capabilities.reasoning]
-  effort = [ "none", "low", "medium", "high" ]
+  effort = [ "none", "low", "medium", "high", "xhigh" ]
   supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "low"
 
 [[cost.multipliers]]
 [cost.multipliers.factor]

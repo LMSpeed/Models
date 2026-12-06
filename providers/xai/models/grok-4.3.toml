@@ -106,5 +106,11 @@ context = 1_000_000
 output = 30_000
 
 [modalities]
-input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "application/pdf"
+]
 output = [ "text" ]

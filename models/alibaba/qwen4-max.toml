@@ -64,10 +64,5 @@ url = "https://qwen.ai/blog?id=qwen4-max"
 
 [[sources]]
 checked_at = "2026-11-16"
-fields = [
-  "/limit/context",
-  "/limit/output",
-  "/modalities/input",
-  "/modalities/output"
-]
+fields = [ "/limit/context", "/modalities/input", "/modalities/output" ]
 url = "https://www.qianwenai.com/models/qwen4-max"

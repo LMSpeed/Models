@@ -1,0 +1,32 @@
+# Sources:
+# - Model page (video-to-text; context 261,120 tokens covering input and response; up to 98,304 output tokens; video in any
+#   FFmpeg-supported format, so left generic; reference images in prompts): https://docs.twelvelabs.io/v1.3/docs/concepts/models/pegasus/pegasus-1-5
+# - API model_name pegasus1.5 and reference images (prompt_v2 media_sources, media_type "image", no formats listed, so left generic):
+#   https://docs.twelvelabs.io/v1.3/docs/guides/analyze-videos-and-images/videos
+# - Release: TwelveLabs launch post, Apr 19, 2026: https://www.twelvelabs.io/blog/introducing-pegasus-1-5
+# - Temperature 0 to 1, no top_p/top_k, no tools: https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-pegasus-1-5.html
+description = "TwelveLabs video language model that turns whole videos into summaries, answers and structured, timestamped metadata"
+name = "Pegasus 1.5"
+open_weights = false
+release_date = "2026-04-19"
+schema = 2
+type = "chat"
+
+[capabilities]
+temperature = true
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 261_120
+output = 98_304
+
+[modalities]
+input = [ "text", "image", "video" ]
+output = [ "text" ]

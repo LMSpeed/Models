@@ -50,32 +50,6 @@ input = [
 ]
 output = [ "text" ]
 
-[parameters]
-active_billions = 104
-total_billions = 2_800
-
-[[sources]]
-checked_at = "2026-11-05"
-fields = [
-  "/limit/context",
-  "/limit/output",
-  "/modalities/input",
-  "/modalities/output",
-  "/parameters/active_billions",
-  "/parameters/total_billions"
-]
-url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
-
-[[sources]]
-checked_at = "2026-11-05"
-fields = [ "/license", "/open_weights" ]
-url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE"
-
-[[sources]]
-checked_at = "2026-11-05"
-fields = [ "/release_date" ]
-url = "https://www.kimi.com/en/blog/kimi-k3-1-pro"
-
 [[weights]]
 label = "Hugging Face"
 url = "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"

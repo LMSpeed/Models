@@ -6,6 +6,7 @@
 # - https://microsoft.ai/news/introducing-mai-image-2-7/ (launch 2026-11-17)
 description = "Faster, lower-cost MAI-Image-2.7 for high-throughput generation and editing"
 family = "mai-image-flash"
+license = "Microsoft Foundry public preview terms"
 name = "MAI-Image-2.7-Flash"
 open_weights = false
 release_date = "2026-11-17"

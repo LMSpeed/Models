@@ -1,6 +1,6 @@
 description = "Long-lived GPT workhorse for coding, instruction following, and production apps"
 family = "gpt"
-knowledge = "2024-04"
+knowledge = "2024-06"
 name = "GPT-4.1"
 open_weights = false
 release_date = "2025-04-14"

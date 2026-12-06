@@ -5,6 +5,7 @@
 description = "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution"
 family = "mimo-pro"
 knowledge = "2024-12"
+license = "mit"
 name = "MiMo-V2.5-Pro"
 open_weights = true
 release_date = "2026-04-22"

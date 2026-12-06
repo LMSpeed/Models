@@ -100,5 +100,11 @@ gte = 200_000
 price = 5
 
 [modalities]
-input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "application/pdf"
+]
 output = [ "text" ]

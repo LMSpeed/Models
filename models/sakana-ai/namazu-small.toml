@@ -1,5 +1,4 @@
 capabilities = { }
-license = "Not published. No public weight URL was found."
 name = "Namazu Small"
 release_date = "2026-11-25"
 schema = 2
@@ -15,7 +14,6 @@ total_billions = 30
 [[sources]]
 checked_at = "2026-11-25"
 fields = [
-  "/license",
   "/modalities/input",
   "/modalities/output",
   "/name",

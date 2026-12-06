@@ -41,8 +41,7 @@ fields = [
   "/limit/output",
   "/modalities/input",
   "/modalities/output",
-  "/name",
-  "/type"
+  "/name"
 ]
 url = "https://aistudio.google.com/docs/models/gemini-4-live"
 

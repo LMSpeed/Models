@@ -1,6 +1,6 @@
 description = "Fast o-series model for compact reasoning, coding, and tool use"
 family = "o-mini"
-knowledge = "2024-05"
+knowledge = "2024-06"
 name = "o4-mini"
 open_weights = false
 release_date = "2025-04-16"

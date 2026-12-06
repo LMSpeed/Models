@@ -4,6 +4,7 @@
 #   accessed 2026-11-24); config.json sets max_position_embeddings = 1048576.
 description = "A next-generation productivity model with significantly enhanced Agent and complex task execution capabilities."
 family = "hy"
+license = "Apache-2.0"
 name = "Hy4 preview"
 open_weights = true
 release_date = "2026-08-28"
@@ -39,7 +40,6 @@ checked_at = "2026-10-30"
 fields = [
   "/license",
   "/limit/context",
-  "/limit/output",
   "/modalities/input",
   "/modalities/output",
   "/open_weights",

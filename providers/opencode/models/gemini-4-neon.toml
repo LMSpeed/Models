@@ -19,6 +19,12 @@ base_url = "https://opencode.ai/inference/google/v1beta"
 [api.interactions]
 base_url = "https://opencode.ai/inference/google/v1beta"
 
+  [api.interactions.capabilities]
+  system_updates = true
+
+    [api.interactions.capabilities.tools]
+    updates = [ "add", "remove", "replace" ]
+
   [api.interactions.sdk]
   aisdk = "@ai-sdk/google"
   opencodeai = "@opencode/ai/providers/google/interactions"

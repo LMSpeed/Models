@@ -6,6 +6,7 @@
 # calibrated probability for every option and generates no text, so output is 0.
 description = "System-1 decision model built on Sarvam 105B that returns calibrated probabilities for yes/no, choice, and score questions"
 family = "sarvam-prism"
+license = "Apache-2.0"
 name = "Sarvam Prism"
 open_weights = true
 release_date = "2026-11-03"
@@ -27,7 +28,7 @@ top_p = false
 context = 131_072
 
 [modalities]
-input = [ "text" ]
+input = [ "text", "application/json" ]
 output = [ "decision" ]
 
 [parameters]
@@ -36,7 +37,7 @@ total_billions = 105
 
 [[sources]]
 checked_at = "2026-11-04"
-fields = [ "/file_formats/input", "/modalities/input" ]
+fields = [ "/modalities/input" ]
 url = "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism"
 
 [[sources]]

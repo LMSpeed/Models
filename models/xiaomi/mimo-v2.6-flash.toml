@@ -8,6 +8,7 @@
 #   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
 description = "MiMo Flash model for multimodal coding agents and long-context automation"
 family = "mimo-flash"
+license = "mit"
 name = "MiMo-V2.6-Flash"
 open_weights = true
 release_date = "2026-09-22"

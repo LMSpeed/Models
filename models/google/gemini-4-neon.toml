@@ -67,5 +67,5 @@ output = [ "text" ]
 
 [[sources]]
 checked_at = "2026-11-20"
-fields = [ "/limit/context", "/release_date" ]
+fields = [ "/release_date" ]
 url = "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"

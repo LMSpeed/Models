@@ -66,12 +66,7 @@ url = "https://support.huaweicloud.com/console-functions-maas/maas_0002.html"
 
 [[sources]]
 checked_at = "2026-11-16"
-fields = [
-  "/limit/context",
-  "/limit/output",
-  "/modalities/input",
-  "/modalities/output"
-]
+fields = [ "/modalities/input", "/modalities/output" ]
 url = "https://support.huaweicloud.com/model-list-maas/model_list_0001.html"
 
 [[weights]]

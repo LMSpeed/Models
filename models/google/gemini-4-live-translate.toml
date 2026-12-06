@@ -36,7 +36,7 @@ output = [ "audio/pcm", "text" ]
 
 [[sources]]
 checked_at = "2026-12-03"
-fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+fields = [ "/modalities/input", "/modalities/output", "/name" ]
 url = "https://aistudio.google.com/docs/models/gemini-4-live-translate"
 
 [[sources]]

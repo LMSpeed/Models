@@ -3,6 +3,7 @@
 # Open weights under the Tencent Hy License (public, not gated): https://huggingface.co/tencent/Hy4
 description = "A next-generation multimodal productivity model with significantly enhanced Agent and complex task execution capabilities."
 family = "hy"
+license = "Tencent Hy License 1.0"
 name = "Hy4"
 open_weights = true
 release_date = "2026-11-04"
@@ -37,8 +38,6 @@ total_billions = 770
 checked_at = "2026-11-20"
 fields = [
   "/license",
-  "/limit/context",
-  "/limit/output",
   "/modalities/input",
   "/modalities/output",
   "/open_weights",

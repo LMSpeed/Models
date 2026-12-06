@@ -1,6 +1,6 @@
 description = "Deliberate o-series reasoner for hard math, coding, and multi-step analysis"
 family = "o"
-knowledge = "2024-05"
+knowledge = "2024-06"
 name = "o3"
 open_weights = false
 release_date = "2025-04-16"

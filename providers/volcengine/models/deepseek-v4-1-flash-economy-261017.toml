@@ -79,6 +79,9 @@ input = [
   "image/png",
   "image/gif",
   "image/webp",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/quicktime",
   "application/pdf"
 ]
 output = [ "text" ]

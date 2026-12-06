@@ -38,10 +38,5 @@ checked_at = "2026-11-05"
 fields = [ "/modalities/input", "/modalities/output" ]
 url = "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
 
-[[sources]]
-checked_at = "2026-11-05"
-fields = [ "/release_date" ]
-url = "https://openai.com/index/introducing-images-2-6/"
-
 [specs.image]
 generation = true

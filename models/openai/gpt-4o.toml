@@ -1,6 +1,6 @@
 description = "Omni-era GPT for multimodal chat, practical coding, and general assistants"
 family = "gpt"
-knowledge = "2023-09"
+knowledge = "2023-10"
 last_updated = "2024-08-06"
 name = "GPT-4o"
 open_weights = false

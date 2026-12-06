@@ -8,6 +8,7 @@
 #   (https://mimo.mi.com/docs/en-US/api/chat/openai-api).
 description = "Stronger MiMo Pro tier for multimodal reasoning and coding-agent execution"
 family = "mimo-pro"
+license = "mit"
 name = "MiMo-V2.6-Pro"
 open_weights = true
 release_date = "2026-09-22"

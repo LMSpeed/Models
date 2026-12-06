@@ -1,6 +1,6 @@
 description = "High-effort o3 tier for difficult technical reasoning and careful answers"
 family = "o-pro"
-knowledge = "2024-05"
+knowledge = "2024-06"
 name = "o3-pro"
 open_weights = false
 release_date = "2025-06-10"

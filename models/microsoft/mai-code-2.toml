@@ -6,6 +6,7 @@
 # temperature, top_p, top_k = false: the model card documents no sampling parameters.
 description = "Microsoft's larger agentic coding model for debugging, multi-file changes and repository-wide reasoning"
 family = "mai-code"
+license = "Microsoft Product Terms and Enterprise AI Services Code of Conduct"
 name = "MAI Code 2"
 open_weights = false
 release_date = "2026-11-17"

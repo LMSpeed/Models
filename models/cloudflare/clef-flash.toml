@@ -46,7 +46,13 @@ type = "model_card"
 url = "https://huggingface.co/Cloudflare/clef-flash"
 
 [modalities]
-input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/json"
+]
 output = [ "text" ]
 
 [parameters]
@@ -54,12 +60,7 @@ total_billions = 9
 
 [[sources]]
 checked_at = "2026-10-28"
-fields = [
-  "/file_formats/input",
-  "/limit/context",
-  "/modalities/input",
-  "/parameters/total_billions"
-]
+fields = [ "/modalities/input", "/parameters/total_billions" ]
 url = "https://developers.cloudflare.com/workers-ai/models/clef-flash/"
 
 [[sources]]

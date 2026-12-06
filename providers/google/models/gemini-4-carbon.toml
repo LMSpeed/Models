@@ -32,6 +32,12 @@ generate-content = { }
     aisdk = "@ai-sdk/openai-compatible"
     opencodeai = "@opencode/ai/providers/openai-compatible"
 
+[api.interactions.capabilities]
+system_updates = true
+
+  [api.interactions.capabilities.tools]
+  updates = [ "add", "remove", "replace" ]
+
 [api.interactions.sdk]
 opencodeai = "@opencode/ai/providers/google/interactions"
 

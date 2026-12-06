@@ -43,7 +43,7 @@ output = [ "text" ]
 
 [[sources]]
 checked_at = "2026-12-02"
-fields = [ "/limit/context", "/limit/output", "/modalities/output" ]
+fields = [ "/limit/context", "/modalities/output" ]
 url = "https://docs.z.ai/guides/llm/glm-5.4"
 
 [[sources]]

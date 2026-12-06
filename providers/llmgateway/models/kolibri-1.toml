@@ -1,0 +1,22 @@
+model = "aleph-alpha/kolibri-1"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.reasoning]
+effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+supported = true
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.021
+
+[cost.text.output]
+price = 0.33
+
+[limit]
+context = 262_144
+output = 262_144

@@ -34,6 +34,7 @@ generate-content = { }
 opencodeai = "@opencode/ai/providers/google/interactions"
 
 [capabilities]
+batch = true
 service_tier = [ "flex", "priority" ]
 structured_output = true
 
@@ -54,12 +55,69 @@ structured_output = true
 price = 0.75
 
 [[cost.multipliers]]
+[cost.multipliers.factor.audio.input]
+price = 1.8
+
+  [cost.multipliers.factor.audio.input.cache]
+  read = 1.8
+
+[cost.multipliers.factor.text]
+output = 1.8
+
+  [cost.multipliers.factor.text.input]
+  price = 1.8
+
+    [cost.multipliers.factor.text.input.cache]
+    read = 1.8
+
+[cost.multipliers.when.service_tier]
+equals = "priority"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.audio.input]
+price = 0.5
+
+  [cost.multipliers.factor.audio.input.cache]
+  read = 0.5
+
+[cost.multipliers.factor.text]
+output = 0.5
+
+  [cost.multipliers.factor.text.input]
+  price = 0.5
+
+    [cost.multipliers.factor.text.input.cache]
+    read = 0.5
+
+[cost.multipliers.when.service_tier]
+equals = "flex"
+
+[[cost.multipliers]]
 [cost.multipliers.factor]
 audio = 2
 text = 2
 
 [cost.multipliers.when.date]
 gte = "2027-01-01"
+
+[[cost.multipliers]]
+[cost.multipliers.factor.audio.input]
+price = 0.5
+
+  [cost.multipliers.factor.audio.input.cache]
+  read = 0.5
+
+[cost.multipliers.factor.text]
+output = 0.5
+
+  [cost.multipliers.factor.text.input]
+  price = 0.5
+
+    [cost.multipliers.factor.text.input.cache]
+    read = 0.5
+
+[cost.multipliers.when.batch]
+equals = true
 
 [cost.text.input]
 price = 0.75

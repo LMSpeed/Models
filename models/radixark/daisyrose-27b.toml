@@ -54,7 +54,6 @@ fields = [
   "/limit/context",
   "/modalities/input",
   "/modalities/output",
-  "/name",
   "/open_weights",
   "/parameters/total_billions",
   "/release_date",

@@ -31,7 +31,14 @@ context = 1_000_000
 output = 262_144
 
 [modalities]
-input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
+input = [
+  "text",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "video"
+]
 output = [ "text" ]
 
 [parameters]
@@ -41,13 +48,11 @@ total_billions = 1_600
 [[sources]]
 checked_at = "2026-11-02"
 fields = [
-  "/limit/context",
   "/limit/output",
   "/modalities/input",
   "/modalities/output",
   "/parameters/active_billions",
-  "/parameters/total_billions",
-  "/release_date"
+  "/parameters/total_billions"
 ]
 url = "https://longcat.ai/blog/longcat-2.5"
 

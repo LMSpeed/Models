@@ -40,7 +40,6 @@ fields = [
   "/limit/context",
   "/limit/output",
   "/modalities/input",
-  "/modalities/output",
-  "/release_date"
+  "/modalities/output"
 ]
 url = "https://www.inceptionlabs.ai/blog/introducing-mercury-3"

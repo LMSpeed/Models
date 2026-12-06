@@ -59,7 +59,7 @@ output = [ "text" ]
 
 [[sources]]
 checked_at = "2026-10-22"
-fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+fields = [ "/modalities/input", "/modalities/output", "/type" ]
 url = "https://x.com/AntLingAGI/status/2113226531522891851"
 
 [[weights]]

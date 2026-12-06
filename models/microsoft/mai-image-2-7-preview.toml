@@ -1,5 +1,4 @@
 capabilities = { }
-license = "Not published"
 name = "MAI-Image-2.7-Preview"
 release_date = "2026-10-27"
 schema = 2
@@ -12,7 +11,6 @@ output = [ "image" ]
 [[sources]]
 checked_at = "2026-10-28"
 fields = [
-  "/license",
   "/modalities/input",
   "/modalities/output",
   "/name",

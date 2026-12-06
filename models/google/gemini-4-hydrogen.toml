@@ -136,5 +136,5 @@ url = "https://aistudio.google.com/docs/changelog#11-12-2026"
 
 [[sources]]
 checked_at = "2026-11-13"
-fields = [ "/limit/context", "/limit/output", "/modalities/output" ]
+fields = [ "/limit/context", "/modalities/output" ]
 url = "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
