@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { expect, it } from 'vitest';
 import { parseToml, serializeToml } from '../packages/core/src/index';
-import { serializeUpstreamState } from './catalog-coverage';
+import { readUpstreamState, serializeUpstreamState } from './catalog-coverage';
 import { fetchModelSpecs, importUpstreamCatalog } from './upstream-catalog';
 
 const cli = resolve('scripts/sync.ts');
@@ -100,7 +100,14 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     response.writeHead(200, { 'content-type': 'application/json' }).end(
       JSON.stringify({
         sha256: version.repeat(64),
-        data: { developers: {}, models: {}, aliases: { models: [] } },
+        data: {
+          developers:
+            version === 'c'
+              ? { example: { name: 'Example', website: 'https://example.org' } }
+              : {},
+          models: {},
+          aliases: { models: [] },
+        },
       }),
     );
   });
@@ -232,6 +239,58 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     expect(await readFile(outputs, 'utf8')).toBe(
       'changed=false\nchanged=true\nchanged=false\nchanged=true\n',
     );
+
+    // Given an LMSpeed developer update arrives while the provider is still in review.
+    const statePath = '.sync/upstream-state.json';
+    const readState = () => readUpstreamState(catalog);
+    const previous = readState();
+    version = 'c';
+    const partial = join(sandbox, 'partial');
+    await runSync(partial);
+    // When the routine patch lands, it records the complete LMSpeed revision on its own.
+    git(
+      catalog,
+      'apply',
+      '--index',
+      join(partial, 'sync-catalog/changes.patch'),
+    );
+    expect(readState()).toMatchObject({
+      lmspeedSpecHash: 'c'.repeat(64),
+      modelsDevCommit: previous.modelsDevCommit,
+    });
+    expect(
+      await readFile(join(catalog, 'developers/example.toml'), 'utf8'),
+    ).toContain('https://example.org');
+    expect(await readFile(join(catalog, provider), 'utf8')).toBe(human);
+
+    // Given an older sync already applied those same files but left the previous fingerprint.
+    await write(
+      catalog,
+      statePath,
+      serializeUpstreamState({
+        ...readState(),
+        lmspeedSpecHash: previous.lmspeedSpecHash,
+      }),
+    );
+    commit(catalog);
+    const catchUp = join(sandbox, 'catch-up');
+    await runSync(catchUp);
+    git(
+      catalog,
+      'apply',
+      '--index',
+      join(catchUp, 'sync-catalog/changes.patch'),
+    );
+    // Then a single baseline-only update catches up, leaving the provider proposal pending.
+    expect(git(catalog, 'diff', '--cached', '--name-only')).toBe(statePath);
+    expect(readState()).toMatchObject({
+      lmspeedSpecHash: 'c'.repeat(64),
+      modelsDevCommit: previous.modelsDevCommit,
+    });
+    commit(catalog);
+    const settled = join(sandbox, 'settled');
+    await runSync(settled);
+    expect(await readdir(settled)).toEqual(['sync-review-provider-example']);
   } finally {
     await new Promise<void>((done) => server.close(() => done()));
     await rm(sandbox, { recursive: true, force: true });

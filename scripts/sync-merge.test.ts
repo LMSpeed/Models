@@ -189,6 +189,39 @@ it('user gets no patch when an upstream source only refreshes its check date', (
   expect(planSync(base, current, incoming)).toEqual([]);
 });
 
+it.each([
+  'models/example/main.toml',
+  'developers/example.toml',
+  'aliases.toml',
+])(
+  'user keeps the previous LMSpeed revision while %s awaits review',
+  (file) => {
+    // Given a human revision of a model, developer, or alias shared by the data sources.
+    const base = { [file]: { value: { name: 'example/original' }, hash: '' } };
+    const current = new Map([
+      [file, 'name = "example/curated"\n'],
+      ['models/example/revised.toml', 'name = "Revised"\n'],
+    ]);
+    // When a new LMSpeed revision proposes a conflicting replacement for the same record.
+    const patches = planSync(
+      base,
+      current,
+      {
+        [file]: { value: { name: 'example/revised' }, hash: '' },
+      },
+      new Map(),
+      true,
+    );
+    // Then there is only a review proposal; no standalone revision acknowledgment can land.
+    expect(
+      patches.map(({ safe, changes }) => [
+        safe,
+        changes.map(({ path }) => path),
+      ]),
+    ).toEqual([[false, [file]]]);
+  },
+);
+
 it('user receives new and updated upstream logos while edited and unreferenced assets are handled safely', () => {
   // Given a previous import, a maintainer's edited SVG, and current upstream assets.
   const svg = (color: string) =>

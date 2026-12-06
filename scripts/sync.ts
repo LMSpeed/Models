@@ -60,6 +60,8 @@ function buildPatch(
     ...(patch.complete ? incoming : base),
     files: { ...base.files },
   };
+  if (patch.recordLmspeedRevision)
+    state.lmspeedSpecHash = incoming.lmspeedSpecHash;
   const files = new Map<string, string | undefined>();
   for (const { path, before, after, baseline } of patch.changes) {
     if (baseline) state.files[path] = baseline;
@@ -86,6 +88,7 @@ function buildPatch(
   for (const [path, value] of logos.files) files.set(path, value);
   if (
     !patch.changes.length &&
+    !patch.recordLmspeedRevision &&
     !logos.files.size &&
     JSON.stringify(logos.baseline) === JSON.stringify(base.logos ?? {})
   ) {
@@ -234,7 +237,13 @@ const mapping = existsSync(mappingPath)
 const mappedLogos = new Set(
   Object.values(mapping).flatMap((entries) => Object.values(entries)),
 );
-const patches = planSync(base.files, current, incoming.files, comments);
+const patches = planSync(
+  base.files,
+  current,
+  incoming.files,
+  comments,
+  base.lmspeedSpecHash !== incoming.lmspeedSpecHash,
+);
 if (
   !patches.some(({ safe }) => safe) &&
   (currentLogos.size || incomingLogos.size)
