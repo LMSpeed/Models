@@ -19,6 +19,7 @@ structured_output = true
 
   [capabilities.reasoning]
   supported = true
+  toggle = true
 
 [[cost.multipliers]]
 factor = 1.5

@@ -25,7 +25,7 @@ structured_output = true
   implicit = true
 
   [capabilities.reasoning]
-  effort = [ "low", "high", "max" ]
+  effort = [ "none", "low", "high", "max" ]
   supported = true
 
 [[cost.multipliers]]

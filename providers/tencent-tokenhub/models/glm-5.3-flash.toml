@@ -31,3 +31,14 @@ price = 0.15
 
 [cost.text.output]
 price = 0.5
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

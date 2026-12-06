@@ -14,8 +14,8 @@ provider_model_id = "zai-org/GLM-5.3-Fast"
 recommended_api = "chat-completions"
 schema = 2
 
-[api]
-chat-completions = { }
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
 
 [api.messages.sdk]
 aisdk = "@ai-sdk/anthropic"

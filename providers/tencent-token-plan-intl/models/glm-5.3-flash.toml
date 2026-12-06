@@ -27,3 +27,14 @@ top_k = false
   [capabilities.reasoning]
   effort = [ "low", "high", "max" ]
   supported = true
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/x-matroska",
+  "video/quicktime"
+]
+output = [ "text" ]

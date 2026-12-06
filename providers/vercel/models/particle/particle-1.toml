@@ -35,6 +35,18 @@ supported = true
 choice = [ "auto", "none", "required", "tool" ]
 supported = true
 
+[[cost.multipliers]]
+[cost.multipliers.factor]
+text = 2
+
+[[cost.multipliers.when.any]]
+[cost.multipliers.when.any.utc_hours]
+gte = "09:00"
+
+[[cost.multipliers.when.any]]
+[cost.multipliers.when.any.utc_hours]
+lt = "01:30"
+
 [cost.text.input]
 price = 0.125
 

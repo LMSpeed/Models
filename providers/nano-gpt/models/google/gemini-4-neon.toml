@@ -26,5 +26,5 @@ context = 983_040
 input = 983_040
 
 [modalities]
-input = [ "text", "image" ]
+input = [ "text", "image", "application/pdf" ]
 output = [ "text" ]

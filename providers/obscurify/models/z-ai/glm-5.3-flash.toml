@@ -16,7 +16,7 @@ effort = [ "low", "high", "max" ]
 supported = true
 
 [cost.text.input]
-price = 0.0546
+price = 0.0845
 
 [cost.text.output]
-price = 0.2392
+price = 0.312

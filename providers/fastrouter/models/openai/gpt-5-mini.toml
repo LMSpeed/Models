@@ -3,7 +3,6 @@
 # knowledge is the v1 host value (unsourced), kept as an override.
 # temperature inherits the lab (false): the catalog lists no temperature parameter for this route.
 # Reasoning: the catalog lists `reasoning` in supported_parameters; the control set is unchanged from v1 (not re-tested, no API key).
-knowledge = "2024-10-01"
 model = "openai/gpt-5-mini"
 schema = 2
 

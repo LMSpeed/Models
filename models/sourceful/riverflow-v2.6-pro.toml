@@ -1,0 +1,32 @@
+# Released 2026-10-29: https://www.linkedin.com/posts/riverflow-ai_riverflow-26-pro-activity-7521624433170509824-TRZz
+#   ("Riverflow 2.6 Pro launches today"); model page: https://www.riverflow.ai/models/riverflow-2.6-pro
+# Output formats PNG, WebP and JPEG (model page FAQ; OpenRouter output_format png|jpeg|webp:
+#   https://openrouter.ai/api/v1/images/models/sourceful/riverflow-v2.6-pro/endpoints). Sourceful publishes
+#   no 2.6 input format list, so image inputs follow Riverflow 2.5 Pro.
+# Reasoning: the planner and judge run inside the service; no reasoning output is returned.
+description = "Flagship Riverflow 2.6 agentic image model with custom output sizes, brief-derived judging and 4K output"
+family = "riverflow-pro"
+limit = { }
+name = "Riverflow 2.6 Pro"
+open_weights = false
+release_date = "2026-10-29"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/png", "image/jpeg", "image/webp" ]
+output = [ "image/png", "image/webp", "image/jpeg" ]
+
+[specs.image]
+generation = true

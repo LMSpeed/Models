@@ -29,7 +29,7 @@ structured_output = true
     ttl = [ "5m", "1h" ]
 
   [capabilities.reasoning]
-  effort = [ "low", "high", "max" ]
+  effort = [ "none", "low", "high", "max" ]
   supported = true
 
   [capabilities.tools]

@@ -17,6 +17,7 @@
 # max_tokens_field: the Foundation Model API chat request documents max_tokens and not max_completion_tokens (https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/api-reference, accessed 2026-10-28)
 model = "google/gemini-3.7-flash"
 schema = 2
+status = "deprecated"
 
 [api.chat-completions.compatibility]
 max_tokens_field = "max_tokens"

@@ -8,7 +8,7 @@
 # Batch: the Batch API (v1/batch, Supported on the model page) bills input, cached input and output at 50%: Batch pricing on https://developers.openai.com/api/docs/pricing (accessed 2026-11-30). Token-only factor, so cost.web_search is unscaled.
 description = "Tiny GPT-5 lane for routing, extraction, classification, and bulk jobs"
 family = "gpt-nano"
-knowledge = "2024-05-30"
+knowledge = "2024-05-31"
 name = "GPT-5 Nano"
 open_weights = false
 recommended_api = "responses"
