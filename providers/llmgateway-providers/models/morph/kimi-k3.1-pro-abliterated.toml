@@ -1,0 +1,37 @@
+description = "Kimi model for long-context chat, coding, and agentic reasoning"
+family = "kimi-pro"
+name = "Kimi K3.1 Pro Abliterated (morph)"
+open_weights = false
+release_date = "2026-12-05"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 0.58
+
+[cost.text.output]
+price = 28
+
+[limit]
+context = 1_048_576
+output = 1_048_576
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

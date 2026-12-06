@@ -1,5 +1,6 @@
 model = "bytedance-seed/seed-2.0-lite"
 name = "Seed-2.0-Lite"
+omit = [ "limit.input" ]
 schema = 2
 
 [api.chat-completions.compatibility]
@@ -23,4 +24,3 @@ price = 2.116
 
 [limit]
 context = 262_144
-output = 131_072

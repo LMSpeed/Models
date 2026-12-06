@@ -1,5 +1,6 @@
 capabilities = { }
 name = "Cloudflare Clairic"
+open_weights = false
 release_date = "2026-10-19"
 schema = 2
 type = "chat"
@@ -10,5 +11,11 @@ output = [ ]
 
 [[sources]]
 checked_at = "2026-10-20"
-fields = [ "/modalities/input", "/name", "/release_date", "/type" ]
+fields = [
+  "/modalities/input",
+  "/name",
+  "/open_weights",
+  "/release_date",
+  "/type"
+]
 url = "https://developers.cloudflare.com/changelog/post/2026-10-19-clairic-workers-ai/"

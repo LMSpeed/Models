@@ -28,6 +28,7 @@ base_url = "https://ai-gateway.vercel.sh/v1"
 structured_output = true
 
   [capabilities.cache]
+  explicit = true
   implicit = true
 
   [capabilities.reasoning]
