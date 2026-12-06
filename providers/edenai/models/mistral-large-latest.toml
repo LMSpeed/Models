@@ -8,13 +8,13 @@ chat-completions = { }
 structured_output = true
 
 [cost.text.input]
-price = 2
+price = 0.7
 
   [cost.text.input.cache]
-  read = 0.2
+  read = 0.07
 
 [cost.text.output]
-price = 6
+price = 2.1
 
 [limit]
 context = 1_048_576
