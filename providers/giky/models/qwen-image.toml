@@ -1,0 +1,28 @@
+# The source documentation names this route qwen-image and exposes text-to-image.
+# Submit via POST /v1/tasks and read the task using GET /v1/tasks/{id}.
+# Price below is published reference pricing in USD, per output image.
+schema = 2
+model = "alibaba/qwen-image"
+omit = ["limit.context"]
+
+[api.images]
+base_url = "https://gikyapi.com"
+path = "/v1/tasks"
+
+[modalities]
+input = ["text"]
+output = ["image/jpeg", "image/png", "image/webp"]
+
+[cost.image.output]
+price = 0.028572
+unit = "image"
+
+[[sources]]
+url = "https://gikyapi.com/docs/model-qwen-image/"
+checked_at = "2026-12-06"
+fields = ["model", "api.images", "modalities"]
+
+[[sources]]
+url = "https://gikyapi.com/pricing/"
+checked_at = "2026-12-06"
+fields = ["cost.image.output"]

@@ -1,0 +1,8 @@
+# Source: https://gikyapi.com/openapi.json (checked 2026-12-06).
+# Native bearer-authenticated task REST API; no SDK or compatibility mapping.
+schema = 2
+name = "Giky API"
+website = "https://gikyapi.com/"
+doc = "https://gikyapi.com/docs/"
+api = "https://gikyapi.com"
+env = ["GIKY_API_KEY"]
