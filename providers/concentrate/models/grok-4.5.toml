@@ -44,7 +44,3 @@ price = 5
 
 [limit]
 output = 125_000
-
-[modalities]
-input = [ "text", "image/png", "image/jpeg", "image/webp" ]
-output = [ "text" ]

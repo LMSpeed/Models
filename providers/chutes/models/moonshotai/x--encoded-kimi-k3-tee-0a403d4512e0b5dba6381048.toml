@@ -25,7 +25,7 @@ temperature = true
 price = 1.85
 
   [cost.text.input.cache]
-  read = 0.185
+  read = 0.140045
 
 [cost.text.output]
 price = 9.5

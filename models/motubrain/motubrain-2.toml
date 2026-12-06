@@ -1,5 +1,4 @@
 capabilities = { }
-license = "Not published. The page says GitHub and Hugging Face weights are coming next week."
 name = "Motubrain 2.0"
 schema = 2
 type = "chat"
@@ -13,5 +12,5 @@ total_billions = 20
 
 [[sources]]
 checked_at = "2026-11-25"
-fields = [ "/license", "/name", "/parameters/total_billions", "/type" ]
+fields = [ "/name", "/parameters/total_billions", "/type" ]
 url = "https://www.motubrain.cn/en/motubrain-2/"

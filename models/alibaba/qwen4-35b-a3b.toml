@@ -8,6 +8,7 @@
 # response tokens within the 1M context; 262,144 is the total output budget.
 description = "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning"
 family = "qwen"
+license = "Apache 2.0"
 name = "Qwen4 35B-A3B"
 open_weights = true
 release_date = "2026-12-04"
@@ -54,10 +55,8 @@ total_billions = 35
 [[sources]]
 checked_at = "2026-12-04"
 fields = [
-  "/limit/context",
   "/modalities/input",
   "/modalities/output",
-  "/name",
   "/parameters/active_billions",
   "/parameters/total_billions",
   "/type"

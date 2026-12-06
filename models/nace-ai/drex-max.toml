@@ -46,7 +46,7 @@ output = [ "decision" ]
 
 [[sources]]
 checked_at = "2026-10-20"
-fields = [ "/license", "/name", "/open_weights", "/type" ]
+fields = [ "/name" ]
 url = "https://nace.ai/drex"
 
 [[weights]]

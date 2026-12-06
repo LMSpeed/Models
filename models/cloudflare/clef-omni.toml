@@ -16,7 +16,6 @@ total_billions = 30
 [[sources]]
 checked_at = "2026-10-28"
 fields = [
-  "/file_formats/input",
   "/modalities/input",
   "/name",
   "/parameters/active_billions",

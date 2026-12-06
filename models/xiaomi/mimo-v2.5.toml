@@ -9,6 +9,7 @@
 description = "Open MiMo model for multimodal coding agents and long-context automation"
 family = "mimo"
 knowledge = "2024-12"
+license = "mit"
 name = "MiMo-V2.5"
 open_weights = true
 release_date = "2026-04-22"

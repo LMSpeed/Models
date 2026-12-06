@@ -1,26 +1,26 @@
 {
   "schemaVersion": 2,
-  "baselineCommit": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+  "baselineCommit": "35607b8697a5079ccf4662503198872348759e72",
   "counts": {
     "developers": {
       "upstream": 85,
       "covered": 85
     },
     "models": {
-      "upstream": 1059,
-      "covered": 1059
+      "upstream": 1063,
+      "covered": 1063
     },
     "providers": {
       "upstream": 336,
       "covered": 336
     },
     "providerModels": {
-      "upstream": 10766,
-      "covered": 10766
+      "upstream": 10793,
+      "covered": 10793
     },
     "fields": {
-      "upstream": 230527,
-      "covered": 230527
+      "upstream": 231418,
+      "covered": 231418
     }
   },
   "missingFiles": [],
@@ -31,7 +31,7 @@
   "providerModelCoverage": 1,
   "fieldCoverage": 1,
   "supersetAchieved": true,
-  "fieldCoverageScope": "Normalized v2 fields, with zero limit sentinels and v1 compatibility fields excluded.",
+  "fieldCoverageScope": "Counts normalized models.dev field paths present in the catalog, excluding zero limit sentinels and v1 compatibility fields. Reviewed LMSpeed corrections to baseline values appear in reviewedOverrides.",
   "extraModels": [
     "ai2/molmo3-4b",
     "ai2/molmo3-8b",
@@ -164,14 +164,24 @@
   ],
   "ambiguousAliases": 32,
   "normalization": {
+    "LMSpeed ambiguous model enrichments skipped": 27,
     "LMSpeed anonymous models skipped": 1,
     "LMSpeed models below the quality threshold": 22,
+    "Unsafe or invalid upstream SVGs skipped": 3,
     "V1 protocol markers removed": 29,
     "V1 provider aliases removed": 1,
     "V1 reasoning replay markers removed": 101,
-    "V1 visibility markers removed": 1257,
+    "V1 visibility markers removed": 1271,
     "V1-only pricing omissions removed": 30,
-    "Zero limit sentinels removed": 966
+    "Zero limit sentinels removed": 970
   },
-  "upstreamLogoAssets": 204
+  "upstreamLogoAssets": 204,
+  "reviewedOverrides": [
+    {
+      "file": "models/inclusionai/ling-3.0-flash-sante.toml",
+      "field": "/open_weights",
+      "upstream": false,
+      "published": true
+    }
+  ]
 }

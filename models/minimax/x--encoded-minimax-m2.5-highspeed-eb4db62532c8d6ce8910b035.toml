@@ -27,11 +27,6 @@ output = 131_072
 input = [ "text" ]
 output = [ "text" ]
 
-[[sources]]
-checked_at = "2026-10-17"
-fields = [ "/license", "/open_weights" ]
-url = "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
-
 [[weights]]
 label = "Hugging Face"
 url = "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"

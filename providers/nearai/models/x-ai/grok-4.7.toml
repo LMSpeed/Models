@@ -21,5 +21,20 @@ price = 2
   [cost.text.input.cache]
   read = 0.5
 
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 1
+
+[cost.text.input.overrides.when.context]
+gte = 200_000
+
 [cost.text.output]
 price = 6
+
+  [[cost.text.output.overrides]]
+  price = 12
+
+[cost.text.output.overrides.when.context]
+gte = 200_000

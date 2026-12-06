@@ -1,6 +1,6 @@
 description = "Smaller o-series reasoner for economical coding, math, and planning tasks"
 family = "o-mini"
-knowledge = "2024-05"
+knowledge = "2023-10"
 last_updated = "2025-01-29"
 name = "o3-mini"
 open_weights = false

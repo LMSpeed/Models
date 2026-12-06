@@ -1,0 +1,26 @@
+model = "aleph-alpha/kolibri-1"
+name = "Kolibri 1 (Hetzner)"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0.08
+
+  [cost.text.input.cache]
+  read = 0.021
+
+[cost.text.output]
+price = 0.33
+
+[limit]
+context = 262_144
+output = 131_072

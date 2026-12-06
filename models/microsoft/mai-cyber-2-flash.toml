@@ -1,5 +1,4 @@
 capabilities = { }
-license = "Not a public general API; Microsoft security products only"
 name = "MAI Cyber 2 Flash"
 open_weights = false
 release_date = "2026-11-17"
@@ -16,7 +15,6 @@ output = [ "text" ]
 [[sources]]
 checked_at = "2026-11-18"
 fields = [
-  "/license",
   "/limit/context",
   "/modalities/input",
   "/modalities/output",

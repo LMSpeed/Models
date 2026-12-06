@@ -6,6 +6,7 @@
 # - https://microsoft.ai/news/introducing-mai-image-2-7/ (launch 2026-11-17)
 description = "Image generation and precise multi-reference editing model with transparent backgrounds"
 family = "mai-image"
+license = "Microsoft Foundry public preview terms"
 name = "MAI-Image-2.7"
 open_weights = false
 release_date = "2026-11-17"

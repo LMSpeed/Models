@@ -28,5 +28,5 @@ output = [ "audio/mpeg", "audio/pcm", "audio/wav", "audio/opus" ]
 
 [[sources]]
 checked_at = "2026-12-02"
-fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+fields = [ "/modalities/input", "/modalities/output", "/type" ]
 url = "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-tts-plus"

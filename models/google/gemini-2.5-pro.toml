@@ -1,6 +1,7 @@
 description = "Google's proven reasoning model for coding, math, and multimodal analysis"
 family = "gemini-pro"
 knowledge = "2025-01"
+license = "proprietary"
 name = "Gemini 2.5 Pro"
 open_weights = false
 release_date = "2025-06-17"

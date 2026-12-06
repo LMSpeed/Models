@@ -46,8 +46,7 @@ fields = [
   "/name",
   "/open_weights",
   "/parameters/active_billions",
-  "/parameters/total_billions",
-  "/type"
+  "/parameters/total_billions"
 ]
 url = "https://huggingface.co/baselabs/groundhog-1"
 

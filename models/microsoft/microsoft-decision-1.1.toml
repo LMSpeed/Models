@@ -7,6 +7,7 @@
 # Context: Microsoft documents none; 32,768 is OpenRouter's /api/v1/models context_length.
 description = "Microsoft decision model that returns calibrated probabilities for typed yes/no, choice and score questions about text, JSON and images"
 family = "microsoft-decision"
+license = "Microsoft Foundry terms"
 name = "Microsoft-Decision-1.1"
 open_weights = false
 release_date = "2026-11-17"

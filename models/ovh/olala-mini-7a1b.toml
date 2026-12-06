@@ -55,7 +55,6 @@ fields = [
   "/open_weights",
   "/parameters/active_billions",
   "/parameters/total_billions",
-  "/release_date",
   "/type"
 ]
 url = "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B"

@@ -19,9 +19,8 @@ top_p = false
   supported = false
 
 [limit]
-context = 400_000
-input = 272_000
-output = 128_000
+context = 128_000
+output = 16_384
 
 [modalities]
 input = [ "text", "image/jpeg", "image/png", "image/gif", "image/webp" ]

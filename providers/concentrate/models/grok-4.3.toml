@@ -40,13 +40,3 @@ gte = 200_000
 
 [cost.web_search]
 price = 14
-
-[modalities]
-input = [
-  "text",
-  "image/png",
-  "image/jpeg",
-  "image/webp",
-  "application/pdf"
-]
-output = [ "text" ]

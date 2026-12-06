@@ -33,3 +33,16 @@ price = 0
 
 [cost.text.output]
 price = 0
+
+[modalities]
+input = [
+  "text",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "video/mp4",
+  "video/x-msvideo",
+  "video/quicktime"
+]
+output = [ "text" ]

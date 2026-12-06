@@ -45,13 +45,7 @@ output = [ "text" ]
 
 [[sources]]
 checked_at = "2026-12-03"
-fields = [
-  "/limit/context",
-  "/modalities/input",
-  "/modalities/output",
-  "/name",
-  "/type"
-]
+fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
 url = "https://docs.subq.ai/using-the-api/models/"
 
 [[sources]]

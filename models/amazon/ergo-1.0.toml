@@ -45,7 +45,6 @@ fields = [
   "/license",
   "/modalities/input",
   "/modalities/output",
-  "/name",
   "/open_weights",
   "/parameters/active_billions",
   "/parameters/total_billions",

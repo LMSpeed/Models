@@ -51,20 +51,6 @@ input = [
 ]
 output = [ "image/jpeg", "image/png", "image/webp" ]
 
-[[sources]]
-checked_at = "2026-11-11"
-fields = [
-  "/license",
-  "/modalities/input",
-  "/modalities/output",
-  "/open_weights",
-  "/release_date"
-]
-url = "https://www.minimax.io/blog/minimax-h3-image"
-
-[specs.image]
-generation = true
-
 [[weights]]
 format = "safetensors"
 label = "Hugging Face: MiniMax-H3-Image"

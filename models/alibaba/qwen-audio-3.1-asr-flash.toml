@@ -43,5 +43,5 @@ output = [ "text" ]
 
 [[sources]]
 checked_at = "2026-11-29"
-fields = [ "/modalities/input", "/modalities/output", "/name", "/type" ]
+fields = [ "/modalities/input", "/modalities/output", "/type" ]
 url = "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-asr-flash"

@@ -65,7 +65,6 @@ total_billions = 594
 checked_at = "2026-11-13"
 fields = [
   "/license",
-  "/limit/context",
   "/modalities/input",
   "/modalities/output",
   "/open_weights",

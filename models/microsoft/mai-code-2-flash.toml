@@ -6,6 +6,7 @@
 # temperature, top_p, top_k = false: the model card documents no sampling parameters.
 description = "Microsoft's lightweight coding model for explanations, targeted edits and routine fixes at high volume"
 family = "mai-code-flash"
+license = "Microsoft Product Terms and Enterprise AI Services Code of Conduct"
 name = "MAI Code 2 Flash"
 open_weights = false
 release_date = "2026-11-17"

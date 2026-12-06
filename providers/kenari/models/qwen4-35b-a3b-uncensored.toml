@@ -3,30 +3,26 @@
 # Pricing: GET https://kenari.id/api/public/pricing (usd_idr_rate = 17500, re-read on every sync)
 # IDR prices were converted to USD by dividing by that rate: per 1M tokens, or per unit for pricing_lines.
 # Docs: https://kenari.id/docs/reasoning
-# Effort: reasoning_effort = none|minimal|low|medium|high|xhigh|max
-model = "stepfun/step-5-preview"
-omit = [ "limit.input" ]
+# Effort: reasoning_effort = none|low|medium|high|xhigh
+model = "alibaba/qwen4-35b-a3b"
+name = "Qwen4 35B A3B Uncensored"
 schema = 2
 
 [api]
 chat-completions = { }
 
 [capabilities.reasoning]
-effort = [ "none", "minimal", "low", "medium", "high", "xhigh", "max" ]
+effort = [ "none", "low", "medium", "high", "xhigh" ]
 supported = true
 
 [cost.text.input]
-price = 1.14
+price = 0.1886
 
   [cost.text.input.cache]
-  read = 0.0571
+  read = 0.0383
 
 [cost.text.output]
-price = 2.86
+price = 0.9714
 
 [limit]
-context = 262_144
-
-[modalities]
-input = [ "image", "text" ]
-output = [ "text" ]
+output = 131_072

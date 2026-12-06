@@ -6,6 +6,7 @@
 #   (CreateMessageReq.max_tokens in https://platform.minimax.io/docs/api-reference/text-chat-anthropic, checked 2026-12-02).
 description = "MiniMax multimodal model for long-context coding, perception, and agent planning"
 family = "minimax-m"
+license = "minimax-community"
 name = "MiniMax-M3"
 open_weights = true
 release_date = "2026-06-01"

@@ -1,5 +1,4 @@
 capabilities = { }
-license = "Not published on the official pricing page."
 name = "MAGI-2"
 schema = 2
 type = "video"
@@ -10,7 +9,7 @@ output = [ "video" ]
 
 [[sources]]
 checked_at = "2026-11-25"
-fields = [ "/license", "/modalities/output", "/name", "/type" ]
+fields = [ "/modalities/output", "/name", "/type" ]
 url = "https://platform.sand.ai/docs/model-pricing/"
 
 [[sources]]
