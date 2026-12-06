@@ -13,7 +13,7 @@
 # tools.updates is left out: on GPT-5.5 and earlier, calls to tools added through additional_tools come back namespaced and replaying them without the namespace fails ("Missing namespace for function_call", live 2026-11-16), so callers fold tool changes into the top-level tools list.
 description = "Compact GPT model for low-latency assistance and high-volume workloads"
 family = "gpt-nano"
-knowledge = "2024-05-30"
+knowledge = "2024-05-31"
 name = "GPT-5 Nano"
 open_weights = false
 recommended_api = "responses"

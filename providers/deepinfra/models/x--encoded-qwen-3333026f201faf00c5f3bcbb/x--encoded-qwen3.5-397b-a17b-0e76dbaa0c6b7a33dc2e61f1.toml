@@ -22,6 +22,7 @@ structured_output = true
 
   [capabilities.reasoning]
   supported = true
+  toggle = true
 
   [capabilities.tools]
   supported = true
