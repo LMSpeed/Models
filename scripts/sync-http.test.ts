@@ -14,7 +14,7 @@ import { promisify } from 'node:util';
 import { expect, it } from 'vitest';
 import { parseToml, serializeToml } from '../packages/core/src/index';
 import { serializeUpstreamState } from './catalog-coverage';
-import { importUpstreamCatalog } from './upstream-catalog';
+import { fetchModelSpecs, importUpstreamCatalog } from './upstream-catalog';
 
 const cli = resolve('scripts/sync.ts');
 const tsx = resolve('node_modules/tsx/dist/cli.mjs');
@@ -44,15 +44,57 @@ function commit(root: string) {
   git(root, 'commit', '-qm', 'Catalog source');
 }
 
+it('user receives a complete snapshot after a stalled body and a clear failure if both reads stall', async () => {
+  // Given a real HTTP response that stalls after sending its JSON header.
+  let allowRecovery = true;
+  let interrupted = false;
+  const snapshot = {
+    sha256: 'a'.repeat(64),
+    data: { developers: {}, models: {}, aliases: { models: [] } },
+  };
+  const server = createServer((_request, response) => {
+    response.writeHead(200, { 'content-type': 'application/json' });
+    if (allowRecovery && interrupted) response.end(JSON.stringify(snapshot));
+    else {
+      interrupted = true;
+      response.write('{');
+    }
+  });
+  await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
+  try {
+    const address = server.address();
+    if (!address || typeof address === 'string')
+      throw new Error('Missing HTTP listener');
+    const url = `http://127.0.0.1:${address.port}/model-specs`;
+    // When a new request can download the complete snapshot after the first stalls.
+    // Then the caller sees the validated snapshot in the same run.
+    await expect(fetchModelSpecs(url, [400, 2000])).resolves.toEqual(snapshot);
+    // When the server keeps stalling, then the second deadline ends the sync.
+    allowRecovery = false;
+    await expect(fetchModelSpecs(url, [100, 200])).rejects.toThrow(
+      'LMSpeed model specs timed out after 200 ms',
+    );
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((done) => server.close(() => done()));
+  }
+});
+
 it('user gets no timestamp churn and can apply a real upstream update as a patch', async () => {
   // Given a pinned Git source, an HTTP model specs source, and a checked-in catalog.
   const sandbox = await mkdtemp(join(tmpdir(), 'v2-sync-'));
   const upstream = join(sandbox, 'upstream');
   const catalog = join(sandbox, 'catalog');
   let version = 'a';
+  let gatewayTimedOut = false;
   const server = createServer((request, response) => {
     if (request.url !== '/model-specs') {
       response.writeHead(404).end();
+      return;
+    }
+    if (gatewayTimedOut) {
+      gatewayTimedOut = false;
+      response.writeHead(504).end();
       return;
     }
     response.writeHead(200, { 'content-type': 'application/json' }).end(
@@ -130,6 +172,8 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     );
     commit(upstream);
     const changed = join(sandbox, 'changed');
+    // Given the gateway times out once, the synchronizer still produces the complete patch.
+    gatewayTimedOut = true;
     await runSync(changed);
     const dir = join(changed, 'sync-catalog');
 
@@ -139,6 +183,11 @@ it('user gets no timestamp churn and can apply a real upstream update as a patch
     expect(git(catalog, 'status', '--porcelain')).toBe('');
     expect(await readFile(join(catalog, provider), 'utf8')).toBe(before);
     git(catalog, 'apply', '--index', join(dir, 'changes.patch'));
+    expect(
+      JSON.parse(
+        await readFile(join(catalog, 'coverage/models-dev.json'), 'utf8'),
+      ),
+    ).toMatchObject({ normalization: {}, ambiguousAliases: 0 });
     const after = await readFile(join(catalog, provider), 'utf8');
     expect(after).toMatch(/^# Maintainer notes\n\n/);
     expect(parseToml(after)).toMatchObject({ name: 'After', icon: 'example' });

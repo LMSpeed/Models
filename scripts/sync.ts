@@ -114,6 +114,7 @@ function buildPatch(
   }) => (upstream ? covered / upstream : 0);
   const report = {
     ...JSON.parse(readFileSync(join(root, coveragePath), 'utf8')),
+    ...(patch.complete ? { normalization, ambiguousAliases } : {}),
     baselineCommit: state.modelsDevCommit,
     ...coverage,
     developerCoverage: ratio(coverage.counts.developers),
@@ -206,6 +207,8 @@ const current = new Map(
 const base = readUpstreamState(root);
 const {
   state: incoming,
+  normalization,
+  ambiguousAliases,
   drafts,
   logos: incomingLogos,
 } = await importUpstreamCatalog(

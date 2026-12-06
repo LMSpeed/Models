@@ -84,8 +84,6 @@ const report = {
   providerModelCoverage: 1,
   fieldCoverage: 1,
   supersetAchieved: extraModels.length > 0,
-  fieldCoverageScope:
-    'Normalized v2 fields, with zero limit sentinels and v1 compatibility fields excluded.',
   extraModels,
   upstreamLogoAssets: logos.size,
   ambiguousAliases,

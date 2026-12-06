@@ -33,7 +33,13 @@ const stateSchema = z.strictObject({
     z.strictObject({
       hash: z.string().regex(/^[0-9a-f]{64}$/),
       value: z.record(z.string(), z.unknown()),
-      modelsDev: z.union([z.literal(true), z.array(z.string())]).optional(),
+      modelsDev: z
+        .union([
+          z.literal(true),
+          z.array(z.string()),
+          z.record(z.string(), z.unknown()),
+        ])
+        .optional(),
     }),
   ),
 });
@@ -66,16 +72,16 @@ function fieldPaths(value: unknown, path: string[] = []): string[][] {
     : [path];
 }
 
-function hasField(value: unknown, keys: string[]): boolean {
+function readField(value: unknown, keys: string[]): unknown {
   for (const key of keys) {
     if (
       !(isRecord(value) || Array.isArray(value)) ||
       !Object.hasOwn(value, key)
     )
-      return false;
+      return undefined;
     value = isRecord(value) ? value[key] : value[Number(key)];
   }
-  return true;
+  return value;
 }
 
 export function measureModelsDevCoverage(
@@ -93,6 +99,12 @@ export function measureModelsDevCoverage(
     providerModels: { upstream: 0, covered: 0 },
     fields: { upstream: 0, covered: 0 },
   };
+  const reviewedOverrides: {
+    file: string;
+    field: string;
+    upstream: unknown;
+    published: unknown;
+  }[] = [];
   const missingFiles: string[] = [];
   const missingFields: string[] = [];
   for (const [file, { hash, value, modelsDev }] of Object.entries(
@@ -112,8 +124,9 @@ export function measureModelsDevCoverage(
     const current = read(file);
     if (current) counters[group].covered++;
     else missingFiles.push(file);
-    const upstream =
-      modelsDev === true
+    const upstream = isRecord(modelsDev)
+      ? modelsDev
+      : modelsDev === true
         ? value
         : Object.fromEntries(
             modelsDev.map((key) => {
@@ -124,9 +137,37 @@ export function measureModelsDevCoverage(
           );
     for (const field of fieldPaths(upstream)) {
       counters.fields.upstream++;
-      if (current && hasField(current, field)) counters.fields.covered++;
-      else missingFields.push(`${file}#${field.join('/')}`);
+      const published = readField(current, field);
+      if (published !== undefined) {
+        counters.fields.covered++;
+        if (isRecord(modelsDev)) {
+          const original = readField(upstream, field);
+          if (
+            canonicalJson(original) !== canonicalJson(published) &&
+            canonicalJson(published) === canonicalJson(readField(value, field))
+          ) {
+            reviewedOverrides.push({
+              file,
+              field: `/${field.join('/')}`,
+              upstream: original,
+              published,
+            });
+          }
+        }
+      } else missingFields.push(`${file}#${field.join('/')}`);
     }
   }
-  return { counts: counters, missingFiles, missingFields };
+  reviewedOverrides.sort(
+    (a, b) =>
+      a.file.localeCompare(b.file, 'en') ||
+      a.field.localeCompare(b.field, 'en'),
+  );
+  return {
+    counts: counters,
+    missingFiles,
+    missingFields,
+    reviewedOverrides,
+    fieldCoverageScope:
+      'Counts normalized models.dev field paths present in the catalog, excluding zero limit sentinels and v1 compatibility fields. Reviewed LMSpeed corrections to baseline values appear in reviewedOverrides.',
+  };
 }
