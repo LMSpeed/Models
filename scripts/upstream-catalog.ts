@@ -413,9 +413,13 @@ function renameSpecs(value: unknown): unknown {
 function resolveSpecModalities(
   model: SpecModel,
   kind: 'input' | 'output',
+  citedFields?: Set<string>,
 ): string[] {
-  const formats = model.fileFormats?.[kind] ?? [];
-  const values = (model.modalities[kind] ?? []).flatMap((modality) => {
+  const cited = (field: string) =>
+    !citedFields || citedFields.has(`/${field}/${kind}`);
+  const formats = cited('fileFormats') ? (model.fileFormats?.[kind] ?? []) : [];
+  const modalities = cited('modalities') ? (model.modalities[kind] ?? []) : [];
+  const values = modalities.flatMap((modality) => {
     if (modality === 'document')
       return formats.filter((format) => format.startsWith('application/'));
     if (
@@ -435,6 +439,10 @@ function resolveSpecModalities(
 
 const sourceFieldNames: Record<string, string> = {
   '/tasks': '/type',
+  '/fileFormats/input': '/modalities/input',
+  '/fileFormats/output': '/modalities/output',
+  '/specs/document/maxBytes': '/limit/pdf/max_bytes',
+  '/specs/document/maxPages': '/limit/pdf/max_pages',
   '/developerId': '',
   '/familyId': '/family',
   '/openWeights': '/open_weights',
@@ -450,14 +458,27 @@ const sourceFieldNames: Record<string, string> = {
   '/capabilities/reasoning': '/capabilities/reasoning/supported',
 };
 
-function sourceFacts(model: SpecModel) {
+function readField(model: unknown, pointer: string): unknown {
+  let value = model;
+  for (const key of pointer.slice(1).split('/')) {
+    if (isRecord(value) && Object.hasOwn(value, key)) value = value[key];
+    else if (Array.isArray(value) && /^\d+$/.test(key))
+      value = value[Number(key)];
+    else return undefined;
+  }
+  return value;
+}
+
+function sourceFacts(
+  model: SpecModel,
+  candidate: Record<string, unknown>,
+  independent: SpecModel['sources'],
+) {
   const grouped = new Map<
     string,
     { url: string; checked_at?: string; fields: Set<string> }
   >();
-  for (const source of model.sources) {
-    if (source.url === repository || source.url.startsWith(`${repository}/`))
-      continue;
+  for (const source of independent) {
     const url = normalizeAsciiUrl(source.url);
     const date = z.iso.date().safeParse(source.checkedAt);
     const checked_at = date.success ? date.data : undefined;
@@ -471,9 +492,19 @@ function sourceFacts(model: SpecModel) {
       const mapped =
         sourceFieldNames[field] ??
         field.split('/').map(specFieldName).join('/');
-      if (mapped) group.fields.add(mapped);
+      const raw = readField(model, field);
+      if (
+        mapped &&
+        raw != null &&
+        !(
+          mapped.startsWith('/modalities/') &&
+          (!Array.isArray(raw) || !raw.length)
+        ) &&
+        readField(candidate, mapped) !== undefined
+      )
+        group.fields.add(mapped);
     }
-    grouped.set(key, group);
+    if (!source.fields?.length || group.fields.size) grouped.set(key, group);
   }
   return [...grouped.values()]
     .map(({ fields, ...source }) => ({
@@ -497,16 +528,14 @@ function lmspeedExtensions(model: SpecModel) {
         : [];
     }),
   );
-  const sources = sourceFacts(model);
   return {
     ...(Object.keys(parameters).length ? { parameters } : {}),
     ...(Object.keys(specs).length ? { specs } : {}),
     ...(model.languages?.length ? { languages: model.languages } : {}),
-    ...(sources.length ? { sources } : {}),
   };
 }
 
-function lmspeedExtra(
+function lmspeedProjection(
   model: SpecModel,
   extensions: ReturnType<typeof lmspeedExtensions>,
 ) {
@@ -527,27 +556,6 @@ function lmspeedExtra(
     output: positive(text.maxOutputTokens),
     pdf: Object.keys(pdf).length ? pdf : undefined,
   });
-  if (
-    !(
-      input.length ||
-      output.length ||
-      Object.keys(limit).length ||
-      extensions.parameters ||
-      extensions.specs
-    )
-  )
-    return;
-  if (
-    !(
-      model.description ||
-      input.length ||
-      output.length ||
-      extensions.parameters ||
-      extensions.specs
-    )
-  )
-    return;
-
   const { reasoning, toolCalling, temperature, topP, topK } =
     model.capabilities;
   return cleaned({
@@ -557,7 +565,7 @@ function lmspeedExtra(
     family: model.familyId,
     description: model.description,
     open_weights: model.openWeights,
-    license: model.modelLicense,
+    license: publishedLicense(model.modelLicense),
     knowledge: model.knowledgeCutoff,
     release_date: model.releaseDate,
     last_updated: model.lastUpdated,
@@ -580,6 +588,171 @@ function lmspeedExtra(
       : undefined,
     ...extensions,
   });
+}
+
+function publishedLicense(value: SpecModel['modelLicense']) {
+  const name = value?.trim();
+  const missing =
+    /^(?:(?:licen[cs]e(?: is)? )?(?:unknown|unspecified|unpublished|unavailable|undisclosed|not (?:yet )?(?:published|specified|stated|disclosed|provided|listed|available|released|found))\b|no (?:public |published |stated |explicit )*(?:weight |model )?licen[cs]e\b|(?:n\/a|none|tbd)(?:[.\s]|$))/i;
+  const access =
+    /^(?:(?:open|closed)[ -]weights?[.!]?$|(?:proprietary api|not a public general api)\b)/i;
+  return name && !missing.test(name) && !access.test(name) ? name : undefined;
+}
+
+function qualifiesAsExtra(
+  model: SpecModel,
+  extensions: ReturnType<typeof lmspeedExtensions>,
+  candidate: Record<string, unknown>,
+) {
+  const hasSpecs =
+    resolveSpecModalities(model, 'input').length ||
+    resolveSpecModalities(model, 'output').length ||
+    extensions.parameters ||
+    extensions.specs;
+  return hasSpecs || (candidate.limit && model.description);
+}
+
+function mergeModalities(current: unknown[], evidence: unknown[]) {
+  const values = [...new Set([...current, ...evidence])];
+  return values.filter(
+    (kind) =>
+      typeof kind === 'string' &&
+      (current.includes(kind) ||
+        !values.some(
+          (format) =>
+            typeof format === 'string' && format.startsWith(`${kind}/`),
+        )),
+  );
+}
+
+function enrichModel(
+  existing: Record<string, unknown> | undefined,
+  candidate: Record<string, unknown>,
+  spec: SpecModel,
+) {
+  const independent = spec.sources.filter(
+    (source) =>
+      source.url !== repository && !source.url.startsWith(`${repository}/`),
+  );
+  if (existing) {
+    const fields = new Set(
+      independent.flatMap((source) => source.fields ?? []),
+    );
+    candidate = {
+      ...candidate,
+      modalities: {
+        input: resolveSpecModalities(spec, 'input', fields),
+        output: resolveSpecModalities(spec, 'output', fields),
+      },
+    };
+  }
+  const sources = sourceFacts(spec, candidate, independent);
+  const cited = new Set(sources.flatMap((source) => source.fields ?? []));
+  const reviewed = new Set(
+    sources.flatMap((source) =>
+      source.checked_at ? (source.fields ?? []) : [],
+    ),
+  );
+  const publishedWeights =
+    spec.weights?.some((weight) => Boolean(weight.url)) ||
+    independent.some(
+      (source) =>
+        source.checkedAt &&
+        source.fields?.includes('/openWeights') &&
+        /^https:\/\/huggingface\.co\/[^/]+\/[^/?#]+\/?$/i.test(source.url),
+    ) ||
+    (reviewed.has('/license') &&
+      typeof candidate.license === 'string' &&
+      /^(?:mit|apache[ -]?2(?:\.0)?|bsd[ -][23][ -]clause|cc[ -]by[ -][a-z0-9.-]+)$/i.test(
+        candidate.license,
+      ));
+  function merge(base: unknown, incoming: unknown, path: string): unknown {
+    // Derived LMSpeed extensions may fill an absent spec. Replacing a known fact requires field evidence.
+    if (
+      base === undefined &&
+      (path === '/languages' ||
+        path.startsWith('/parameters/') ||
+        path.startsWith('/specs/'))
+    )
+      return incoming;
+    if (cited.has(path)) {
+      if (
+        path.startsWith('/modalities/') &&
+        Array.isArray(base) &&
+        Array.isArray(incoming)
+      )
+        return mergeModalities(base, incoming);
+      if (base === undefined) return incoming;
+      if (
+        path === '/open_weights' &&
+        base === false &&
+        incoming === true &&
+        reviewed.has(path) &&
+        publishedWeights
+      )
+        return true;
+    }
+    if (!isRecord(incoming)) return base;
+    const result = isRecord(base) ? { ...base } : {};
+    for (const [key, child] of Object.entries(incoming)) {
+      const merged = merge(result[key], child, `${path}/${key}`);
+      if (merged !== undefined) result[key] = merged;
+    }
+    return Object.keys(result).length ? result : base;
+  }
+  const merged = existing ? merge(existing, candidate, '') : { ...candidate };
+  if (!isRecord(merged)) throw new Error('Expected a model record');
+  const result = merged;
+  const matches = (path: string) => {
+    const incoming = readField(candidate, path);
+    const value = readField(result, path);
+    if (value === undefined) return false;
+    if (
+      path === '/license' &&
+      typeof incoming === 'string' &&
+      typeof value === 'string'
+    )
+      return (
+        incoming.toLowerCase().replace(/[ -]/g, '') ===
+        value.toLowerCase().replace(/[ -]/g, '')
+      );
+    if (
+      path.startsWith('/modalities/') &&
+      Array.isArray(value) &&
+      Array.isArray(incoming)
+    )
+      return incoming.every(
+        (kind) =>
+          value.includes(kind) ||
+          value.some(
+            (format) =>
+              typeof format === 'string' && format.startsWith(`${kind}/`),
+          ),
+      );
+    return canonicalJson(value) === canonicalJson(incoming);
+  };
+  const valid = sources.flatMap((source) => {
+    if (!source.fields) return [source];
+    const fields = source.fields.filter(matches);
+    return fields.length ? [{ ...source, fields }] : [];
+  });
+  const retained = (
+    Array.isArray(existing?.sources) ? existing.sources : []
+  ).flatMap((source) => {
+    if (!isRecord(source) || !Array.isArray(source.fields)) return [source];
+    const fields = source.fields.filter(
+      (field) =>
+        typeof field === 'string' &&
+        readField(result, field) !== undefined &&
+        canonicalJson(readField(existing, field)) ===
+          canonicalJson(readField(result, field)),
+    );
+    return fields.length ? [{ ...source, fields }] : [];
+  });
+  const combined = [...retained, ...valid];
+  if (combined.length) result.sources = combined;
+  else delete result.sources;
+  return result;
 }
 
 function sdkDefaults(source: string): Record<string, string> {
@@ -840,19 +1013,28 @@ function buildCatalog(
     const path = `models/${target}.toml`;
     const existing = drafts.get(path);
     const extensions = lmspeedExtensions(spec);
+    const candidate = lmspeedProjection(spec, extensions);
     if (existing) {
-      existing.value = checked(path, modelSchema, {
-        ...existing.value,
-        ...extensions,
-      });
+      if (matched.length <= 1 && candidate) {
+        existing.value = checked(
+          path,
+          modelSchema,
+          enrichModel(existing.value, candidate, spec),
+        );
+      } else if (matched.length > 1)
+        counted('LMSpeed ambiguous model enrichments skipped');
     } else {
-      const value = lmspeedExtra(spec, extensions);
-      if (!value) {
+      if (!candidate || !qualifiesAsExtra(spec, extensions, candidate)) {
         counted('LMSpeed models below the quality threshold');
         continue;
       }
       ensureDeveloper(spec.developerId);
-      add(path, checked(path, modelSchema, value), undefined, false);
+      add(
+        path,
+        checked(path, modelSchema, enrichModel(undefined, candidate, spec)),
+        undefined,
+        false,
+      );
     }
     lmspeedIds.set(id, target);
     assignAlias(id, target);
@@ -959,17 +1141,13 @@ function snapshotFiles(drafts: Map<string, Draft>): UpstreamState['files'] {
   return Object.fromEntries(
     [...drafts].map(([path, { value, upstream }]) => {
       const keys = upstream && Object.keys(upstream).sort();
-      if (
+      // Preserve the exact models.dev baseline when reviewed enrichment changes a shared field.
+      const baselineChanged =
         keys &&
         canonicalJson(upstream) !==
           canonicalJson(
             Object.fromEntries(keys.map((key) => [key, value[key]])),
-          )
-      ) {
-        throw new Error(
-          `LMSpeed enrichment overwrote models.dev fields in ${path}`,
-        );
-      }
+          );
       return [
         path,
         {
@@ -977,8 +1155,11 @@ function snapshotFiles(drafts: Map<string, Draft>): UpstreamState['files'] {
           value,
           ...(keys
             ? {
-                modelsDev:
-                  keys.length === Object.keys(value).length ? true : keys,
+                modelsDev: baselineChanged
+                  ? upstream
+                  : keys.length === Object.keys(value).length
+                    ? true
+                    : keys,
               }
             : {}),
         },
@@ -987,19 +1168,43 @@ function snapshotFiles(drafts: Map<string, Draft>): UpstreamState['files'] {
   );
 }
 
+export async function fetchModelSpecs(
+  source: string,
+  // At most 4.5 minutes of the sync job's 10-minute budget.
+  attemptTimeouts: readonly [number, number] = [90_000, 180_000],
+) {
+  let lastTimeout: Error | undefined;
+  for (const timeoutMs of attemptTimeouts) {
+    const signal = AbortSignal.timeout(timeoutMs);
+    try {
+      const response = await fetch(source, { signal });
+      if (response.ok) return specsResponse.parse(await response.json());
+      await response.body?.cancel();
+      const error = new Error(
+        `LMSpeed model specs returned HTTP ${response.status}`,
+      );
+      if (response.status !== 408 && response.status !== 504) throw error;
+      lastTimeout = error;
+    } catch (error) {
+      if (!signal.aborted) throw error;
+      lastTimeout = new Error(
+        `LMSpeed model specs timed out after ${timeoutMs} ms`,
+        {
+          cause: error,
+        },
+      );
+    }
+  }
+  throw lastTimeout;
+}
+
 export async function importUpstreamCatalog(
   modelsDevSource = repository,
   specsSource = specsUrl,
 ) {
   const upstream = mkdtempSync(join(tmpdir(), 'models-dev-src-'));
   try {
-    const lmspeedFetch = fetch(specsSource, {
-      signal: AbortSignal.timeout(90_000),
-    }).then(async (response) => {
-      if (!response.ok)
-        throw new Error(`LMSpeed model specs returned HTTP ${response.status}`);
-      return specsResponse.parse(await response.json());
-    });
+    const lmspeedFetch = fetchModelSpecs(specsSource);
     // Attach the rejection handler before cloning so either upstream failure is reported.
     const results = await Promise.allSettled([
       lmspeedFetch,
