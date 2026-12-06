@@ -133,6 +133,7 @@ export interface SyncPatch {
   safe: boolean;
   changes: Change[];
   complete: boolean;
+  recordLmspeedRevision?: boolean;
   body: string;
   details?: string;
 }
@@ -264,6 +265,7 @@ export function planSync(
   current: ReadonlyMap<string, string>,
   incoming: BaselineFiles,
   initialComments: ReadonlyMap<string, string | undefined> = new Map(),
+  lmspeedRevisionChanged = false,
 ): SyncPatch[] {
   const targets = new Map<string, Target>();
   const changes = new Map<string, Change>();
@@ -381,8 +383,23 @@ export function planSync(
       routine.push(target);
     }
   }
-  return routine.length
-    ? [makePatch('catalog', routine, changes.size), ...review]
+  const catalog = makePatch('catalog', routine, changes.size);
+  if (lmspeedRevisionChanged && !catalog.complete) {
+    const included = new Set(catalog.changes.map(({ path }) => path));
+    // Only providers are independent of the LMSpeed export. Include even
+    // changes held back by dependencies when deciding whether it is consumed.
+    if (
+      [...changes.keys()].every(
+        (path) => path.startsWith('providers/') || included.has(path),
+      )
+    ) {
+      catalog.recordLmspeedRevision = true;
+      catalog.body +=
+        '\nRecord the consumed LMSpeed revision independently of pending provider changes.\n';
+    }
+  }
+  return routine.length || catalog.recordLmspeedRevision
+    ? [catalog, ...review]
     : review;
 }
 
