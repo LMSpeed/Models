@@ -35,4 +35,5 @@ price = 2.8
 price = 8.8
 
 [limit]
-context = 131_072
+context = 1_048_576
+output = 1_048_576

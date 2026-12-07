@@ -1,0 +1,33 @@
+description = "ScaleDown's tool-selection model. Given a conversation and up to 64 function tools, it returns exactly one tool call, chosen from the tools you supply, with arguments that match that tool's JSON schema. It never writes text, so every request must include tools. One tool call per response; tool_choice can be auto, required or a named function. Text input, 1M-token context. Developed by ScaleDown (scaledown.ai)."
+name = "ScaleDown Toolcall"
+open_weights = false
+release_date = "2026-12-01"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.05
+
+[cost.text.output]
+price = 0
+
+[limit]
+context = 1_000_000
+input = 1_000_000
+output = 1_000_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

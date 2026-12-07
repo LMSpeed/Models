@@ -1,0 +1,43 @@
+capabilities = { }
+license = "Apache-2.0"
+name = "Xing4.1-Preview"
+open_weights = true
+release_date = "2026-12-04"
+schema = 2
+type = "chat"
+
+[limit]
+context = 1_048_576
+output = 131_072
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]
+
+[parameters]
+active_billions = 17
+total_billions = 285
+
+[[sources]]
+checked_at = "2026-12-07"
+fields = [ "/parameters/active_billions", "/parameters/total_billions" ]
+url = "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
+
+[[sources]]
+checked_at = "2026-12-07"
+fields = [ "/release_date" ]
+url = "https://www.ithome.com/1/037/086.htm"
+
+[[sources]]
+checked_at = "2026-12-07"
+fields = [
+  "/license",
+  "/limit/context",
+  "/limit/output",
+  "/modalities/input",
+  "/modalities/output",
+  "/name",
+  "/open_weights",
+  "/type"
+]
+url = "https://www.teleai.com.cn/product/Xing4-1-Preview"
