@@ -15,12 +15,12 @@
       "covered": 336
     },
     "providerModels": {
-      "upstream": 10803,
-      "covered": 10803
+      "upstream": 10804,
+      "covered": 10804
     },
     "fields": {
-      "upstream": 231700,
-      "covered": 231700
+      "upstream": 231720,
+      "covered": 231720
     }
   },
   "missingFiles": [],
@@ -159,6 +159,7 @@
     "vllm-sr/d3-ultra",
     "webai/twil-8b",
     "xiaomi/xiaomi-ocr-0",
+    "xingchen/xing4-1-preview",
     "zhipuai/glm-legal",
     "zyphra/zonos3-mini"
   ],

@@ -53,6 +53,9 @@ price = 0.1
 [cost.text.output]
 price = 0.2
 
+[cost.web_search]
+price = 2.5
+
 [limit]
 context = 1_048_576
 output = 1_048_576

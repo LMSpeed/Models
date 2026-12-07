@@ -19,13 +19,13 @@ structured_output = true
   toggle = true
 
 [cost.text.input]
-price = 1.05
+price = 0.3
 
   [cost.text.input.cache]
-  read = 0.105
+  read = 0.03
 
 [cost.text.output]
-price = 3.35
+price = 1
 
 [limit]
 context = 1_048_576

@@ -51,6 +51,9 @@ price = 1.25
 [cost.text.output]
 price = 4.25
 
+[cost.web_search]
+price = 2.5
+
 [modalities]
 input = [
   "text",
