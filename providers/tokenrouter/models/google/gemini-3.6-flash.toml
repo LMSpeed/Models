@@ -1,0 +1,32 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Reasoning controls: copied from providers/google/models/gemini-3.6-flash.toml; not probed on this host.
+model = "google/gemini-3.6-flash"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "medium"
+
+[cost.text.input]
+price = 1.5
+
+  [cost.text.input.cache]
+  read = 0.15
+  write = 0.08333
+
+[cost.text.output]
+price = 7.5

@@ -1,0 +1,29 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Toggle: thinking.type = enabled|disabled
+# Reasoning controls: toggle as on providers/adzuki/models/mimo-v2.5-pro.toml, default on as on the lab's providers/xiaomi/models/mimo-v2.6-pro.toml; not probed on this host.
+model = "xiaomi/mimo-v2.5-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+  [capabilities.reasoning.default]
+  type = "toggle"
+  value = true
+
+[cost.text.input]
+price = 1
+
+  [cost.text.input.cache]
+  read = 0.2
+
+[cost.text.output]
+price = 3

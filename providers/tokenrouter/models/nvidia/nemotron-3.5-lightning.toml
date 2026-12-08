@@ -1,0 +1,25 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Toggle: chat_template_kwargs.enable_thinking = true|false
+# Reasoning controls: copied from providers/nvidia/models/nvidia/nemotron-3.5-lightning-30b-a3b.toml; not probed on this host.
+model = "nvidia/nemotron-3.5-lightning"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.1
+
+  [cost.text.input.cache]
+  read = 0.05
+
+[cost.text.output]
+price = 0.25

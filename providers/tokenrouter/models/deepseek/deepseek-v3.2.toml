@@ -1,0 +1,25 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Toggle: thinking.type = enabled|disabled
+# Reasoning controls: copied from providers/openrouter/models/deepseek/deepseek-v3.2.toml; not probed on this host.
+model = "deepseek/deepseek-v3.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.26
+
+  [cost.text.input.cache]
+  read = 0.13
+
+[cost.text.output]
+price = 0.38

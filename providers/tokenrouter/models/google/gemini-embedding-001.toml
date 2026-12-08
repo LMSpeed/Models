@@ -1,0 +1,10 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+model = "google/gemini-embedding-001"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 0.15

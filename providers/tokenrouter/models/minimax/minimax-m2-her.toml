@@ -1,0 +1,25 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# No controls: no peer entry exists and the lab file has none.
+# Reasoning field not set: two chat-completions probes on this host (2026-12-02) returned choices = null with
+#   0 completion tokens, so where it returns reasoning is unverified.
+model = "minimax/x--encoded-minimax-m2-her-4b16840e0dd7b40bdfea8af6"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.03
+
+[cost.text.output]
+price = 1.2

@@ -1,0 +1,23 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# No controls: neither the lab file nor the only peer (opencode) has any.
+model = "tencent/hy3-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+
+[cost.text.input]
+price = 0.066
+
+  [cost.text.input.cache]
+  read = 0.029
+
+[cost.text.output]
+price = 0.26
