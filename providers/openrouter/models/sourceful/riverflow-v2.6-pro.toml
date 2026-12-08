@@ -4,12 +4,8 @@
 # the provider's default tier. No [cost] when a price has no CostV2 form (per-request or font fees,
 # unlisted or per-job pricing).
 # https://openrouter.ai/docs/guides/overview/multimodal/image-generation
-description = "Image generation model"
-name = "Riverflow V2.6 Pro"
-open_weights = false
-release_date = "2026-10-29"
+model = "sourceful/riverflow-v2.6-pro"
 schema = 2
-type = "image"
 
 [api.images]
 base_url = "https://openrouter.ai/api/v1"
@@ -17,16 +13,3 @@ base_url = "https://openrouter.ai/api/v1"
   [api.images.sdk]
   aisdk = "@openrouter/ai-sdk-provider"
   opencodeai = "@opencode/ai/providers/openrouter/images"
-
-[capabilities.reasoning]
-supported = false
-
-[capabilities.tools]
-supported = false
-
-[limit]
-context = 32_768
-
-[modalities]
-input = [ "text", "image/png", "image/jpeg", "image/webp", "image/gif" ]
-output = [ "image/png", "image/jpeg", "image/webp" ]

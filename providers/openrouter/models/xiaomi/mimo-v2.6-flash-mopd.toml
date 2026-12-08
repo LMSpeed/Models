@@ -17,7 +17,7 @@ aisdk = "@ai-sdk/openai"
 opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
-structured_output = true
+structured_output = false
 
   [capabilities.reasoning]
   supported = true
@@ -28,13 +28,13 @@ structured_output = true
   supported = true
 
 [cost.text.input]
-price = 0.25
+price = 0.5
 
   [cost.text.input.cache]
-  read = 0.025
+  read = 0.05
 
 [cost.text.output]
-price = 0.5
+price = 1
 
 [limit]
 output = 32_768

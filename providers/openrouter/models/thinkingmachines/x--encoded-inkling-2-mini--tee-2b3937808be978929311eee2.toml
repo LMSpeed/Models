@@ -1,8 +1,7 @@
-# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates = false: hoisted on Mistral (live)
-# effort_updates = false: no per-turn effort control
-# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
-description = "Flagship Mistral model for advanced reasoning, coding, and multilingual work"
-model = "mistral/mistral-large"
+description = "Multimodal reasoning model for visual analysis, planning, and tool use"
+model = "thinkingmachines/inkling-2-mini"
+name = "Inkling 2 Mini (TEE)"
+provider_model_id = "thinkingmachines/inkling-2-mini:tee"
 recommended_api = "chat-completions"
 schema = 2
 
@@ -20,15 +19,22 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 [capabilities]
 structured_output = true
 
+  [capabilities.reasoning]
+  effort = [ "none", "minimal", "low", "medium", "high", "max" ]
+  supported = true
+
   [capabilities.tools]
   choice = [ "auto", "none", "required", "tool" ]
   supported = true
 
 [cost.text.input]
-price = 2
+price = 0.025
 
   [cost.text.input.cache]
-  read = 0.2
+  read = 0.0025
 
 [cost.text.output]
-price = 6
+price = 0.1
+
+[limit]
+context = 262_144

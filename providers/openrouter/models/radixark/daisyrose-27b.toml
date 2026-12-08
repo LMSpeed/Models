@@ -1,11 +1,7 @@
 description = "Multimodal reasoning model for visual analysis, planning, and tool use"
-family = "daisyrose"
-name = "DaisyRose 27B"
-open_weights = true
+model = "radixark/daisyrose-27b"
 recommended_api = "chat-completions"
-release_date = "2026-11-21"
 schema = 2
-type = "chat"
 
 [api]
 chat-completions = { }
@@ -20,7 +16,6 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
 structured_output = true
-temperature = true
 
   [capabilities.reasoning]
   effort = [ "none", "low", "medium", "xhigh" ]
@@ -38,11 +33,3 @@ price = 0.15
 
 [cost.text.output]
 price = 1.875
-
-[limit]
-context = 262_144
-output = 235_929
-
-[modalities]
-input = [ "text", "image" ]
-output = [ "text" ]

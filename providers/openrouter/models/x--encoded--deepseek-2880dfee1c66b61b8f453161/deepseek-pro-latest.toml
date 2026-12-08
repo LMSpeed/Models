@@ -37,10 +37,10 @@ temperature = true
   supported = true
 
 [cost.text.input]
-price = 0.1307
+price = 0.3
 
   [cost.text.input.cache]
-  read = 0.13
+  read = 0.3
 
 [cost.text.output]
 price = 4.4

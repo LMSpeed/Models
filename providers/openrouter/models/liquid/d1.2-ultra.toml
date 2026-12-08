@@ -4,6 +4,7 @@ name = "d1.2-ultra"
 open_weights = false
 release_date = "2026-11-16"
 schema = 2
+status = "deprecated"
 type = "decision"
 
 [api.systemone.compatibility]

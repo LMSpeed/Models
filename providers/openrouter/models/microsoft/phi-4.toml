@@ -1,15 +1,10 @@
 # Mid-conversation (Chat Completions, probed 2026-10-19): system_updates unset: live probes showed no cache signal, so placement is unknown
 # effort_updates = false: no per-turn effort control
 description = "Open-weight instruction model for adaptable chat and self-hosted production workloads"
-family = "phi"
-knowledge = "2024-06-30"
-name = "Phi 4"
-open_weights = true
+model = "microsoft/phi-4"
 recommended_api = "chat-completions"
-release_date = "2025-01-10"
 schema = 2
 status = "deprecated"
-type = "chat"
 
 [api]
 chat-completions = { }
@@ -24,24 +19,9 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
 structured_output = true
-temperature = true
-
-  [capabilities.reasoning]
-  supported = false
-
-  [capabilities.tools]
-  supported = false
 
 [cost.text.input]
 price = 0.07
 
 [cost.text.output]
 price = 0.14
-
-[limit]
-context = 16_384
-output = 14_745
-
-[modalities]
-input = [ "text" ]
-output = [ "text" ]

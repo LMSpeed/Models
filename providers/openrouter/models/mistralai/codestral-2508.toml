@@ -5,6 +5,7 @@ description = "Mistral coding model for code completion, generation, and develop
 model = "mistral/codestral-2508"
 recommended_api = "chat-completions"
 schema = 2
+status = "deprecated"
 
 [api]
 chat-completions = { }

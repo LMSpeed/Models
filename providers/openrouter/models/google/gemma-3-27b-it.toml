@@ -27,8 +27,8 @@ structured_output = true
 [cost.text.input]
 price = 0.08
 
-  [cost.text.input.cache]
-  read = 0.04
-
 [cost.text.output]
-price = 0.45
+price = 0.16
+
+[limit]
+output = 16_384

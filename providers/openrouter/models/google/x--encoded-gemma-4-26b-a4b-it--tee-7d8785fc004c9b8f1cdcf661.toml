@@ -1,8 +1,8 @@
-# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates = false: hoisted on Mistral (live)
-# effort_updates = false: no per-turn effort control
-# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
-description = "Flagship Mistral model for advanced reasoning, coding, and multilingual work"
-model = "mistral/mistral-large-2407"
+# Toggle: reasoning.enabled = true|false
+# https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
+model = "google/gemma-4-26b-a4b-it"
+name = "Gemma 4 26B A4B  (TEE)"
+provider_model_id = "google/gemma-4-26b-a4b-it:tee"
 recommended_api = "chat-completions"
 schema = 2
 
@@ -20,15 +20,26 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 [capabilities]
 structured_output = true
 
+  [capabilities.reasoning]
+  supported = true
+  toggle = true
+
   [capabilities.tools]
   choice = [ "auto", "none", "required", "tool" ]
   supported = true
 
 [cost.text.input]
-price = 2
+price = 0.045
 
   [cost.text.input.cache]
-  read = 0.2
+  read = 0.0045
 
 [cost.text.output]
-price = 6
+price = 0.165
+
+[limit]
+output = 65_536
+
+[modalities]
+input = [ "image", "text", "video" ]
+output = [ "text" ]

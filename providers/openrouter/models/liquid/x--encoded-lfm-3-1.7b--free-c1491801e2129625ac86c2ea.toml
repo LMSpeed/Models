@@ -1,12 +1,10 @@
 description = "Free provider route for experiments, demos, and cost-sensitive chat workloads"
 family = "lfm-free"
+model = "liquid/lfm3-1.7b"
 name = "LFM3-1.7B (free)"
-open_weights = true
 provider_model_id = "liquid/lfm-3-1.7b:free"
 recommended_api = "chat-completions"
-release_date = "2026-11-06"
 schema = 2
-type = "chat"
 
 [api]
 chat-completions = { }
@@ -21,7 +19,6 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
 structured_output = true
-temperature = true
 
   [capabilities.reasoning]
   supported = true
@@ -37,9 +34,4 @@ price = 0
 price = 0
 
 [limit]
-context = 262_144
 output = 8_192
-
-[modalities]
-input = [ "text" ]
-output = [ "text" ]

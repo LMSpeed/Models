@@ -33,10 +33,10 @@ structured_output = true
 
 [[cost.multipliers]]
 [cost.multipliers.factor.text]
-output = 0.136
+output = 0.86735
 
   [cost.multipliers.factor.text.input]
-  price = 0.15333
+  price = 0.57644
 
     [cost.multipliers.factor.text.input.cache]
     read = 0.3
@@ -45,13 +45,13 @@ output = 0.136
 equals = true
 
 [cost.text.input]
-price = 0.15
+price = 0.0399
 
   [cost.text.input.cache]
   read = 0.03
 
 [cost.text.output]
-price = 0.5
+price = 0.0784
 
 [limit]
 context = 1_048_576
