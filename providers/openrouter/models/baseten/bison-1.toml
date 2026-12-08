@@ -1,10 +1,6 @@
 description = "Decision model for typed evaluation of shared state"
-family = "bison"
-name = "Bison 1"
-open_weights = true
-release_date = "2026-11-20"
+model = "baseten/bison-1"
 schema = 2
-type = "decision"
 
 [api.systemone.compatibility]
 media_input = "state"
@@ -15,13 +11,6 @@ opencodeai = "@opencode/ai/providers/openrouter/decisions"
 
 [capabilities]
 structured_output = false
-temperature = false
-
-  [capabilities.reasoning]
-  supported = false
-
-  [capabilities.tools]
-  supported = false
 
 [cost.text.input]
 price = 0.1
@@ -31,7 +20,3 @@ price = 0
 
 [limit]
 context = 135_168
-
-[modalities]
-input = [ "text", "image" ]
-output = [ "text" ]

@@ -1,8 +1,7 @@
-# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates unset: live probes showed no cache signal, so placement is unknown
-# effort_updates = false: no per-turn effort control
-# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
-description = "Mistral model for multilingual chat, reasoning, and tool-assisted workflows"
-model = "mistral/mixtral-8x22b-instruct"
+description = "Qwen vision-language model for visual reasoning, documents, and agent tasks"
+model = "alibaba/qwen4-35b-a3b"
+name = "Qwen4 35B A3B (TEE)"
+provider_model_id = "qwen/qwen4-35b-a3b:tee"
 recommended_api = "chat-completions"
 schema = 2
 
@@ -20,15 +19,22 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 [capabilities]
 structured_output = true
 
+  [capabilities.reasoning]
+  effort = [ "none", "low", "high", "xhigh" ]
+  supported = true
+
   [capabilities.tools]
   choice = [ "auto", "none", "required", "tool" ]
   supported = true
 
 [cost.text.input]
-price = 2
+price = 0.039
 
   [cost.text.input.cache]
-  read = 0.2
+  read = 0.002925
 
 [cost.text.output]
-price = 6
+price = 0.29
+
+[limit]
+output = 65_536

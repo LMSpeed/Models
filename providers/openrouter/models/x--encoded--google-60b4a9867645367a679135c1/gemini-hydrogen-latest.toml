@@ -23,6 +23,13 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 structured_output = true
 temperature = true
 
+  [capabilities.cache]
+  implicit = true
+
+    [capabilities.cache.explicit]
+    max_breakpoints = 1
+    ttl = [ "5m" ]
+
   [capabilities.reasoning]
   effort = [ "low", "medium", "high", "xhigh" ]
   supported = true

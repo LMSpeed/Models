@@ -35,38 +35,8 @@ price = 0.834
   [cost.text.input.cache]
   read = 0.042
 
-  [[cost.text.input.overrides]]
-  price = 0.834
-
-    [cost.text.input.overrides.cache]
-    read = 0.042
-
-[cost.text.input.overrides.when.utc_hours]
-lt = "16:00"
-
-  [[cost.text.input.overrides]]
-  price = 0.7506
-
-    [cost.text.input.overrides.cache]
-    read = 0.0378
-
-[cost.text.input.overrides.when.utc_hours]
-gte = "16:00"
-
 [cost.text.output]
 price = 2.501
 
-  [[cost.text.output.overrides]]
-  price = 2.501
-
-[cost.text.output.overrides.when.utc_hours]
-lt = "16:00"
-
-  [[cost.text.output.overrides]]
-  price = 2.2509
-
-[cost.text.output.overrides.when.utc_hours]
-gte = "16:00"
-
 [limit]
-output = 64_000
+output = 262_144

@@ -1,10 +1,11 @@
-# Mid-conversation (Chat Completions, probed 2026-10-19): system_updates = false: hoisted on Mistral (live)
-# effort_updates = false: no per-turn effort control
-# tools.updates = false: Chat Completions rejects tool_addition/tool_removal for non-Claude-4.8+ models (live 400)
-description = "Mistral coding agent model for repository tasks and software engineering workflows"
-model = "mistral/devstral-2512"
+description = "Flagship model for demanding analysis, coding, and production agent workflows"
+family = "ernie"
+name = "ERNIE-5.5-Flash-Preview"
+open_weights = true
 recommended_api = "chat-completions"
+release_date = "2026-11-10"
 schema = 2
+type = "chat"
 
 [api]
 chat-completions = { }
@@ -19,23 +20,29 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
 structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
 
   [capabilities.tools]
   choice = [ "auto", "none", "required", "tool" ]
   supported = true
 
 [cost.text.input]
-price = 0.4
+price = 0.28
 
   [cost.text.input.cache]
-  read = 0.04
+  read = 0.028
 
 [cost.text.output]
-price = 2
+price = 1.13
 
 [limit]
-output = 209_715
+context = 1_024_000
+output = 921_600
 
 [modalities]
-input = [ "text", "application/pdf" ]
+input = [ "text" ]
 output = [ "text" ]

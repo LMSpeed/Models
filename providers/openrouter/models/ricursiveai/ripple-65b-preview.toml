@@ -1,10 +1,7 @@
 description = "Preview model for early access evaluation, prototyping, and compatibility testing"
-name = "Ripple 65B Preview"
-open_weights = true
+model = "ricursiveai/ripple-65b-preview"
 recommended_api = "chat-completions"
-release_date = "2026-11-04"
 schema = 2
-type = "chat"
 
 [api]
 chat-completions = { }
@@ -19,7 +16,6 @@ opencodeai = "@opencode/ai/providers/openai-compatible/responses"
 
 [capabilities]
 structured_output = true
-temperature = true
 
   [capabilities.reasoning]
   supported = true
@@ -39,8 +35,3 @@ price = 0.6
 
 [limit]
 context = 131_072
-output = 117_964
-
-[modalities]
-input = [ "text" ]
-output = [ "text" ]
