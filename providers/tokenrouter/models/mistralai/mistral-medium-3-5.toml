@@ -1,0 +1,25 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Controls: providers/mistral/models/mistral-medium-2604.toml
+model = "mistral/mistral-medium-3-5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "none"
+
+[cost.text.input]
+price = 1.5
+
+[cost.text.output]
+price = 7.5

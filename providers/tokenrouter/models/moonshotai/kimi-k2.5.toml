@@ -1,0 +1,29 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Toggle: reasoning.enabled = true|false. Probed 2026-12-02: false gave 0 reasoning tokens; thinking.type,
+#   enable_thinking, chat_template_kwargs.thinking and reasoning_effort = none were ignored.
+# Reasoning controls: shape copied from providers/openrouter/models/moonshotai/kimi-k2.5.toml; wire fields probed on this host as above.
+# Reasoning field unset: this model returns message.reasoning (live chat-completions response on this host,
+#   2026-12-02). The v2 enum allows "reasoning", but validate also builds v1, whose interleaved.field takes only
+#   reasoning_content | reasoning_details, so the value fails CI even on a v2_only file (run on 3e726746).
+model = "moonshotai/kimi-k2.5"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[capabilities.reasoning]
+supported = true
+toggle = true
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.1
+
+[cost.text.output]
+price = 3

@@ -1,0 +1,34 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = high|max
+# Reasoning controls: copied from providers/zhipuai/models/glm-5.2.toml; not probed on this host.
+model = "zhipuai/glm-5.2"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "high", "max" ]
+  supported = true
+  toggle = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 1.4
+
+  [cost.text.input.cache]
+  read = 0.26
+
+[cost.text.output]
+price = 4.4

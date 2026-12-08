@@ -1,0 +1,31 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Reasoning controls: copied from providers/xai/models/grok-4.7.toml; not probed on this host.
+model = "xai/grok-4.7"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.5
+
+[cost.text.output]
+price = 6

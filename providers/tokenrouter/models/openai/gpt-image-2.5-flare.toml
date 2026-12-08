@@ -1,0 +1,19 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+model = "openai/gpt-image-2.5-flare"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities.cache]
+implicit = true
+
+[cost.text.input]
+price = 5
+
+  [cost.text.input.cache]
+  read = 1.25
+
+[cost.text.output]
+price = 30

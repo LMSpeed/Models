@@ -1,0 +1,8 @@
+# Per-request pricing (USD 0.28/request, TokenRouter console pricing API,
+# accessed 2026-11-12); no CostV2 form for per-request pricing, so [cost] is omitted.
+model = "minimax/x--encoded-minimax-hailuo-2.3-5e4012e39adce9e5a2b55881"
+provider_model_id = "MiniMax-Hailuo-2.3"
+schema = 2
+
+[api]
+chat-completions = { }

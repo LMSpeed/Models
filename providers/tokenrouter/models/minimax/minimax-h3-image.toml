@@ -1,0 +1,13 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+model = "minimax/x--encoded-minimax-h3-image-bfb1332008fa7219b021b217"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.text.input]
+price = 2.3
+
+[cost.text.output]
+price = 3.8

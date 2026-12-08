@@ -1,0 +1,7 @@
+# Per-request pricing (USD 0.2/request, TokenRouter console pricing API,
+# accessed 2026-11-12); no CostV2 form for per-request pricing, so [cost] is omitted.
+model = "alibaba/wan3.0-video"
+schema = 2
+
+[api]
+chat-completions = { }

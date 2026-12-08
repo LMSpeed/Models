@@ -1,0 +1,31 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input
+# Reasoning controls: copied from providers/moonshotai/models/kimi-k3.1-pro.toml; not probed on this host.
+model = "moonshotai/kimi-k3.1-pro"
+schema = 2
+
+[api.chat-completions.compatibility]
+reasoning_field = "reasoning_content"
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "max"
+
+[cost.text.input]
+price = 0.6
+
+  [cost.text.input.cache]
+  read = 0.06
+
+[cost.text.output]
+price = 3

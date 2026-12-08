@@ -1,0 +1,12 @@
+# Price: model_price USD 0.035 per request on the image-generation endpoint (TokenRouter console
+# pricing API, accessed 2026-12-02), no resolution tiers listed; one request returns one image.
+# Same per-image price as providers/cloudflare-ai-gateway/models/bytedance/seedream-5-lite.toml.
+model = "bytedance-seed/seedream-5.0-lite"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[cost.image.output]
+price = 0.035
+unit = "image"

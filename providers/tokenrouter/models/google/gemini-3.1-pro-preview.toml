@@ -1,0 +1,47 @@
+# Pricing (USD/MTok): https://tokenrouter-backend-api.tokenrouter.com/backend-api/api/pricing, accessed 2026-12-01
+#   input = model_ratio x 2; output and cache scale off input; context tiers from tiered_pricing
+# Reasoning controls: copied from providers/google/models/gemini-3.1-pro-preview.toml; not probed on this host.
+model = "google/gemini-3.1-pro-preview"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.cache]
+  implicit = true
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
+
+    [capabilities.reasoning.default]
+    type = "effort"
+    value = "high"
+
+[cost.text.input]
+price = 2
+
+  [cost.text.input.cache]
+  read = 0.2
+  write = 0.375
+
+  [[cost.text.input.overrides]]
+  price = 4
+
+    [cost.text.input.overrides.cache]
+    read = 0.4
+
+[cost.text.input.overrides.when.context]
+gt = 200_000
+
+[cost.text.output]
+price = 12
+
+  [[cost.text.output.overrides]]
+  price = 18
+
+[cost.text.output.overrides.when.context]
+gt = 200_000
