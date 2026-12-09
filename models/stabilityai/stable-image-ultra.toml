@@ -1,0 +1,30 @@
+# Released 2024-06-05 ("Stable Image Generate Ultra"); powered by Stable Diffusion 3.5 Large from 2024-10-29 and image-to-image added
+# 2024-11-07: https://docs.stability.ai/release-notes
+# API reference (inputs jpeg/png/webp, output_format jpeg/png/webp): https://docs.stability.ai/api-reference/generate/stable-image-ultra
+# Hosted API only (no published weights). Prompts are not chat tokens, so context and output are 0.
+description = "Stability AI's highest-quality text-to-image service, powered by Stable Diffusion 3.5 Large"
+last_updated = "2024-11-07"
+limit = { }
+name = "Stable Image Ultra"
+open_weights = false
+release_date = "2024-06-05"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true

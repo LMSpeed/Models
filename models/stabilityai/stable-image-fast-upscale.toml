@@ -1,0 +1,29 @@
+# Released 2024-09-10 ("Stable Image Fast Upscaler"): https://docs.stability.ai/release-notes
+# API reference (inputs jpeg/png/webp, output_format jpeg/png/webp): https://docs.stability.ai/api-reference/upscale/fast
+# No prompt field: the request takes only images and options.
+# Hosted API only (no published weights). Inputs are images, not tokens, so context and output are 0.
+description = "Quickly upscales images 4x, up to 4 megapixels"
+limit = { }
+name = "Stable Image Fast Upscale"
+open_weights = false
+release_date = "2024-09-10"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true
