@@ -1,0 +1,28 @@
+# Released 2025-04-01 ("Style Transfer"): https://docs.stability.ai/release-notes
+# API reference (inputs jpeg/png/webp, output_format jpeg/png/webp): https://docs.stability.ai/api-reference/control/style-transfer
+# Hosted API only (no published weights). Prompts are not chat tokens, so context and output are 0.
+description = "Applies the style of a reference image to a target image"
+limit = { }
+name = "Stable Image Style Transfer"
+open_weights = false
+release_date = "2025-04-01"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true

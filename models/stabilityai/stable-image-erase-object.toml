@@ -1,0 +1,29 @@
+# Released 2024-05-20 ("Stable Image Erase Object & Conservative Upscale"): https://docs.stability.ai/release-notes
+# API reference (inputs jpeg/png/webp, output_format jpeg/png/webp): https://docs.stability.ai/api-reference/edit/erase
+# No prompt field: the request takes only images and options.
+# Hosted API only (no published weights). Inputs are images, not tokens, so context and output are 0.
+description = "Removes unwanted objects from an image using a mask"
+limit = { }
+name = "Stable Image Erase Object"
+open_weights = false
+release_date = "2024-05-20"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true

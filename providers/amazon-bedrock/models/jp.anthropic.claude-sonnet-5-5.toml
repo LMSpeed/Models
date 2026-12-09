@@ -1,0 +1,48 @@
+# Sources: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html
+# Geo inference ID jp.anthropic.claude-sonnet-5-5 routes between ap-northeast-1 (Tokyo) and ap-northeast-3 (Osaka).
+# Pricing: global Sonnet 5.5 rates plus the documented 10% Bedrock regional premium, matching the EU, CA, and AU entries.
+# https://platform.claude.com/docs/en/about-claude/pricing
+# The public Tokyo and Osaka price lists do not list Sonnet 5.5. AWS documents the 2026-10-07 cache read price reduction: https://aws.amazon.com/bedrock/pricing/
+# Effort: additionalModelRequestFields.output_config.effort (Converse): https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html
+# v2 cache: cachePoint with 5m and 1h TTLs: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+# Mid-conversation (Converse): role "system" messages on the Claude 5 family: https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html
+# tools.strict: Converse toolSpec.strict: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+# tools.choice: auto only on Converse, the option shared by Converse and Sonnet 5.5: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ToolChoice.html
+model = "anthropic/claude-sonnet-5-5"
+name = "Claude Sonnet 5.5 (JP)"
+schema = 2
+
+[api]
+converse = { }
+
+[capabilities]
+structured_output = true
+system_updates = true
+
+[capabilities.cache.explicit]
+max_breakpoints = 4
+min_tokens = 512
+targets = [ "tools", "system", "messages" ]
+ttl = [ "5m", "1h" ]
+
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  choice = [ "auto" ]
+  strict = true
+  supported = true
+
+[cost.text.input]
+price = 2.2
+
+  [cost.text.input.cache]
+  read = 0.11
+
+    [cost.text.input.cache.write]
+    1h = 4.4
+    5m = 2.75
+
+[cost.text.output]
+price = 11

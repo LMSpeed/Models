@@ -1,0 +1,28 @@
+# Released 2024-03-21 with the Stable Image Edit services ("inpainting, outpainting and similar image editing tools"): https://docs.stability.ai/release-notes
+# API reference (inputs jpeg/png/webp, output_format jpeg/png/webp): https://docs.stability.ai/api-reference/edit/inpaint
+# Hosted API only (no published weights). Prompts are not chat tokens, so context and output are 0.
+description = "Fills masked regions of an image with new content from a prompt"
+limit = { }
+name = "Stable Image Inpaint"
+open_weights = false
+release_date = "2024-03-21"
+schema = 2
+type = "image"
+
+[capabilities]
+temperature = false
+top_k = false
+top_p = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[modalities]
+input = [ "text", "image/jpeg", "image/png", "image/webp" ]
+output = [ "image/jpeg", "image/png", "image/webp" ]
+
+[specs.image]
+generation = true
