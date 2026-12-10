@@ -17,6 +17,9 @@ name = "Kimi Latest (Kimi K3.1 Pro)"
 recommended_api = "chat-completions"
 schema = 2
 
+[api.chat-completions.capabilities]
+system_updates = true
+
 [api.chat-completions.compatibility]
 reasoning_field = "reasoning_content"
 
