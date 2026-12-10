@@ -26,7 +26,9 @@ price = 0.782
 price = 3.876
 
 [limit]
+context = 256_000
 input = 256_000
+output = 128_000
 
 [modalities]
 input = [ "text" ]

@@ -26,7 +26,6 @@ price = 0.25
 price = 2
 
 [limit]
-context = 262_144
 input = 262_144
 
 [modalities]

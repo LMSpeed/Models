@@ -35,3 +35,7 @@ price = 3.75
 
 [limit]
 input = 1_048_576
+
+[modalities]
+input = [ "text", "image", "application/pdf" ]
+output = [ "text" ]

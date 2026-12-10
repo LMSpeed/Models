@@ -17,13 +17,13 @@ structured_output = true
   supported = true
 
 [cost.text.input]
-price = 0.085
+price = 0.33
 
   [cost.text.input.cache]
-  read = 0.017
+  read = 0.066
 
 [cost.text.output]
-price = 0.25
+price = 0.99
 
 [limit]
 input = 262_144

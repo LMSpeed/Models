@@ -22,8 +22,7 @@ price = 0.0225
 price = 0.15
 
 [limit]
-context = 262_144
-input = 262_144
+input = 1_048_576
 output = 32_768
 
 [modalities]

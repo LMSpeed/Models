@@ -1,0 +1,37 @@
+description = "RouterHub's uncensored Gemma 4 26B A4B variant for text-only chat, creative writing, and long-context roleplay with a 262K-token context window."
+family = "gemma"
+name = "Gemma 4 26B Uncensored (RouterHub)"
+open_weights = false
+release_date = "2026-12-07"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[cost.text.input]
+price = 0.19
+
+  [cost.text.input.cache]
+  read = 0.19
+
+[cost.text.output]
+price = 0.88
+
+[limit]
+context = 262_144
+input = 262_144
+output = 65_536
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

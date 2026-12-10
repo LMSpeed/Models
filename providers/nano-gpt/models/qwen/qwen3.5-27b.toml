@@ -22,7 +22,7 @@ price = 0.18
   read = 0.018
 
 [cost.text.output]
-price = 1.5
+price = 1.725
 
 [limit]
 context = 260_096

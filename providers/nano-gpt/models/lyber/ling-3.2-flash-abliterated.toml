@@ -1,0 +1,37 @@
+description = "Lyber.ai's uncensored version of inclusionAI's Ling 3.2 Flash, served at NVFP4 with MTP on Lyber-managed GPU workers (not zero-data-retention qualified). Thinking is on by default and can be turned off. Supports tool calling, structured output and image input (up to 16 images per request). Its behavior and response quality may differ from Ling 3.2 Flash."
+name = "Ling 3.2 Flash Uncensored (Lyber)"
+open_weights = false
+release_date = "2026-12-08"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.232
+
+  [cost.text.input.cache]
+  read = 0.0232
+
+[cost.text.output]
+price = 0.792
+
+[limit]
+context = 1_048_576
+input = 1_048_576
+output = 262_144
+
+[modalities]
+input = [ "text", "image" ]
+output = [ "text" ]

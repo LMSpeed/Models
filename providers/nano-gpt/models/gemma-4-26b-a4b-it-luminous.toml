@@ -16,7 +16,7 @@ chat-completions = { }
 structured_output = false
 
   [capabilities.reasoning]
-  supported = false
+  supported = true
 
   [capabilities.tools]
   supported = true
