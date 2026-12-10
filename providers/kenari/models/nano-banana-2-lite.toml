@@ -16,5 +16,5 @@ structured_output = false
   supported = true
 
 [cost.image.output]
-price = 0.00857143
+price = 0.00833333
 unit = "image"

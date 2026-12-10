@@ -9,5 +9,5 @@ schema = 2
 chat-completions = { }
 
 [cost.image.output]
-price = 0.03714286
+price = 0.03611111
 unit = "image"

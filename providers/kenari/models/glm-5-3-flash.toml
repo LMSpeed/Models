@@ -18,13 +18,13 @@ structured_output = true
   supported = true
 
 [cost.text.input]
-price = 0.1143
+price = 0.1111
 
   [cost.text.input.cache]
-  read = 0.0229
+  read = 0.0222
 
 [cost.text.output]
-price = 0.3429
+price = 0.3333
 
 [modalities]
 input = [ "image", "text", "video" ]

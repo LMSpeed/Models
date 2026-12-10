@@ -15,11 +15,11 @@ effort = [ "low", "medium", "high", "xhigh", "max" ]
 supported = true
 
 [cost.text.input]
-price = 12
+price = 11.67
 
   [cost.text.input.cache]
-  read = 1.2
-  write = 14.86
+  read = 1.17
+  write = 14.44
 
 [cost.text.output]
-price = 57.14
+price = 55.56

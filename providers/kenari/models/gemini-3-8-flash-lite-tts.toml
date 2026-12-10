@@ -9,5 +9,5 @@ schema = 2
 chat-completions = { }
 
 [cost.text.input]
-price = 20
+price = 19.44444444
 unit = "character"

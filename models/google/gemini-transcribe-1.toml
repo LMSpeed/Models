@@ -1,0 +1,51 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/changelog (released 2026-12-10 as a drop-in upgrade from gemini-3.5-transcribe)
+# - https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1
+# - https://ai.google.dev/gemini-api/docs/transcribe (audio formats: WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, L16, Opus, A-law, mu-law, WebM)
+# - https://generativelanguage.googleapis.com/v1beta/models (limits, topP/topK)
+description = "Speech-to-text model for recordings up to 8 hours with word-level timestamps, speaker diarization, custom vocabulary, and Smart transcription"
+family = "gemini-transcribe"
+license = "Proprietary Google API terms"
+name = "Gemini Transcribe 1"
+open_weights = false
+release_date = "2026-12-10"
+schema = 2
+type = "transcription"
+
+[capabilities]
+temperature = true
+top_k = true
+top_p = true
+
+  [capabilities.reasoning]
+  supported = false
+
+  [capabilities.tools]
+  supported = false
+
+[limit]
+context = 1_048_576
+output = 262_144
+
+[modalities]
+input = [
+  "audio/wav",
+  "audio/mp3",
+  "audio/aiff",
+  "audio/aac",
+  "audio/ogg",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/m4a",
+  "audio/l16",
+  "audio/opus",
+  "audio/alaw",
+  "audio/mulaw",
+  "audio/webm"
+]
+output = [ "text" ]
+
+[[sources]]
+checked_at = "2026-12-11"
+fields = [ "/license", "/name", "/open_weights", "/type" ]
+url = "https://aistudio.google.com/docs/models/gemini-transcribe-1"
