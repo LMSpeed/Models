@@ -22,5 +22,4 @@ price = 0.4
 price = 1.2
 
 [limit]
-context = 131_072
 output = 32_000

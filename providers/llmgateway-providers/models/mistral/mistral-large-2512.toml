@@ -8,9 +8,6 @@ chat-completions = { }
 [capabilities]
 structured_output = false
 
-  [capabilities.tools]
-  supported = false
-
 [cost.text.input]
 price = 0.5
 

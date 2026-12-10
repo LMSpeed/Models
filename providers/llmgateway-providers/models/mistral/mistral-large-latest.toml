@@ -9,19 +9,16 @@ chat-completions = { }
 [capabilities]
 structured_output = false
 
-  [capabilities.tools]
-  supported = false
+  [capabilities.reasoning]
+  effort = [ "low", "medium", "high" ]
+  supported = true
 
 [cost.text.input]
-price = 4
+price = 0.7
 
 [cost.text.output]
-price = 12
+price = 2.1
 
 [limit]
-context = 128_000
+context = 1_000_000
 output = 128_000
-
-[modalities]
-input = [ "text" ]
-output = [ "text" ]
