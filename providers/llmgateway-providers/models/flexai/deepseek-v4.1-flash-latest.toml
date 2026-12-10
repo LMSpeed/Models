@@ -21,13 +21,13 @@ temperature = true
   supported = true
 
 [cost.text.input]
-price = 0.0776
+price = 0.04365
 
   [cost.text.input.cache]
-  read = 0.005335
+  read = 0.00291
 
 [cost.text.output]
-price = 0.58685
+price = 0.2619
 
 [limit]
 context = 1_048_576
