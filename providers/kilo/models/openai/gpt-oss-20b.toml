@@ -26,6 +26,3 @@ price = 0.017
 
 [cost.text.output]
 price = 0.085
-
-[limit]
-output = 117_964

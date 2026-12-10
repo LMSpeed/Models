@@ -27,9 +27,6 @@ price = 1.25
 [cost.text.output]
 price = 4.25
 
-[limit]
-output = 943_718
-
 [modalities]
 input = [
   "text",

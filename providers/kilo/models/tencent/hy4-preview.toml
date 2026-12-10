@@ -9,10 +9,10 @@ schema = 2
 chat-completions = { }
 
 [capabilities]
-structured_output = true
+structured_output = false
 
   [capabilities.reasoning]
-  effort = [ "none", "low", "high" ]
+  effort = [ "none", "high" ]
   supported = true
 
   [capabilities.tools]
@@ -26,6 +26,8 @@ price = 0.834
 
 [cost.text.output]
 price = 2.501
+reasoning = 0
 
 [limit]
+context = 1_024_000
 output = 64_000

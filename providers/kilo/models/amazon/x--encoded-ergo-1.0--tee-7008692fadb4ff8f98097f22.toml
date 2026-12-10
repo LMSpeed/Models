@@ -1,0 +1,25 @@
+description = "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights..."
+model = "amazon/ergo-1.0"
+name = "Amazon Ergo (TEE)"
+provider_model_id = "amazon/ergo-1.0:tee"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+temperature = true
+
+  [capabilities.reasoning]
+  effort = [ "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.85
+
+  [cost.text.input.cache]
+  read = 0.032725
+
+[cost.text.output]
+price = 2.65

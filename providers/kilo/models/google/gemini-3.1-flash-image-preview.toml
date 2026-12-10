@@ -20,6 +20,3 @@ price = 3
 
 [cost.web_search]
 price = 14
-
-[limit]
-output = 58_982

@@ -29,9 +29,6 @@ price = 2
 [cost.text.output]
 price = 6
 
-[limit]
-output = 450_000
-
 [modalities]
 input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
 output = [ "text" ]

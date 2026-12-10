@@ -1,23 +1,16 @@
 description = "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used..."
-family = "lfm"
+model = "liquid/lfm3-1.7b"
 name = "LiquidAI: LFM3-1.7B"
-open_weights = false
-release_date = "2026-11-06"
 schema = 2
-type = "chat"
 
 [api]
 chat-completions = { }
 
 [capabilities]
 structured_output = true
-temperature = true
 
   [capabilities.reasoning]
   effort = [ "high" ]
-  supported = true
-
-  [capabilities.tools]
   supported = true
 
 [cost.text.input]
@@ -30,9 +23,4 @@ price = 0.08
 price = 0.2
 
 [limit]
-context = 262_144
 output = 8_192
-
-[modalities]
-input = [ "text" ]
-output = [ "text" ]

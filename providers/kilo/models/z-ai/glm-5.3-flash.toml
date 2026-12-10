@@ -29,7 +29,6 @@ price = 0.5
 
 [limit]
 context = 1_048_576
-output = 943_718
 
 [modalities]
 input = [

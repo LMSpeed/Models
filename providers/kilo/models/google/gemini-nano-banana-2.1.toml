@@ -30,7 +30,6 @@ price = 14
 
 [limit]
 context = 65_536
-output = 58_982
 
 [modalities]
 input = [

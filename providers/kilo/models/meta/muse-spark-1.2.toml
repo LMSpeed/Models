@@ -30,9 +30,6 @@ price = 4.25
 [cost.web_search]
 price = 2.5
 
-[limit]
-output = 943_718
-
 [modalities]
 input = [
   "text",

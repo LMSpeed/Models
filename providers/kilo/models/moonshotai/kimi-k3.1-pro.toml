@@ -28,4 +28,5 @@ price = 4
 price = 20
 
 [limit]
-output = 943_718
+context = 770_000
+output = 770_000
