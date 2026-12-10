@@ -15,5 +15,5 @@ effort = [ "minimal", "high" ]
 supported = true
 
 [cost.image.output]
-price = 0.01428571
+price = 0.01388889
 unit = "image"

@@ -9,5 +9,5 @@ schema = 2
 chat-completions = { }
 
 [cost.audio.input]
-price = 0.00011429
+price = 0.00011111
 unit = "second"

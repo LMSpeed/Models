@@ -1,24 +1,28 @@
 # Synced from kenari's public API by the kenari sync module.
 # Catalog: GET https://kenari.id/docs/models
-# Pricing: GET https://kenari.id/api/public/pricing (usd_idr_rate = 17500, re-read on every sync)
+# Pricing: GET https://kenari.id/api/public/pricing (usd_idr_rate = 18000, re-read on every sync)
 # IDR prices were converted to USD by dividing by that rate: per 1M tokens, or per unit for pricing_lines.
 # Docs: https://kenari.id/docs/reasoning
-# Effort: reasoning_effort = low|medium|high
-model = "google/gemini-4-argon"
+# Effort: reasoning_effort = minimal|low|medium|high|xhigh|max
+model = "meta/muse-ember-1.1"
 schema = 2
 
 [api]
 chat-completions = { }
 
 [capabilities.reasoning]
-effort = [ "low", "medium", "high" ]
+effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
 supported = true
 
 [cost.text.input]
-price = 5.03
+price = 0.0417
 
   [cost.text.input.cache]
-  read = 0.2514
+  read = 0.0014
 
 [cost.text.output]
-price = 25.14
+price = 0.1528
+
+[modalities]
+input = [ "image", "application/pdf", "text" ]
+output = [ "text" ]

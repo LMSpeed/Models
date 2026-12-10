@@ -18,13 +18,13 @@ structured_output = true
   supported = true
 
 [cost.text.input]
-price = 2.29
+price = 2.22
 
   [cost.text.input.cache]
-  read = 0.3429
+  read = 0.3333
 
 [cost.text.output]
-price = 6.86
+price = 6.67
 
 [modalities]
 input = [ "image", "application/pdf", "text" ]

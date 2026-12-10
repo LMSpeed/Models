@@ -20,10 +20,10 @@ structured_output = true
   toggle = true
 
 [cost.text.input]
-price = 0.036
+price = 0.035
 
   [cost.text.input.cache]
-  read = 0.0036
+  read = 0.0035
 
 [cost.text.output]
-price = 0.2
+price = 0.1944

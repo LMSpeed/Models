@@ -2,6 +2,7 @@ capabilities = { }
 license = "HAI-DEF Terms of Use"
 name = "MedGemma 2 E4B"
 open_weights = true
+release_date = "2026-12-03"
 schema = 2
 type = "chat"
 
@@ -13,6 +14,11 @@ output = [ "text" ]
 total_billions = 8
 
 [[sources]]
+checked_at = "2026-12-11"
+fields = [ "/release_date" ]
+url = "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+
+[[sources]]
 checked_at = "2026-12-04"
 fields = [
   "/license",
@@ -22,5 +28,14 @@ fields = [
   "/open_weights",
   "/parameters/total_billions",
   "/type"
+]
+url = "https://huggingface.co/google/medgemma-2-E4B-it"
+
+[[sources]]
+checked_at = "2026-12-11"
+fields = [
+  "/modalities/input",
+  "/modalities/output",
+  "/parameters/total_billions"
 ]
 url = "https://huggingface.co/google/medgemma-2-E4B-it"

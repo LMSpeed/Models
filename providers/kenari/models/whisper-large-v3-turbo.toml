@@ -7,8 +7,8 @@ schema = 2
 
 [api.transcriptions.sdk]
 aisdk = "@ai-sdk/openai"
-opencodeai = "@opencode/ai/protocols/openai-transcription"
+opencodeai = "@opencode/ai/providers/openai-compatible/transcriptions"
 
 [cost.audio.input]
-price = 0.00001
+price = 0.00000972
 unit = "second"
