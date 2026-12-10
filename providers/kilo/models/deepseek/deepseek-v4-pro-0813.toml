@@ -19,7 +19,7 @@ structured_output = true
   supported = true
 
 [cost.text.input]
-price = 0.1307
+price = 0.1294
 
   [cost.text.input.cache]
   read = 0.13

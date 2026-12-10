@@ -32,6 +32,3 @@ reasoning = 10
 
 [cost.web_search]
 price = 14
-
-[limit]
-output = 943_718

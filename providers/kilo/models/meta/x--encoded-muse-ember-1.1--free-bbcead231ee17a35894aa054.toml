@@ -1,0 +1,21 @@
+description = "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document..."
+model = "meta/muse-ember-1.1"
+name = "Meta: Muse Ember 1.1 (free)"
+provider_model_id = "meta/muse-ember-1.1:free"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "minimal", "low", "medium", "high", "xhigh", "max" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0

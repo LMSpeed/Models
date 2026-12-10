@@ -30,9 +30,6 @@ price = 6
 [cost.web_search]
 price = 5
 
-[limit]
-output = 450_000
-
 [modalities]
 input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
 output = [ "text" ]

@@ -24,9 +24,6 @@ price = 0.1
 [cost.text.output]
 price = 0.4
 
-[limit]
-context = 262_144
-
 [modalities]
 input = [ "text", "image", "video" ]
 output = [ "text" ]

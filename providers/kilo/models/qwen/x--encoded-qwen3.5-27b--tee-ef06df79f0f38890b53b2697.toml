@@ -1,0 +1,24 @@
+description = "The Qwen3.5 27B native vision-language Dense model incorporates a linear attention mechanism, delivering fast response times while balancing inference speed and performance. Its overall capabilities are comparable to those of..."
+model = "alibaba/qwen3.5-27b"
+name = "Qwen: Qwen3.5-27B (TEE)"
+provider_model_id = "qwen/qwen3.5-27b:tee"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0.18
+
+  [cost.text.input.cache]
+  read = 0.018
+
+[cost.text.output]
+price = 1.725

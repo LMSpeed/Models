@@ -28,9 +28,6 @@ price = 0.25
 [cost.text.output]
 price = 0.75
 
-[limit]
-output = 235_929
-
 [modalities]
 input = [
   "image/bmp",

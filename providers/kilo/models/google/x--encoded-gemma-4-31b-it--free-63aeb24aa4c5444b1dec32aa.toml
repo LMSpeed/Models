@@ -1,0 +1,25 @@
+description = "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function..."
+model = "google/gemma-4-31b-it"
+name = "Google: Gemma 4 31B (free)"
+provider_model_id = "google/gemma-4-31b-it:free"
+schema = 2
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "none", "high" ]
+  supported = true
+
+[cost.text.input]
+price = 0
+
+[cost.text.output]
+price = 0
+
+[modalities]
+input = [ "image", "text", "video" ]
+output = [ "text" ]

@@ -3,26 +3,19 @@
 # system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
 # Modalities: Kilo documents no formats; assumed to relay xAI's Grok 4.20 Multi-Agent. xAI image inputs jpg/jpeg and png: https://docs.x.ai/docs/guides/image-understanding
 description = "Grok model for agentic tool use, reasoning, coding, and live assistance"
-family = "grok"
+model = "xai/grok-4.20-multi-agent-0309"
 name = "SpaceXSI: Grok 4.20 Multi-Agent"
-open_weights = false
-release_date = "2026-03-31"
 schema = 2
-type = "chat"
 
 [api]
 chat-completions = { }
 
 [capabilities]
 structured_output = true
-temperature = true
 
   [capabilities.reasoning]
   effort = [ "low", "medium", "high", "xhigh" ]
   supported = true
-
-  [capabilities.tools]
-  supported = false
 
 [cost.text.input]
 price = 1.25
@@ -38,8 +31,3 @@ price = 5
 
 [limit]
 context = 2_000_000
-output = 1_800_000
-
-[modalities]
-input = [ "text", "image/jpeg", "image/png", "application/pdf" ]
-output = [ "text" ]

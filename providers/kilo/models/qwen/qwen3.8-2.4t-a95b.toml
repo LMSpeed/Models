@@ -32,4 +32,3 @@ price = 6
 
 [limit]
 context = 1_000_000
-output = 900_000
