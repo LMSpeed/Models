@@ -15,12 +15,12 @@
       "covered": 336
     },
     "providerModels": {
-      "upstream": 10804,
-      "covered": 10804
+      "upstream": 10822,
+      "covered": 10822
     },
     "fields": {
-      "upstream": 231720,
-      "covered": 231720
+      "upstream": 232165,
+      "covered": 232165
     }
   },
   "missingFiles": [],
