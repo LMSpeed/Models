@@ -1,0 +1,38 @@
+description = "RouterHub's uncensored GLM 5.3 Flash variant tuned for text roleplay, character dialogue, and creative writing. It always reasons, supports low, high, or max effort, and supports tool calling with a 524K-token context window."
+family = "glm"
+name = "GLM 5.3 Flash Uncensored Roleplay (RouterHub)"
+open_weights = false
+release_date = "2026-12-07"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = false
+
+  [capabilities.reasoning]
+  effort = [ "low", "high", "max" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.3
+
+  [cost.text.input.cache]
+  read = 0.12
+
+[cost.text.output]
+price = 1
+
+[limit]
+context = 524_288
+input = 524_288
+output = 128_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

@@ -27,6 +27,5 @@ price = 0.5
 price = 2.5
 
 [limit]
-context = 262_144
 input = 262_144
 output = 235_929

@@ -26,6 +26,7 @@ price = 0.1
 price = 0.4845
 
 [limit]
+context = 256_000
 input = 256_000
 output = 32_000
 

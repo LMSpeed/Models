@@ -1,0 +1,38 @@
+description = "ERNIE 5.5 Flash Preview is Baidu's text model for coding, tool-based tasks, and knowledge work. It supports tool calling, structured output, and a 1,024,000-token context window. Choose high, medium, or low reasoning effort, or none to disable reasoning."
+family = "ernie"
+name = "ERNIE 5.5 Flash Preview"
+open_weights = false
+release_date = "2026-11-11"
+schema = 2
+type = "chat"
+
+[api]
+chat-completions = { }
+
+[capabilities]
+structured_output = true
+
+  [capabilities.reasoning]
+  effort = [ "none", "low", "medium", "high" ]
+  supported = true
+
+  [capabilities.tools]
+  supported = true
+
+[cost.text.input]
+price = 0.32
+
+  [cost.text.input.cache]
+  read = 0.032
+
+[cost.text.output]
+price = 1.3
+
+[limit]
+context = 1_024_000
+input = 1_024_000
+output = 1_024_000
+
+[modalities]
+input = [ "text" ]
+output = [ "text" ]

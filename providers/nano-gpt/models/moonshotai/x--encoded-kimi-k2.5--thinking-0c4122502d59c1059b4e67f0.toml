@@ -22,7 +22,7 @@ structured_output = false
 price = 0.6265
 
   [cost.text.input.cache]
-  read = 0.1053
+  read = 0.16
 
 [cost.text.output]
 price = 3.2187

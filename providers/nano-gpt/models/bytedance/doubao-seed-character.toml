@@ -26,7 +26,8 @@ price = 0.15
 price = 0.37
 
 [limit]
-output = 32_768
+context = 128_000
+input = 128_000
 
 [modalities]
 input = [ "text", "image/jpeg", "image/png", "image/webp" ]
