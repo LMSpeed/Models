@@ -89,8 +89,8 @@ importers:
         specifier: 2.2.5
         version: 2.2.5
       '@lobehub/icons-static-svg':
-        specifier: 1.106.0
-        version: 1.106.0
+        specifier: 1.107.0
+        version: 1.107.0
       zod:
         specifier: 4.4.3
         version: 4.4.3
@@ -101,8 +101,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@lobehub/icons-static-svg':
-        specifier: 1.106.0
-        version: 1.106.0
+        specifier: 1.107.0
+        version: 1.107.0
       fast-xml-parser:
         specifier: 5.12.1
         version: 5.12.1
@@ -1149,8 +1149,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lobehub/icons-static-svg@1.106.0':
-    resolution: {integrity: sha512-yRLkEGfCsOh6ZDSIPsA6HrI1ynh9gI1LECZaeFIzpuEHv9ON2i+SzwLnE2iYfW/agsms54QL+OhPde9WpEi/uA==}
+  '@lobehub/icons-static-svg@1.107.0':
+    resolution: {integrity: sha512-eCcev8PGmtOMm67S/bzLHM/XH9XOMbdv5PW8h2gfpT7O81DbD+dz+91+I5P9YPS1HdLXViXFsHZH/jUBBvJNcA==}
 
   '@mrleebo/prisma-ast@0.13.1':
     resolution: {integrity: sha512-XyroGQXcHrZdvmrGJvsA9KNeOOgGMg1Vg9OlheUsBOSKznLMDl+YChxbkboRHvtFYJEMRYmlV3uoo/njCw05iw==}
@@ -4795,7 +4795,7 @@ snapshots:
   '@libsql/win32-x64-msvc@0.5.29':
     optional: true
 
-  '@lobehub/icons-static-svg@1.106.0': {}
+  '@lobehub/icons-static-svg@1.107.0': {}
 
   '@mrleebo/prisma-ast@0.13.1':
     dependencies:
